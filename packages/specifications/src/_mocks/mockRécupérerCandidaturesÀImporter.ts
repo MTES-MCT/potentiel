@@ -1,7 +1,7 @@
 import { faker } from '@faker-js/faker';
 
 import type { Période } from '@potentiel-domain/periode';
-import type { Candidature, IdentifiantProjet } from '@potentiel-domain/projet';
+import { type Candidature, IdentifiantProjet } from '@potentiel-domain/projet';
 
 import type { PotentielWorld } from '../potentiel.world.js';
 
@@ -10,15 +10,13 @@ export async function mockRécupérerCandidaturesÀImporter(
   _: Array<{ identifiantProjet: IdentifiantProjet.RawType } & Candidature.Instruction.RawType>,
 ): ReturnType<Période.RécupérerCandidaturesÀImporterPort> {
   return {
-    dossiersValides: this.périodeWorld.importerPériodeFixture.candidatsImportés.map((candidat) => ({
-      instruction: candidat.instruction,
+    dossiers: this.périodeWorld.importerPériodeFixture.candidats.map((candidat) => ({
       dépôt: candidat.dépôt,
       détails: Object.fromEntries(
         Object.entries(candidat.dépôt).map(([key, value]) => [key, String(value)]),
       ),
-      identifiantProjet: candidat.identifiant,
+      numéroDN: Number(IdentifiantProjet.convertirEnValueType(candidat.identifiant).numéroCRE),
     })),
-    dossiersInvalides: [],
-    démarcheId: String(faker.number),
+    démarcheId: String(faker.number.int()),
   };
 }

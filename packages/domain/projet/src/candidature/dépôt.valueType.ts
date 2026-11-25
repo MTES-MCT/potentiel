@@ -4,6 +4,7 @@ import { mapToPlainObject, type PlainType, type ReadonlyValueType } from '@poten
 import { Lauréat } from '../index.js';
 import { Fournisseur } from '../lauréat/fournisseur/index.js';
 import { GarantiesFinancières, Producteur } from '../lauréat/index.js';
+import { dépôtSchema } from './dépôt.schema.js';
 import {
   Coordonnées,
   HistoriqueAbandon,
@@ -245,12 +246,91 @@ export const bind = (plain: PlainType<ValueType>): ValueType => ({
   },
 });
 
+export type DeepPartial<T> = T extends object ? { [P in keyof T]?: DeepPartial<T[P]> } : T;
+
+export const validerEtConvertirEnValueType = (raw: DeepPartial<RawType>) => {
+  valider(raw);
+  return bind({
+    nomCandidat: raw.nomCandidat,
+    nomProjet: raw.nomProjet,
+    nomReprésentantLégal: raw.nomReprésentantLégal,
+    prixReference: raw.prixReference,
+    evaluationCarboneSimplifiée: raw.evaluationCarboneSimplifiée,
+    puissanceALaPointe: raw.puissanceALaPointe,
+    puissance: raw.puissance,
+    puissanceDuProjetInitial: raw.puissanceDuProjetInitial,
+    sociétéMère: raw.sociétéMère,
+    territoireProjet: raw.territoireProjet,
+    coefficientKChoisi: raw.coefficientKChoisi,
+    obligationDeSolarisation: raw.obligationDeSolarisation,
+    emailContact: Email.convertirEnValueType(raw.emailContact),
+    localité: Localité.bind(raw.localité),
+    coordonnées: bindOptional(Coordonnées.bind, raw.coordonnées),
+    historiqueAbandon: HistoriqueAbandon.convertirEnValueType(raw.historiqueAbandon),
+    technologie: TypeTechnologie.convertirEnValueType(raw.technologie),
+    actionnariat: bindOptional(TypeActionnariat.convertirEnValueType, raw.actionnariat),
+    garantiesFinancières: raw.typeGarantiesFinancières
+      ? mapToPlainObject(
+          GarantiesFinancières.GarantiesFinancières.convertirEnValueType({
+            type: raw.typeGarantiesFinancières,
+            dateÉchéance: raw.dateÉchéanceGf,
+            constitution:
+              raw.attestationConstitutionGf && raw.dateConstitutionGf
+                ? {
+                    attestation: raw.attestationConstitutionGf,
+                    date: raw.dateConstitutionGf,
+                  }
+                : undefined,
+          }),
+        )
+      : undefined,
+    fournisseurs: raw.fournisseurs.map(Fournisseur.convertirEnValueType),
+    typologieInstallation: raw.typologieInstallation.map(
+      TypologieInstallation.convertirEnValueType,
+    ),
+    puissanceDeSite: raw.puissanceDeSite,
+    autorisation:
+      raw.autorisation?.date && raw.autorisation.numéro
+        ? mapToPlainObject({
+            date: DateTime.convertirEnValueType(raw.autorisation.date),
+            numéro: raw.autorisation.numéro,
+          })
+        : undefined,
+    installateur: raw.installateur,
+
+    dispositifDeStockage: bindOptional(
+      Lauréat.Installation.DispositifDeStockage.convertirEnValueType,
+      raw.dispositifDeStockage,
+    ),
+    natureDeLExploitation: raw.natureDeLExploitation
+      ? mapToPlainObject({
+          typeNatureDeLExploitation: TypeDeNatureDeLExploitation.convertirEnValueType(
+            raw.natureDeLExploitation.typeNatureDeLExploitation,
+          ),
+          tauxPrévisionnelACI: raw.natureDeLExploitation.tauxPrévisionnelACI,
+          tauxPrévisionnelACC: raw.natureDeLExploitation.tauxPrévisionnelACC,
+        })
+      : undefined,
+    raccordements: raw.raccordements?.map((raccordement) =>
+      mapToPlainObject({
+        référence: Lauréat.Raccordement.RéférenceDossierRaccordement.convertirEnValueType(
+          raccordement.référence,
+        ),
+        dateQualification: DateTime.convertirEnValueType(raccordement.dateQualification),
+      }),
+    ),
+    numéroIdentification: bindOptional(
+      Producteur.NuméroIdentification.bind,
+      raw.numéroIdentification,
+    ),
+  });
+};
+
 export type WithOptionalUndefined<T> = {
   [K in keyof T as undefined extends T[K] ? K : never]?: T[K];
 } & {
   [K in keyof T as undefined extends T[K] ? never : K]: T[K];
 };
-
 export const convertirEnValueType = (raw: WithOptionalUndefined<RawType>) =>
   bind({
     nomCandidat: raw.nomCandidat,
@@ -326,6 +406,19 @@ export const convertirEnValueType = (raw: WithOptionalUndefined<RawType>) =>
       raw.numéroIdentification,
     ),
   });
+
+function valider(value: Record<string, unknown>): asserts value is RawType {
+  const result = dépôtSchema.safeParse(value);
+
+  if (!result.success) {
+    throw new AggregateError(
+      result.error.issues.map(
+        ({ path, message }) => new Error(`${path.join('.') || 'entrée'} : ${message}`),
+      ),
+      'Le dépôt est invalide',
+    );
+  }
+}
 
 const bindOptional = <TValue, TValueType>(
   bind: (plain: TValue) => TValueType,

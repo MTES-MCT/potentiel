@@ -71,13 +71,27 @@ Alors(
 Alors(
   'les candidatures de la période importée devraient être consultables',
   async function (this: PotentielWorld) {
-    for (const expected of this.périodeWorld.importerPériodeFixture.candidatsImportés) {
+    for (const expected of this.périodeWorld.importerPériodeFixture.candidatsValides) {
       const actual = await mediator.send<Candidature.ConsulterCandidatureQuery>({
         type: 'Candidature.Query.ConsulterCandidature',
         data: { identifiantProjet: expected.identifiant },
       });
 
       assert(Option.isSome(actual), `Aucune candidature consultable pour ${expected.identifiant}`);
+    }
+  },
+);
+
+Alors(
+  'les candidatures invalides ne devraient pas être consultables',
+  async function (this: PotentielWorld) {
+    for (const expected of this.périodeWorld.importerPériodeFixture.candidatsInvalides) {
+      const actual = await mediator.send<Candidature.ConsulterCandidatureQuery>({
+        type: 'Candidature.Query.ConsulterCandidature',
+        data: { identifiantProjet: expected.identifiant },
+      });
+
+      assert(Option.isNone(actual), `Candidature consultable pour ${expected.identifiant}`);
     }
   },
 );

@@ -6,11 +6,9 @@ export type RécupérerCandidaturesÀImporterPort = (
   >,
 ) => Promise<{
   démarcheId: string;
-  dossiersValides: Array<{
-    identifiantProjet: IdentifiantProjet.RawType;
-    dépôt: Candidature.Dépôt.RawType;
+  dossiers: Array<{
+    numéroDN: number;
+    dépôt: Candidature.Dépôt.DeepPartial<Candidature.Dépôt.RawType>;
     détails: Record<string, string>;
-    instruction: Candidature.Instruction.RawType;
   }>;
-  dossiersInvalides: Array<{ identifiantProjet: IdentifiantProjet.RawType; error: string }>;
 }>;

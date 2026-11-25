@@ -155,7 +155,7 @@ export function getValidFakeIdentifiantProjet(
   return IdentifiantProjet.convertirEnValueType(identifiantProjet);
 }
 
-const créerDépôt = (
+export const créerDépôt = (
   identifiantProjet: IdentifiantProjet.ValueType,
   dépôt: Omit<DeepPartial<ImporterCandidature['dépôtValue']>, 'fournisseurs'> = {},
 ) => {

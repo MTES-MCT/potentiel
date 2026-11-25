@@ -21,14 +21,9 @@ export const getAttestationGarantiesFinancières = async (dossierNumber: number)
       return Option.none;
     }
 
-    if (!dossier.dépôt.valide) {
-      logger.warn(`Dépôt dossier ${dossierNumber} invalide`);
-      return Option.none;
-    }
-
     const {
       dépôt: { dateConstitutionGf: dateConstitution },
-    } = dossier.dépôt;
+    } = dossier;
 
     if (!dateConstitution) {
       logger.warn(
