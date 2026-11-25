@@ -31,7 +31,6 @@ export const registerImporterPériodeCommand = (loadAggregate: LoadAggregate) =>
     );
 
     await période.importer({
-      identifiantPériode,
       importéLe,
       importéPar,
       projetsEnErreur,

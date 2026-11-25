@@ -16,8 +16,9 @@ interface ImporterPériode {
   readonly estImportée: boolean;
   readonly importéeLe: string;
   readonly importéePar: string;
-  readonly candidatsImportés: Array<CandidatAvecInstruction>;
-  readonly candidatsÀImporter: Array<CandidatAvecInstruction>;
+  readonly candidats: Array<CandidatAvecInstruction>;
+  readonly candidatsValides: Array<CandidatAvecInstruction>;
+  readonly candidatsInvalides: Array<CandidatAvecInstruction>;
 }
 
 export class ImporterPériodeFixture
@@ -30,16 +31,22 @@ export class ImporterPériodeFixture
     return this.#estImportée;
   }
 
-  #candidatsImportés!: Array<CandidatAvecInstruction>;
+  #candidats!: Array<CandidatAvecInstruction>;
 
-  get candidatsImportés(): ImporterPériode['candidatsImportés'] {
-    return this.#candidatsImportés;
+  get candidats(): ImporterPériode['candidats'] {
+    return this.#candidats;
   }
 
-  #candidatsÀImporter!: Array<CandidatAvecInstruction>;
+  #candidatsValides!: Array<CandidatAvecInstruction>;
 
-  get candidatsÀImporter(): ImporterPériode['candidatsÀImporter'] {
-    return this.#candidatsÀImporter;
+  get candidatsValides(): ImporterPériode['candidatsValides'] {
+    return this.#candidatsValides;
+  }
+
+  #candidatsInvalides!: Array<CandidatAvecInstruction>;
+
+  get candidatsInvalides(): ImporterPériode['candidatsInvalides'] {
+    return this.#candidatsInvalides;
   }
 
   #importéeLe!: string;
@@ -55,7 +62,11 @@ export class ImporterPériodeFixture
   }
 
   ajouterCandidatsÀImporter(candidats: CandidatAvecInstruction[]) {
-    this.#candidatsÀImporter = candidats;
+    this.#candidatsValides = candidats;
+  }
+
+  ajouterCandidatsInvalides(candidats: CandidatAvecInstruction[]) {
+    this.#candidatsInvalides = candidats;
   }
 
   créer(partialFixture?: Partial<ImporterPériode>): ImporterPériode {
@@ -63,23 +74,25 @@ export class ImporterPériodeFixture
       estImportée: true,
       importéeLe: this.#importéeLe ?? faker.date.soon().toISOString(),
       importéePar: this.#importéePar ?? faker.internet.email(),
-      candidatsImportés: this.#candidatsÀImporter ?? [],
-      candidatsÀImporter: [],
+      candidatsValides: this.#candidatsValides ?? [],
+      candidatsInvalides: this.#candidatsInvalides ?? [],
+      candidats: this.#candidatsValides.concat(this.#candidatsInvalides).filter(Boolean),
       ...partialFixture,
     };
 
     this.#importéeLe = fixture.importéeLe;
     this.#importéePar = fixture.importéePar;
-    this.#candidatsImportés = fixture.candidatsImportés;
-
     this.aÉtéCréé = true;
-    this.#candidatsÀImporter = [];
+
+    this.#candidats = fixture.candidats;
+    this.#candidatsValides = fixture.candidatsValides;
+    this.#candidatsInvalides = fixture.candidatsInvalides;
 
     return fixture;
   }
 
   mapCandidatsToExpected(): Candidature.CandidaturesListItemReadModel[] {
-    return this.#candidatsImportés.map((candidat) => {
+    return this.#candidatsValides.map((candidat) => {
       const identifiantProjet = IdentifiantProjet.convertirEnValueType(candidat.identifiant);
       const appelOffres = appelsOffreData.find((ao) => ao.id === identifiantProjet.appelOffre);
       if (!appelOffres) {

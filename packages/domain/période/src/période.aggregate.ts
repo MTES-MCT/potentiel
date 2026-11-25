@@ -29,7 +29,6 @@ export class PériodeAggregate extends AbstractAggregate<PériodeEvent, 'périod
   }
 
   async initierImport({ initiéLe, initiéPar, instruction }: InitierImportPériodeOptions) {
-    // TODO : gérer cas où la période a déjà été importée / notifiée et on importe de nouveaux candidats
     const event: ImportPériodeInitiéEvent = {
       type: 'ImportPériodeInitié-V1',
       payload: {
@@ -48,16 +47,11 @@ export class PériodeAggregate extends AbstractAggregate<PériodeEvent, 'périod
 
   applyImportPériodeInitié(_: ImportPériodeInitiéEvent) {}
 
-  async importer({
-    identifiantPériode,
-    importéLe,
-    importéPar,
-    projetsEnErreur,
-  }: ImporterPériodeOptions) {
+  async importer({ importéLe, importéPar, projetsEnErreur }: ImporterPériodeOptions) {
     const event: PériodeImportéeEvent = {
       type: 'PériodeImportée-V1',
       payload: {
-        identifiantPériode: identifiantPériode.formatter(),
+        identifiantPériode: this.identifiantPériode.formatter(),
         importéLe: importéLe.formatter(),
         importéPar: importéPar.formatter(),
         projetsEnErreur: projetsEnErreur.map(({ identifiantProjet, motif }) => ({

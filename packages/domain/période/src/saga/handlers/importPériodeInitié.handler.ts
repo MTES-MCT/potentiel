@@ -2,45 +2,64 @@ import { mediator } from 'mediateur';
 
 import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { DateTime, Email } from '@potentiel-domain/common';
+import { InvalidOperationError } from '@potentiel-domain/core';
 import { Candidature, IdentifiantProjet } from '@potentiel-domain/projet';
 
 import type { Période } from '../../index.js';
 import type { RécupérerCandidaturesÀImporterPort } from '../../port/index.js';
 import { IdentifiantPériode, type ImportPériodeInitiéEvent } from '../../période.js';
+import { cleanKeys } from './helpers/cleanKeys.js';
 
 export const handleImportPériodeInitié = async (
   { payload: { initiéLe, initiéPar, instruction, identifiantPériode } }: ImportPériodeInitiéEvent,
   récupérerCandidaturesÀImporter: RécupérerCandidaturesÀImporterPort,
 ) => {
+  const erreurs: Array<{ identifiantProjet: IdentifiantProjet.RawType; error: string }> = [];
   const typeImport: AppelOffre.Periode['typeImport'] = 'démarche-numérique';
-  const errors: Array<{ identifiantProjet: IdentifiantProjet.RawType; error: string }> = [];
 
   const dossiers = await récupérerCandidaturesÀImporter(instruction);
 
-  for (const dossier of dossiers.dossiersValides) {
-    const identifiantProjet = IdentifiantProjet.convertirEnValueType(dossier.identifiantProjet);
+  for (const instructionProjet of instruction) {
+    const identifiantProjet = IdentifiantProjet.convertirEnValueType(
+      instructionProjet.identifiantProjet,
+    );
     try {
+      const dossier = dossiers.dossiers.find(
+        (d) => d.numéroDN.toString() === identifiantProjet.numéroCRE,
+      );
+      if (!dossier) {
+        throw new InvalidOperationError(
+          `Le dossier du projet ${instructionProjet.identifiantProjet} n'a pas pu être importé depuis Démarche Numérique`,
+        );
+      }
+
       await mediator.send<Candidature.ImporterCandidatureUseCase>({
         type: 'Candidature.UseCase.ImporterCandidature',
         data: {
           identifiantProjetValue: identifiantProjet.formatter(),
-          dépôtValue: Candidature.Dépôt.convertirEnValueType(dossier.dépôt).formatter(),
+          dépôtValue: Candidature.Dépôt.validerEtConvertirEnValueType(dossier.dépôt).formatter(),
           détailsValue: {
-            ...dossier.détails,
+            ...cleanKeys(dossier.détails),
             typeImport,
             demarcheId: dossiers.démarcheId.toString(),
           },
-          instructionValue: Candidature.Instruction.convertirEnValueType(
-            dossier.instruction,
-          ).formatter(),
+          instructionValue:
+            Candidature.Instruction.convertirEnValueType(instructionProjet).formatter(),
           importéLe: initiéLe,
           importéPar: initiéPar,
         },
       });
     } catch (error) {
-      errors.push({
+      erreurs.push({
         identifiantProjet: identifiantProjet.formatter(),
-        error: error instanceof Error ? error.message : "Impossible d'importer la candidature",
+        error:
+          error instanceof AggregateError
+            ? error.errors
+                .map((err) => (err instanceof Error ? err.message : String(err)))
+                .join('. ')
+            : error instanceof Error
+              ? error.message
+              : "Impossible d'importer la candidature",
       });
     }
   }
@@ -51,7 +70,7 @@ export const handleImportPériodeInitié = async (
       identifiantPériode: IdentifiantPériode.convertirEnValueType(identifiantPériode),
       importéLe: DateTime.now(),
       importéPar: Email.convertirEnValueType(initiéPar),
-      projetsEnErreur: dossiers.dossiersInvalides.concat(errors).map((p) => ({
+      projetsEnErreur: erreurs.map((p) => ({
         identifiantProjet: IdentifiantProjet.convertirEnValueType(p.identifiantProjet),
         motif: p.error,
       })),

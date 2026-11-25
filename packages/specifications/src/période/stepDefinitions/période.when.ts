@@ -7,7 +7,7 @@ import { IdentifiantProjet } from '@potentiel-domain/projet';
 
 import type { PotentielWorld } from '../../potentiel.world.js';
 
-Quand(/la DGEC initié l'import d'une période/, async function (this: PotentielWorld) {
+Quand(/la DGEC initie l'import d'une période/, async function (this: PotentielWorld) {
   await importerPériode.call(this);
 });
 
@@ -58,10 +58,9 @@ export async function importerPériode(this: PotentielWorld) {
   try {
     const identifiantPériode = this.périodeWorld.identifiantPériode.formatter();
 
-    const { candidatsImportés, importéeLe, importéePar } =
-      this.périodeWorld.importerPériodeFixture.créer({
-        importéePar: this.utilisateurWorld.dgecFixture.email,
-      });
+    const { candidats, importéeLe, importéePar } = this.périodeWorld.importerPériodeFixture.créer({
+      importéePar: this.utilisateurWorld.dgecFixture.email,
+    });
 
     await mediator.send<Période.InitierImportPériodeUseCase>({
       type: 'Période.UseCase.InitierImportPériode',
@@ -69,7 +68,7 @@ export async function importerPériode(this: PotentielWorld) {
         identifiantPériodeValue: identifiantPériode,
         initiéLeValue: DateTime.convertirEnValueType(importéeLe).formatter(),
         initiéParValue: importéePar,
-        instructionValue: candidatsImportés.map((candidat) => ({
+        instructionValue: candidats.map((candidat) => ({
           identifiantProjet: candidat.identifiant,
           ...candidat.instruction,
         })),

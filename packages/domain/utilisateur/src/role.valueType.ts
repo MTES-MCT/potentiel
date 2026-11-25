@@ -1088,11 +1088,11 @@ const policies = {
       référencielPermissions.candidature.usecase.notifier,
       référencielPermissions.candidature.command.notifier,
     ],
-    initierImport: [
+    importer: [
       référencielPermissions.période.usecase.initierImport,
       référencielPermissions.période.command.initierImport,
+      référencielPermissions.période.command.importer,
     ],
-    importer: [référencielPermissions.période.command.importer],
   },
   représentantLégal: {
     consulter: [référencielPermissions.lauréat.représentantLégal.query.consulter],
@@ -1894,7 +1894,6 @@ const dgecPolicies: ReadonlyArray<Policy> = [
   ...adminPolicies,
 
   // Période
-  'période.initierImport',
   'période.importer',
 
   // Abandon

@@ -1,4 +1,4 @@
-export const cleanDétailCandidatureKeys = (obj: Record<string, string>): Record<string, string> =>
+export const cleanKeys = (obj: Record<string, string>): Record<string, string> =>
   removeEmptyValues(
     Object.fromEntries(
       Object.entries(obj).map(([key, value]) => [

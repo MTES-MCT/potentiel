@@ -29,14 +29,8 @@ export class ListerDossiersCandidatureCommand extends Command {
   async run() {
     const { args, flags } = await this.parse(ListerDossiersCandidatureCommand);
     try {
-      const dossiers = await getDémarcheAvecDossiers({ démarcheId: args.démarche });
-      console.log(
-        dossiers.dépôtsValides.map((d) => ({
-          numéroDN: d.numeroDN,
-          dépôt: d.dépôt,
-          détail: d.détails,
-        })),
-      );
+      const dossiers = await getDémarcheAvecDossiers(args.démarche);
+      console.log(dossiers);
 
       if (Option.isNone(dossiers)) {
         throw new Error(`La démarche ${args.démarche} est introuvable`);
@@ -52,10 +46,10 @@ export class ListerDossiersCandidatureCommand extends Command {
           période: args.période,
         });
 
-        const data = [...dossiers.dépôtsValides, ...dossiers.dépôtsInvalides].map((dossier) => {
+        const data = dossiers.map((dossier) => {
           const statut = faker.helpers.arrayElement(['retenu', 'éliminé']);
           return {
-            numeroDossierDN: dossier.numeroDN,
+            numeroDossierDN: dossier.numéroDN,
             statut,
             motifElimination:
               statut === 'éliminé' ? faker.lorem.words({ min: 8, max: 16 }) : undefined,
@@ -69,18 +63,12 @@ export class ListerDossiersCandidatureCommand extends Command {
         });
 
         const csv = await ExportCSV.toCSV({
-          data: data,
+          data,
           fields: ['numeroDossierDN', 'statut', 'motifElimination', 'note', 'volumeReserve'],
         });
 
         await writeFile('instruction-dn-cre.csv', csv);
-        console.log("Fichier d'instruction créé: instruction-ds-cre.csv");
-        if (dossiers.dépôtsInvalides.length) {
-          console.log(
-            `🚨 Le fichier contient ${dossiers.dépôtsInvalides.length} dépôts invalides : `,
-            dossiers.dépôtsInvalides.map((d) => d.numeroDN).join(', '),
-          );
-        }
+        console.log("Fichier d'instruction créé: instruction-dn-cre.csv");
       }
     } catch (e) {
       console.log(e);

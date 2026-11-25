@@ -1,6 +1,6 @@
 import { InvalidOperationError } from '@potentiel-domain/core';
 import type { Période } from '@potentiel-domain/periode';
-import { type Candidature, IdentifiantProjet } from '@potentiel-domain/projet';
+import { IdentifiantProjet } from '@potentiel-domain/projet';
 import {
   getDémarcheAvecDossiers,
   getDémarcheIdParDossier,
@@ -8,21 +8,9 @@ import {
 import { Option } from '@potentiel-libraries/monads';
 
 import { loadAppelOffreAggregateAdapter } from '../appel-offre/loadAppelOffreAggregate.adapter.js';
-import { cleanDétailCandidatureKeys } from '../période/helpers/cleanDétailCandidatureKeys.js';
 
 export const récupérerCandidaturesÀImporterAdapter: Période.RécupérerCandidaturesÀImporterPort =
   async (instruction) => {
-    const dossiersInvalides: Array<{
-      identifiantProjet: IdentifiantProjet.RawType;
-      error: string;
-    }> = [];
-    const dossiersValides: Array<{
-      identifiantProjet: IdentifiantProjet.RawType;
-      dépôt: Candidature.Dépôt.RawType;
-      détails: Record<string, string>;
-      instruction: Candidature.Instruction.RawType;
-    }> = [];
-
     const {
       appelOffre,
       période,
@@ -52,29 +40,11 @@ export const récupérerCandidaturesÀImporterAdapter: Période.RécupérerCandi
       );
     }
 
-    const dossiers = await getDémarcheAvecDossiers({
-      démarcheId: démarcheId,
-    });
+    const dossiers = await getDémarcheAvecDossiers(démarcheId);
 
-    for (const { identifiantProjet, ...instructionDossier } of instruction) {
-      const { numéroCRE } = IdentifiantProjet.convertirEnValueType(identifiantProjet);
-      const dossierValide = dossiers.dépôtsValides.find((d) => d.numeroDN === Number(numéroCRE));
-      if (dossierValide) {
-        dossiersValides.push({
-          dépôt: dossierValide.dépôt,
-          détails: cleanDétailCandidatureKeys(dossierValide.détails),
-          instruction: instructionDossier,
-          identifiantProjet: identifiantProjet,
-        });
-      } else {
-        const dossierInvalide = dossiers.dépôtsInvalides.find(
-          (d) => d.numeroDN === Number(numéroCRE),
-        );
-        dossiersInvalides.push({
-          identifiantProjet: identifiantProjet,
-          error: dossierInvalide ? `Le dépôt est invalide` : `Le dossier n'a pas été trouvé`,
-        });
-      }
+    if (Option.isNone(dossiers)) {
+      throw new InvalidOperationError(`Impossible de récupérer les dossiers de la démarche`);
     }
-    return { démarcheId: démarcheId.toString(), dossiersInvalides, dossiersValides };
+
+    return { démarcheId: démarcheId.toString(), dossiers };
   };

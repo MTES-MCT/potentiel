@@ -36,7 +36,6 @@ export const registerInitierImportPériodeCommand = (loadAggregate: LoadAggregat
       initiéLe,
       initiéPar,
       instruction,
-      identifiantPériode,
     });
   };
 
