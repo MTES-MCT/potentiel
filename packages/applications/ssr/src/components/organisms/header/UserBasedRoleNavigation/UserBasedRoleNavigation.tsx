@@ -92,19 +92,19 @@ export const getNavigationItemsBasedOnRole = async ({
 
   const candidatureMenuLinks: Array<MenuItem> = [
     {
-      label: 'Nouveaux candidats',
+      label: 'Importer des candidats',
       url: Routes.Candidature.importer(),
       permission: 'candidature.importer',
     },
     {
-      label: 'Candidats à notifier',
+      label: 'Périodes à notifier',
       url: Routes.Période.lister({
         statut: 'a-notifier',
       }),
       permission: 'période.lister',
     },
     {
-      label: 'Correction par lot',
+      label: 'Corriger des candidats par lot',
       url: Routes.Candidature.corrigerParLot,
       permission: 'candidature.corriger',
     },

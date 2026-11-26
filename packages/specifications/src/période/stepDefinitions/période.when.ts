@@ -58,15 +58,16 @@ export async function importerPériode(this: PotentielWorld) {
   try {
     const identifiantPériode = this.périodeWorld.identifiantPériode.formatter();
 
-    const { candidats, importéeLe, importéePar } = this.périodeWorld.importerPériodeFixture.créer({
-      importéePar: this.utilisateurWorld.dgecFixture.email,
-    });
+    const { candidats, importInitiéLe, importéePar } =
+      this.périodeWorld.importerPériodeFixture.créer({
+        importéePar: this.utilisateurWorld.dgecFixture.email,
+      });
 
     await mediator.send<Période.InitierImportPériodeUseCase>({
       type: 'Période.UseCase.InitierImportPériode',
       data: {
         identifiantPériodeValue: identifiantPériode,
-        initiéLeValue: DateTime.convertirEnValueType(importéeLe).formatter(),
+        initiéLeValue: DateTime.convertirEnValueType(importInitiéLe).formatter(),
         initiéParValue: importéePar,
         instructionValue: candidats.map((candidat) => ({
           identifiantProjet: candidat.identifiant,

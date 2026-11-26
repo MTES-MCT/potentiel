@@ -17,7 +17,7 @@ export const handlePériodeImportée = async ({
       appel_offre: appelOffre,
       période: période,
       date_import: formatDateForEmail(DateTime.convertirEnValueType(importéLe).date),
-      url: buildUrl(Routes.Période.lister({ appelOffre, statut: 'a-notifier' })),
+      url: buildUrl(Routes.Période.consulter(identifiantPériode)),
     },
   });
 };

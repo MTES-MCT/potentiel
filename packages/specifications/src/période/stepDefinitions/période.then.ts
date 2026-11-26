@@ -225,6 +225,13 @@ async function vérifierPériode(
   const actual = mapToPlainObject(période);
   const expected = mapToPlainObject(this.périodeWorld.mapToExpected(identifiantPériode));
 
+  assert(Option.isSome(actual));
+
+  // le test ne connait pas la date d'import (définie dans la saga)
+  // on vérifie que la date existe mais on ne la compare pas à une date attendue
+  expect(actual.importéeLe).not.to.be.undefined;
+
+  delete actual.importéeLe;
   actual.should.be.deep.equal(expected);
 }
 

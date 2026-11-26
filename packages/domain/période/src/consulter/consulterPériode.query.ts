@@ -2,6 +2,7 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 
 import { DateTime, Email } from '@potentiel-domain/common';
 import type { Find } from '@potentiel-domain/entity';
+import type { IdentifiantProjet } from '@potentiel-domain/projet';
 import { Option } from '@potentiel-libraries/monads';
 
 import { Période } from '../index.js';
@@ -11,8 +12,13 @@ export type ConsulterPériodeReadModel = {
   identifiantPériode: IdentifiantPériode.ValueType;
   statutPériode: Période.StatutPériode.ValueType;
 
+  importéeLe?: DateTime.ValueType;
+  importéePar?: Email.ValueType;
+
   notifiéeLe?: DateTime.ValueType;
   notifiéePar?: Email.ValueType;
+
+  projetsNonImportés: Array<IdentifiantProjet.ValueType['numéroCRE']>;
 };
 
 export type ConsulterPériodeQuery = Message<
@@ -40,6 +46,9 @@ export const registerConsulterPériodeQuery = ({ find }: ConsulterPériodeDepend
 export const mapToReadModel = (période: PériodeEntity): ConsulterPériodeReadModel => ({
   identifiantPériode: Période.IdentifiantPériode.convertirEnValueType(période.identifiantPériode),
   statutPériode: StatutPériode.convertirEnValueType(période.statut),
+  importéeLe: période.importéeLe ? DateTime.convertirEnValueType(période.importéeLe) : undefined,
+  importéePar: période.importéePar ? Email.convertirEnValueType(période.importéePar) : undefined,
   notifiéeLe: période.notifiéeLe ? DateTime.convertirEnValueType(période.notifiéeLe) : undefined,
   notifiéePar: période.notifiéePar ? Email.convertirEnValueType(période.notifiéePar) : undefined,
+  projetsNonImportés: période.projetsEnErreur.map((p) => p.identifiantProjet),
 });
