@@ -6,7 +6,8 @@
     "includes": [
       "**",
       "!**/potentiel-keycloak",
-      "!packages/applications/notifications-email/src/templates/layouts/email.layout.html"
+      "!packages/applications/notifications-email/src/templates/layouts/email.layout.html",
+      "!**/*.drawio.svg"
     ]
   },
   "formatter": {
@@ -26,7 +27,7 @@
       "project": "recommended"
     },
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "style": {
         "noRestrictedImports": {
           "level": "error",
@@ -99,6 +100,16 @@
         "rules": {
           "style": {
             "noNonNullAssertion": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [".github/*.ts"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noUndeclaredEnvVars": "off"
           }
         }
       }
