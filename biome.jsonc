@@ -53,6 +53,7 @@
       }
     }
   },
+  "plugins": ["./biome/no-await-bind.grit"],
   "javascript": {
     "formatter": { "quoteStyle": "single" }
   },
