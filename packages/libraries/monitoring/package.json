@@ -11,9 +11,9 @@
     "clean": "rm -rf dist tsconfig.tsbuildinfo"
   },
   "dependencies": {
-    "@sentry/core": "10.76.2",
-    "@sentry/node": "10.76.2",
-    "winston": "3.17.0"
+    "@sentry/core": "11.16.0",
+    "@sentry/node": "11.16.0",
+    "winston": "3.19.0"
   },
   "devDependencies": {
     "@potentiel-config/tsconfig": "*"
