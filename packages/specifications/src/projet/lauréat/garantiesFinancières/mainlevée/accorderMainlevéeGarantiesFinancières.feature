@@ -1,7 +1,7 @@
 # language: fr
 @garanties-financières
 @mainlevée
-Fonctionnalité: Accorder l'abandon et la mainlevée des garanties financières en même temps
+Fonctionnalité: Accorder mainlevée des garanties financières lors de l'instruction d'une demande d'abandon
 
     Contexte:
         Etant donné le projet lauréat "Du boulodrome de Marseille" avec :
