@@ -5,12 +5,14 @@ import * as zod from 'zod';
 
 import { Routes } from '@potentiel-applications/routes';
 import type { Lauréat } from '@potentiel-domain/projet';
+import { SchemaBase } from '@potentiel-libraries/schema';
 
 import type { NestedKeysForSchema } from '@/utils/candidature';
-import { optionalStrictlyPositiveNumberSchema } from '@/utils/candidature/schemaBase';
 import { type FormAction, type FormState, formAction } from '@/utils/formAction';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import { singleDocument } from '@/utils/zod/document/singleDocument';
+
+const { optionalStrictlyPositiveNumberSchema } = SchemaBase;
 
 const schema = zod
   .object({

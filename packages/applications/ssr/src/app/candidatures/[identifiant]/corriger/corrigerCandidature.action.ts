@@ -5,25 +5,18 @@ import * as zod from 'zod';
 
 import { Routes } from '@potentiel-applications/routes';
 import { DateTime } from '@potentiel-domain/common';
-import type { Candidature } from '@potentiel-domain/projet';
+import { Candidature } from '@potentiel-domain/projet';
 
 import { getCandidature } from '@/app/_helpers';
 import {
   doitRegenererAttestationSchema,
-  dépôtSchema,
   identifiantProjetSchema,
   instructionSchema,
 } from '@/utils/candidature';
-import {
-  coordonnéesSchema,
-  dateDAutorisationSchema,
-  dépôtBaseSchema,
-  garantiesFinancièresRefinement,
-  numéroDAutorisationSchema,
-  siretSchema,
-} from '@/utils/candidature/dépôt.schema';
 import { type FormAction, type FormState, formAction } from '@/utils/formAction';
 import { withUtilisateur } from '@/utils/withUtilisateur';
+
+const { dépôtSchema, dépôtBaseSchema, garantiesFinancièresRefinement } = Candidature.DépôtSchema;
 
 export type CorrigerCandidaturesState = FormState;
 
@@ -44,13 +37,13 @@ const schema = dépôtBaseSchema
     volumeRéservé: instructionSchema.shape.volumeRéservé,
     motifElimination: instructionSchema.shape.motifÉlimination,
     noteTotale: instructionSchema.shape.noteTotale,
-    dateDAutorisation: dateDAutorisationSchema,
-    numéroDAutorisation: numéroDAutorisationSchema,
+    dateDAutorisation: Candidature.DépôtSchema.dateDAutorisationSchema,
+    numéroDAutorisation: Candidature.DépôtSchema.numéroDAutorisationSchema,
     coordonnées: zod
       .object({ latitude: zod.coerce.number(), longitude: zod.coerce.number() })
-      .pipe(coordonnéesSchema)
+      .pipe(Candidature.DépôtSchema.coordonnéesSchema)
       .optional(),
-    siret: siretSchema,
+    siret: Candidature.DépôtSchema.siretSchema,
   })
   .extend(dépôtSchema.shape.localité.shape)
   .superRefine(garantiesFinancièresRefinement);

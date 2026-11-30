@@ -4,7 +4,7 @@ import { AppelOffre } from '@potentiel-domain/appel-offre';
 import { DateTime } from '@potentiel-domain/common';
 import type { PlainType } from '@potentiel-domain/core';
 import { appelsOffreData } from '@potentiel-domain/inmemory-referential';
-import { Candidature, IdentifiantProjet, Lauréat } from '@potentiel-domain/projet';
+import { Candidature, IdentifiantProjet } from '@potentiel-domain/projet';
 
 import { getAppelOffresChampsSupplémentaires, getPériodeData } from '#helpers';
 import { AbstractFixture, type DeepPartial } from '../../fixture.js';
@@ -187,13 +187,15 @@ const créerDépôt = (
     puissanceDuProjetInitial: faker.number.float({ min: 0.1, max: 3 }),
     sociétéMère: faker.company.name(),
     territoireProjet: '',
-    historiqueAbandon: faker.helpers.arrayElement(Candidature.HistoriqueAbandon.types),
+    historiqueAbandon: faker.helpers.arrayElement(
+      Candidature.HistoriqueAbandon.typesHistoriqueAbandon,
+    ),
     puissance: faker.number.float({ min: 0.1, max: 3 }),
     prixReference: faker.number.float({ min: 0.1, max: 3 }),
     nomReprésentantLégal: faker.person.fullName(),
     evaluationCarboneSimplifiée: faker.number.float({ min: 0.1, max: 3 }),
     actionnariat: faker.helpers.maybe(() =>
-      faker.helpers.arrayElement(Candidature.TypeActionnariat.types),
+      faker.helpers.arrayElement(Candidature.TypeActionnariat.typesActionnariat),
     ),
     dateÉchéanceGf: undefined,
     dateConstitutionGf: undefined,
@@ -293,7 +295,7 @@ const getNatureDeLExploitationFixture = (
         ? dépôtValue.typeNatureDeLExploitation
         : champsRequis
           ? faker.helpers.arrayElement(
-              Lauréat.NatureDeLExploitation.TypeDeNatureDeLExploitation.types,
+              Candidature.TypeDeNatureDeLExploitation.TypesNatureDeLExploitation,
             )
           : undefined;
 

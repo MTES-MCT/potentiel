@@ -4,13 +4,13 @@ import { mapToPlainObject, type PlainType, type ReadonlyValueType } from '@poten
 import { Lauréat } from '../index.js';
 import { Fournisseur } from '../lauréat/fournisseur/index.js';
 import { GarantiesFinancières, Producteur } from '../lauréat/index.js';
-import type { TypeDeNatureDeLExploitation } from '../lauréat/nature-de-l-exploitation/index.js';
 import {
   Coordonnées,
   HistoriqueAbandon,
   Localité,
   RaccordementDépôt,
   TypeActionnariat,
+  TypeDeNatureDeLExploitation,
   type TypeGarantiesFinancières,
   TypeTechnologie,
   TypologieInstallation,
@@ -135,7 +135,7 @@ export const bind = (plain: PlainType<ValueType>): ValueType => ({
   ),
   natureDeLExploitation: plain.natureDeLExploitation
     ? {
-        typeNatureDeLExploitation: Lauréat.NatureDeLExploitation.TypeDeNatureDeLExploitation.bind(
+        typeNatureDeLExploitation: TypeDeNatureDeLExploitation.bind(
           plain.natureDeLExploitation.typeNatureDeLExploitation,
         ),
         tauxPrévisionnelACI: plain.natureDeLExploitation.tauxPrévisionnelACI,
@@ -306,10 +306,9 @@ export const convertirEnValueType = (raw: WithOptionalUndefined<RawType>) =>
     ),
     natureDeLExploitation: raw.natureDeLExploitation
       ? mapToPlainObject({
-          typeNatureDeLExploitation:
-            Lauréat.NatureDeLExploitation.TypeDeNatureDeLExploitation.convertirEnValueType(
-              raw.natureDeLExploitation.typeNatureDeLExploitation,
-            ),
+          typeNatureDeLExploitation: TypeDeNatureDeLExploitation.convertirEnValueType(
+            raw.natureDeLExploitation.typeNatureDeLExploitation,
+          ),
           tauxPrévisionnelACI: raw.natureDeLExploitation.tauxPrévisionnelACI,
           tauxPrévisionnelACC: raw.natureDeLExploitation.tauxPrévisionnelACC,
         })

@@ -7,8 +7,8 @@ import {
   type ReadonlyValueType,
 } from '@potentiel-domain/core';
 
-export const types = ['pv', 'eolien', 'hydraulique', 'N/A'] as const;
-export type RawType = (typeof types)[number];
+export const typesTechnologie = ['pv', 'eolien', 'hydraulique', 'N/A'] as const;
+export type RawType = (typeof typesTechnologie)[number];
 
 export type ValueType<T extends RawType = RawType> = ReadonlyValueType<{
   type: T;
@@ -38,7 +38,7 @@ export const convertirEnValueType = <T extends RawType = RawType>(type: string):
 };
 
 function estValide(value: string): asserts value is RawType {
-  const isValid = (types as readonly string[]).includes(value);
+  const isValid = (typesTechnologie as readonly string[]).includes(value);
 
   if (!isValid) {
     throw new TypeTechnologieInvalideError(value);

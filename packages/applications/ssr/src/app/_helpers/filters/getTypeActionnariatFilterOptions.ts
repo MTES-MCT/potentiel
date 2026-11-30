@@ -18,7 +18,7 @@ export const getTypeActionnariatFilterOptions = (
           label: getActionnariatTypeLabel(t),
           value: t,
         }))
-      : Candidature.TypeActionnariat.types
+      : Candidature.TypeActionnariat.typesActionnariat
           .filter((type) => type !== 'financement-collectif-et-gouvernance-partagée')
           .map((t) => ({
             label: getActionnariatTypeLabel(t),

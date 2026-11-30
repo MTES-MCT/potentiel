@@ -3,7 +3,7 @@ import Input from '@codegouvfr/react-dsfr/Input';
 import Select from '@codegouvfr/react-dsfr/SelectNext';
 import { type FC, useState } from 'react';
 
-import { Lauréat } from '@potentiel-domain/projet';
+import { Candidature, Lauréat } from '@potentiel-domain/projet';
 
 import { PaysPicker } from '@/components/molecules/CountryPicker';
 import type { ValidationErrors } from '@/utils/formAction';
@@ -30,11 +30,11 @@ export const FournisseursField: FC<FournisseursFieldProps> = ({
         Lauréat.Fournisseur.Fournisseur.bind(fournisseur).formatter(),
       ),
   );
-  const typesFournisseur: ReadonlyArray<Lauréat.Fournisseur.TypeFournisseur.RawType> =
+  const typesFournisseur: ReadonlyArray<Candidature.TypeFournisseur.RawType> =
     technologie === 'eolien'
-      ? Lauréat.Fournisseur.TypeFournisseur.typesFournisseurEolien
+      ? Candidature.TypeFournisseur.typesFournisseurEolien
       : technologie === 'pv'
-        ? Lauréat.Fournisseur.TypeFournisseur.typesFournisseurPV
+        ? Candidature.TypeFournisseur.typesFournisseurPV
         : [];
 
   return (
@@ -60,7 +60,7 @@ export const FournisseursField: FC<FournisseursFieldProps> = ({
                       ? []
                       : [
                           {
-                            label: `${typeFournisseurLabel[typeFournisseur]} (non disponible)`,
+                            label: `${typeFournisseurLabel[typeFournisseur as Candidature.TypeFournisseur.RawType]} (non disponible)`,
                             value: typeFournisseur,
                           },
                         ],

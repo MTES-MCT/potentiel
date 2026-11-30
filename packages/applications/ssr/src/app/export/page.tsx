@@ -25,7 +25,9 @@ const paramsSchema = z.object({
   appelOffre: optionalStringArray,
   periode: z.string().optional(),
   famille: z.string().optional(),
-  typeActionnariat: transformToOptionalEnumArray(z.enum(Candidature.TypeActionnariat.types)),
+  typeActionnariat: transformToOptionalEnumArray(
+    z.enum(Candidature.TypeActionnariat.typesActionnariat),
+  ),
   PPA: z.stringbool().optional(),
 });
 

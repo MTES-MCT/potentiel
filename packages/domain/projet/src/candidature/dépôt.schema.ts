@@ -2,39 +2,37 @@ import { z } from 'zod';
 
 import { DateTime } from '@potentiel-domain/common';
 import { récupérerDépartementRégionParCodePostal } from '@potentiel-domain/inmemory-referential';
-import { Candidature, Lauréat } from '@potentiel-domain/projet';
+import { SchemaBase } from '@potentiel-libraries/schema';
 
-import {
-  booleanSchema,
-  optionalDateSchema,
-  optionalEnum,
-  optionalPercentageSchema,
-  optionalStrictlyPositiveNumberSchema,
-  optionalStringSchema,
-  optionalStringWithDefaultValueSchema,
-  requiredStringSchema,
-  strictlyPositiveNumberSchema,
-  stringToArray,
-} from './schemaBase';
+import type { Lauréat } from '../index.js';
+import { typesHistoriqueAbandon } from './historiqueAbandon.valueType.js';
+import { typesActionnariat } from './typeActionnariat.valueType.js';
+import { TypesNatureDeLExploitation } from './typeDeNatureDeLExploitation.valueType.js';
+import { typesFournisseur } from './typeFournisseur.valueType.js';
+import { typesGarantiesFinancières } from './typeGarantiesFinancières.valueType.js';
+import { typesTechnologie } from './typeTechnologie.valueType.js';
+import { typologies } from './typologieInstallation.valueType.js';
 
-export const dateDAutorisationSchema = optionalDateSchema;
-export const numéroDAutorisationSchema = optionalStringSchema;
+export const dateDAutorisationSchema = SchemaBase.optionalDateSchema;
+export const numéroDAutorisationSchema = SchemaBase.optionalStringSchema;
 
 const localitéSchema = z.object({
-  adresse1: requiredStringSchema,
-  adresse2: optionalStringSchema,
+  adresse1: SchemaBase.requiredStringSchema,
+  adresse2: SchemaBase.optionalStringSchema,
   // On accepte de multiples code postaux séparés par /
-  codePostal: requiredStringSchema
-    .transform((val) => stringToArray(val, '/').map((val) => val.padStart(5, '0')))
+  codePostal: SchemaBase.requiredStringSchema
+    .transform((val) => SchemaBase.stringToArray(val, '/').map((val) => val.padStart(5, '0')))
     .refine((val) => val.length > 0, 'Le code postal est requis')
     .refine(
       (val) => !val || val.every(récupérerDépartementRégionParCodePostal),
       'Le code postal ne correspond à aucune région / département',
     )
     .transform((val) => val.join(' / ')),
-  commune: requiredStringSchema.transform((val) => stringToArray(val, '/').join(' / ')),
-  département: requiredStringSchema,
-  région: requiredStringSchema,
+  commune: SchemaBase.requiredStringSchema.transform((val) =>
+    SchemaBase.stringToArray(val, '/').join(' / '),
+  ),
+  département: SchemaBase.requiredStringSchema,
+  région: SchemaBase.requiredStringSchema,
 });
 
 export const coordonnéesSchema = z.object({
@@ -50,9 +48,9 @@ export const coordonnéesSchema = z.object({
 
 const dispositifDeStockageSchema = z
   .object({
-    installationAvecDispositifDeStockage: booleanSchema,
-    capacitéDuDispositifDeStockageEnKWh: optionalStrictlyPositiveNumberSchema,
-    puissanceDuDispositifDeStockageEnKW: optionalStrictlyPositiveNumberSchema,
+    installationAvecDispositifDeStockage: SchemaBase.booleanSchema,
+    capacitéDuDispositifDeStockageEnKWh: SchemaBase.optionalStrictlyPositiveNumberSchema,
+    puissanceDuDispositifDeStockageEnKW: SchemaBase.optionalStrictlyPositiveNumberSchema,
   })
   .superRefine((data, ctx) => {
     if (
@@ -80,11 +78,9 @@ const dispositifDeStockageSchema = z
 
 const natureDeLExploitationOptionalSchema = z
   .object({
-    typeNatureDeLExploitation: z.enum(
-      Lauréat.NatureDeLExploitation.TypeDeNatureDeLExploitation.types,
-    ),
-    tauxPrévisionnelACI: optionalPercentageSchema,
-    tauxPrévisionnelACC: optionalPercentageSchema,
+    typeNatureDeLExploitation: z.enum(TypesNatureDeLExploitation),
+    tauxPrévisionnelACI: SchemaBase.optionalPercentageSchema,
+    tauxPrévisionnelACC: SchemaBase.optionalPercentageSchema,
   })
   .superRefine((data, ctx) => {
     if (
@@ -173,19 +169,19 @@ const autorisationSchema = z
       : undefined,
   );
 
-export const siretSchema = optionalStringSchema
+export const siretSchema = SchemaBase.optionalStringSchema
   .transform((value) => value?.replace(/ /g, ''))
   .refine((val) => !val || val.length === 14, {
     message: `Le numéro SIRET doit être composé de 14 chiffres`,
   });
 
-export const requiredSiretSchema = requiredStringSchema
+export const requiredSiretSchema = SchemaBase.requiredStringSchema
   .transform((value) => value.replace(/ /g, ''))
   .refine((val) => val.length === 14, {
     message: `Le numéro SIRET doit être composé de 14 chiffres`,
   });
 
-export const sirenSchema = optionalStringSchema
+export const sirenSchema = SchemaBase.optionalStringSchema
   .transform((value) => value?.replace(/ /g, ''))
   .refine((val) => !val || val.length === 9, {
     message: `Le numéro SIREN doit être composé de 9 chiffres`,
@@ -212,37 +208,37 @@ const numéroIdentificationSchema = z
 export const référenceRaccordementSchema = z.string().min(1);
 
 export const dépôtBaseSchema = z.object({
-  nomProjet: requiredStringSchema,
-  sociétéMère: optionalStringWithDefaultValueSchema,
-  nomCandidat: requiredStringSchema,
-  puissance: strictlyPositiveNumberSchema,
-  prixReference: strictlyPositiveNumberSchema,
-  nomReprésentantLégal: requiredStringSchema,
-  emailContact: requiredStringSchema.pipe(z.email()),
-  puissanceALaPointe: booleanSchema.optional().default(false),
-  evaluationCarboneSimplifiée: strictlyPositiveNumberSchema,
-  actionnariat: optionalEnum(z.enum(Candidature.TypeActionnariat.types)),
-  technologie: z.enum(Candidature.TypeTechnologie.types),
-  typeGarantiesFinancières: optionalEnum(z.enum(Candidature.TypeGarantiesFinancières.types)),
-  dateÉchéanceGf: optionalDateSchema,
-  dateConstitutionGf: optionalDateSchema,
-  coefficientKChoisi: booleanSchema.optional(),
-  historiqueAbandon: z.enum(Candidature.HistoriqueAbandon.types),
-  obligationDeSolarisation: booleanSchema.optional(),
-  puissanceDeSite: optionalStrictlyPositiveNumberSchema,
+  nomProjet: SchemaBase.requiredStringSchema,
+  sociétéMère: SchemaBase.optionalStringWithDefaultValueSchema,
+  nomCandidat: SchemaBase.requiredStringSchema,
+  puissance: SchemaBase.strictlyPositiveNumberSchema,
+  prixReference: SchemaBase.strictlyPositiveNumberSchema,
+  nomReprésentantLégal: SchemaBase.requiredStringSchema,
+  emailContact: SchemaBase.requiredStringSchema.pipe(z.email()),
+  puissanceALaPointe: SchemaBase.booleanSchema.optional().default(false),
+  evaluationCarboneSimplifiée: SchemaBase.strictlyPositiveNumberSchema,
+  actionnariat: SchemaBase.optionalEnum(z.enum(typesActionnariat)),
+  technologie: z.enum(typesTechnologie),
+  typeGarantiesFinancières: SchemaBase.optionalEnum(z.enum(typesGarantiesFinancières)),
+  dateÉchéanceGf: SchemaBase.optionalDateSchema,
+  dateConstitutionGf: SchemaBase.optionalDateSchema,
+  coefficientKChoisi: SchemaBase.booleanSchema.optional(),
+  historiqueAbandon: z.enum(typesHistoriqueAbandon),
+  obligationDeSolarisation: SchemaBase.booleanSchema.optional(),
+  puissanceDeSite: SchemaBase.optionalStrictlyPositiveNumberSchema,
   autorisation: autorisationSchema,
-  installateur: optionalStringSchema,
+  installateur: SchemaBase.optionalStringSchema,
   localité: localitéSchema,
   coordonnées: coordonnéesSchema.optional(),
   typologieInstallation: z.array(
     z.object({
-      typologie: z.enum(Candidature.TypologieInstallation.typologies),
+      typologie: z.enum(typologies),
       détails: z.string().optional(),
     }),
   ),
   dispositifDeStockage: dispositifDeStockageSchema,
   natureDeLExploitation: natureDeLExploitationOptionalSchema,
-  puissanceDuProjetInitial: optionalStrictlyPositiveNumberSchema,
+  puissanceDuProjetInitial: SchemaBase.optionalStrictlyPositiveNumberSchema,
   numéroIdentification: numéroIdentificationSchema,
   raccordements: z
     .array(
@@ -257,7 +253,7 @@ export const dépôtBaseSchema = z.object({
   fournisseurs: z
     .array(
       z.object({
-        typeFournisseur: z.enum(Lauréat.Fournisseur.TypeFournisseur.typesFournisseur),
+        typeFournisseur: z.enum(typesFournisseur),
         nomDuFabricant: z.string(),
         lieuDeFabrication: z.string(),
       }),

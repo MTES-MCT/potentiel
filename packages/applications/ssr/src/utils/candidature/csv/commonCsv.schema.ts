@@ -1,8 +1,7 @@
 import { z } from 'zod';
 
 import { DateTime } from '@potentiel-domain/common';
-
-import { ouiNonSchema } from '../schemaBase';
+import { SchemaBase } from '@potentiel-libraries/schema';
 
 const dateParDéfautFormulaireCRE = '00/01/1900';
 const parseCsvDate = (val: string | undefined) => {
@@ -40,4 +39,4 @@ export const optionalOuiNonVideSchema = z
   .string()
   .optional()
   .transform((val) => val?.trim() || undefined)
-  .pipe(ouiNonSchema.optional());
+  .pipe(SchemaBase.ouiNonSchema.optional());

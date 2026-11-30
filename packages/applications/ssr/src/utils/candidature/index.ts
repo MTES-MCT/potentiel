@@ -1,6 +1,5 @@
 export * from './candidatureNotifiée.schema';
 export * from './cleanDétailsKeys';
-export * from './csv/_test-shared';
 export * from './csv/candidatureCsv.schema';
 export * from './csv/candidatureCsvFields.schema';
 export * from './csv/commonCsv.schema';
@@ -8,11 +7,9 @@ export * from './csv/fournisseurCsv';
 export * from './csv/getLocalité';
 export * from './csv/mapCsvToTypologieInstallation';
 export * from './csv/récupérerColonnesRequises';
-export * from './dépôt.schema';
 export * from './identifiantProjet.schema';
 export * from './instruction.schema';
 export type * from './nestedKeysForSchema';
 export * from './removeEmptyValues';
 export * from './récupérerChampsSupplémentaires';
-export * from './schemaBase';
 export * from './typologieInstallation.schema';

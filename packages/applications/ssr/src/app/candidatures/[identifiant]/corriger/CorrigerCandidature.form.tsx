@@ -284,7 +284,7 @@ export const CorrigerCandidatureForm: React.FC<CorrigerCandidatureFormProps> = (
           required: true,
           'aria-required': true,
         }}
-        options={Candidature.TypeTechnologie.types.map((type) => ({
+        options={Candidature.TypeTechnologie.typesTechnologie.map((type) => ({
           value: type,
           label: getTechnologieTypeLabel(type),
         }))}

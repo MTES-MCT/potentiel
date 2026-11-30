@@ -1,0 +1,21 @@
+{
+  "name": "@potentiel-libraries/schema",
+  "description": "Data validation schema",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "test": "tsx --test **/*.test.ts",
+    "clean": "rm -rf dist tsconfig.tsbuildinfo"
+  },
+  "dependencies": {
+    "@potentiel-domain/common": "*",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@potentiel-config/tsconfig": "*",
+    "diff": "8.0.4"
+  }
+}

@@ -34,7 +34,7 @@ const meta = {
     },
     typeActionnariat: {
       control: 'select',
-      options: Candidature.TypeActionnariat.types,
+      options: Candidature.TypeActionnariat.typesActionnariat,
     },
   },
 } satisfies Meta<{

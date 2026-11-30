@@ -4,17 +4,18 @@ import { mediator } from 'mediateur';
 import * as zod from 'zod';
 
 import { Routes } from '@potentiel-applications/routes';
-import type { Lauréat } from '@potentiel-domain/projet';
+import { Candidature, type Lauréat } from '@potentiel-domain/projet';
 
-import { dépôtSchema, siretSchema } from '@/utils/candidature';
 import { type FormAction, type FormState, formAction } from '@/utils/formAction';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import { singleDocument } from '@/utils/zod/document/singleDocument';
 
+const { dépôtSchema, sirenSchema } = Candidature.DépôtSchema;
+
 const schema = zod.object({
   identifiantProjet: zod.string().min(1),
   producteur: dépôtSchema.shape.nomCandidat,
-  siret: siretSchema,
+  siret: sirenSchema,
   raison: zod.string().optional(),
   piecesJustificatives: singleDocument({
     acceptedFileTypes: ['application/pdf'],

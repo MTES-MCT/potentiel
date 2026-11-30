@@ -12,6 +12,7 @@ import {
   type DétailCandidatureEntity,
   type Localité,
   TypeActionnariat,
+  TypeDeNatureDeLExploitation,
   type TypeDeTerrainDImplantation,
   TypologieInstallation,
   UnitéPuissance,
@@ -23,10 +24,7 @@ import type { ActionnaireEntity } from '../actionnaire/index.js';
 import { type Actionnaire, Producteur, StatutLauréat } from '../index.js';
 import { DispositifDeStockage, type InstallationEntity } from '../installation/index.js';
 import type { LauréatEntity } from '../lauréat.entity.js';
-import {
-  type NatureDeLExploitationEntity,
-  TypeDeNatureDeLExploitation,
-} from '../nature-de-l-exploitation/index.js';
+import type { NatureDeLExploitationEntity } from '../nature-de-l-exploitation/index.js';
 import type { PowerPurchaseAgreementEntity } from '../power-purchase-agreement/powerPurchaseAgreement.entity.js';
 import type { ProducteurEntity } from '../producteur/producteur.entity.js';
 import type { PuissanceEntity } from '../puissance/index.js';

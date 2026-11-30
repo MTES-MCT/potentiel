@@ -7,7 +7,7 @@ import { Routes } from '@potentiel-applications/routes';
 import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { DateTime } from '@potentiel-domain/common';
 import { DomainError, InvalidOperationError } from '@potentiel-domain/core';
-import { type Candidature, IdentifiantProjet } from '@potentiel-domain/projet';
+import { Candidature, IdentifiantProjet } from '@potentiel-domain/projet';
 import {
   getDémarcheAvecDossiers,
   getDémarcheIdParDossier,
@@ -19,7 +19,6 @@ import { getLogger } from '@potentiel-libraries/monitoring';
 import { isFeatureEnabled } from '@/app/_helpers/getFeatureFlag';
 import { cleanDétailsKeys } from '@/utils/candidature';
 import { statutCsvSchema } from '@/utils/candidature/csv/candidatureCsvFields.schema';
-import { dépôtSchema } from '@/utils/candidature/dépôt.schema';
 import { instructionSchema } from '@/utils/candidature/instruction.schema';
 import { type ActionResult, type FormAction, type FormState, formAction } from '@/utils/formAction';
 import { withUtilisateur } from '@/utils/withUtilisateur';
@@ -171,7 +170,7 @@ const action: FormAction<FormState, typeof schema> = async (
 
       try {
         key += ` - ${dossier.dépôt.nomProjet}`;
-        const dépôt = dépôtSchema.parse(dossier.dépôt);
+        const dépôt = Candidature.DépôtSchema.dépôtSchema.parse(dossier.dépôt);
         const instruction = instructionSchema.parse({
           statut,
           noteTotale: note,

@@ -5,12 +5,13 @@ import * as zod from 'zod';
 
 import { Routes } from '@potentiel-applications/routes';
 import { DateTime } from '@potentiel-domain/common';
-import type { Lauréat } from '@potentiel-domain/projet';
+import { Candidature, type Lauréat } from '@potentiel-domain/projet';
 
-import { coordonnéesSchema, dépôtSchema } from '@/utils/candidature';
 import { type FormAction, type FormState, formAction } from '@/utils/formAction';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import { manyDocuments } from '@/utils/zod/document/manyDocuments';
+
+const { coordonnéesSchema, dépôtSchema } = Candidature.DépôtSchema;
 
 const schema = zod.object({
   identifiantProjet: zod.string().min(1),

@@ -1,8 +1,8 @@
 import { z } from 'zod';
 
-import { Candidature, type Lauréat } from '@potentiel-domain/projet';
+import { Candidature } from '@potentiel-domain/projet';
+import { SchemaBase } from '@potentiel-libraries/schema';
 
-import { dépôtSchema, numéroDAutorisationSchema } from '../dépôt.schema';
 import {
   appelOffreSchema,
   familleSchema,
@@ -10,7 +10,6 @@ import {
   périodeSchema,
 } from '../identifiantProjet.schema';
 import { instructionSchema } from '../instruction.schema';
-import { conditionalRequiredError, optionalPercentageSchema } from '../schemaBase';
 import {
   adresse1CsvSchema,
   capacitéDuDispositifDeStockageSchema,
@@ -54,7 +53,7 @@ const typeNatureDeLExploitationMapper = {
   'Autoconsommation individuelle': 'autoconsommation-individuelle',
   'Autoconsommation collective': 'autoconsommation-collective',
   'Autoconsommation individuelle et collective': 'autoconsommation-individuelle-et-collective',
-} satisfies Record<string, Lauréat.NatureDeLExploitation.TypeDeNatureDeLExploitation.RawType>;
+} satisfies Record<string, Candidature.TypeDeNatureDeLExploitation.RawType>;
 
 const historiqueAbandon = [
   'première-candidature',
@@ -126,6 +125,9 @@ export type CsvHeaders = ReadonlyArray<
   (typeof candidatureCsvHeadersMapping)[keyof typeof candidatureCsvHeadersMapping]
 >;
 export type CandidatureHeaders = ReadonlyArray<keyof typeof candidatureCsvHeadersMapping>;
+
+const { dépôtSchema, numéroDAutorisationSchema } = Candidature.DépôtSchema;
+const { conditionalRequiredError, optionalPercentageSchema } = SchemaBase;
 
 const candidatureCsvRowSchema = z
   .object({

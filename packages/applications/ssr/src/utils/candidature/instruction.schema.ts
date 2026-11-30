@@ -1,13 +1,10 @@
 import { z } from 'zod';
 
 import { Candidature } from '@potentiel-domain/projet';
+import { SchemaBase } from '@potentiel-libraries/schema';
 
-import {
-  conditionalRequiredError,
-  optionalNumberSchema,
-  optionalStringSchema,
-  ouiNonSchema,
-} from './schemaBase';
+const { conditionalRequiredError, optionalNumberSchema, optionalStringSchema, ouiNonSchema } =
+  SchemaBase;
 
 export type InstructionSchemaShape = z.infer<typeof instructionSchema>;
 

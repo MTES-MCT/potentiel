@@ -16,17 +16,12 @@ import {
   type CandidatureEntity,
   type DétailCandidatureEntity,
   Localité,
+  TypeDeNatureDeLExploitation,
 } from '../../../candidature/index.js';
 import { Candidature, IdentifiantProjet } from '../../../index.js';
 import type { ActionnaireEntity } from '../../actionnaire/actionnaire.entity.js';
 import type { FournisseurEntity } from '../../fournisseur/fournisseur.entity.js';
-import {
-  type LauréatEntity,
-  NatureDeLExploitation,
-  Raccordement,
-  ReprésentantLégal,
-  StatutLauréat,
-} from '../../index.js';
+import { type LauréatEntity, Raccordement, ReprésentantLégal, StatutLauréat } from '../../index.js';
 import type { InstallationEntity } from '../../installation/installation.entity.js';
 import type { NatureDeLExploitationEntity } from '../../nature-de-l-exploitation/natureDeLExploitation.entity.js';
 import type { ProducteurEntity } from '../../producteur/producteur.entity.js';
@@ -74,7 +69,7 @@ export type DonnéesProjetPourAchèvementReadModel = {
   technologie: Candidature.TypeTechnologie.ValueType;
   coordonnéesGéodésiques?: { latitude: number; longitude: number };
   natureDeLExploitation?: {
-    type: NatureDeLExploitation.TypeDeNatureDeLExploitation.ValueType;
+    type: TypeDeNatureDeLExploitation.ValueType;
     tauxPrévisionnelACI?: number;
     tauxPrévisionnelACC?: number;
   };
@@ -253,7 +248,7 @@ export const mapToDonnéesProjetPourAchèvementReadModel = ({
     coordonnéesGéodésiques: coordonnées,
     natureDeLExploitation: natureDeLExploitation
       ? {
-          type: NatureDeLExploitation.TypeDeNatureDeLExploitation.convertirEnValueType(
+          type: TypeDeNatureDeLExploitation.convertirEnValueType(
             natureDeLExploitation.typeNatureDeLExploitation,
           ),
           tauxPrévisionnelACI: natureDeLExploitation.tauxPrévisionnelACI,

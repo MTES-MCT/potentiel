@@ -1,6 +1,6 @@
-import type { Lauréat } from '@potentiel-domain/projet';
+import type { Candidature } from '@potentiel-domain/projet';
 
-export const typeFournisseurLabel: Record<Lauréat.Fournisseur.TypeFournisseur.RawType, string> = {
+export const typeFournisseurLabel: Record<Candidature.TypeFournisseur.RawType, string> = {
   'module-ou-films': 'Modules ou films',
   cellules: 'Cellules',
   'plaquettes-silicium': 'Plaquettes de silicium (wafers)',

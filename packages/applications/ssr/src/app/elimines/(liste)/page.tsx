@@ -28,7 +28,9 @@ const paramsSchema = z.object({
   periode: z.string().optional(),
   famille: z.string().optional(),
   search: z.string().optional(),
-  typeActionnariat: transformToOptionalEnumArray(z.enum(Candidature.TypeActionnariat.types)),
+  typeActionnariat: transformToOptionalEnumArray(
+    z.enum(Candidature.TypeActionnariat.typesActionnariat),
+  ),
 });
 
 type SearchParams = keyof z.infer<typeof paramsSchema>;

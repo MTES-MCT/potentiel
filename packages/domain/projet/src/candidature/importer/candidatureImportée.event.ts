@@ -1,12 +1,12 @@
 import type { DateTime, Email } from '@potentiel-domain/common';
 import type { DomainEvent } from '@potentiel-domain/core';
 
-import type { IdentifiantProjet, Lauréat } from '../../index.js';
+import type { IdentifiantProjet } from '../../index.js';
 import type { Fournisseur } from '../../lauréat/fournisseur/index.js';
 import type { Raccordement } from '../../lauréat/index.js';
 import type { DispositifDeStockage } from '../../lauréat/installation/index.js';
 import type * as HistoriqueAbandon from '../historiqueAbandon.valueType.js';
-import type { TypologieInstallation } from '../index.js';
+import type { TypeDeNatureDeLExploitation, TypologieInstallation } from '../index.js';
 import type * as StatutCandidature from '../statutCandidature.valueType.js';
 import type * as TypeActionnariat from '../typeActionnariat.valueType.js';
 import type * as TypeGarantiesFinancières from '../typeGarantiesFinancières.valueType.js';
@@ -56,7 +56,7 @@ type CandidatureImportéeEventPayload = {
   obligationDeSolarisation?: boolean;
   autorisation?: { numéro: string; date: DateTime.RawType };
   natureDeLExploitation?: {
-    typeNatureDeLExploitation: Lauréat.NatureDeLExploitation.TypeDeNatureDeLExploitation.RawType;
+    typeNatureDeLExploitation: TypeDeNatureDeLExploitation.RawType;
     tauxPrévisionnelACI?: number;
     tauxPrévisionnelACC?: number;
   };

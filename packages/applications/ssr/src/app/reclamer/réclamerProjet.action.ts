@@ -5,13 +5,12 @@ import * as zod from 'zod';
 
 import { Routes } from '@potentiel-applications/routes';
 import { DateTime } from '@potentiel-domain/common';
-import { type Accès, IdentifiantProjet } from '@potentiel-domain/projet';
+import { type Accès, Candidature, IdentifiantProjet } from '@potentiel-domain/projet';
 
 import { numéroCRESchema } from '@/utils/candidature/identifiantProjet.schema';
 import { type FormAction, type FormState, formAction } from '@/utils/formAction';
 import { withRateLimit } from '@/utils/withRateLimit';
 import { withUtilisateur } from '@/utils/withUtilisateur';
-import { dépôtSchema } from '../../utils/candidature';
 import { déchiffrerIdentifiantProjet } from './_helpers/chiffrement';
 
 const commonSchema = {
@@ -23,7 +22,7 @@ const commonSchema = {
 
 const prixReferenceEtNumeroCRESchema = zod.object({
   ...commonSchema,
-  prixReference: dépôtSchema.shape.prixReference,
+  prixReference: Candidature.DépôtSchema.dépôtSchema.shape.prixReference,
   numeroCRE: numéroCRESchema,
   hasSameEmail: zod.literal('false'),
 });
