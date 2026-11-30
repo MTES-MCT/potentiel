@@ -51,7 +51,12 @@ const joinLauréat = ({ régions, statut, cycle }: JoinLauréatProps) => ({
   where: {
     localité: { région: Where.matchAny(régions) },
     statut: Where.equal(statut),
-    appelOffre: Where.like(`ANY(${cycle})`),
+    appelOffre:
+      cycle?.length === 1
+        ? cycle.includes('PPE2')
+          ? Where.like('PPE2')
+          : Where.notLike('PPE2')
+        : undefined,
   },
 });
 
@@ -123,7 +128,7 @@ export const registerConsulterNombreDeGarantiesFinancièresÀInstruireQuery = ({
       count<GarantiesFinancièresEntity, JoinedEntities>('garanties-financieres', {
         where: { dépôt: { soumisLe: Where.notEqualNull() } },
         join: [
-          joinLauréat({ régions }),
+          joinLauréat({ régions, cycle: userFilters?.cycle }),
           joinCandidature({ technologie: userFilters?.technologie }),
         ],
       }),
