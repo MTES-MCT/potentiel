@@ -66,7 +66,7 @@ export const GET = async (
       const texteChangementDActionnariat =
         cahierDesCharges.getDonnéesCourriersRéponse('actionnaire');
 
-      const { logo, data } = mapLauréatToModèleRéponsePayload({
+      const { logoDrealInstructrice, data } = mapLauréatToModèleRéponsePayload({
         identifiantProjet,
         lauréat,
         puissance,
@@ -80,7 +80,7 @@ export const GET = async (
       const type = 'actionnaire';
       const content = await ModèleRéponseSignée.générerModèleRéponseAdapter({
         type,
-        logo,
+        logoDrealInstructrice,
         data: {
           ...data,
           dateDemande: demandeDeChangement.demande.demandéeLe.formatter(),

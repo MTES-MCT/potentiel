@@ -63,7 +63,7 @@ export const GET = async (
             ? appelOffres.garantiesFinancières.garantieFinanciereEnMois
             : undefined;
 
-      const { logo, data } = mapLauréatToModèleRéponsePayload({
+      const { logoDrealInstructrice, data } = mapLauréatToModèleRéponsePayload({
         identifiantProjet,
         lauréat,
         puissance,
@@ -76,7 +76,7 @@ export const GET = async (
       const type = 'mise-en-demeure';
       const content = await ModèleRéponseSignée.générerModèleRéponseAdapter({
         type,
-        logo,
+        logoDrealInstructrice,
         data: {
           ...data,
           cahierDesChargesReference: période.cahierDesCharges.référence,

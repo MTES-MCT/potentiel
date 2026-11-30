@@ -56,7 +56,7 @@ export const GET = async (
         IdentifiantProjet.convertirEnValueType(identifiantProjet).formatter(),
       );
 
-      const { logo, data } = mapLauréatToModèleRéponsePayload({
+      const { logoDrealInstructrice, data } = mapLauréatToModèleRéponsePayload({
         identifiantProjet,
         lauréat,
         puissance,
@@ -72,7 +72,7 @@ export const GET = async (
       const type = 'abandon';
       const content = await ModèleRéponseSignée.générerModèleRéponseAdapter({
         type,
-        logo,
+        logoDrealInstructrice,
         data: {
           ...data,
           dateDemande: formatDateForDocument(abandon.demande.demandéLe.date),
@@ -87,13 +87,10 @@ export const GET = async (
           referenceParagrapheAbandon: dispositionCDC.référenceParagraphe,
           status: abandon.statut.statut,
           enCopies: getEnCopies(lauréat.localité.région),
-          afficherParagrapheMainleveeGarantiesFinancieres: avecMainlevée ? 'yes' : '',
-          dateConstitutionGarantiesFinancieres: garantiesFinancières.actuelles?.garantiesFinancières
-            .constitution?.date
-            ? formatDateForDocument(
-                garantiesFinancières.actuelles?.garantiesFinancières.constitution?.date.date,
-              )
-            : '',
+          avecAccordMainlevee: avecMainlevée ? 'yes' : '',
+          dateConstitutionGarantiesFinancieres: formatDateForDocument(
+            garantiesFinancières.actuelles?.garantiesFinancières.constitution?.date.date,
+          ),
         },
       });
 
