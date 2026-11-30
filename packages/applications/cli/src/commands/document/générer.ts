@@ -25,7 +25,7 @@ export type TypeDocument = ModèleRéponseSignée.GénérerModèleRéponseOption
 export default class GénérerDocument extends Command {
   #faker!: Faker;
 
-  static override description = 'Modifier GRD depuis un CSV';
+  static override description = 'Générer un document .docx type modèle (réponse / mise en demeure)';
 
   static override flags = {
     type: Flags.option({ options: [...types] })({
