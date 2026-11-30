@@ -65,10 +65,11 @@ services:
     entrypoint: /bin/sh -c
     command: 
       - |
+        set -e
         mc alias set myminio http://s3:9000 minioadmin minioadmin
         mc ping myminio -c 1
         mc mb myminio/potentiel --ignore-existing
-    profiles: ['app']
+    profiles: ['init']
   auth:
     container_name: potentiel_auth
     image: keycloak/keycloak:26.7.4
