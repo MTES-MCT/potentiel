@@ -1,6 +1,7 @@
 import { Routes } from '@potentiel-applications/routes';
 import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import type { Lauréat } from '@potentiel-domain/projet';
+import type { UserFiltersType } from '@potentiel-domain/utilisateur';
 
 import { getDemandesLinks } from '@/components/organisms/header/UserBasedRoleNavigation/getDemandesLinks';
 import { DemandeTile, type DemandeTileProps } from './DemandeTile';
@@ -18,12 +19,14 @@ export type DemandesDétailsProps = {
   autorité: 'dgec' | 'dreal';
   demandes: DétailsDemandes[];
   garantiesFinancières?: NombreGarantiesFinancièresÀInstruire;
+  userFilters?: UserFiltersType;
 };
 
 export const DemandesDétails = ({
   autorité,
   demandes,
   garantiesFinancières,
+  userFilters,
 }: DemandesDétailsProps) => (
   <div className="flex flex-col gap-4">
     <div className="italic text-sm">
@@ -35,7 +38,9 @@ export const DemandesDétails = ({
           key={domain}
           titre={mapDomaineToLabel[domain]}
           ariaLabel={`Voir les demandes de ${mapDomaineToLabel[domain]}`}
-          href={getDemandesLinks({ estPorteur: false, autorité, keys: [domain] })[0]?.url}
+          href={
+            getDemandesLinks({ estPorteur: false, autorité, keys: [domain], userFilters })[0]?.url
+          }
           total={total}
           new={newCount}
         />

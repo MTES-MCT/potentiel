@@ -124,6 +124,7 @@ export const formAction =
         {} as Record<string, unknown>,
       );
 
+      console.log('viovio', dataReduced);
       const data = schema
         ? await schema.parseAsync(unflatten(dataReduced))
         : unflatten(dataReduced);

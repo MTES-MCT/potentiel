@@ -1,14 +1,21 @@
 import type { Lauréat } from '@potentiel-domain/projet';
+import type { UserFiltersType } from '@potentiel-domain/utilisateur';
 
 import { withFilters } from '../_helpers/withFilters.js';
 import { encodeParameter } from '../encodeParameter.js';
 
 type ListerMainlevéesFilters = {
   statut?: Lauréat.GarantiesFinancières.StatutMainlevéeGarantiesFinancières.RawType[];
+  cycle?: UserFiltersType['cycle'];
+};
+
+type ListerDépôtFilters = {
+  cycle?: UserFiltersType['cycle'];
 };
 
 type ListerEnAttenteFilters = {
   statut?: Lauréat.StatutLauréat.RawType;
+  cycle?: UserFiltersType['cycle'];
 };
 
 export const dépôt = {
@@ -18,7 +25,7 @@ export const dépôt = {
     `/laureats/${encodeParameter(identifiantProjet)}/garanties-financieres/depot/soumettre`,
   modifier: (identifiantProjet: string) =>
     `/laureats/${encodeParameter(identifiantProjet)}/garanties-financieres/depot/modifier`,
-  lister: withFilters(`/garanties-financieres/depots-en-cours`),
+  lister: withFilters<ListerDépôtFilters>(`/garanties-financieres/depots-en-cours`),
 };
 
 export const actuelles = {

@@ -2,7 +2,7 @@ import { mediator } from 'mediateur';
 import type { Metadata } from 'next';
 import { z } from 'zod';
 
-import type { AppelOffre } from '@potentiel-domain/appel-offre';
+import { AppelOffre } from '@potentiel-domain/appel-offre';
 import { Lauréat } from '@potentiel-domain/projet';
 
 import {
@@ -34,6 +34,7 @@ const paramsSchema = z.object({
   preuveRecandidatureStatut: z.enum(Lauréat.Abandon.StatutPreuveRecandidature.statuts).optional(),
   autorite: z.enum(Lauréat.Abandon.AutoritéCompétente.autoritésCompétentes).optional(),
   PPA: z.stringbool().optional(),
+  cycle: z.enum(AppelOffre.cycles).optional(),
 });
 
 type SearchParams = keyof z.infer<typeof paramsSchema>;
@@ -42,8 +43,6 @@ export default async function Page(props: PageProps) {
   const searchParams = await props.searchParams;
   return PageWithErrorHandling(async () =>
     withUtilisateur(async (utilisateur) => {
-      const { filtres } = utilisateur;
-
       const {
         page,
         recandidature,
@@ -53,6 +52,7 @@ export default async function Page(props: PageProps) {
         preuveRecandidatureStatut,
         autorite,
         PPA,
+        cycle,
       } = paramsSchema.parse(searchParams);
 
       const abandons = await mediator.send<Lauréat.Abandon.ListerDemandesAbandonQuery>({
@@ -72,20 +72,20 @@ export default async function Page(props: PageProps) {
           nomProjet,
           autoritéCompétente: autorite,
           estPartiEnPPA: PPA,
+          cycle,
         },
       });
 
-      const appelOffres = await mediator.send<AppelOffre.ListerAppelOffreQuery>({
+      const appelOffresFiltrésParCycle = await mediator.send<AppelOffre.ListerAppelOffreQuery>({
         type: 'AppelOffre.Query.ListerAppelOffre',
         data: {
-          cycle: filtres?.cycle.length === 1 ? filtres?.cycle[0] : undefined,
+          cycle,
         },
       });
 
       const filters: ListFilterItem<SearchParams>[] = [
         {
           label: 'Statut',
-          multiple: true,
           searchParamKey: 'statut',
           options: Lauréat.Abandon.StatutAbandon.statuts
             .filter((s) => s !== 'inconnu')
@@ -94,11 +94,20 @@ export default async function Page(props: PageProps) {
               label: statut.replace('-', ' ').toLocaleLowerCase(),
               value: statut,
             })),
+          multiple: true,
+        },
+        {
+          label: "Cycle d'appels d'offres",
+          searchParamKey: 'cycle',
+          options: [
+            { label: 'PPE2', value: 'PPE2' },
+            { label: 'CRE4', value: 'CRE4' },
+          ],
         },
         {
           label: `Appel d'offres`,
           searchParamKey: 'appelOffre',
-          options: appelOffres.items.map((appelOffre) => ({
+          options: appelOffresFiltrésParCycle.items.map((appelOffre) => ({
             label: appelOffre.id,
             value: appelOffre.id,
           })),

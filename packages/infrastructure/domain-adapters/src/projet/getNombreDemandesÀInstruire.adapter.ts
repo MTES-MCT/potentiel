@@ -31,7 +31,7 @@ export const getNombreDemandesÀInstruireAdapter: GetNombreDemandesÀInstruire =
 ) => {
   const domaines = rôle === 'dreal' ? domainesDreal : domainesDgec;
   const technologies = userFilters ? userFilters.technologie : undefined;
-  const cycles = userFilters ? userFilters.cycle : undefined;
+  const cycle = userFilters ? userFilters.cycle : undefined;
 
   // biome-ignore lint/suspicious/noExplicitAny: cas particulier
   const params: any[] = [rôle, date, domaines];
@@ -71,9 +71,9 @@ export const getNombreDemandesÀInstruireAdapter: GetNombreDemandesÀInstruire =
       })()
     : '';
 
-  const cycleFilter = cycles?.length
+  const cycleFilter = cycle
     ? (() => {
-        params.push(cycles.map((cycle) => `${cycle}%`));
+        params.push(`${cycle}%`);
         return `AND cand.value->>'appelOffre' LIKE ANY($${paramIndex++})`;
       })()
     : '';

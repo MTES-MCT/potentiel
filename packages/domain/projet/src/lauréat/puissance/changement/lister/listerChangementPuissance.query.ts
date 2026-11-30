@@ -1,5 +1,6 @@
 import { type Message, type MessageHandler, mediator } from 'mediateur';
 
+import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { DateTime, Email } from '@potentiel-domain/common';
 import { type Joined, type List, type RangeOptions, Where } from '@potentiel-domain/entity';
 
@@ -37,6 +38,7 @@ export type ListerChangementPuissanceQuery = Message<
     appelOffre?: Array<string>;
     nomProjet?: string;
     autoritéCompétente?: AutoritéCompétente.RawType;
+    cycles?: Array<AppelOffre.Cycle>;
     range?: RangeOptions;
   },
   ListerChangementPuissanceReadModel
@@ -57,6 +59,7 @@ export const registerListerChangementPuissanceQuery = ({
     nomProjet,
     utilisateur,
     autoritéCompétente,
+    cycles,
     range,
   }) => {
     const scope = await getScopeProjetUtilisateur(Email.convertirEnValueType(utilisateur));
@@ -74,7 +77,13 @@ export const registerListerChangementPuissanceQuery = ({
             entity: 'lauréat',
             on: 'identifiantProjet',
             where: {
-              appelOffre: appelOffre?.length ? Where.matchAny(appelOffre) : undefined,
+              appelOffre: appelOffre?.length
+                ? Where.matchAny(appelOffre)
+                : cycles?.length === 1
+                  ? cycles.includes('PPE2')
+                    ? Where.like('PPE2')
+                    : Where.notLike('PPE2')
+                  : undefined,
               nomProjet: Where.like(nomProjet),
               localité: {
                 région: Where.matchAny(scope.régions),

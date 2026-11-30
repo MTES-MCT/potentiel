@@ -6,8 +6,8 @@ import { Routes } from '@potentiel-applications/routes';
 import type { Lauréat } from '@potentiel-domain/projet';
 import type { Role, UserFiltersType, Utilisateur } from '@potentiel-domain/utilisateur';
 
-import { getNombreDeGarantiesFinancièresÀInstruire } from '@/app/(homepage)/(homepage-administration)/_helpers/getNombreDeGarantiesFinancièresÀInstruire';
 import { getNombreDemandesÀInstruire } from '@/app/_helpers/getNombreDemandesÀInstruire';
+import { getNombreDeGarantiesFinancièresÀInstruire } from '@/app/(homepage)/(homepage-administration)/_helpers/getNombreDeGarantiesFinancièresÀInstruire';
 import { getSessionUser } from '@/auth/getSessionUser';
 import { NavLinks } from '../NavLinks';
 import { getDemandesLinks } from './getDemandesLinks';
@@ -82,7 +82,9 @@ export const getNavigationItemsBasedOnRole = async ({
     estPorteur,
     autorité,
     keys: ['abandon', 'délai', 'recours', 'garanties-financières'],
+    userFilters,
   });
+
   const modificationsMenuLinks = getDemandesLinks({
     estPorteur,
     autorité,

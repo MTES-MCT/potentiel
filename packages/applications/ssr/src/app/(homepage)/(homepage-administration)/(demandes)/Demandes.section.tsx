@@ -38,7 +38,7 @@ export const DemandesSection = () =>
 
       const allFilters = {
         technologie: AppelOffre.technologies.map((t) => t),
-        cycle: AppelOffre.cycles.map((t) => t),
+        cycle: undefined,
       };
 
       const showFilter = isFeatureEnabled('filtres');
@@ -60,6 +60,7 @@ export const DemandesSection = () =>
             demandes={demandes}
             garantiesFinancières={nombreGarantiesFinancièresÀInstruire}
             autorité={autorité}
+            userFilters={utilisateur.filtres}
           />
         </Section>
       );
