@@ -1,0 +1,3 @@
+`await $fn.bind($thisArg)` where {
+  register_diagnostic(span=$fn, message="Do not await `.bind()`; invoke the bound function instead.", severity="error")
+}
