@@ -19,6 +19,7 @@ const types = [
   'délai-achèvement',
   'délai-essais',
 ] as const;
+
 export type TypeDocument = ModèleRéponseSignée.GénérerModèleRéponseOptions['type'];
 
 export default class GénérerDocument extends Command {
@@ -27,8 +28,15 @@ export default class GénérerDocument extends Command {
   static override description = 'Modifier GRD depuis un CSV';
 
   static override flags = {
-    type: Flags.option({ options: [...types] })({ required: true }),
-    logo: Flags.string(),
+    type: Flags.option({ options: [...types] })({
+      required: true,
+      description: "Le type de document que l'on veut générer",
+      char: 't',
+    }),
+    logo: Flags.string({
+      description: 'La région DREAL ciblée',
+      char: 'l',
+    }),
   };
 
   protected async init() {
@@ -43,10 +51,12 @@ export default class GénérerDocument extends Command {
 
     const readableStream = await ModèleRéponseSignée.générerModèleRéponseAdapter({
       logo: flags.logo,
-      ...getData(flags.type, this.#faker),
+      ...getData(flags.type, flags.logo, this.#faker),
     });
 
-    const outputPath = path.join(process.cwd(), `${flags.type}.docx`);
+    const outputDir = path.join(this.config.root, 'data');
+    fs.mkdirSync(outputDir, { recursive: true });
+    const outputPath = path.join(outputDir, `${flags.type}.docx`);
     const writableStream = fs.createWriteStream(outputPath);
 
     const nodeReadableStream = Stream.Readable.from(readableStream);
@@ -58,12 +68,16 @@ export default class GénérerDocument extends Command {
   }
 }
 
-function getData(type: TypeDocument, faker: Faker): ModèleRéponseSignée.ModèleRéponseParType {
+function getData(
+  type: TypeDocument,
+  dreal: string | undefined,
+  faker: Faker,
+): ModèleRéponseSignée.ModèleRéponseParType {
   const appelOffre = faker.helpers.arrayElement(appelsOffreData);
   const common = {
     suiviPar: faker.person.fullName(), // user qui édite le document
     suiviParEmail: faker.internet.email(),
-    dreal: '',
+    dreal: dreal ?? '',
     refPotentiel: faker.commerce.isbn(),
     nomRepresentantLegal: faker.person.fullName(),
     nomCandidat: faker.person.fullName(),
