@@ -41,7 +41,8 @@
         "noUnusedImports": {
           "fix": "safe",
           "level": "error"
-        }
+        },
+        "noComponentHookFactories": "off"
       },
       "complexity": {
         "useLiteralKeys": "off"
@@ -57,6 +58,16 @@
   "plugins": ["./biome/no-await-bind.grit"],
   "javascript": {
     "formatter": { "quoteStyle": "single" }
+  },
+  "yaml": {
+    "formatter": {
+      "quoteStyle": "single"
+    }
+  },
+  "markdown": {
+    "parser": {
+      "frontmatter": true
+    }
   },
   "assist": {
     "enabled": true,
