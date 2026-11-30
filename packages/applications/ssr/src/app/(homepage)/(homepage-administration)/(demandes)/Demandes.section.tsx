@@ -2,6 +2,7 @@ import Contract from '@codegouvfr/react-dsfr/picto/Contract';
 
 import { AppelOffre } from '@potentiel-domain/appel-offre';
 
+import { isFeatureEnabled } from '@/app/_helpers/getFeatureFlag';
 import {
   getNombreDemandesÀInstruire,
   type NombreDemandesÀInstruire,
@@ -33,14 +34,20 @@ export const DemandesSection = () =>
         cycle: AppelOffre.cycles.map((t) => t),
       };
 
+      const showFilter = isFeatureEnabled('filtres');
+
       return (
         <Section
           title={utilisateur.estDreal() ? 'À instruire' : commonSectionTitle}
           picto={<Contract color="yellow-moutarde" fontSize="large" />}
           className="border-none"
-          filters={{
-            userFilters: utilisateur.filtres ?? allFilters,
-          }}
+          filters={
+            showFilter
+              ? {
+                  userFilters: utilisateur.filtres ?? allFilters,
+                }
+              : undefined
+          }
         >
           <DemandesDétails
             demandes={demandes}
