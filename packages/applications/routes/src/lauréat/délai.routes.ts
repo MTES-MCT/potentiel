@@ -1,5 +1,6 @@
 import type { DateTime } from '@potentiel-domain/common';
 import type { Lauréat } from '@potentiel-domain/projet';
+import type { UserFiltersType } from '@potentiel-domain/utilisateur';
 
 import { withFilters } from '../_helpers/withFilters.js';
 import { encodeParameter } from '../encodeParameter.js';
@@ -7,6 +8,7 @@ import { encodeParameter } from '../encodeParameter.js';
 type ListerFilters = {
   statut?: Array<Lauréat.Délai.StatutDemandeDélai.RawType>;
   autorite?: Lauréat.Délai.AutoritéCompétente.RawType;
+  cycle?: UserFiltersType['cycle'];
 };
 
 export const demander = (identifiantProjet: string) =>

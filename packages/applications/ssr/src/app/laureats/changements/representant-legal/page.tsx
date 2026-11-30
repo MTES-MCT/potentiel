@@ -2,7 +2,7 @@ import { mediator } from 'mediateur';
 import type { Metadata } from 'next';
 import { z } from 'zod';
 
-import type { AppelOffre } from '@potentiel-domain/appel-offre';
+import { AppelOffre } from '@potentiel-domain/appel-offre';
 import { mapToPlainObject } from '@potentiel-domain/core';
 import { Lauréat } from '@potentiel-domain/projet';
 
@@ -29,6 +29,7 @@ const paramsSchema = z.object({
   statut: transformToOptionalEnumArray(
     z.enum(Lauréat.ReprésentantLégal.StatutChangementReprésentantLégal.statuts),
   ),
+  cycles: transformToOptionalEnumArray(z.enum(AppelOffre.cycles)),
 });
 
 type SearchParams = keyof z.infer<typeof paramsSchema>;
@@ -37,7 +38,7 @@ export default async function Page(props: PageProps) {
   const searchParams = await props.searchParams;
   return PageWithErrorHandling(async () =>
     withUtilisateur(async (utilisateur) => {
-      const { page, nomProjet, appelOffre, statut } = paramsSchema.parse(searchParams);
+      const { page, nomProjet, appelOffre, statut, cycles } = paramsSchema.parse(searchParams);
 
       const changements =
         await mediator.send<Lauréat.ReprésentantLégal.ListerChangementReprésentantLégalQuery>({
@@ -56,14 +57,17 @@ export default async function Page(props: PageProps) {
                     ).statut,
                 )
               : undefined,
+            cycles,
             appelOffre,
             nomProjet,
           },
         });
 
-      const appelOffres = await mediator.send<AppelOffre.ListerAppelOffreQuery>({
+      const appelOffresFiltrésParCycle = await mediator.send<AppelOffre.ListerAppelOffreQuery>({
         type: 'AppelOffre.Query.ListerAppelOffre',
-        data: {},
+        data: {
+          cycles,
+        },
       });
 
       const filters: ListFilterItem<SearchParams>[] = [
@@ -79,9 +83,18 @@ export default async function Page(props: PageProps) {
             })),
         },
         {
+          label: "Cycle d'appels d'offres",
+          searchParamKey: 'cycles',
+          options: [
+            { label: 'PPE2', value: 'PPE2' },
+            { label: 'CRE4', value: 'CRE4' },
+          ],
+          multiple: true,
+        },
+        {
           label: `Appel d'offres`,
           searchParamKey: 'appelOffre',
-          options: appelOffres.items.map((appelOffre) => ({
+          options: appelOffresFiltrésParCycle.items.map((appelOffre) => ({
             label: appelOffre.id,
             value: appelOffre.id,
           })),

@@ -50,7 +50,7 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
 
       const appelOffresFiltrésParCycle = await mediator.send<AppelOffre.ListerAppelOffreQuery>({
         type: 'AppelOffre.Query.ListerAppelOffre',
-        data: { cycle },
+        data: { cycles: cycle && [cycle] },
       });
 
       const tâches = await mediator.send<Lauréat.Tâche.ListerTâchesQuery>({

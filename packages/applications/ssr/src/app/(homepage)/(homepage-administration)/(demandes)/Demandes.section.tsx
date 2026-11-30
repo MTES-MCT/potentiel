@@ -38,7 +38,7 @@ export const DemandesSection = () =>
 
       const allFilters = {
         technologie: AppelOffre.technologies.map((t) => t),
-        cycle: undefined,
+        cycle: AppelOffre.cycles.map((t) => t),
       };
 
       const showFilter = isFeatureEnabled('filtres');

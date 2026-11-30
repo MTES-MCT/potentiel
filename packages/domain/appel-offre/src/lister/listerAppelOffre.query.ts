@@ -13,7 +13,7 @@ export type ListerAppelOffreReadModel = {
 export type ListerAppelOffreQuery = Message<
   'AppelOffre.Query.ListerAppelOffre',
   {
-    cycle?: AppelOffreEntity['cycleAppelOffre'];
+    cycles?: AppelOffreEntity['cycleAppelOffre'][];
   },
   ListerAppelOffreReadModel
 >;
@@ -23,10 +23,10 @@ export type ListerAppelOffreDependencies = {
 };
 
 export const registerListerAppelOffreQuery = ({ list }: ListerAppelOffreDependencies) => {
-  const handler: MessageHandler<ListerAppelOffreQuery> = async ({ cycle }) => {
+  const handler: MessageHandler<ListerAppelOffreQuery> = async ({ cycles }) => {
     const result = await list<AppelOffreEntity>('appel-offre', {
       where: {
-        cycleAppelOffre: Where.equal(cycle),
+        cycleAppelOffre: Where.matchAny(cycles),
       },
       orderBy: {
         id: 'ascending',

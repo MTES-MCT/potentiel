@@ -43,7 +43,7 @@ export class DéfinirFiltresUtilisateurFixture
       email: faker.internet.email(),
       filtres: {
         technologie: [faker.helpers.arrayElement(AppelOffre.technologies)],
-        cycle: faker.helpers.arrayElement(AppelOffre.cycles),
+        cycle: [faker.helpers.arrayElement(AppelOffre.cycles)],
       },
       définisLe: DateTime.now().formatter(),
       ...partialFixture,

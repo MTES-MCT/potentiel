@@ -35,8 +35,8 @@ export const getDemandesLinks = ({
         statut: estPorteur
           ? ['demandé', 'en-instruction', 'confirmé', 'confirmation-demandée']
           : ['demandé', 'en-instruction', 'confirmé'],
-        cycle: userFilters?.cycle,
         autorite: autorité,
+        cycle: userFilters?.cycle,
       }),
       permission: 'abandon.lister.demandes',
     },

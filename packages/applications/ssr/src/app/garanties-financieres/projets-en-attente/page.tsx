@@ -10,6 +10,7 @@ import { mapToPlainObject } from '@potentiel-domain/core';
 import { Lauréat } from '@potentiel-domain/projet';
 import type { Role } from '@potentiel-domain/utilisateur';
 
+import { transformToOptionalEnumArray } from '@/app/_helpers';
 import { getStatutLauréatLabel } from '@/app/_helpers/getStatutLauréatLabel';
 import { optionalStringArray } from '@/app/_helpers/optionalStringArray';
 import { getGarantiesFinancièresMotifLabel } from '@/app/laureats/[identifiant]/(details)/garanties-financieres/_helpers/getGarantiesFinancièresMotifLabel';
@@ -26,9 +27,9 @@ import type { ListItemProjetAvecGarantiesFinancièresEnAttenteActions } from './
 const searchParamsSchema = z.object({
   page: z.coerce.number().default(1),
   appelOffre: optionalStringArray,
-  cycle: z.enum(AppelOffre.cycles).optional(),
   motif: z.enum(Lauréat.GarantiesFinancières.MotifDemandeGarantiesFinancières.motifs).optional(),
   statut: z.enum(Lauréat.StatutLauréat.statuts).optional(),
+  cycles: transformToOptionalEnumArray(z.enum(AppelOffre.cycles)),
 });
 
 type SearchParams = keyof z.infer<typeof searchParamsSchema>;
@@ -45,7 +46,7 @@ export default async function Page(props: PageProps) {
   const searchParams = await props.searchParams;
   return PageWithErrorHandling(async () =>
     withUtilisateur(async (utilisateur) => {
-      const { page, appelOffre, cycle, motif, statut } = searchParamsSchema.parse(searchParams);
+      const { page, appelOffre, cycles, motif, statut } = searchParamsSchema.parse(searchParams);
 
       const projetsAvecGarantiesFinancièresEnAttente =
         await mediator.send<Lauréat.GarantiesFinancières.ListerGarantiesFinancièresEnAttenteQuery>({
@@ -54,7 +55,7 @@ export default async function Page(props: PageProps) {
             identifiantUtilisateur: utilisateur.identifiantUtilisateur.email,
             appelOffre,
             motif,
-            cycle,
+            cycles,
             statut,
             range: mapToRangeOptions({ currentPage: page, itemsPerPage: 10 }),
           },
@@ -62,7 +63,9 @@ export default async function Page(props: PageProps) {
 
       const appelOffresFiltrésParCycle = await mediator.send<AppelOffre.ListerAppelOffreQuery>({
         type: 'AppelOffre.Query.ListerAppelOffre',
-        data: { cycle },
+        data: {
+          cycles,
+        },
       });
 
       const filters: ListFilterItem<SearchParams>[] = [
@@ -76,11 +79,12 @@ export default async function Page(props: PageProps) {
         },
         {
           label: "Cycle d'appels d'offres",
-          searchParamKey: 'cycle',
+          searchParamKey: 'cycles',
           options: [
             { label: 'PPE2', value: 'PPE2' },
             { label: 'CRE4', value: 'CRE4' },
           ],
+          multiple: true,
         },
         {
           label: `Appel d'offres`,
@@ -106,7 +110,7 @@ export default async function Page(props: PageProps) {
       // on retire le searchParam "appelOffre" si l'AO ne fait pas partie du cycle passé en searchParam
       if (
         appelOffre?.length &&
-        cycle &&
+        cycles &&
         !appelOffresFiltrésParCycle.items.find((ao) => appelOffre.includes(ao.id))
       ) {
         const newSearchParams = new URLSearchParams(searchParams);

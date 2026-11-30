@@ -4,10 +4,11 @@ import { RedirectType, redirect } from 'next/navigation';
 import { z } from 'zod';
 
 import { Routes } from '@potentiel-applications/routes';
-import type { AppelOffre } from '@potentiel-domain/appel-offre';
+import { AppelOffre } from '@potentiel-domain/appel-offre';
 import { mapToPlainObject } from '@potentiel-domain/core';
 import type { Lauréat } from '@potentiel-domain/projet';
 
+import { transformToOptionalEnumArray } from '@/app/_helpers';
 import { optionalStringArray } from '@/app/_helpers/optionalStringArray';
 import { getGarantiesFinancièresTypeLabel } from '@/app/laureats/[identifiant]/(details)/garanties-financieres/_helpers/getGarantiesFinancièresTypeLabel';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
@@ -26,7 +27,7 @@ type PageProps = {
 const searchParamsSchema = z.object({
   page: z.coerce.number().default(1),
   appelOffre: optionalStringArray,
-  cycle: z.enum(['CRE4', 'PPE2']).optional(),
+  cycles: transformToOptionalEnumArray(z.enum(AppelOffre.cycles)),
 });
 
 type SearchParams = keyof z.infer<typeof searchParamsSchema>;
@@ -37,7 +38,7 @@ export default async function Page(props: PageProps) {
   const searchParams = await props.searchParams;
   return PageWithErrorHandling(async () =>
     withUtilisateur(async (utilisateur) => {
-      const { page, appelOffre, cycle } = searchParamsSchema.parse(searchParams);
+      const { page, appelOffre, cycles } = searchParamsSchema.parse(searchParams);
 
       const dépôtsEnCoursGarantiesFinancières =
         await mediator.send<Lauréat.GarantiesFinancières.ListerDépôtsGarantiesFinancièresQuery>({
@@ -45,7 +46,7 @@ export default async function Page(props: PageProps) {
           data: {
             identifiantUtilisateur: utilisateur.identifiantUtilisateur.email,
             ...(appelOffre && { appelOffre }),
-            cycle,
+            cycles,
             range: mapToRangeOptions({
               currentPage: page,
             }),
@@ -54,13 +55,15 @@ export default async function Page(props: PageProps) {
 
       const appelOffresFiltrésParCycle = await mediator.send<AppelOffre.ListerAppelOffreQuery>({
         type: 'AppelOffre.Query.ListerAppelOffre',
-        data: { cycle },
+        data: {
+          cycles,
+        },
       });
 
       const filters: ListFilterItem<SearchParams>[] = [
         {
           label: "Cycle d'appels d'offres",
-          searchParamKey: 'cycle',
+          searchParamKey: 'cycles',
           options: [
             { label: 'PPE2', value: 'PPE2' },
             { label: 'CRE4', value: 'CRE4' },
@@ -78,9 +81,10 @@ export default async function Page(props: PageProps) {
       ];
 
       // on retire le searchParam "appelOffre" si l'AO ne fait pas partie du cycle passé en searchParam
+      // viovio à améliorer
       if (
         appelOffre?.length &&
-        cycle &&
+        cycles &&
         !appelOffresFiltrésParCycle.items.find((ao) => appelOffre.includes(ao.id))
       ) {
         const newSearchParams = new URLSearchParams(searchParams);
