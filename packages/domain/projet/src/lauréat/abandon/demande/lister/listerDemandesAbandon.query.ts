@@ -46,7 +46,7 @@ export type ListerDemandesAbandonQuery = Message<
     recandidature?: boolean;
     statut?: Array<StatutAbandon.RawType>;
     appelOffre?: Array<string>;
-    cycles?: Array<AppelOffre.Cycle>;
+    cycle?: Array<AppelOffre.Cycle>;
     preuveRecandidatureStatut?: StatutPreuveRecandidature.RawType;
     nomProjet?: string;
     autoritéCompétente?: AutoritéCompétente.RawType;
@@ -75,7 +75,7 @@ export const registerListerDemandesAbandonQuery = ({
     nomProjet,
     autoritéCompétente,
     utilisateur,
-    cycles,
+    cycle,
     range,
     estPartiEnPPA,
   }) => {
@@ -104,8 +104,8 @@ export const registerListerDemandesAbandonQuery = ({
           where: {
             appelOffre: appelOffre?.length
               ? Where.matchAny(appelOffre)
-              : cycles?.length === 1
-                ? cycles.includes('PPE2')
+              : cycle?.length === 1
+                ? cycle.includes('PPE2')
                   ? Where.like('PPE2')
                   : Where.notLike('PPE2')
                 : undefined,

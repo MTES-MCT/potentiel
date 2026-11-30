@@ -35,7 +35,7 @@ export type ListerChangementActionnaireQuery = Message<
     statut?: Array<StatutChangementActionnaire.RawType>;
     appelOffre?: Array<string>;
     nomProjet?: string;
-    cycles?: Array<AppelOffre.Cycle>;
+    cycle?: Array<AppelOffre.Cycle>;
     range?: RangeOptions;
   },
   ListerChangementActionnaireReadModel
@@ -55,7 +55,7 @@ export const registerListerChangementActionnaireQuery = ({
     appelOffre,
     nomProjet,
     utilisateur,
-    cycles,
+    cycle,
     range,
   }) => {
     const scope = await getScopeProjetUtilisateur(Email.convertirEnValueType(utilisateur));
@@ -75,8 +75,8 @@ export const registerListerChangementActionnaireQuery = ({
           where: {
             appelOffre: appelOffre?.length
               ? Where.matchAny(appelOffre)
-              : cycles?.length === 1
-                ? cycles.includes('PPE2')
+              : cycle?.length === 1
+                ? cycle.includes('PPE2')
                   ? Where.like('PPE2')
                   : Where.notLike('PPE2')
                 : undefined,

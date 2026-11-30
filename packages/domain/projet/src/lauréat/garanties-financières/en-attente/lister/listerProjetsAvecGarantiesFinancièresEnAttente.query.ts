@@ -1,5 +1,6 @@
 import { type Message, type MessageHandler, mediator } from 'mediateur';
 
+import { AppelOffre } from '@potentiel-domain/appel-offre';
 import { DateTime, Email } from '@potentiel-domain/common';
 import {
   type Joined,
@@ -42,7 +43,7 @@ export type ListerGarantiesFinancièresEnAttenteQuery = Message<
   {
     appelOffre?: Array<string>;
     motif?: MotifDemandeGarantiesFinancières.RawType;
-    cycles?: Array<string>;
+    cycle?: Array<AppelOffre.Cycle>;
     statut?: StatutLauréat.RawType;
     identifiantUtilisateur: string;
     range?: RangeOptions;
@@ -66,7 +67,7 @@ export const registerListerGarantiesFinancièresEnAttenteQuery = ({
     motif,
     identifiantUtilisateur,
     range,
-    cycles,
+    cycle,
     statut,
   }) => {
     const scope = await getScopeProjetUtilisateur(
@@ -99,8 +100,8 @@ export const registerListerGarantiesFinancièresEnAttenteQuery = ({
           where: {
             appelOffre: appelOffre?.length
               ? Where.matchAny(appelOffre)
-              : cycles?.length === 1
-                ? cycles.includes('PPE2')
+              : cycle?.length === 1
+                ? cycle.includes('PPE2')
                   ? Where.like('PPE2')
                   : Where.notLike('PPE2')
                 : undefined,

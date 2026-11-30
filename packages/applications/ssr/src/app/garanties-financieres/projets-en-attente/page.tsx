@@ -29,7 +29,7 @@ const searchParamsSchema = z.object({
   appelOffre: optionalStringArray,
   motif: z.enum(Lauréat.GarantiesFinancières.MotifDemandeGarantiesFinancières.motifs).optional(),
   statut: z.enum(Lauréat.StatutLauréat.statuts).optional(),
-  cycles: transformToOptionalEnumArray(z.enum(AppelOffre.cycles)),
+  cycle: transformToOptionalEnumArray(z.enum(AppelOffre.cycles)),
 });
 
 type SearchParams = keyof z.infer<typeof searchParamsSchema>;
@@ -46,7 +46,7 @@ export default async function Page(props: PageProps) {
   const searchParams = await props.searchParams;
   return PageWithErrorHandling(async () =>
     withUtilisateur(async (utilisateur) => {
-      const { page, appelOffre, cycles, motif, statut } = searchParamsSchema.parse(searchParams);
+      const { page, appelOffre, cycle, motif, statut } = searchParamsSchema.parse(searchParams);
 
       const projetsAvecGarantiesFinancièresEnAttente =
         await mediator.send<Lauréat.GarantiesFinancières.ListerGarantiesFinancièresEnAttenteQuery>({
@@ -55,7 +55,7 @@ export default async function Page(props: PageProps) {
             identifiantUtilisateur: utilisateur.identifiantUtilisateur.email,
             appelOffre,
             motif,
-            cycles,
+            cycle,
             statut,
             range: mapToRangeOptions({ currentPage: page, itemsPerPage: 10 }),
           },
@@ -64,7 +64,7 @@ export default async function Page(props: PageProps) {
       const appelOffresFiltrésParCycle = await mediator.send<AppelOffre.ListerAppelOffreQuery>({
         type: 'AppelOffre.Query.ListerAppelOffre',
         data: {
-          cycles,
+          cycle,
         },
       });
 
@@ -79,7 +79,7 @@ export default async function Page(props: PageProps) {
         },
         {
           label: "Cycle d'appels d'offres",
-          searchParamKey: 'cycles',
+          searchParamKey: 'cycle',
           options: [
             { label: 'PPE2', value: 'PPE2' },
             { label: 'CRE4', value: 'CRE4' },
@@ -110,7 +110,7 @@ export default async function Page(props: PageProps) {
       // on retire le searchParam "appelOffre" si l'AO ne fait pas partie du cycle passé en searchParam
       if (
         appelOffre?.length &&
-        cycles &&
+        cycle &&
         !appelOffresFiltrésParCycle.items.find((ao) => appelOffre.includes(ao.id))
       ) {
         const newSearchParams = new URLSearchParams(searchParams);

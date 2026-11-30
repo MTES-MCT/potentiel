@@ -34,7 +34,7 @@ const paramsSchema = z.object({
   statut: transformToOptionalEnumArray(z.enum(Lauréat.Délai.StatutDemandeDélai.statuts)),
   autorite: z.enum(Lauréat.Délai.AutoritéCompétente.autoritésCompétentes).optional(),
   motif: z.enum(Lauréat.Délai.MotifDemandeDélai.motifs).optional(),
-  cycles: transformToOptionalEnumArray(z.enum(AppelOffre.cycles)),
+  cycle: transformToOptionalEnumArray(z.enum(AppelOffre.cycles)),
 });
 
 type SearchParams = keyof z.infer<typeof paramsSchema>;
@@ -43,7 +43,7 @@ export default async function Page(props: PageProps) {
   const searchParams = await props.searchParams;
   return PageWithErrorHandling(async () =>
     withUtilisateur(async (utilisateur) => {
-      const { page, nomProjet, appelOffre, statut, autorite, motif, cycles } =
+      const { page, nomProjet, appelOffre, statut, autorite, motif, cycle } =
         paramsSchema.parse(searchParams);
 
       const changements = await mediator.send<Lauréat.Délai.ListerDemandeDélaiQuery>({
@@ -61,14 +61,14 @@ export default async function Page(props: PageProps) {
           nomProjet,
           autoritéCompétente: autorite,
           motif,
-          cycles,
+          cycle,
         },
       });
 
       const appelOffresFiltrésParCycle = await mediator.send<AppelOffre.ListerAppelOffreQuery>({
         type: 'AppelOffre.Query.ListerAppelOffre',
         data: {
-          cycles,
+          cycle,
         },
       });
 
@@ -86,7 +86,7 @@ export default async function Page(props: PageProps) {
         },
         {
           label: "Cycle d'appels d'offres",
-          searchParamKey: 'cycles',
+          searchParamKey: 'cycle',
           options: [
             { label: 'PPE2', value: 'PPE2' },
             { label: 'CRE4', value: 'CRE4' },

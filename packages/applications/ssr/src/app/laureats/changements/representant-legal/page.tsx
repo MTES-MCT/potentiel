@@ -29,7 +29,7 @@ const paramsSchema = z.object({
   statut: transformToOptionalEnumArray(
     z.enum(Lauréat.ReprésentantLégal.StatutChangementReprésentantLégal.statuts),
   ),
-  cycles: transformToOptionalEnumArray(z.enum(AppelOffre.cycles)),
+  cycle: transformToOptionalEnumArray(z.enum(AppelOffre.cycles)),
 });
 
 type SearchParams = keyof z.infer<typeof paramsSchema>;
@@ -38,7 +38,7 @@ export default async function Page(props: PageProps) {
   const searchParams = await props.searchParams;
   return PageWithErrorHandling(async () =>
     withUtilisateur(async (utilisateur) => {
-      const { page, nomProjet, appelOffre, statut, cycles } = paramsSchema.parse(searchParams);
+      const { page, nomProjet, appelOffre, statut, cycle } = paramsSchema.parse(searchParams);
 
       const changements =
         await mediator.send<Lauréat.ReprésentantLégal.ListerChangementReprésentantLégalQuery>({
@@ -57,7 +57,7 @@ export default async function Page(props: PageProps) {
                     ).statut,
                 )
               : undefined,
-            cycles,
+            cycle,
             appelOffre,
             nomProjet,
           },
@@ -66,7 +66,7 @@ export default async function Page(props: PageProps) {
       const appelOffresFiltrésParCycle = await mediator.send<AppelOffre.ListerAppelOffreQuery>({
         type: 'AppelOffre.Query.ListerAppelOffre',
         data: {
-          cycles,
+          cycle,
         },
       });
 
@@ -84,7 +84,7 @@ export default async function Page(props: PageProps) {
         },
         {
           label: "Cycle d'appels d'offres",
-          searchParamKey: 'cycles',
+          searchParamKey: 'cycle',
           options: [
             { label: 'PPE2', value: 'PPE2' },
             { label: 'CRE4', value: 'CRE4' },

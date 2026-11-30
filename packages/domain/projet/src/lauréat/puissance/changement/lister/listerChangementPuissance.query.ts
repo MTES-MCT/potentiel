@@ -38,7 +38,7 @@ export type ListerChangementPuissanceQuery = Message<
     appelOffre?: Array<string>;
     nomProjet?: string;
     autoritéCompétente?: AutoritéCompétente.RawType;
-    cycles?: Array<AppelOffre.Cycle>;
+    cycle?: Array<AppelOffre.Cycle>;
     range?: RangeOptions;
   },
   ListerChangementPuissanceReadModel
@@ -59,7 +59,7 @@ export const registerListerChangementPuissanceQuery = ({
     nomProjet,
     utilisateur,
     autoritéCompétente,
-    cycles,
+    cycle,
     range,
   }) => {
     const scope = await getScopeProjetUtilisateur(Email.convertirEnValueType(utilisateur));
@@ -79,8 +79,8 @@ export const registerListerChangementPuissanceQuery = ({
             where: {
               appelOffre: appelOffre?.length
                 ? Where.matchAny(appelOffre)
-                : cycles?.length === 1
-                  ? cycles.includes('PPE2')
+                : cycle?.length === 1
+                  ? cycle.includes('PPE2')
                     ? Where.like('PPE2')
                     : Where.notLike('PPE2')
                   : undefined,

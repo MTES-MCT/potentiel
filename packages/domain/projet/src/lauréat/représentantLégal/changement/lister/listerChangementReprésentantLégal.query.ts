@@ -40,7 +40,7 @@ export type ListerChangementReprésentantLégalQuery = Message<
     statut?: Array<StatutChangementReprésentantLégal.RawType>;
     appelOffre?: Array<string>;
     nomProjet?: string;
-    cycles?: Array<AppelOffre.Cycle>;
+    cycle?: Array<AppelOffre.Cycle>;
     range?: RangeOptions;
   },
   ListerChangementReprésentantLégalReadModel
@@ -60,7 +60,7 @@ export const registerListerChangementReprésentantLégalQuery = ({
     statut,
     appelOffre,
     nomProjet,
-    cycles,
+    cycle,
     range,
   }) => {
     const scope = await getScopeProjetUtilisateur(Email.convertirEnValueType(utilisateur));
@@ -82,8 +82,8 @@ export const registerListerChangementReprésentantLégalQuery = ({
         where: {
           appelOffre: appelOffre?.length
             ? Where.matchAny(appelOffre)
-            : cycles?.length === 1
-              ? cycles.includes('PPE2')
+            : cycle?.length === 1
+              ? cycle.includes('PPE2')
                 ? Where.like('PPE2')
                 : Where.notLike('PPE2')
               : undefined,

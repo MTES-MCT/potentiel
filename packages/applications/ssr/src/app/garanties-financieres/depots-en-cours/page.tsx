@@ -27,7 +27,7 @@ type PageProps = {
 const searchParamsSchema = z.object({
   page: z.coerce.number().default(1),
   appelOffre: optionalStringArray,
-  cycles: transformToOptionalEnumArray(z.enum(AppelOffre.cycles)),
+  cycle: transformToOptionalEnumArray(z.enum(AppelOffre.cycles)),
 });
 
 type SearchParams = keyof z.infer<typeof searchParamsSchema>;
@@ -38,7 +38,7 @@ export default async function Page(props: PageProps) {
   const searchParams = await props.searchParams;
   return PageWithErrorHandling(async () =>
     withUtilisateur(async (utilisateur) => {
-      const { page, appelOffre, cycles } = searchParamsSchema.parse(searchParams);
+      const { page, appelOffre, cycle } = searchParamsSchema.parse(searchParams);
 
       const dépôtsEnCoursGarantiesFinancières =
         await mediator.send<Lauréat.GarantiesFinancières.ListerDépôtsGarantiesFinancièresQuery>({
@@ -46,7 +46,7 @@ export default async function Page(props: PageProps) {
           data: {
             identifiantUtilisateur: utilisateur.identifiantUtilisateur.email,
             ...(appelOffre && { appelOffre }),
-            cycles,
+            cycle,
             range: mapToRangeOptions({
               currentPage: page,
             }),
@@ -56,14 +56,14 @@ export default async function Page(props: PageProps) {
       const appelOffresFiltrésParCycle = await mediator.send<AppelOffre.ListerAppelOffreQuery>({
         type: 'AppelOffre.Query.ListerAppelOffre',
         data: {
-          cycles,
+          cycle,
         },
       });
 
       const filters: ListFilterItem<SearchParams>[] = [
         {
           label: "Cycle d'appels d'offres",
-          searchParamKey: 'cycles',
+          searchParamKey: 'cycle',
           options: [
             { label: 'PPE2', value: 'PPE2' },
             { label: 'CRE4', value: 'CRE4' },
@@ -84,7 +84,7 @@ export default async function Page(props: PageProps) {
       // viovio à améliorer
       if (
         appelOffre?.length &&
-        cycles &&
+        cycle &&
         !appelOffresFiltrésParCycle.items.find((ao) => appelOffre.includes(ao.id))
       ) {
         const newSearchParams = new URLSearchParams(searchParams);

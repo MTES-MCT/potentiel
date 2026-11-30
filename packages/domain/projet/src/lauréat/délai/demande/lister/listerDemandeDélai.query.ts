@@ -36,7 +36,7 @@ export type ListerDemandeDélaiQuery = Message<
     nomProjet?: string;
     autoritéCompétente?: AutoritéCompétente.RawType;
     motif?: MotifDemandeDélai.RawType;
-    cycles?: Array<AppelOffre.Cycle>;
+    cycle?: Array<AppelOffre.Cycle>;
     range?: RangeOptions;
   },
   ListerDemandeDélaiReadModel
@@ -60,7 +60,7 @@ export const registerListerDemandeDélaiQuery = ({
     identifiantProjet,
     autoritéCompétente,
     motif,
-    cycles,
+    cycle,
   }) => {
     const scope = await getScopeProjetUtilisateur(Email.convertirEnValueType(utilisateur), {
       identifiantProjets: identifiantProjet && [identifiantProjet],
@@ -79,8 +79,8 @@ export const registerListerDemandeDélaiQuery = ({
         where: {
           appelOffre: appelOffre?.length
             ? Where.matchAny(appelOffre)
-            : cycles?.length === 1
-              ? cycles.includes('PPE2')
+            : cycle?.length === 1
+              ? cycle.includes('PPE2')
                 ? Where.like('PPE2')
                 : Where.notLike('PPE2')
               : undefined,
