@@ -28,7 +28,7 @@ export default class GénérerDocument extends Command {
 
   static override flags = {
     type: Flags.option({ options: [...types] })({ required: true }),
-    logo: Flags.string({ default: 'logo_gouvernement' }),
+    logo: Flags.string(),
   };
 
   protected async init() {

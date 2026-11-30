@@ -51,7 +51,7 @@ export type ModèleRéponseParType =
   | ModèleRéponseDélaiAchèvement
   | ModèleRéponseDélaiEssais;
 
-export type GénérerModèleRéponseOptions = ModèleRéponseParType & { logo: string };
+export type GénérerModèleRéponseOptions = ModèleRéponseParType & { logo?: string };
 
 export type GénérerModèleRéponsePort = (
   options: GénérerModèleRéponseOptions,
@@ -72,16 +72,22 @@ export const générerModèleRéponseAdapter: GénérerModèleRéponsePort = asy
   });
 
   doc.render(data);
-
-  const logoFilePath = path.resolve(assets.imagesFolderPath, `${logo}.png`);
-  try {
-    const imageContents = fs.readFileSync(logoFilePath, 'binary');
-    zip.file('word/media/image1.png', imageContents, { binary: true });
-  } catch (error) {
-    getLogger('DocumentBuilder.ModèleRéponseSignée').warn(
-      `Logo introuvable, le logo par défaut du template est conservé`,
-      { logo, logoFilePath, type, error },
-    );
+  /**
+   * Par défaut on affiche le logo DGEC "gouvernement"
+   * Si un logo est spécifié, c'est parce qu'on veut le remplacer par
+   * celui de la DREAL qui fait l'instruction
+   */
+  if (logo) {
+    const logoFilePath = path.resolve(assets.imagesFolderPath, `${logo}.png`);
+    try {
+      const imageContents = fs.readFileSync(logoFilePath, 'binary');
+      zip.file('word/media/image1.png', imageContents, { binary: true });
+    } catch (error) {
+      getLogger('DocumentBuilder.ModèleRéponseSignée').warn(
+        `Logo introuvable, le logo par défaut du template est conservé`,
+        { logo, logoFilePath, type, error },
+      );
+    }
   }
 
   const buf = doc.getZip().generate({
