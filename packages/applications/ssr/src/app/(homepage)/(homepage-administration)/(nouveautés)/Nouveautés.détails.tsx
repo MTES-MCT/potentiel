@@ -1,8 +1,7 @@
-import Card from '@codegouvfr/react-dsfr/Card';
-
 import type { DateTime } from '@potentiel-domain/common';
 
 import { FormattedDate } from '@/components/atoms/FormattedDate';
+import { Heading6 } from '@/components/atoms/headings';
 
 export type NouveautésDétailsProps = {
   nouveautés: Array<{
@@ -21,30 +20,36 @@ export const NouveautésDétails = ({ nouveautés }: NouveautésDétailsProps) =
     {nouveautés.length === 0 ? (
       <div>Aucune nouveauté à afficher</div>
     ) : (
-      nouveautés.map((n) => {
-        return (
-          <Card
-            background
-            border
-            title={n.title}
-            key={n.title}
-            desc={n.content ?? undefined}
-            detail={n.date ? <FormattedDate date={n.date} /> : undefined}
-            titleAs="h3"
-            size="small"
-            {...(n.link
-              ? {
-                  enlargeLink: true as const,
-                  linkProps: {
-                    href: n.link.href,
-                    ...(n.link.external && {
-                      target: '_blank',
-                      'aria-label': `${n.title} dans un nouvel onglet`,
-                    }),
-                  },
-                }
-              : { enlargeLink: false as const })}
-          />
+      nouveautés.map(({ title, content, date, link }) => {
+        return link ? (
+          <a
+            href={link.href}
+            {...(link.external && {
+              target: '_blank',
+              rel: 'noopener noreferrer',
+            })}
+            aria-label={`Voir l'article "${title}"${link.external ? ' dans un nouvel onglet' : ''}`}
+            className="nouveaute-link block h-full no-underline fr-background-contrast--blue-france"
+            key={date}
+          >
+            <article
+              className="relative flex h-full flex-col border border-dsfr-background-default-grey-active px-6 pt-4 pb-3
+      hover:bg-dsfr-background-default-grey-hover transition-colors"
+            >
+              {date && <FormattedDate date={date} className="text-xs mb-1" />}
+              <Heading6 as="h3">{title}</Heading6>
+              <p className="text-sm mt-2">{content}</p>
+            </article>
+          </a>
+        ) : (
+          <article
+            className="flex h-full flex-col border border-dsfr-background-default-grey-active px-6 pt-4 pb-3"
+            key={date}
+          >
+            {date && <FormattedDate date={date} className="text-xs mb-1" />}
+            <Heading6 as="h3">{title}</Heading6>
+            <p className="text-sm mt-2">{content}</p>
+          </article>
         );
       })
     )}
