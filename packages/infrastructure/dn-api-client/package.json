@@ -20,7 +20,7 @@
     "graphql": "16.13.2",
     "graphql-request": "7.4.0",
     "mime-types": "3.0.2",
-    "pizzip": "3.1.8"
+    "pizzip": "3.3.0"
   },
   "devDependencies": {
     "@graphql-codegen/add": "8.0.0",
