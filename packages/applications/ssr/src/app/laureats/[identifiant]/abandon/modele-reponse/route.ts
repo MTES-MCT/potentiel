@@ -56,7 +56,7 @@ export const GET = async (
         IdentifiantProjet.convertirEnValueType(identifiantProjet).formatter(),
       );
 
-      const { logo, data } = mapLauréatToModèleRéponsePayload({
+      const { logoDrealInstructrice, data } = mapLauréatToModèleRéponsePayload({
         identifiantProjet,
         lauréat,
         puissance,
@@ -72,7 +72,7 @@ export const GET = async (
       const type = 'abandon';
       const content = await ModèleRéponseSignée.générerModèleRéponseAdapter({
         type,
-        logo,
+        logoDrealInstructrice,
         data: {
           ...data,
           dateDemande: formatDateForDocument(abandon.demande.demandéLe.date),

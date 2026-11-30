@@ -45,11 +45,13 @@ const mapToModèleRéponsePayload = ({
   famille,
   utilisateur,
   unitéPuissance,
-}: MapToModèlePayloadProps): ModèleRéponseSignée.ModèleRéponse & { logo?: string } => {
+}: MapToModèlePayloadProps): ModèleRéponseSignée.ModèleRéponse & {
+  logoDrealInstructrice?: string;
+} => {
   const régionDreal = utilisateur.estDreal() ? utilisateur.région.formatter() : undefined;
 
   return {
-    logo: régionDreal,
+    logoDrealInstructrice: régionDreal,
     data: {
       adresseCandidat: [
         localité.adresse1,

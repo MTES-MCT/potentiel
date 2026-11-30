@@ -51,7 +51,7 @@ export type ModèleRéponseParType =
   | ModèleRéponseDélaiAchèvement
   | ModèleRéponseDélaiEssais;
 
-export type GénérerModèleRéponseOptions = ModèleRéponseParType & { logo?: string };
+export type GénérerModèleRéponseOptions = ModèleRéponseParType & { logoDrealInstructrice?: string };
 
 export type GénérerModèleRéponsePort = (
   options: GénérerModèleRéponseOptions,
@@ -59,7 +59,7 @@ export type GénérerModèleRéponsePort = (
 
 export const générerModèleRéponseAdapter: GénérerModèleRéponsePort = async ({
   type,
-  logo,
+  logoDrealInstructrice,
   data,
 }) => {
   const templateFilePath = getModèleRéponseFilePath(type);
@@ -72,20 +72,16 @@ export const générerModèleRéponseAdapter: GénérerModèleRéponsePort = asy
   });
 
   doc.render(data);
-  /**
-   * Par défaut on affiche le logo DGEC "gouvernement"
-   * Si un logo est spécifié, c'est parce qu'on veut le remplacer par
-   * celui de la DREAL qui fait l'instruction
-   */
-  if (logo) {
-    const logoFilePath = path.resolve(assets.imagesFolderPath, `${logo}.png`);
+
+  if (logoDrealInstructrice) {
+    const logoFilePath = path.resolve(assets.imagesFolderPath, `${logoDrealInstructrice}.png`);
     try {
       const imageContents = fs.readFileSync(logoFilePath, 'binary');
       zip.file('word/media/image1.png', imageContents, { binary: true });
     } catch (error) {
       getLogger('DocumentBuilder.ModèleRéponseSignée').warn(
         `Logo introuvable, le logo par défaut du template est conservé`,
-        { logo, logoFilePath, type, error },
+        { logoDrealInstructrice, logoFilePath, type, error },
       );
     }
   }

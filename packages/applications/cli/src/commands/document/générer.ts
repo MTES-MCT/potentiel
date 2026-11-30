@@ -50,7 +50,7 @@ export default class GénérerDocument extends Command {
     const { flags } = await this.parse(GénérerDocument);
 
     const readableStream = await ModèleRéponseSignée.générerModèleRéponseAdapter({
-      logo: flags.logo,
+      logoDrealInstructrice: flags.logo,
       ...getData(flags.type, flags.logo, this.#faker),
     });
 

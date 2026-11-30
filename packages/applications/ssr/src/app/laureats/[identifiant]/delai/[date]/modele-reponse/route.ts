@@ -53,7 +53,7 @@ export const GET = async (
       return notFound();
     }
 
-    const { logo, data } = mapLauréatToModèleRéponsePayload({
+    const { logoDrealInstructrice, data } = mapLauréatToModèleRéponsePayload({
       identifiantProjet,
       lauréat,
       puissance,
@@ -78,7 +78,7 @@ export const GET = async (
 
       const content = await ModèleRéponseSignée.générerModèleRéponseAdapter({
         type,
-        logo,
+        logoDrealInstructrice,
         data: {
           ...commonData,
           référenceTexteDélaiPhaseEssai: texteDélaiPhaseEssai.référenceParagraphe,
@@ -89,30 +89,30 @@ export const GET = async (
       return new Response(content, {
         headers: getDocxDocumentHeader({ identifiantProjet, nomProjet: lauréat.nomProjet, type }),
       });
-    } else {
-      const type = 'délai-achèvement';
-      const texteDélaiDAchèvement = cahierDesCharges.getDonnéesCourriersRéponse('délaiAchèvement');
-      const délaiRéalisationEnMois = cahierDesCharges.getDélaiRéalisationEnMois();
-      const achèvement = await getAchèvement(identifiantProjet);
-      const content = await ModèleRéponseSignée.générerModèleRéponseAdapter({
-        type,
-        logo,
-        data: {
-          ...commonData,
-          contenuParagrapheAchèvement: texteDélaiDAchèvement.dispositions,
-          référenceParagrapheAchèvement: texteDélaiDAchèvement.référenceParagraphe,
-          dateAchèvementDemandée: formatDateForDocument(
-            achèvement.dateAchèvementPrévisionnel.ajouterDélai(demandeDélai.nombreDeMois).dateTime
-              .date,
-          ),
-          dateLimiteAchèvementActuelle: achèvement.dateAchèvementPrévisionnel.formatterDate(),
-          dateLimiteAchèvementInitiale: formatDateForDocument(
-            lauréat.notifiéLe.ajouterNombreDeMois(délaiRéalisationEnMois).date,
-          ),
-        },
-      });
-      return new Response(content, {
-        headers: getDocxDocumentHeader({ identifiantProjet, nomProjet: lauréat.nomProjet, type }),
-      });
     }
+
+    const type = 'délai-achèvement';
+    const texteDélaiDAchèvement = cahierDesCharges.getDonnéesCourriersRéponse('délaiAchèvement');
+    const délaiRéalisationEnMois = cahierDesCharges.getDélaiRéalisationEnMois();
+    const achèvement = await getAchèvement(identifiantProjet);
+    const content = await ModèleRéponseSignée.générerModèleRéponseAdapter({
+      type,
+      logoDrealInstructrice,
+      data: {
+        ...commonData,
+        contenuParagrapheAchèvement: texteDélaiDAchèvement.dispositions,
+        référenceParagrapheAchèvement: texteDélaiDAchèvement.référenceParagraphe,
+        dateAchèvementDemandée: formatDateForDocument(
+          achèvement.dateAchèvementPrévisionnel.ajouterDélai(demandeDélai.nombreDeMois).dateTime
+            .date,
+        ),
+        dateLimiteAchèvementActuelle: achèvement.dateAchèvementPrévisionnel.formatterDate(),
+        dateLimiteAchèvementInitiale: formatDateForDocument(
+          lauréat.notifiéLe.ajouterNombreDeMois(délaiRéalisationEnMois).date,
+        ),
+      },
+    });
+    return new Response(content, {
+      headers: getDocxDocumentHeader({ identifiantProjet, nomProjet: lauréat.nomProjet, type }),
+    });
   });

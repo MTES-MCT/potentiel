@@ -82,7 +82,7 @@ export const GET = async (
         });
       } catch {}
 
-      const { logo, data } = mapLauréatToModèleRéponsePayload({
+      const { logoDrealInstructrice, data } = mapLauréatToModèleRéponsePayload({
         identifiantProjet: identifiantProjetValue,
         lauréat,
         puissance,
@@ -97,7 +97,7 @@ export const GET = async (
 
       const content = await ModèleRéponseSignée.générerModèleRéponseAdapter({
         type,
-        logo,
+        logoDrealInstructrice,
         data: {
           ...data,
           cahierDesChargesReference: période.cahierDesCharges.référence,

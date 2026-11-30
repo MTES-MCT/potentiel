@@ -54,7 +54,7 @@ export const GET = async (
         identifiantProjet.formatter(),
       );
 
-      const { logo, data } = mapCandidatureToModèleRéponsePayload({
+      const { logoDrealInstructrice, data } = mapCandidatureToModèleRéponsePayload({
         identifiantProjet: identifiantProjet.formatter(),
         candidature,
         appelOffres,
@@ -67,7 +67,7 @@ export const GET = async (
 
       const content = await ModèleRéponseSignée.générerModèleRéponseAdapter({
         type,
-        logo,
+        logoDrealInstructrice,
         data: {
           ...data,
 
