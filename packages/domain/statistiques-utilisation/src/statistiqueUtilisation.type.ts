@@ -26,4 +26,17 @@ type StatistiqueExport = {
   };
 };
 
-export type StatistiqueUtilisation = StatistiqueConnexion | StatistiqueExport;
+type StatistiqueNouvellesFonctionnalités = {
+  type: 'filtres';
+  données: {
+    utilisateur: {
+      role: Role.RawType;
+      email: Email.RawType;
+    };
+  };
+};
+
+export type StatistiqueUtilisation =
+  | StatistiqueConnexion
+  | StatistiqueExport
+  | StatistiqueNouvellesFonctionnalités;

@@ -42,6 +42,8 @@ export default async function Page(props: PageProps) {
   const searchParams = await props.searchParams;
   return PageWithErrorHandling(async () =>
     withUtilisateur(async (utilisateur) => {
+      const { filtres } = utilisateur;
+
       const {
         page,
         recandidature,
@@ -75,7 +77,9 @@ export default async function Page(props: PageProps) {
 
       const appelOffres = await mediator.send<AppelOffre.ListerAppelOffreQuery>({
         type: 'AppelOffre.Query.ListerAppelOffre',
-        data: {},
+        data: {
+          cycle: filtres?.cycle.length === 1 ? filtres?.cycle[0] : undefined,
+        },
       });
 
       const filters: ListFilterItem<SearchParams>[] = [
@@ -100,7 +104,22 @@ export default async function Page(props: PageProps) {
           })),
           multiple: true,
         },
-
+        {
+          label: 'Autorité compétente',
+          searchParamKey: 'autorite',
+          options: Lauréat.Abandon.AutoritéCompétente.autoritésCompétentes.map((autorité) => ({
+            label: getAutoritéCompétenteLabel(autorité),
+            value: autorité,
+          })),
+        },
+        {
+          label: 'PPA',
+          searchParamKey: 'PPA',
+          options: [
+            { label: 'Oui', value: 'true' },
+            { label: 'Non', value: 'false' },
+          ],
+        },
         {
           label: 'Recandidature',
           searchParamKey: 'recandidature',
@@ -125,22 +144,6 @@ export default async function Page(props: PageProps) {
               label: statut.replace('-', ' ').toLocaleLowerCase(),
               value: statut,
             })),
-        },
-        {
-          label: 'Autorité compétente',
-          searchParamKey: 'autorite',
-          options: Lauréat.Abandon.AutoritéCompétente.autoritésCompétentes.map((autorité) => ({
-            label: getAutoritéCompétenteLabel(autorité),
-            value: autorité,
-          })),
-        },
-        {
-          label: 'PPA',
-          searchParamKey: 'PPA',
-          options: [
-            { label: 'Oui', value: 'true' },
-            { label: 'Non', value: 'false' },
-          ],
         },
       ];
 
