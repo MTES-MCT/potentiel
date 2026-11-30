@@ -2,6 +2,7 @@ import type { DateTime } from '@potentiel-domain/common';
 
 import { FormattedDate } from '@/components/atoms/FormattedDate';
 import { Heading6 } from '@/components/atoms/headings';
+import { Link } from '@/components/atoms/LinkNoPrefetch';
 
 export type NouveautésDétailsProps = {
   nouveautés: Array<{
@@ -22,7 +23,7 @@ export const NouveautésDétails = ({ nouveautés }: NouveautésDétailsProps) =
     ) : (
       nouveautés.map(({ title, content, date, link }) => {
         return link ? (
-          <a
+          <Link
             href={link.href}
             {...(link.external && {
               target: '_blank',
@@ -40,7 +41,7 @@ export const NouveautésDétails = ({ nouveautés }: NouveautésDétailsProps) =
               <Heading6 as="h3">{title}</Heading6>
               <p className="text-sm mt-2">{content}</p>
             </article>
-          </a>
+          </Link>
         ) : (
           <article
             className="flex h-full flex-col border border-dsfr-background-default-grey-active px-6 pt-4 pb-3"
