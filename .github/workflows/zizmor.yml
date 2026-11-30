@@ -2,13 +2,13 @@ name: GitHub Actions Security Analysis with zizmor 🌈
 
 on:
   push:
-    branches: ["main"]
+    branches: ['main']
     paths:
-      - ".github/**"
+      - '.github/**'
   pull_request:
-    branches: ["**"]
+    branches: ['**']
     paths:
-      - ".github/**"
+      - '.github/**'
 
 permissions: {}
 
