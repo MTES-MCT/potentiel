@@ -33,15 +33,12 @@ export const createSubscriptionSetup = <TCategory extends string>(streamCategory
     streamCategory: string;
   })[] = [];
 
-  const addSubscription = async <
-    TEvent extends DomainEvent,
-    TMessage extends Message<string, TEvent>,
-  >({
+  const addSubscription = <TEvent extends DomainEvent, TMessage extends Message<string, TEvent>>({
     messageType,
     eventType,
     name,
     maxConcurrency,
-  }: SubscriptionOptions<TEvent, TMessage>): Promise<void> => {
+  }: SubscriptionOptions<TEvent, TMessage>): void => {
     subscriptions.push({ messageType, eventType, name, maxConcurrency, streamCategory });
   };
 

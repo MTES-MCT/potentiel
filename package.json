@@ -53,7 +53,7 @@
   },
   "homepage": "https://github.com/MTES-MCT/potentiel#readme",
   "devDependencies": {
-    "@biomejs/biome": "2.6.8",
+    "@biomejs/biome": "2.4.16",
     "@faker-js/faker": "10.6.0",
     "@types/chai": "4.3.20",
     "chai": "4.5.0",
