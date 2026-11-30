@@ -71,7 +71,6 @@
     "node": "^26.13.0"
   },
   "dependencies": {
-    "isomorphic-dompurify": "2.23.0",
     "ts-pattern": "5.7.0"
   },
   "packageManager": "npm@11.20.0",

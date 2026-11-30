@@ -11,7 +11,12 @@ export const checkAllowedCallbackURL = (allowedBaseURL: string, url: string | un
   }
   try {
     const parsedUrl = new URL(url);
-    return new URL(allowedBaseURL).hostname === parsedUrl.hostname;
+    const parsedBaseUrl = new URL(allowedBaseURL);
+    return (
+      ['http:', 'https:'].includes(parsedBaseUrl.protocol) &&
+      parsedBaseUrl.protocol === parsedUrl.protocol &&
+      parsedBaseUrl.origin === parsedUrl.origin
+    );
   } catch {
     return false;
   }
