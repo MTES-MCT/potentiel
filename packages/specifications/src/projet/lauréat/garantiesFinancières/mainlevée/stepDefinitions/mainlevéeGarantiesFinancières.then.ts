@@ -12,7 +12,7 @@ import type { PotentielWorld } from '../../../../../potentiel.world.js';
 Alors(
   /la .*mainlevée des garanties financières devrait être consultable$/,
   async function (this: PotentielWorld) {
-    await vérifierMainlevéeEnCours.bind(this);
+    await vérifierMainlevéeEnCours.call(this);
   },
 );
 
