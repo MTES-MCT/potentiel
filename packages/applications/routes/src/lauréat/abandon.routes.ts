@@ -18,13 +18,23 @@ export const demander = (identifiantProjet: string) =>
 
 type TéléchargerModèleRéponseProps = {
   identifiantProjet: string;
-  accorderMainlevéeGarantiesFinancières?: true;
+} & (
+  | {
+      status: Extract<Lauréat.Abandon.StatutAbandon.RawType, 'accordé'>;
+      accorderMainlevéeGarantiesFinancières?: true;
+    }
+  | {
+      status: Extract<Lauréat.Abandon.StatutAbandon.RawType, 'confirmation-demandée'>;
+    }
+);
+export const téléchargerModèleRéponse = (props: TéléchargerModèleRéponseProps) => {
+  const url = `/laureats/${encodeParameter(props.identifiantProjet)}/abandon/modele-reponse?status=${props.status}`;
+
+  if (props.status === 'confirmation-demandée') {
+    return url;
+  }
+  return `${url}${props.accorderMainlevéeGarantiesFinancières ? '&mainlevee=true' : ''}`;
 };
-export const téléchargerModèleRéponse = ({
-  identifiantProjet,
-  accorderMainlevéeGarantiesFinancières,
-}: TéléchargerModèleRéponseProps) =>
-  `/laureats/${encodeParameter(identifiantProjet)}/abandon/modele-reponse${accorderMainlevéeGarantiesFinancières ? '?mainlevee=true' : ''}`;
 
 export const détailRedirection = (identifiantProjet: string) =>
   `/laureats/${encodeParameter(identifiantProjet)}/abandon`;

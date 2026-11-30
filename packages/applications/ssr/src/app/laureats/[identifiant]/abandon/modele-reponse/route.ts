@@ -43,6 +43,7 @@ export const GET = async (
       const { identifiant } = await ctx.params;
 
       const url = new URL(request.url);
+      const status = url.searchParams.get('status');
       const avecMainlevée = url.searchParams.get('mainlevee') === 'true';
 
       const identifiantProjet = decodeParameter(identifiant);
@@ -69,29 +70,45 @@ export const GET = async (
 
       const dispositionCDC = cahierDesCharges.getDonnéesCourriersRéponse('abandon');
 
-      const type = 'abandon';
-      const content = await ModèleRéponseSignée.générerModèleRéponseAdapter({
-        type,
-        logoDrealInstructrice,
-        data: {
-          ...data,
-          dateDemande: formatDateForDocument(abandon.demande.demandéLe.date),
-          justificationDemande: abandon.demande.raison,
-          aprèsConfirmation: !!abandon.demande.confirmation?.confirméLe,
-          contenuParagrapheAbandon: dispositionCDC.dispositions,
-          dateConfirmation: formatDateForDocument(abandon.demande.confirmation?.confirméLe?.date),
-          dateDemandeConfirmation: formatDateForDocument(
-            abandon.demande.confirmation?.demandéeLe.date,
-          ),
+      const dataCommunes = {
+        ...data,
+        dateDemande: formatDateForDocument(abandon.demande.demandéLe.date),
+        justificationDemande: abandon.demande.raison,
+        contenuParagrapheAbandon: dispositionCDC.dispositions,
+        referenceParagrapheAbandon: dispositionCDC.référenceParagraphe,
+        enCopies: getEnCopies(lauréat.localité.région),
+      };
 
-          referenceParagrapheAbandon: dispositionCDC.référenceParagraphe,
-          status: abandon.statut.statut,
-          enCopies: getEnCopies(lauréat.localité.région),
-          avecAccordMainlevee: avecMainlevée ? 'yes' : '',
-          dateConstitutionGarantiesFinancieres: formatDateForDocument(
-            garantiesFinancières.actuelles?.garantiesFinancières.constitution?.date.date,
-          ),
-        },
+      const modèleRéponse: ModèleRéponseSignée.ModèleRéponseParType =
+        status === 'confirmation-demandée'
+          ? {
+              type: 'abandon-avec-confirmation-demandée',
+              data: dataCommunes,
+            }
+          : {
+              type: 'abandon',
+              data: {
+                ...dataCommunes,
+                status: abandon.statut.statut,
+                aprèsConfirmation: !!abandon.demande.confirmation?.confirméLe,
+                avecDemandeConfirmation: !!abandon.demande.confirmation?.demandéeLe,
+                dateConfirmation: formatDateForDocument(
+                  abandon.demande.confirmation?.confirméLe?.date,
+                ),
+                dateDemandeConfirmation: formatDateForDocument(
+                  abandon.demande.confirmation?.demandéeLe.date,
+                ),
+                avecAccordMainlevee: avecMainlevée ? 'yes' : '',
+                dateConstitutionGarantiesFinancieres: formatDateForDocument(
+                  garantiesFinancières.actuelles?.garantiesFinancières.constitution?.date.date,
+                ),
+              },
+            };
+
+      const { type } = modèleRéponse;
+      const content = await ModèleRéponseSignée.générerModèleRéponseAdapter({
+        ...modèleRéponse,
+        logoDrealInstructrice,
       });
 
       return new Response(content, {

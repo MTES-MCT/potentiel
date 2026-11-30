@@ -1,8 +1,8 @@
 import type { ModèleRéponse } from '../modèleRéponseSignée.js';
 
-export const modèleRéponseAbandonFileName = 'abandon-modèle-réponse.docx';
+export const modèleRéponseAbandonAccordéFileName = 'abandon-accordé-modèle-réponse.docx';
 
-export type ModèleRéponseAbandon = ModèleRéponse & {
+export type ModèleRéponseAbandonAccordé = ModèleRéponse & {
   type: 'abandon';
   data: {
     dateDemande: string;
@@ -19,6 +19,9 @@ export type ModèleRéponseAbandon = ModèleRéponse & {
     dateConfirmation: string;
 
     avecAccordMainlevee: 'yes' | '';
+
+    avecDemandeConfirmation: boolean;
+
     dateConstitutionGarantiesFinancieres: string;
   };
 };

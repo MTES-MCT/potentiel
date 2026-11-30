@@ -8,10 +8,9 @@ import PizZip from 'pizzip';
 import { getLogger } from '@potentiel-libraries/monitoring';
 
 import { assets } from '../assets.js';
-import {
-  type ModèleRéponseAbandon,
-  modèleRéponseAbandonFileName,
-} from './abandon/modèleRéponseSignéeAbandon.js';
+import type { ModèleRéponseAbandon } from './abandon/index.js';
+import { modèleRéponseAbandonAccordéFileName } from './abandon/modèleRéponseSignéeAbandon.js';
+import { modèleRéponseAbandonAvecConfirmationDemandéeFileName } from './abandon/modèleRéponseSignéeAbandonAvecConfirmationDemandée.js';
 import {
   type ModèleRéponseActionnaire,
   modèleRéponseActionnaireFileName,
@@ -98,7 +97,8 @@ export const générerModèleRéponseAdapter: GénérerModèleRéponsePort = asy
 
 const getModèleRéponseFilePath = (type: GénérerModèleRéponseOptions['type']) => {
   const modèles: Record<GénérerModèleRéponseOptions['type'], string> = {
-    abandon: modèleRéponseAbandonFileName,
+    abandon: modèleRéponseAbandonAccordéFileName,
+    'abandon-avec-confirmation-demandée': modèleRéponseAbandonAvecConfirmationDemandéeFileName,
     recours: modèleRéponseRecoursFileName,
     mainlevée: modèleRéponseMainlevéeFileName,
     'mise-en-demeure': modèleRéponseMiseEnDemeureFileName,

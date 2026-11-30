@@ -64,6 +64,7 @@ export const RejeterAbandonForm = ({
                 className="mt-4"
                 url={Routes.Abandon.téléchargerModèleRéponse({
                   identifiantProjet,
+                  status: 'rejeté',
                 })}
                 format="docx"
                 label="Télécharger le modèle de réponse"
