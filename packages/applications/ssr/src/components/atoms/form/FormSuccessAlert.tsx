@@ -3,6 +3,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { type FC, useEffect } from 'react';
 
 import { Link } from '../LinkNoPrefetch';
+import { isSafeSuccessLink } from './isSafeSuccessLink';
 
 type Props = {
   message: string;
@@ -41,7 +42,9 @@ export const FormSuccessAlert: FC<Props> = ({ message, linkUrl, linkUrlLabel }) 
         description={
           <>
             <p>{message}</p>
-            {linkUrl && linkUrlLabel && <Link href={linkUrl}>{linkUrlLabel}</Link>}
+            {linkUrl && linkUrlLabel && isSafeSuccessLink(linkUrl) && (
+              <Link href={linkUrl}>{linkUrlLabel}</Link>
+            )}
           </>
         }
         className="min-h-10"

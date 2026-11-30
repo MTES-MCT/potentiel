@@ -16,6 +16,15 @@ describe('checkAllowedCallbackURL', () => {
       expect(checkAllowedCallbackURL(allowedBaseURL, `${allowedBaseURL}/laureats`)).to.equal(true);
     });
 
+    it('accepte les ports HTTPS par défaut explicites ou implicites', () => {
+      expect(
+        checkAllowedCallbackURL(
+          'https://potentiel.example',
+          'https://potentiel.example:443/laureats?retour=1#detail',
+        ),
+      ).to.equal(true);
+    });
+
     it('vide', () => {
       expect(checkAllowedCallbackURL(allowedBaseURL, '')).to.equal(true);
     });
@@ -32,6 +41,37 @@ describe('checkAllowedCallbackURL', () => {
   });
 
   describe("Renvoie false en cas d'URL malveillantes", () => {
+    it('refuse une URL avec un protocole différent sur le même hôte', () => {
+      expect(
+        checkAllowedCallbackURL('https://potentiel.example', 'http://potentiel.example/laureats'),
+      ).to.equal(false);
+    });
+    it('refuse une URL avec un port différent sur le même hôte', () => {
+      expect(checkAllowedCallbackURL(allowedBaseURL, 'http://localhost:8080/laureats')).to.equal(
+        false,
+      );
+    });
+    it('refuse une URL javascript avec le même hôte', () => {
+      expect(
+        checkAllowedCallbackURL(allowedBaseURL, 'javascript://localhost/%0Aalert(1)'),
+      ).to.equal(false);
+    });
+    it('refuse les protocoles non HTTP même si les origines sont opaques', () => {
+      expect(
+        checkAllowedCallbackURL('javascript://localhost/', 'javascript://localhost/%0Aalert(1)'),
+      ).to.equal(false);
+    });
+    it("refuse une URL de base non HTTP même si son origine est celle de l'URL de retour", () => {
+      expect(
+        checkAllowedCallbackURL(
+          'blob:https://potentiel.example/id',
+          'https://potentiel.example/laureats',
+        ),
+      ).to.equal(false);
+    });
+    it('refuse une URL de base invalide', () => {
+      expect(checkAllowedCallbackURL('', 'http://localhost:3000/laureats')).to.equal(false);
+    });
     it('contient arobase', () => {
       expect(
         checkAllowedCallbackURL(allowedBaseURL, `${allowedBaseURL}@https://evil.com`),
