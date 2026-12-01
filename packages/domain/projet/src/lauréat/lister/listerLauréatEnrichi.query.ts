@@ -16,8 +16,8 @@ import {
   type TypeDeTerrainDImplantation,
   TypologieInstallation,
   UnitéPuissance,
-} from '../../candidature/index.js';
-import { type GetScopeProjetUtilisateur, IdentifiantProjet } from '../../index.js';
+} from '#candidature';
+import { type GetScopeProjetUtilisateur, IdentifiantProjet } from '#projet';
 import { getCoefficientKLauréat } from '../_helpers/getCoefficientKLauréat.js';
 import type { AchèvementEntity } from '../achèvement/index.js';
 import type { ActionnaireEntity } from '../actionnaire/index.js';

@@ -4,9 +4,9 @@ import { DateTime, Email } from '@potentiel-domain/common';
 import type { Find } from '@potentiel-domain/entity';
 import { Option } from '@potentiel-libraries/monads';
 
+import type { CandidatureEntity, UnitéPuissance } from '#candidature';
+import { type Candidature, type DocumentProjet, IdentifiantProjet } from '#projet';
 import { mapToReadModel as mapToCandidatureReadModel } from '../../candidature/consulter/consulterCandidature.query.js';
-import type { CandidatureEntity, UnitéPuissance } from '../../candidature/index.js';
-import { type Candidature, type DocumentProjet, IdentifiantProjet } from '../../index.js';
 import type { ÉliminéEntity } from '../éliminé.entity.js';
 
 export type ConsulterÉliminéReadModel = {

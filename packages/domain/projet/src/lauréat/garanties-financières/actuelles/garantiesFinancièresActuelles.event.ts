@@ -1,7 +1,7 @@
 import type { DateTime, Email } from '@potentiel-domain/common';
 import type { DomainEvent } from '@potentiel-domain/core';
 
-import type { Candidature, IdentifiantProjet } from '../../../index.js';
+import type { Candidature, IdentifiantProjet } from '#projet';
 import type { MotifDemandeGarantiesFinancières } from '../index.js';
 
 export type GarantiesFinancièresEnregistréesEvent = DomainEvent<

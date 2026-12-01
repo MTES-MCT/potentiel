@@ -2,9 +2,9 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 
 import { DateTime, Email } from '@potentiel-domain/common';
 
-import type { EnregistrerDocumentProjetCommand } from '../../../../document-projet/index.js';
-import { IdentifiantProjet } from '../../../../index.js';
-import { DocumentDélai, MotifDemandeDélai } from '../../index.js';
+import type { EnregistrerDocumentProjetCommand } from '#document-projet';
+import { DocumentDélai, MotifDemandeDélai } from '#lauréat/délai';
+import { IdentifiantProjet } from '#projet';
 import type { DemanderDélaiCommand } from './demanderDélai.command.js';
 
 export type DemanderDélaiUseCase = Message<

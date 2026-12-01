@@ -1,6 +1,6 @@
 import type { PlainType, ReadonlyValueType } from '@potentiel-domain/core';
 
-import { Candidature } from '../../index.js';
+import { Candidature } from '#projet';
 
 export type ValueType = ReadonlyValueType<{
   typeActionnariat: Candidature.TypeActionnariat.ValueType | undefined;

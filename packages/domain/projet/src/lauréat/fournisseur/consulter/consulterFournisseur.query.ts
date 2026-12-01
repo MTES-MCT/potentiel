@@ -4,8 +4,8 @@ import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import type { Find, Joined } from '@potentiel-domain/entity';
 import { Option } from '@potentiel-libraries/monads';
 
-import type { CandidatureEntity } from '../../../candidature/index.js';
-import { IdentifiantProjet } from '../../../index.js';
+import type { CandidatureEntity } from '#candidature';
+import { IdentifiantProjet } from '#projet';
 import { Fournisseur, type FournisseurEntity } from '../index.js';
 
 export type ConsulterFournisseurReadModel = {

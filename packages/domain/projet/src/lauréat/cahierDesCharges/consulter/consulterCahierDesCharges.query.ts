@@ -4,10 +4,10 @@ import { AppelOffre } from '@potentiel-domain/appel-offre';
 import type { Find } from '@potentiel-domain/entity';
 import { Option } from '@potentiel-libraries/monads';
 
+import type { CandidatureEntity } from '#candidature';
+import type { LauréatEntity } from '#lauréat';
+import { CahierDesCharges, IdentifiantProjet } from '#projet';
 import { mapToReadModel as mapToCandidatureReadModel } from '../../../candidature/consulter/consulterCandidature.query.js';
-import type { CandidatureEntity } from '../../../candidature/index.js';
-import { CahierDesCharges, IdentifiantProjet } from '../../../index.js';
-import type { LauréatEntity } from '../../lauréat.entity.js';
 
 export type ConsulterCahierDesChargesReadModel = CahierDesCharges.ValueType;
 

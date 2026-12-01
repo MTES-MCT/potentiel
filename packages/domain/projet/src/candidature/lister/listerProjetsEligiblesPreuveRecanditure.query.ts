@@ -3,8 +3,8 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 import { DateTime, Email } from '@potentiel-domain/common';
 import { type LeftJoin, type List, Where } from '@potentiel-domain/entity';
 
-import { type GetScopeProjetUtilisateur, IdentifiantProjet } from '../../index.js';
-import type { AbandonEntity } from '../../lauréat/abandon/abandon.entity.js';
+import type { Abandon } from '#lauréat';
+import { type GetScopeProjetUtilisateur, IdentifiantProjet } from '#projet';
 import type { CandidatureEntity } from '../candidature.entity.js';
 
 export type ListerProjetsEligiblesPreuveRecanditureReadModel = Array<{
@@ -36,22 +36,25 @@ export const registerProjetsEligiblesPreuveRecanditureQuery = ({
     const scope = await getScopeProjetUtilisateur(
       Email.convertirEnValueType(identifiantUtilisateur),
     );
-    const { items } = await list<CandidatureEntity, [LeftJoin<AbandonEntity>]>('candidature', {
-      join: [
-        {
-          entity: 'abandon',
-          on: 'identifiantProjet',
-          type: 'left',
-          where: { identifiantProjet: Where.equalNull() },
-        },
-      ],
-      where: {
-        identifiantProjet: Where.matchAny(scope.identifiantProjets ?? []),
-        notification: {
-          notifiéeLe: Where.between(['2023-12-15T00:00:00.000Z', '2025-03-31T00:00:00.000Z']),
+    const { items } = await list<CandidatureEntity, [LeftJoin<Abandon.AbandonEntity>]>(
+      'candidature',
+      {
+        join: [
+          {
+            entity: 'abandon',
+            on: 'identifiantProjet',
+            type: 'left',
+            where: { identifiantProjet: Where.equalNull() },
+          },
+        ],
+        where: {
+          identifiantProjet: Where.matchAny(scope.identifiantProjets ?? []),
+          notification: {
+            notifiéeLe: Where.between(['2023-12-15T00:00:00.000Z', '2025-03-31T00:00:00.000Z']),
+          },
         },
       },
-    });
+    );
     return items.map(mapToReadModel);
   };
 

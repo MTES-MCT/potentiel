@@ -3,7 +3,7 @@ import { match } from 'ts-pattern';
 import { DateTime } from '@potentiel-domain/common';
 import { mapToPlainObject, type PlainType, type ReadonlyValueType } from '@potentiel-domain/core';
 
-import { TypeGarantiesFinancières } from '../../candidature/index.js';
+import { TypeGarantiesFinancières } from '#candidature';
 import {
   DateÉchéanceGarantiesFinancièresRequiseError,
   DateÉchéanceNonAttendueError,

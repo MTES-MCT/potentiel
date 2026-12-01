@@ -1,7 +1,7 @@
 import type { DateTime, Email } from '@potentiel-domain/common';
 
-import type { DocumentProjet } from '../../../../document-projet/index.js';
-import type { TypeReprésentantLégal } from '../../index.js';
+import type { DocumentProjet } from '#document-projet';
+import type { TypeReprésentantLégal } from '#lauréat/représentantLégal';
 
 export type CorrigerChangementOptions = {
   nomReprésentantLégal: string;

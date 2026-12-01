@@ -1,6 +1,6 @@
 import type { DateTime, Email } from '@potentiel-domain/common';
 
-import type { TypeReprésentantLégal } from '../../index.js';
+import type { TypeReprésentantLégal } from '#lauréat/représentantLégal';
 
 export type AccorderOptions = {
   dateAccord: DateTime.ValueType;

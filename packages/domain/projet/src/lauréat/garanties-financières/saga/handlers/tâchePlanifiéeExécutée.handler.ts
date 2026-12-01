@@ -3,11 +3,11 @@ import { match } from 'ts-pattern';
 
 import { DateTime } from '@potentiel-domain/common';
 
-import { IdentifiantProjet } from '../../../../index.js';
+import { TypeTâchePlanifiéeGarantiesFinancières } from '#lauréat/garanties-financières';
+import type { TâchePlanifiéeExecutéeEvent } from '#lauréat/tâche-planifiée';
+import { IdentifiantProjet } from '#projet';
 import type { AjouterTâchePlanifiéeCommand } from '../../../tâche-planifiée/ajouter/ajouterTâchePlanifiée.command.js';
-import type { TâchePlanifiéeExecutéeEvent } from '../../../tâche-planifiée/index.js';
 import type { ÉchoirGarantiesFinancièresCommand } from '../../actuelles/échoir/échoirGarantiesFinancières.command.js';
-import { TypeTâchePlanifiéeGarantiesFinancières } from '../../index.js';
 
 export const handleTâchePlanifiéeExecutée = async ({
   payload: { exécutéeLe, identifiantProjet, typeTâchePlanifiée },

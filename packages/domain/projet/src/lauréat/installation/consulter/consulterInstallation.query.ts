@@ -3,8 +3,8 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 import type { Find } from '@potentiel-domain/entity';
 import { Option } from '@potentiel-libraries/monads';
 
-import { TypologieInstallation } from '../../../candidature/index.js';
-import { IdentifiantProjet } from '../../../index.js';
+import { TypologieInstallation } from '#candidature';
+import { IdentifiantProjet } from '#projet';
 import { DispositifDeStockage, type InstallationEntity } from '../index.js';
 
 export type ConsulterInstallationReadModel = {

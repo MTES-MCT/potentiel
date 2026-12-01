@@ -1,6 +1,6 @@
 import type { Find } from '@potentiel-domain/entity';
 
-import type { GetProjetAggregateRoot } from '../../../index.js';
+import type { GetProjetAggregateRoot } from '#projet';
 import { registerListerArchivesGarantiesFinancièresQuery } from './archives/lister/listerArchivesGarantiesFinancières.query.js';
 import { registerConsulterGarantiesFinancièresActuellesQuery } from './consulter/consulterGarantiesFinancièresActuelles.query.js';
 import { registerEnregistrerGarantiesFinancièresCommand } from './enregistrer/enregistrerGarantiesFinancières.command.js';

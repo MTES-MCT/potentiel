@@ -1,7 +1,7 @@
 import { mediator } from 'mediateur';
 
-import { IdentifiantProjet } from '../../../../index.js';
-import type { Abandon } from '../../../index.js';
+import type { Abandon } from '#lauréat';
+import { IdentifiantProjet } from '#projet';
 import type { SupprimerDocumentProjetSensibleCommand } from '../../changement/supprimerDocumentSensible/supprimerDocumentProjetSensible.command.js';
 
 export const handleAbandonAccordé = async ({ payload }: Abandon.AbandonAccordéEvent) => {

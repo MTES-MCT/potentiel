@@ -4,14 +4,13 @@ import { DateTime, Email } from '@potentiel-domain/common';
 import type { Find } from '@potentiel-domain/entity';
 import { Option } from '@potentiel-libraries/monads';
 
-import { type DocumentProjet, IdentifiantProjet } from '../../../../index.js';
-import { autoritéCompétente } from '../../autoritéCompétente.valueType.js';
 import {
   AutoritéCompétente,
   type ChangementActionnaireEntity,
   DocumentActionnaire,
   StatutChangementActionnaire,
-} from '../../index.js';
+} from '#lauréat/actionnaire';
+import { type DocumentProjet, IdentifiantProjet } from '#projet';
 
 export type ConsulterChangementActionnaireReadModel = {
   identifiantProjet: IdentifiantProjet.ValueType;
@@ -83,7 +82,8 @@ export const mapToReadModel = (result: ChangementActionnaireEntity) => {
       nouvelActionnaire: result.demande.nouvelActionnaire,
       statut: StatutChangementActionnaire.convertirEnValueType(result.statut),
       autoritéCompétente:
-        result.autoritéCompétente && AutoritéCompétente.convertirEnValueType(autoritéCompétente),
+        result.autoritéCompétente &&
+        AutoritéCompétente.convertirEnValueType(result.autoritéCompétente),
 
       demandéeLe: DateTime.convertirEnValueType(result.demande.demandéLe),
       demandéePar: Email.convertirEnValueType(result.demande.demandéPar),

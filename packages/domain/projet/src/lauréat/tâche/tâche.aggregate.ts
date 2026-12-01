@@ -3,7 +3,7 @@ import { match } from 'ts-pattern';
 import { DateTime } from '@potentiel-domain/common';
 import { AbstractAggregate } from '@potentiel-domain/core';
 
-import type { IdentifiantProjet } from '../../index.js';
+import type { IdentifiantProjet } from '#projet';
 import type { LauréatAggregate } from '../lauréat.aggregate.js';
 import type { TâcheAchevéeEvent } from './achever/acheverTâche.event.js';
 import type {

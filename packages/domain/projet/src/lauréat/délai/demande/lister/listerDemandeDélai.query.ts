@@ -4,10 +4,10 @@ import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { DateTime, Email } from '@potentiel-domain/common';
 import { type Joined, type List, type RangeOptions, Where } from '@potentiel-domain/entity';
 
-import type { CandidatureEntity } from '../../../../candidature/index.js';
-import { type GetScopeProjetUtilisateur, IdentifiantProjet } from '../../../../index.js';
-import type { LauréatEntity } from '../../../lauréat.entity.js';
-import { AutoritéCompétente, MotifDemandeDélai, StatutDemandeDélai } from '../../index.js';
+import type { CandidatureEntity } from '#candidature';
+import type { LauréatEntity } from '#lauréat';
+import { AutoritéCompétente, MotifDemandeDélai, StatutDemandeDélai } from '#lauréat/délai';
+import { type GetScopeProjetUtilisateur, IdentifiantProjet } from '#projet';
 import type { DemandeDélaiEntity } from '../demandeDélai.entity.js';
 
 type DemandeDélaiItemReadModel = {

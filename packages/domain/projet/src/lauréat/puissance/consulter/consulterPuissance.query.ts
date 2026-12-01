@@ -4,8 +4,8 @@ import { DateTime } from '@potentiel-domain/common';
 import type { Find, Joined } from '@potentiel-domain/entity';
 import { Option } from '@potentiel-libraries/monads';
 
-import { type CandidatureEntity, UnitéPuissance } from '../../../candidature/index.js';
-import { IdentifiantProjet } from '../../../index.js';
+import { type CandidatureEntity, UnitéPuissance } from '#candidature';
+import { IdentifiantProjet } from '#projet';
 import type { PuissanceEntity } from '../index.js';
 
 export type ConsulterPuissanceReadModel = {

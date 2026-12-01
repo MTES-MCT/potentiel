@@ -4,8 +4,8 @@ import { type DateTime, Email } from '@potentiel-domain/common';
 import { type Count, Where } from '@potentiel-domain/entity';
 import type { Région, UserFiltersType } from '@potentiel-domain/utilisateur';
 
-import type { CandidatureEntity } from '../../candidature/candidature.entity.js';
-import type { GetScopeProjetUtilisateur } from '../../index.js';
+import type { CandidatureEntity } from '#candidature';
+import type { GetScopeProjetUtilisateur } from '#projet';
 import { StatutLauréat } from '../index.js';
 import type { LauréatEntity } from '../lauréat.entity.js';
 import type { GarantiesFinancièresEntity } from './garantiesFinancières.entity.js';

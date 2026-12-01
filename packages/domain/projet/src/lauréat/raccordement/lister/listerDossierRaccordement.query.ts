@@ -10,16 +10,11 @@ import {
 } from '@potentiel-domain/entity';
 import { GestionnaireRéseau } from '@potentiel-domain/reseau';
 
-import { Localité, type TypeActionnariat, UnitéPuissance } from '../../../candidature/index.js';
-import { Candidature, type GetScopeProjetUtilisateur, IdentifiantProjet } from '../../../index.js';
-import type { AchèvementEntity } from '../../achèvement/index.js';
-import {
-  type LauréatEntity,
-  type Puissance,
-  type Raccordement,
-  StatutLauréat,
-} from '../../index.js';
-import type { PowerPurchaseAgreementEntity } from '../../power-purchase-agreement/powerPurchaseAgreement.entity.js';
+import { Localité, type TypeActionnariat, UnitéPuissance } from '#candidature';
+import { type LauréatEntity, type Puissance, type Raccordement, StatutLauréat } from '#lauréat';
+import type { AchèvementEntity } from '#lauréat/achèvement';
+import type { PowerPurchaseAgreementEntity } from '#lauréat/power-purchase-agreement';
+import { Candidature, type GetScopeProjetUtilisateur, IdentifiantProjet } from '#projet';
 import { type DossierRaccordementEntity, RéférenceDossierRaccordement } from '../index.js';
 
 type DossierRaccordement = {

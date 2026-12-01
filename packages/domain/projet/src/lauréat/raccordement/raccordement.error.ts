@@ -1,7 +1,7 @@
 import { InvalidOperationError } from '@potentiel-domain/core';
 import type { GestionnaireRéseau } from '@potentiel-domain/reseau';
 
-import type { IdentifiantProjet } from '../../index.js';
+import type { IdentifiantProjet } from '#projet';
 
 export class DateDansLeFuturError extends InvalidOperationError {
   constructor() {

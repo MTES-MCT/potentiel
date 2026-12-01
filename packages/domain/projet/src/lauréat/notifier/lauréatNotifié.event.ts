@@ -1,7 +1,7 @@
 import type { DateTime, Email } from '@potentiel-domain/common';
 import type { DomainEvent } from '@potentiel-domain/core';
 
-import type { IdentifiantProjet } from '../../index.js';
+import type { IdentifiantProjet } from '#projet';
 
 /**
  * @deprecated Remplacé par LauréatNotifié-V2 qui ajoute le nom et la localité du projet

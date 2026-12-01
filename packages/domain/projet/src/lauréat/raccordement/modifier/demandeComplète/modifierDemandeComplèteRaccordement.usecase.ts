@@ -3,10 +3,9 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 import { DateTime, Email } from '@potentiel-domain/common';
 import { Role } from '@potentiel-domain/utilisateur';
 
-import type { EnregistrerDocumentProjetCommand } from '../../../../document-projet/index.js';
-import { IdentifiantProjet } from '../../../../index.js';
-import { DocumentRaccordement } from '../../index.js';
-import * as RéférenceDossierRaccordement from '../../référenceDossierRaccordement.valueType.js';
+import type { EnregistrerDocumentProjetCommand } from '#document-projet';
+import { DocumentRaccordement, RéférenceDossierRaccordement } from '#lauréat/raccordement';
+import { IdentifiantProjet } from '#projet';
 import type { ModifierDemandeComplèteRaccordementCommand } from './modifierDemandeComplèteRaccordement.command.js';
 
 export type ModifierDemandeComplèteRaccordementUseCase = Message<

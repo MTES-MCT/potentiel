@@ -5,12 +5,8 @@ import { GestionnaireRéseau } from '@potentiel-domain/reseau';
 import { Option } from '@potentiel-libraries/monads';
 import { getLogger } from '@potentiel-libraries/monitoring';
 
-import {
-  type Candidature,
-  IdentifiantProjet,
-  type RécupererGRDParVillePort,
-} from '../../../../index.js';
-import type { LauréatNotifiéEvent } from '../../../notifier/lauréatNotifié.event.js';
+import type { LauréatNotifiéEvent } from '#lauréat';
+import { type Candidature, IdentifiantProjet, type RécupererGRDParVillePort } from '#projet';
 import type { AttribuerGestionnaireRéseauCommand } from '../../attribuer/attribuerGestionnaireRéseau.command.js';
 import { FormatRéférenceDossierRaccordementInvalideError } from '../../raccordement.error.js';
 import type { TransmettreDemandeComplèteRaccordementCommand } from '../../transmettre/demandeComplèteDeRaccordement/transmettreDemandeComplèteRaccordement.command.js';

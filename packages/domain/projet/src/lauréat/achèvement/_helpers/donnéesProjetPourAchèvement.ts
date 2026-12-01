@@ -10,24 +10,24 @@ import {
 } from '@potentiel-domain/entity';
 import { GestionnaireRéseau } from '@potentiel-domain/reseau';
 
-import type { AccèsEntity } from '../../../accès/accès.entity.js';
-import type { TypeDeTerrainDImplantation } from '../../../candidature/détail/détailCandidature.entity.js';
+import type { AccèsEntity } from '#accès';
 import {
   type CandidatureEntity,
   type DétailCandidatureEntity,
   Localité,
   TypeDeNatureDeLExploitation,
-} from '../../../candidature/index.js';
-import { Candidature, IdentifiantProjet } from '../../../index.js';
-import type { ActionnaireEntity } from '../../actionnaire/actionnaire.entity.js';
-import type { FournisseurEntity } from '../../fournisseur/fournisseur.entity.js';
-import { type LauréatEntity, Raccordement, ReprésentantLégal, StatutLauréat } from '../../index.js';
-import type { InstallationEntity } from '../../installation/installation.entity.js';
-import type { NatureDeLExploitationEntity } from '../../nature-de-l-exploitation/natureDeLExploitation.entity.js';
-import type { ProducteurEntity } from '../../producteur/producteur.entity.js';
-import type { PuissanceEntity } from '../../puissance/index.js';
-import type { DossierRaccordementEntity, RaccordementEntity } from '../../raccordement/index.js';
-import type { ReprésentantLégalEntity } from '../../représentantLégal/représentantLégal.entity.js';
+  type TypeDeTerrainDImplantation,
+} from '#candidature';
+import { type LauréatEntity, Raccordement, ReprésentantLégal, StatutLauréat } from '#lauréat';
+import type { ActionnaireEntity } from '#lauréat/actionnaire';
+import type { FournisseurEntity } from '#lauréat/fournisseur';
+import type { InstallationEntity } from '#lauréat/installation';
+import type { NatureDeLExploitationEntity } from '#lauréat/nature-de-l-exploitation';
+import type { ProducteurEntity } from '#lauréat/producteur';
+import type { PuissanceEntity } from '#lauréat/puissance';
+import type { DossierRaccordementEntity, RaccordementEntity } from '#lauréat/raccordement';
+import type { ReprésentantLégalEntity } from '#lauréat/représentantLégal';
+import { Candidature, IdentifiantProjet } from '#projet';
 import type { AchèvementEntity } from '../achèvement.entity.js';
 
 type DossierRaccordementPourAchèvement = {

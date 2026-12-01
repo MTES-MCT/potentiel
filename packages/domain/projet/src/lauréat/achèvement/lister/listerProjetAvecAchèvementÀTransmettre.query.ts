@@ -10,18 +10,14 @@ import {
 } from '@potentiel-domain/entity';
 import { GestionnaireRéseau } from '@potentiel-domain/reseau';
 
-import type { AccèsEntity } from '../../../accès/accès.entity.js';
-import {
-  type CandidatureEntity,
-  type DétailCandidatureEntity,
-  Localité,
-} from '../../../candidature/index.js';
-import { Candidature, type GetScopeProjetUtilisateur, IdentifiantProjet } from '../../../index.js';
-import { type LauréatEntity, Raccordement } from '../../index.js';
-import type { InstallationEntity } from '../../installation/installation.entity.js';
-import type { PowerPurchaseAgreementEntity } from '../../power-purchase-agreement/powerPurchaseAgreement.entity.js';
-import type { PuissanceEntity } from '../../puissance/index.js';
-import type { DossierRaccordementEntity, RaccordementEntity } from '../../raccordement/index.js';
+import type { AccèsEntity } from '#accès';
+import { type CandidatureEntity, type DétailCandidatureEntity, Localité } from '#candidature';
+import { type LauréatEntity, Raccordement } from '#lauréat';
+import type { InstallationEntity } from '#lauréat/installation';
+import type { PowerPurchaseAgreementEntity } from '#lauréat/power-purchase-agreement';
+import type { PuissanceEntity } from '#lauréat/puissance';
+import type { DossierRaccordementEntity, RaccordementEntity } from '#lauréat/raccordement';
+import { Candidature, type GetScopeProjetUtilisateur, IdentifiantProjet } from '#projet';
 
 type ProjetAvecAchèvementÀTransmettre = {
   identifiantProjet: IdentifiantProjet.ValueType;

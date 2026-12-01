@@ -1,4 +1,4 @@
-import type { GetProjetAggregateRoot } from '../../getProjetAggregateRoot.port.js';
+import type { GetProjetAggregateRoot } from '#projet';
 import {
   type ConsulterAchèvementDependencies,
   registerConsulterAchèvementQuery,

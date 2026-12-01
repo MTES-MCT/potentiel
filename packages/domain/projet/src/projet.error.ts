@@ -49,3 +49,9 @@ export class AucuneModificationApportéeError extends InvalidOperationError {
     super('Aucune modification n’a été apportée');
   }
 }
+
+export class ChampNonAttenduError extends InvalidOperationError {
+  constructor(champ: string) {
+    super(`Le champ ${champ} ne peut être renseigné pour cet appel d'offres`);
+  }
+}

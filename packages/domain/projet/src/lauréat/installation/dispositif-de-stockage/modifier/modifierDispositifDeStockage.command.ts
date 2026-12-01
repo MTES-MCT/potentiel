@@ -2,12 +2,8 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 
 import type { DateTime, Email } from '@potentiel-domain/common';
 
-import type {
-  DocumentProjet,
-  GetProjetAggregateRoot,
-  IdentifiantProjet,
-} from '../../../../index.js';
-import type { DispositifDeStockage } from '../../index.js';
+import type { DispositifDeStockage } from '#lauréat/installation';
+import type { DocumentProjet, GetProjetAggregateRoot, IdentifiantProjet } from '#projet';
 
 export type ModifierDispositifDeStockageCommand = Message<
   'Lauréat.Installation.Command.ModifierDispositifDeStockage',

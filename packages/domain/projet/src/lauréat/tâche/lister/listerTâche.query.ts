@@ -3,8 +3,8 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 import { DateTime, Email } from '@potentiel-domain/common';
 import { type Joined, type List, type RangeOptions, Where } from '@potentiel-domain/entity';
 
-import { type GetScopeProjetUtilisateur, IdentifiantProjet } from '../../../index.js';
-import type { LauréatEntity } from '../../index.js';
+import type { LauréatEntity } from '#lauréat';
+import { type GetScopeProjetUtilisateur, IdentifiantProjet } from '#projet';
 import * as TypeTâche from '../typeTâche.valueType.js';
 import type { TâcheEntity } from '../tâche.entity.js';
 

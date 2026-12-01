@@ -4,8 +4,8 @@ import { DateTime } from '@potentiel-domain/common';
 import type { Find } from '@potentiel-domain/entity';
 import { Option } from '@potentiel-libraries/monads';
 
-import { IdentifiantProjet } from '../../../index.js';
-import type { Abandon } from '../../index.js';
+import type { Abandon } from '#lauréat';
+import { IdentifiantProjet } from '#projet';
 import type { AbandonEntity } from '../abandon.entity.js';
 import { type DemandeAbandonEntity, StatutAbandon } from '../index.js';
 

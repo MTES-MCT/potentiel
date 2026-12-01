@@ -3,7 +3,7 @@ import { match, P } from 'ts-pattern';
 import { DateTime, Email } from '@potentiel-domain/common';
 import { AbstractAggregate, type AggregateType } from '@potentiel-domain/core';
 
-import { Lauréat } from '../../index.js';
+import { Lauréat } from '#projet';
 import { AucuneModificationApportéeError } from '../../projet.error.js';
 import { ProjetAbandonnéError } from '../abandon/abandon.error.js';
 import type { LauréatAggregate } from '../lauréat.aggregate.js';

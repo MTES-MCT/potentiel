@@ -4,7 +4,7 @@ import { DateTime, Email } from '@potentiel-domain/common';
 import { AbstractAggregate } from '@potentiel-domain/core';
 import type { Role } from '@potentiel-domain/utilisateur';
 
-import type { Lauréat } from '../../index.js';
+import type { Lauréat } from '#projet';
 import { AucuneModificationApportéeError } from '../../projet.error.js';
 import type { LauréatAggregate } from '../lauréat.aggregate.js';
 import type { AccorderDemandeDélaiOptions } from './demande/accorder/accorderDemandeDélai.options.js';

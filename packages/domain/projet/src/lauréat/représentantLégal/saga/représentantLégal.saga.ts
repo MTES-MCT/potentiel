@@ -1,8 +1,8 @@
 import { type Message, type MessageHandler, mediator } from 'mediateur';
 import { match } from 'ts-pattern';
 
-import type { Lauréat } from '../../../index.js';
-import type { Abandon } from '../../index.js';
+import type { Abandon } from '#lauréat';
+import type { Lauréat } from '#projet';
 import {
   handleAbandonAccordé,
   handleTâchePlanifiéeReprésentantLégalExecutée,

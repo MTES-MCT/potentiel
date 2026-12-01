@@ -11,7 +11,7 @@ import {
 } from '../lauréat/garanties-financières/garantiesFinancières.error.js';
 import type { GarantiesFinancières } from '../lauréat/garanties-financières/index.js';
 import type { ProjetAggregateRoot } from '../projet.aggregateRoot.js';
-import { AucuneModificationApportéeError } from '../projet.error.js';
+import { AucuneModificationApportéeError, ChampNonAttenduError } from '../projet.error.js';
 import {
   AttestationNonGénéréeError,
   AutorisationRequiseError,
@@ -19,7 +19,6 @@ import {
   CandidatureDéjàNotifiéeError,
   CandidatureNonNotifiéeError,
   CandidatureNonTrouvéeError,
-  ChampNonAttenduError,
   ChampRequisError,
   DateAutorisationError,
   FonctionManquanteError,

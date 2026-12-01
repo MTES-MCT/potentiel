@@ -10,16 +10,16 @@ import {
   Where,
 } from '@potentiel-domain/entity';
 
-import type { CandidatureEntity } from '../../../../candidature/index.js';
-import { type GetScopeProjetUtilisateur, IdentifiantProjet } from '../../../../index.js';
-import { StatutLauréat } from '../../../index.js';
-import type { LauréatEntity } from '../../../lauréat.entity.js';
-import type { PowerPurchaseAgreementEntity } from '../../../power-purchase-agreement/powerPurchaseAgreement.entity.js';
+import type { CandidatureEntity } from '#candidature';
+import type { LauréatEntity } from '#lauréat';
+import { StatutLauréat } from '#lauréat';
 import {
   type GarantiesFinancièresEntity,
   MotifDemandeGarantiesFinancières,
   StatutGarantiesFinancières,
-} from '../../index.js';
+} from '#lauréat/garanties-financières';
+import type { PowerPurchaseAgreementEntity } from '#lauréat/power-purchase-agreement';
+import { type GetScopeProjetUtilisateur, IdentifiantProjet } from '#projet';
 
 export type GarantiesFinancièresEnAttenteListItemReadModel = {
   identifiantProjet: IdentifiantProjet.ValueType;

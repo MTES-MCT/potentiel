@@ -2,12 +2,8 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 
 import type { DateTime, Email } from '@potentiel-domain/common';
 
-import type { TypologieInstallation } from '../../../../candidature/index.js';
-import type {
-  DocumentProjet,
-  GetProjetAggregateRoot,
-  IdentifiantProjet,
-} from '../../../../index.js';
+import type { TypologieInstallation } from '#candidature';
+import type { DocumentProjet, GetProjetAggregateRoot, IdentifiantProjet } from '#projet';
 
 export type ModifierTypologieInstallationCommand = Message<
   'Lauréat.Installation.Command.ModifierTypologieInstallation',

@@ -6,7 +6,7 @@ import type {
   ListerChangementFournisseurQuery,
   ListerChangementFournisseurReadModel,
 } from './changement/lister/listerChangementFournisseur.query.js';
-import type { MettreÀJourFournisseurUseCase } from './changement/miseAJour/common/mettreÀJourFournisseur.usecase.js';
+import type { MettreÀJourFournisseurUseCase } from './changement/miseAJour/mettreÀJourFournisseur.usecase.js';
 import type {
   ConsulterFournisseurQuery,
   ConsulterFournisseurReadModel,

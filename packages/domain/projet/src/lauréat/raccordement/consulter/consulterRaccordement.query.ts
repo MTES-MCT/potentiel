@@ -5,7 +5,7 @@ import { type Joined, type LeftJoin, type List, Where } from '@potentiel-domain/
 import { GestionnaireRéseau } from '@potentiel-domain/reseau';
 import { Option } from '@potentiel-libraries/monads';
 
-import { IdentifiantProjet } from '../../../index.js';
+import { IdentifiantProjet } from '#projet';
 import type { DossierRaccordementEntity } from '../dossierRaccordement.entity.js';
 import { RéférenceDossierRaccordement } from '../index.js';
 import type { RaccordementEntity } from '../raccordement.entity.js';

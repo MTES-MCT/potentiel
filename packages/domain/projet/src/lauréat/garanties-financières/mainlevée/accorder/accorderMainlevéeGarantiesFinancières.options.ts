@@ -1,6 +1,6 @@
 import type { DateTime, Email } from '@potentiel-domain/common';
 
-import type { MotifMainlevéeGarantiesFinancières } from '../../index.js';
+import type { MotifMainlevéeGarantiesFinancières } from '#lauréat/garanties-financières';
 
 export type AccorderMainlevéeOptions = {
   accordéLe: DateTime.ValueType;

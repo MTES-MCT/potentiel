@@ -4,9 +4,9 @@ import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { Email } from '@potentiel-domain/common';
 import { type Joined, type List, type RangeOptions, Where } from '@potentiel-domain/entity';
 
-import { type CandidatureEntity, Localité } from '../../candidature/index.js';
-import { getFiltersFromSearch } from '../../getFiltersFromSearch.js';
-import { Candidature, type GetScopeProjetUtilisateur, IdentifiantProjet } from '../../index.js';
+import { getFiltersFromSearch } from '#/getFiltersFromSearch.js';
+import { type CandidatureEntity, Localité } from '#candidature';
+import { Candidature, type GetScopeProjetUtilisateur, IdentifiantProjet } from '#projet';
 import type { ÉliminéEntity } from '../éliminé.entity.js';
 
 type ÉliminéListItemReadModel = {

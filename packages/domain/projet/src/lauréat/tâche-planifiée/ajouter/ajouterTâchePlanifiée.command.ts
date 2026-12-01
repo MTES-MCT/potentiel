@@ -2,7 +2,7 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 
 import type { DateTime } from '@potentiel-domain/common';
 
-import type { GetProjetAggregateRoot, IdentifiantProjet } from '../../../index.js';
+import type { GetProjetAggregateRoot, IdentifiantProjet } from '#projet';
 
 export type AjouterTâchePlanifiéeCommand = Message<
   'System.TâchePlanifiée.Command.AjouterTâchePlanifiée',

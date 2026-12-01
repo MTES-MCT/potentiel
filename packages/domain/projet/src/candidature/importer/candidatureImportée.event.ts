@@ -1,18 +1,19 @@
 import type { DateTime, Email } from '@potentiel-domain/common';
 import type { DomainEvent } from '@potentiel-domain/core';
 
-import type { IdentifiantProjet } from '../../index.js';
-import type { Fournisseur } from '../../lauréat/fournisseur/index.js';
-import type { Raccordement } from '../../lauréat/index.js';
-import type { DispositifDeStockage } from '../../lauréat/installation/index.js';
+import type { Raccordement } from '#lauréat';
+import type { Fournisseur } from '#lauréat/fournisseur';
+import type { DispositifDeStockage } from '#lauréat/installation';
+import type { IdentifiantProjet } from '#projet';
 import type * as HistoriqueAbandon from '../historiqueAbandon.valueType.js';
-import type { TypeDeNatureDeLExploitation, TypologieInstallation } from '../index.js';
-import type * as StatutCandidature from '../statutCandidature.valueType.js';
-import type * as TypeActionnariat from '../typeActionnariat.valueType.js';
-import type * as TypeGarantiesFinancières from '../typeGarantiesFinancières.valueType.js';
-import type * as TypeTechnologie from '../typeTechnologie.valueType.js';
-
-// TODO ?
+import type {
+  StatutCandidature,
+  TypeActionnariat,
+  TypeDeNatureDeLExploitation,
+  TypeGarantiesFinancières,
+  TypeTechnologie,
+  TypologieInstallation,
+} from '../index.js';
 
 type CandidatureImportéeEventPayload = {
   identifiantProjet: IdentifiantProjet.RawType;

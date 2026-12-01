@@ -5,8 +5,7 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 import type { DateTime, Email } from '@potentiel-domain/common';
 
 // Package
-import type { GetProjetAggregateRoot } from '../../../getProjetAggregateRoot.port.js';
-import type { DocumentProjet, IdentifiantProjet } from '../../../index.js';
+import type { DocumentProjet, GetProjetAggregateRoot, IdentifiantProjet } from '#projet';
 
 export type AccorderRecoursCommand = Message<
   'Éliminé.Recours.Command.AccorderRecours',

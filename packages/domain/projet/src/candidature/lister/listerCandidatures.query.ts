@@ -3,8 +3,8 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 import { Email } from '@potentiel-domain/common';
 import { type List, type RangeOptions, Where } from '@potentiel-domain/entity';
 
-import { getFiltersFromSearch } from '../../getFiltersFromSearch.js';
-import { Candidature, type DocumentProjet, IdentifiantProjet } from '../../index.js';
+import { getFiltersFromSearch } from '#/getFiltersFromSearch.js';
+import { Candidature, type DocumentProjet, IdentifiantProjet } from '#projet';
 import type { CandidatureEntity } from '../candidature.entity.js';
 import type { ConsulterCandidatureReadModel } from '../consulter/consulterCandidature.query.js';
 import {

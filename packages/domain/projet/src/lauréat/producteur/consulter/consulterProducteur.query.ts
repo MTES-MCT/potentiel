@@ -3,7 +3,7 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 import type { Find } from '@potentiel-domain/entity';
 import { Option } from '@potentiel-libraries/monads';
 
-import { IdentifiantProjet } from '../../../index.js';
+import { IdentifiantProjet } from '#projet';
 import { NuméroIdentification, type ProducteurEntity } from '../index.js';
 
 export type ConsulterProducteurReadModel = {

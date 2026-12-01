@@ -4,7 +4,7 @@ import { DateTime, Email } from '@potentiel-domain/common';
 import { AbstractAggregate, type AggregateType } from '@potentiel-domain/core';
 import { Role } from '@potentiel-domain/utilisateur';
 
-import { IdentifiantProjet, Lauréat } from '../../index.js';
+import { IdentifiantProjet, Lauréat } from '#projet';
 import { RôleNonAutoriséPourAccorderMainlevéeError } from '../garanties-financières/mainlevée/mainlevéeGarantiesFinancières.error.js';
 import type { LauréatAggregate } from '../lauréat.aggregate.js';
 import { TypeTâche } from '../tâche/index.js';

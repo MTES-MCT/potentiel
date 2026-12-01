@@ -1,4 +1,4 @@
-import type { GetProjetAggregateRoot } from '../../../index.js';
+import type { GetProjetAggregateRoot } from '#projet';
 import { registerAccorderDemandeMainlevéeGarantiesFinancièresCommand } from './accorderDemande/accorderDemandeMainlevéeGarantiesFinancières.command.js';
 import { registerAccorderDemandeMainlevéeGarantiesFinancièresUseCase } from './accorderDemande/accorderDemandeMainlevéeGarantiesFinancières.usecase.js';
 import { registerAnnulerMainlevéeGarantiesFinancièresCommand } from './annuler/annulerDemandeMainlevéeGarantiesFinancières.command.js';

@@ -3,14 +3,10 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 import type { DateTime, Email } from '@potentiel-domain/common';
 import type { Role } from '@potentiel-domain/utilisateur';
 
-import type {
-  DocumentProjet,
-  GetProjetAggregateRoot,
-  IdentifiantProjet,
-} from '../../../../../index.js';
-import { ChangementFournisseurChampsManquantsError } from '../../../fournisseur.error.js';
-import type { Fournisseur } from '../../../index.js';
-import type { ModifierFournisseurOptions } from '../modifierFournisseur.option.js';
+import type { Fournisseur } from '#lauréat/fournisseur';
+import type { DocumentProjet, GetProjetAggregateRoot, IdentifiantProjet } from '#projet';
+import { ChangementFournisseurChampsManquantsError } from '../../fournisseur.error.js';
+import type { ModifierFournisseurOptions } from './modifierFournisseur.option.js';
 
 export type MettreÀJourFournisseurCommand = Message<
   'Lauréat.Fournisseur.Command.MettreÀJour',

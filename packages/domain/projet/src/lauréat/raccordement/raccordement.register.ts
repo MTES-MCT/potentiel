@@ -1,4 +1,4 @@
-import type { GetProjetAggregateRoot } from '../../index.js';
+import type { GetProjetAggregateRoot } from '#projet';
 import { registerAttribuerGestionnaireCommand } from './attribuer/attribuerGestionnaireRéseau.command.js';
 import {
   type ConsulterDossierRaccordementDependencies,

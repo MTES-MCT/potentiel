@@ -3,9 +3,9 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 import type { Find } from '@potentiel-domain/entity';
 import { Option } from '@potentiel-libraries/monads';
 
-import { IdentifiantProjet } from '../../../../index.js';
-import { DispositifDeStockage } from '../../index.js';
-import type { InstallationEntity } from '../../installation.entity.js';
+import type { InstallationEntity } from '#lauréat/installation';
+import { DispositifDeStockage } from '#lauréat/installation';
+import { IdentifiantProjet } from '#projet';
 
 export type ConsulterDispositifDeStockageReadModel = {
   identifiantProjet: IdentifiantProjet.ValueType;

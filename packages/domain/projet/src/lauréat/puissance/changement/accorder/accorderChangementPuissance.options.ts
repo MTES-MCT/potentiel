@@ -1,6 +1,6 @@
 import type { DateTime, Email } from '@potentiel-domain/common';
 
-import type { DocumentProjet, IdentifiantProjet } from '../../../../index.js';
+import type { DocumentProjet, IdentifiantProjet } from '#projet';
 
 export type AccorderChangementPuissanceOptions = {
   identifiantProjet: IdentifiantProjet.ValueType;

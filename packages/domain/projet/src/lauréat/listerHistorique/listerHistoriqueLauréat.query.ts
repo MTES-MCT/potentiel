@@ -2,7 +2,7 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 
 import type { HistoryRecord, ListHistory, RangeOptions } from '@potentiel-domain/entity';
 
-import type { Lauréat } from '../../index.js';
+import type { Lauréat } from '#projet';
 
 export type HistoriqueLauréatListItemReadModel = HistoryRecord<'lauréat', Lauréat.LauréatEvent>;
 

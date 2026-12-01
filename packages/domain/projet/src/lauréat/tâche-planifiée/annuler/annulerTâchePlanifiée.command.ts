@@ -1,6 +1,6 @@
 import { type Message, type MessageHandler, mediator } from 'mediateur';
 
-import type { GetProjetAggregateRoot, IdentifiantProjet } from '../../../index.js';
+import type { GetProjetAggregateRoot, IdentifiantProjet } from '#projet';
 
 export type AnnulerTâchePlanifiéeCommand = Message<
   'System.TâchePlanifiée.Command.AnnulerTâchePlanifiée',

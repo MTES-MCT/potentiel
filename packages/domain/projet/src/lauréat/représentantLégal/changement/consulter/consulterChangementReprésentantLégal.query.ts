@@ -4,13 +4,13 @@ import { DateTime, Email } from '@potentiel-domain/common';
 import type { Find } from '@potentiel-domain/entity';
 import { Option } from '@potentiel-libraries/monads';
 
-import { type DocumentProjet, IdentifiantProjet } from '../../../../index.js';
-import { ReprésentantLégal } from '../../../index.js';
+import { ReprésentantLégal } from '#lauréat';
 import {
   type AutoritéCompétente,
   type StatutChangementReprésentantLégal,
   TypeReprésentantLégal,
-} from '../../index.js';
+} from '#lauréat/représentantLégal';
+import { type DocumentProjet, IdentifiantProjet } from '#projet';
 
 export type ConsulterChangementReprésentantLégalReadModel = {
   identifiantProjet: IdentifiantProjet.ValueType;

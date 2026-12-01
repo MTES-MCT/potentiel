@@ -4,14 +4,14 @@ import { DateTime, Email } from '@potentiel-domain/common';
 import type { Find } from '@potentiel-domain/entity';
 import { Option } from '@potentiel-libraries/monads';
 
-import { type DocumentProjet, IdentifiantProjet } from '../../../../index.js';
 import {
   AutoritéCompétente,
   type DemandeAbandonEntity,
   DocumentAbandon,
   StatutAbandon,
   StatutPreuveRecandidature,
-} from '../../index.js';
+} from '#lauréat/abandon';
+import { type DocumentProjet, IdentifiantProjet } from '#projet';
 
 export type ConsulterDemandeAbandonReadModel = {
   identifiantProjet: IdentifiantProjet.ValueType;

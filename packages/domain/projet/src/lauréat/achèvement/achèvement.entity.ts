@@ -1,7 +1,7 @@
 import type { DateTime, Email } from '@potentiel-domain/common';
 import type { Entity } from '@potentiel-domain/entity';
 
-import type { IdentifiantProjet } from '../../index.js';
+import type { IdentifiantProjet } from '#projet';
 
 export type AchèvementEntity = Entity<
   'achèvement',

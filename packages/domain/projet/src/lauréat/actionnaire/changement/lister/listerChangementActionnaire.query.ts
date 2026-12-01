@@ -4,14 +4,14 @@ import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { DateTime, Email } from '@potentiel-domain/common';
 import { type Joined, type List, type RangeOptions, Where } from '@potentiel-domain/entity';
 
-import type { CandidatureEntity } from '../../../../candidature/index.js';
-import { type GetScopeProjetUtilisateur, IdentifiantProjet } from '../../../../index.js';
-import type { LauréatEntity } from '../../../lauréat.entity.js';
+import type { CandidatureEntity } from '#candidature';
+import type { LauréatEntity } from '#lauréat';
 import {
   AutoritéCompétente,
   type ChangementActionnaireEntity,
   StatutChangementActionnaire,
-} from '../../index.js';
+} from '#lauréat/actionnaire';
+import { type GetScopeProjetUtilisateur, IdentifiantProjet } from '#projet';
 
 type ChangementActionnaireItemReadModel = {
   identifiantProjet: IdentifiantProjet.ValueType;

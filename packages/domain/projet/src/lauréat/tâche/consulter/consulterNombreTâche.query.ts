@@ -3,7 +3,7 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 import { Email } from '@potentiel-domain/common';
 import { type Count, Where } from '@potentiel-domain/entity';
 
-import type { GetScopeProjetUtilisateur } from '../../../index.js';
+import type { GetScopeProjetUtilisateur } from '#projet';
 import type { TâcheEntity } from '../tâche.entity.js';
 
 export type ConsulterNombreTâchesReadModel = {

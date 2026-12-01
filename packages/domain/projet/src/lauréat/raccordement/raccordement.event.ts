@@ -2,7 +2,7 @@ import type { DateTime, Email } from '@potentiel-domain/common';
 import type { DomainEvent } from '@potentiel-domain/core';
 import type { GestionnaireRéseau } from '@potentiel-domain/reseau';
 
-import type { IdentifiantProjet } from '../../index.js';
+import type { IdentifiantProjet } from '#projet';
 import type { RéférenceDossierRaccordement, TypeDocumentsRaccordement } from './index.js';
 
 //#region Raccordement projet

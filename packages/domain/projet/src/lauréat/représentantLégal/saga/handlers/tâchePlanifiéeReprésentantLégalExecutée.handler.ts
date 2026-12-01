@@ -4,12 +4,12 @@ import { match } from 'ts-pattern';
 import { DateTime, Email } from '@potentiel-domain/common';
 import { Option } from '@potentiel-libraries/monads';
 
-import { IdentifiantProjet, type Lauréat } from '../../../../index.js';
-import type { SupprimerDocumentProjetSensibleCommand } from '../../changement/supprimerDocumentSensible/supprimerDocumentProjetSensible.command.js';
 import type {
   AccorderChangementReprésentantLégalUseCase,
   RejeterChangementReprésentantLégalUseCase,
-} from '../../index.js';
+} from '#lauréat/représentantLégal';
+import { IdentifiantProjet, type Lauréat } from '#projet';
+import type { SupprimerDocumentProjetSensibleCommand } from '../../changement/supprimerDocumentSensible/supprimerDocumentProjetSensible.command.js';
 
 export const handleTâchePlanifiéeReprésentantLégalExecutée = async (
   event: Lauréat.TâchePlanifiée.TâchePlanifiéeExecutéeEvent,

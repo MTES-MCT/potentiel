@@ -3,8 +3,8 @@ import { match } from 'ts-pattern';
 
 import { DateTime, Email } from '@potentiel-domain/common';
 
-import { IdentifiantProjet } from '../../../../index.js';
-import { TypeReprésentantLégal } from '../../index.js';
+import { TypeReprésentantLégal } from '#lauréat/représentantLégal';
+import { IdentifiantProjet } from '#projet';
 import type { SupprimerDocumentProjetSensibleCommand } from '../supprimerDocumentSensible/supprimerDocumentProjetSensible.command.js';
 import type { AccorderChangementReprésentantLégalCommand } from './accorderChangementReprésentantLégal.command.js';
 

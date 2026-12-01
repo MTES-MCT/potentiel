@@ -3,7 +3,7 @@ import { match, P } from 'ts-pattern';
 import { DateTime, Email } from '@potentiel-domain/common';
 import { AbstractAggregate } from '@potentiel-domain/core';
 
-import { GarantiesFinancières } from '../../lauréat/index.js';
+import { GarantiesFinancières } from '#lauréat';
 import type { ÉliminéAggregate } from '../éliminé.aggregate.js';
 import type {
   RecoursAccordéEvent,

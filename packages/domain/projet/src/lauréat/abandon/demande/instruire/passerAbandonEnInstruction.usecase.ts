@@ -3,7 +3,7 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 import { DateTime, Email } from '@potentiel-domain/common';
 import { Role } from '@potentiel-domain/utilisateur';
 
-import { IdentifiantProjet } from '../../../../index.js';
+import { IdentifiantProjet } from '#projet';
 import type { PasserAbandonEnInstructionCommand } from './passerAbandonEnInstruction.command.js';
 
 export type PasserEnInstructionAbandonUseCase = Message<

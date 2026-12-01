@@ -3,7 +3,7 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 import { Email } from '@potentiel-domain/common';
 import { type Joined, type List, type RangeOptions, Where } from '@potentiel-domain/entity';
 
-import { Candidature, type GetScopeProjetUtilisateur, IdentifiantProjet } from '../../index.js';
+import { Candidature, type GetScopeProjetUtilisateur, IdentifiantProjet } from '#projet';
 import type { CandidatureEntity } from '../candidature.entity.js';
 import type {
   Dépôt,

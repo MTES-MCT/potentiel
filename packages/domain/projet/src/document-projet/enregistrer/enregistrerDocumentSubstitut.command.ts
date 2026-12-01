@@ -1,6 +1,6 @@
 import { type Message, type MessageHandler, mediator } from 'mediateur';
 
-import type { DocumentProjet } from '../../index.js';
+import type { DocumentProjet } from '#projet';
 
 export type EnregistrerDocumentSubstitutCommand = Message<
   'Document.Command.EnregistrerDocumentSubstitut',

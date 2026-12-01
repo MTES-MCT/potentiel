@@ -5,8 +5,8 @@ import { type Find, Where } from '@potentiel-domain/entity';
 import { GestionnaireRéseau } from '@potentiel-domain/reseau';
 import { Option } from '@potentiel-libraries/monads';
 
-import { type DocumentProjet, IdentifiantProjet } from '../../../index.js';
-import type { Raccordement } from '../../index.js';
+import type { Raccordement } from '#lauréat';
+import { type DocumentProjet, IdentifiantProjet } from '#projet';
 import type { DossierRaccordementEntity } from '../dossierRaccordement.entity.js';
 import { DocumentRaccordement } from '../index.js';
 import * as RéférenceDossierRaccordement from '../référenceDossierRaccordement.valueType.js';

@@ -1,7 +1,7 @@
 import { AppelOffre } from '@potentiel-domain/appel-offre';
 import type { Joined } from '@potentiel-domain/entity';
 
-import { CahierDesCharges, type Candidature } from '../../index.js';
+import { CahierDesCharges, type Candidature } from '#projet';
 
 type Props = {
   identifiantPériode: string;

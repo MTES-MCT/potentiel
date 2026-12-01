@@ -4,8 +4,8 @@ import { DateTime, Email } from '@potentiel-domain/common';
 import type { Find } from '@potentiel-domain/entity';
 import { Option } from '@potentiel-libraries/monads';
 
-import { type DocumentProjet, IdentifiantProjet } from '../../../../../index.js';
-import { DocumentInstallateur } from '../../../index.js';
+import { DocumentInstallateur } from '#lauréat/installation';
+import { type DocumentProjet, IdentifiantProjet } from '#projet';
 import type { ChangementInstallateurEntity } from '../changementInstallateur.entity.js';
 
 export type ConsulterChangementInstallateurReadModel = {

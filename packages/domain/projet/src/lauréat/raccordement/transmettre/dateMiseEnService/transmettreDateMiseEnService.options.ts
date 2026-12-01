@@ -1,6 +1,6 @@
 import type { DateTime, Email } from '@potentiel-domain/common';
 
-import type { RéférenceDossierRaccordement } from '../../index.js';
+import type { RéférenceDossierRaccordement } from '#lauréat/raccordement';
 
 export type TransmettreDateMiseEnServiceOptions = {
   dateMiseEnService: DateTime.ValueType;
