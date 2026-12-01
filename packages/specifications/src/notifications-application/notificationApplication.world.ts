@@ -1,5 +1,5 @@
 import { DateTime, Email } from '@potentiel-domain/common';
-import type { NotificationApplication } from '@potentiel-domain/notifications-application';
+import { NotificationApplication } from '@potentiel-domain/notifications-application';
 
 import type { PotentielWorld } from '../potentiel.world.js';
 
@@ -20,8 +20,9 @@ export class NotificationApplicationWorld {
     return {
       identifiantUtilisateur: Email.convertirEnValueType(identifiantUtilisateur),
       identifiantProjet: this.potentielWorld.lauréatWorld.identifiantProjet,
+      typeNotification: NotificationApplication.TypeNotification.convertirEnValueType(exemple.type),
       domaine: exemple.domaine as Domaine,
-      dateChangement: DateTime.convertirEnValueType(new Date(exemple['date changement'])),
+      date: DateTime.convertirEnValueType(new Date(exemple.date)),
     };
   }
 }

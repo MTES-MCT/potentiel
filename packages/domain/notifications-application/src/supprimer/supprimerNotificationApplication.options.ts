@@ -1,10 +1,12 @@
 import type { DateTime } from '@potentiel-domain/common';
 import type { IdentifiantProjet } from '@potentiel-domain/projet';
 
-import type { NotificationApplicationSuppriméeEvent } from './supprimerNotificationApplication.event.js';
+import type { DomainesAvecChangement } from '../notificationApplication.event.js';
+import type * as TypeNotification from '../typeNotification.valueType.js';
 
 export type SupprimerNotificationApplicationOptions = {
-  domaine: NotificationApplicationSuppriméeEvent['payload']['domaine'];
+  typeNotification: TypeNotification.ValueType;
+  domaine: DomainesAvecChangement;
   identifiantProjet: IdentifiantProjet.ValueType;
-  dateChangement: DateTime.ValueType;
+  date: DateTime.ValueType;
 };

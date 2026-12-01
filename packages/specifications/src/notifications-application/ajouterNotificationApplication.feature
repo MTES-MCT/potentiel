@@ -10,8 +10,9 @@ Fonctionnalité: Ajouter une notification application suite à une information e
   Scénario: Ajouter une notification application suite à un changement de représentant légal enregistré
     Quand le porteur enregistre un changement de représentant légal le '2026-11-26'
     Alors une notification application a été ajoutée pour la dreal avec :
-      | domaine         | représentant-légal |
-      | date changement | 2026-11-26         |
+      | type    | changement         |
+      | domaine | représentant-légal |
+      | date    | 2026-11-26         |
 
   Scénario: Une DREAL d'une autre région n'est pas notifiée
     Etant donné la dreal "Dreal du nord" de la région "Hauts-de-France"

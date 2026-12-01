@@ -15,10 +15,12 @@ import type { SupprimerNotificationApplicationUseCase } from './supprimer/suppri
 
 export type NotificationApplicationQuery = ListerNotificationsApplicationQuery;
 
+export * from './formatterCléNotification.js';
 export type * from './notificationApplication.entity.js';
 export type * from './notificationApplication.event.js';
 export * from './notificationApplication.register.js';
 export * as Saga from './saga/notificationApplication.saga.js';
+export * as TypeNotification from './typeNotification.valueType.js';
 export type {
   AjouterNotificationApplicationCommand,
   ListerNotificationsApplicationItemReadModel,

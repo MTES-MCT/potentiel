@@ -5,24 +5,27 @@ import type { LoadAggregate } from '@potentiel-domain/core';
 import type { IdentifiantProjet } from '@potentiel-domain/projet';
 
 import { NotificationApplicationAggregate } from '../notificationApplication.aggregate.js';
+import type * as TypeNotification from '../typeNotification.valueType.js';
 import type { NotificationApplicationSuppriméeEvent } from './supprimerNotificationApplication.event.js';
 
 export type SupprimerNotificationApplicationCommand = Message<
   'NotificationApplication.Command.Supprimer',
   {
     identifiantUtilisateur: Email.ValueType;
+    typeNotification: TypeNotification.ValueType;
     domaine: NotificationApplicationSuppriméeEvent['payload']['domaine'];
     identifiantProjet: IdentifiantProjet.ValueType;
-    dateChangement: DateTime.ValueType;
+    date: DateTime.ValueType;
   }
 >;
 
 export const registerSupprimerNotificationApplicationCommand = (loadAggregate: LoadAggregate) => {
   const handler: MessageHandler<SupprimerNotificationApplicationCommand> = async ({
     identifiantUtilisateur,
+    typeNotification,
     domaine,
     identifiantProjet,
-    dateChangement,
+    date,
   }) => {
     const notificationApplication = await loadAggregate(
       NotificationApplicationAggregate,
@@ -31,9 +34,10 @@ export const registerSupprimerNotificationApplicationCommand = (loadAggregate: L
     );
 
     await notificationApplication.supprimer({
+      typeNotification,
       domaine,
       identifiantProjet,
-      dateChangement,
+      date,
     });
   };
 

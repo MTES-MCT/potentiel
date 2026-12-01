@@ -5,12 +5,14 @@ import { type List, type RangeOptions, Where } from '@potentiel-domain/entity';
 import { IdentifiantProjet } from '@potentiel-domain/projet';
 
 import type { NotificationApplicationEntity } from '../notificationApplication.entity.js';
+import * as TypeNotification from '../typeNotification.valueType.js';
 
 export type ListerNotificationsApplicationItemReadModel = {
   identifiantUtilisateur: Email.ValueType;
   identifiantProjet: IdentifiantProjet.ValueType;
+  typeNotification: TypeNotification.ValueType;
   domaine: NotificationApplicationEntity['domaine'];
-  dateChangement: DateTime.ValueType;
+  date: DateTime.ValueType;
 };
 
 export type ListerNotificationsApplicationReadModel = {
@@ -48,7 +50,7 @@ export const registerListerNotificationsApplicationQuery = ({
         identifiantUtilisateur: Where.equal(identifiantUtilisateur),
       },
       orderBy: {
-        dateChangement: 'descending',
+        date: 'descending',
       },
       range,
     });
@@ -66,11 +68,13 @@ export const registerListerNotificationsApplicationQuery = ({
 const mapToReadModel = ({
   identifiantUtilisateur,
   identifiantProjet,
+  typeNotification,
   domaine,
-  dateChangement,
+  date,
 }: NotificationApplicationEntity): ListerNotificationsApplicationItemReadModel => ({
   identifiantUtilisateur: Email.convertirEnValueType(identifiantUtilisateur),
   identifiantProjet: IdentifiantProjet.convertirEnValueType(identifiantProjet),
+  typeNotification: TypeNotification.convertirEnValueType(typeNotification),
   domaine,
-  dateChangement: DateTime.convertirEnValueType(dateChangement),
+  date: DateTime.convertirEnValueType(date),
 });

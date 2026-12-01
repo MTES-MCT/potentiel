@@ -2,7 +2,7 @@ import { When as Quand } from '@cucumber/cucumber';
 import { mediator } from 'mediateur';
 
 import { DateTime } from '@potentiel-domain/common';
-import type { NotificationApplication } from '@potentiel-domain/notifications-application';
+import { NotificationApplication } from '@potentiel-domain/notifications-application';
 
 import type { PotentielWorld } from '../../potentiel.world.js';
 import { listerNotificationsApplication } from '../helpers/listerNotificationsApplication.js';
@@ -17,16 +17,17 @@ Quand('la dreal supprime la notification application', async function (this: Pot
       throw new Error('Aucune notification application trouvée');
     }
 
-    const { domaine, identifiantProjet, dateChangement, identifiantUtilisateur } =
+    const { typeNotification, domaine, identifiantProjet, date, identifiantUtilisateur } =
       notificationsApplication[0];
 
     await mediator.send<NotificationApplication.SupprimerNotificationApplicationUseCase>({
       type: 'NotificationApplication.UseCase.Supprimer',
       data: {
+        typeNotificationValue: typeNotification.formatter(),
         domaine,
         identifiantProjetValue: identifiantProjet.formatter(),
         identifiantUtilisateurValue: identifiantUtilisateur.formatter(),
-        dateChangementValue: dateChangement.formatter(),
+        dateValue: date.formatter(),
       },
     });
   } catch (error) {
@@ -41,10 +42,11 @@ Quand(
       await mediator.send<NotificationApplication.SupprimerNotificationApplicationUseCase>({
         type: 'NotificationApplication.UseCase.Supprimer',
         data: {
+          typeNotificationValue: NotificationApplication.TypeNotification.changement.formatter(),
           domaine: 'représentant-légal',
           identifiantProjetValue: this.lauréatWorld.identifiantProjet.formatter(),
           identifiantUtilisateurValue: this.utilisateurWorld.drealFixture.email,
-          dateChangementValue: DateTime.now().formatter(),
+          dateValue: DateTime.now().formatter(),
         },
       });
     } catch (error) {

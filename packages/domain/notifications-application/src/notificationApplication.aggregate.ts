@@ -5,6 +5,10 @@ import { AbstractAggregate } from '@potentiel-domain/core';
 
 import type { NotificationApplicationAjoutéeEvent } from './ajouter/ajouterNotificationApplication.event.js';
 import type { AjouterNotificationApplicationOptions } from './ajouter/ajouterNotificationApplication.options.js';
+import {
+  type FormatterCléNotificationProps,
+  formatterCléNotification,
+} from './formatterCléNotification.js';
 import { NotificationApplicationInexistanteError } from './notificationApplication.error.js';
 import type { NotificationApplicationEvent } from './notificationApplication.event.js';
 import type { NotificationApplicationSuppriméeEvent } from './supprimer/supprimerNotificationApplication.event.js';
@@ -21,16 +25,18 @@ export class NotificationApplicationAggregate extends AbstractAggregate<
   }
 
   async ajouter({
+    typeNotification,
     domaine,
     identifiantProjet,
-    dateChangement,
+    date,
   }: AjouterNotificationApplicationOptions) {
     const event: NotificationApplicationAjoutéeEvent = {
       type: 'NotificationApplicationAjoutée-V1',
       payload: {
+        typeNotification: typeNotification.formatter(),
         domaine,
         identifiantProjet: identifiantProjet.formatter(),
-        dateChangement: dateChangement.formatter(),
+        date: date.formatter(),
         identifiantUtilisateur: this.identifiantUtilisateur.formatter(),
       },
     };
@@ -43,16 +49,18 @@ export class NotificationApplicationAggregate extends AbstractAggregate<
   }
 
   async supprimer({
+    typeNotification,
     domaine,
     identifiantProjet,
-    dateChangement,
+    date,
   }: SupprimerNotificationApplicationOptions) {
     const event: NotificationApplicationSuppriméeEvent = {
       type: 'NotificationApplicationSupprimée-V1',
       payload: {
+        typeNotification: typeNotification.formatter(),
         domaine,
         identifiantProjet: identifiantProjet.formatter(),
-        dateChangement: dateChangement.formatter(),
+        date: date.formatter(),
         identifiantUtilisateur: this.identifiantUtilisateur.formatter(),
       },
     };
@@ -88,13 +96,3 @@ export class NotificationApplicationAggregate extends AbstractAggregate<
     this.#notifications.delete(formatterCléNotification(payload));
   }
 }
-
-type FormatterCléNotificationProps = Pick<
-  NotificationApplicationAjoutéeEvent['payload'],
-  'domaine' | 'identifiantProjet' | 'dateChangement'
->;
-const formatterCléNotification = ({
-  domaine,
-  identifiantProjet,
-  dateChangement,
-}: FormatterCléNotificationProps) => `${identifiantProjet}#${domaine}#${dateChangement}`;
