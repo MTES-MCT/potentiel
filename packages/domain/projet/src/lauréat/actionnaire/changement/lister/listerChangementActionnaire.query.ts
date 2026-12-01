@@ -1,6 +1,5 @@
 import { type Message, type MessageHandler, mediator } from 'mediateur';
 
-import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { DateTime, Email } from '@potentiel-domain/common';
 import { type Joined, type List, type RangeOptions, Where } from '@potentiel-domain/entity';
 
@@ -35,7 +34,6 @@ export type ListerChangementActionnaireQuery = Message<
     statut?: Array<StatutChangementActionnaire.RawType>;
     appelOffre?: Array<string>;
     nomProjet?: string;
-    cycle?: Array<AppelOffre.Cycle>;
     range?: RangeOptions;
   },
   ListerChangementActionnaireReadModel
@@ -55,7 +53,6 @@ export const registerListerChangementActionnaireQuery = ({
     appelOffre,
     nomProjet,
     utilisateur,
-    cycle,
     range,
   }) => {
     const scope = await getScopeProjetUtilisateur(Email.convertirEnValueType(utilisateur));
@@ -73,13 +70,7 @@ export const registerListerChangementActionnaireQuery = ({
           entity: 'lauréat',
           on: 'identifiantProjet',
           where: {
-            appelOffre: appelOffre?.length
-              ? Where.matchAny(appelOffre)
-              : cycle?.length === 1
-                ? cycle.includes('PPE2')
-                  ? Where.like('PPE2')
-                  : Where.notLike('PPE2')
-                : undefined,
+            appelOffre: appelOffre?.length ? Where.matchAny(appelOffre) : undefined,
             nomProjet: Where.like(nomProjet),
             localité: {
               région: Where.matchAny(scope.régions),

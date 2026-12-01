@@ -39,6 +39,7 @@ export type ConsulterNombreDeGarantiesFinancièresÀInstruireDependencies = {
   count: Count;
 };
 
+// viovio ajouter par appelOffre
 type JoinLauréatProps = {
   régions: ReadonlyArray<Région.RawType>;
   statut?: StatutLauréat.RawType;

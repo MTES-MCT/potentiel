@@ -1,6 +1,5 @@
 import { type Message, type MessageHandler, mediator } from 'mediateur';
 
-import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { DateTime, Email } from '@potentiel-domain/common';
 import {
   type Joined,
@@ -46,7 +45,6 @@ export type ListerDemandesAbandonQuery = Message<
     recandidature?: boolean;
     statut?: Array<StatutAbandon.RawType>;
     appelOffre?: Array<string>;
-    cycle?: Array<AppelOffre.Cycle>;
     preuveRecandidatureStatut?: StatutPreuveRecandidature.RawType;
     nomProjet?: string;
     autoritéCompétente?: AutoritéCompétente.RawType;
@@ -75,7 +73,6 @@ export const registerListerDemandesAbandonQuery = ({
     nomProjet,
     autoritéCompétente,
     utilisateur,
-    cycle,
     range,
     estPartiEnPPA,
   }) => {
@@ -102,13 +99,7 @@ export const registerListerDemandesAbandonQuery = ({
           entity: 'lauréat',
           on: 'identifiantProjet',
           where: {
-            appelOffre: appelOffre?.length
-              ? Where.matchAny(appelOffre)
-              : cycle?.length === 1
-                ? cycle.includes('PPE2')
-                  ? Where.like('PPE2')
-                  : Where.notLike('PPE2')
-                : undefined,
+            appelOffre: appelOffre?.length ? Where.matchAny(appelOffre) : undefined,
             nomProjet: Where.like(nomProjet),
             localité: { région: Where.matchAny(scope.régions) },
           },
