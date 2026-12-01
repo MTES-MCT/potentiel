@@ -117,7 +117,7 @@
                   { "group": "**/dist/**" },
                   { "group": "**/src/**" },
                   {
-                    "group": "../../**",
+                    "group": "../../../**",
                     "message": "Use a package import instead of traversing more than two parent directories."
                   }
                 ]
