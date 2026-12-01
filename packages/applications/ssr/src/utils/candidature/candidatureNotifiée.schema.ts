@@ -30,9 +30,7 @@ const candidatureNotifiéeSchema = Candidature.DépôtSchema.dépôtBaseSchema
   .extend({
     dateDAutorisation: Candidature.DépôtSchema.dateDAutorisationSchema,
     numéroDAutorisation: Candidature.DépôtSchema.numéroDAutorisationSchema,
-    actionnariat: SchemaBase.optionalEnumForCorrection(
-      z.enum(Candidature.TypeActionnariat.typesActionnariat),
-    ),
+    actionnariat: SchemaBase.optionalEnumForCorrection(z.enum(Candidature.TypeActionnariat.types)),
     noteTotale: instructionSchema.shape.noteTotale,
     volumeRéservé: instructionSchema.shape.volumeRéservé,
   })

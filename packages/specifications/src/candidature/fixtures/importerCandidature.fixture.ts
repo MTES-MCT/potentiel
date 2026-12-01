@@ -187,15 +187,13 @@ const créerDépôt = (
     puissanceDuProjetInitial: faker.number.float({ min: 0.1, max: 3 }),
     sociétéMère: faker.company.name(),
     territoireProjet: '',
-    historiqueAbandon: faker.helpers.arrayElement(
-      Candidature.HistoriqueAbandon.typesHistoriqueAbandon,
-    ),
+    historiqueAbandon: faker.helpers.arrayElement(Candidature.HistoriqueAbandon.types),
     puissance: faker.number.float({ min: 0.1, max: 3 }),
     prixReference: faker.number.float({ min: 0.1, max: 3 }),
     nomReprésentantLégal: faker.person.fullName(),
     evaluationCarboneSimplifiée: faker.number.float({ min: 0.1, max: 3 }),
     actionnariat: faker.helpers.maybe(() =>
-      faker.helpers.arrayElement(Candidature.TypeActionnariat.typesActionnariat),
+      faker.helpers.arrayElement(Candidature.TypeActionnariat.types),
     ),
     dateÉchéanceGf: undefined,
     dateConstitutionGf: undefined,
@@ -294,9 +292,7 @@ const getNatureDeLExploitationFixture = (
       : dépôtValue?.typeNatureDeLExploitation !== undefined
         ? dépôtValue.typeNatureDeLExploitation
         : champsRequis
-          ? faker.helpers.arrayElement(
-              Candidature.TypeDeNatureDeLExploitation.TypesNatureDeLExploitation,
-            )
+          ? faker.helpers.arrayElement(Candidature.TypeDeNatureDeLExploitation.types)
           : undefined;
 
   return typeNatureDeLExploitation === undefined

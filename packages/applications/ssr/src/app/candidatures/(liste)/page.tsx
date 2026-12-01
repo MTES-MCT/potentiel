@@ -33,9 +33,7 @@ const paramsSchema = z.object({
     .enum(['notifie', 'a-notifier'])
     .transform((val) => (val === 'notifie' ? true : val === 'a-notifier' ? false : undefined))
     .optional(),
-  typeActionnariat: transformToOptionalEnumArray(
-    z.enum(Candidature.TypeActionnariat.typesActionnariat),
-  ),
+  typeActionnariat: transformToOptionalEnumArray(z.enum(Candidature.TypeActionnariat.types)),
 });
 
 type SearchParams = keyof z.infer<typeof paramsSchema>;

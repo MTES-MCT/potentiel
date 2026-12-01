@@ -10,8 +10,8 @@ export const ppe2Types = [
   'financement-collectif-et-gouvernance-partagée',
 ] as const;
 export const cre4Types = ['financement-participatif', 'investissement-participatif'] as const;
-export const typesActionnariat = [...ppe2Types, ...cre4Types] as const;
-export type RawType = (typeof typesActionnariat)[number];
+export const types = [...ppe2Types, ...cre4Types] as const;
+export type RawType = (typeof types)[number];
 
 export type ValueType<Type extends RawType = RawType> = ReadonlyValueType<{
   type: Type;
@@ -63,7 +63,7 @@ export const convertirEnValueType = <Type extends RawType = RawType>(type: strin
 };
 
 function estValide(value: string): asserts value is RawType {
-  const isValid = (typesActionnariat as readonly string[]).includes(value);
+  const isValid = (types as readonly string[]).includes(value);
 
   if (!isValid) {
     throw new TypeActionnariatInvalideError(value);

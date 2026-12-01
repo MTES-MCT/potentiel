@@ -4,14 +4,14 @@ import {
   type ReadonlyValueType,
 } from '@potentiel-domain/core';
 
-export const typesHistoriqueAbandon = [
+export const types = [
   'première-candidature',
   'abandon-classique',
   'abandon-avec-recandidature',
   'lauréat-autre-période',
 ] as const;
 
-export type RawType = (typeof typesHistoriqueAbandon)[number];
+export type RawType = (typeof types)[number];
 
 export type ValueType<Type extends RawType = RawType> = ReadonlyValueType<{
   type: Type;
@@ -41,7 +41,7 @@ export const convertirEnValueType = <Type extends RawType = RawType>(type: strin
 };
 
 function estValide(value: string): asserts value is RawType {
-  const isValid = (typesHistoriqueAbandon as readonly string[]).includes(value);
+  const isValid = (types as readonly string[]).includes(value);
 
   if (!isValid) {
     throw new HistoriqueAbandonInvalideError(value);

@@ -5,7 +5,7 @@ import {
   type ReadonlyValueType,
 } from '@potentiel-domain/core';
 
-export const typesGarantiesFinancières = AppelOffre.typesGarantiesFinancières;
+export const types = AppelOffre.typesGarantiesFinancières;
 
 export type RawType = AppelOffre.TypeGarantiesFinancières;
 
@@ -57,7 +57,7 @@ export const convertirEnValueType = <Type extends RawType = RawType>(type: strin
 };
 
 function estValide(value: string): asserts value is RawType {
-  const isValid = typesGarantiesFinancières.includes(value as RawType);
+  const isValid = types.includes(value as RawType);
 
   if (!isValid) {
     throw new TypeGarantiesFinancièresInvalideError(value);

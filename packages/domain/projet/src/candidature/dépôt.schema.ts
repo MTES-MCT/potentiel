@@ -5,12 +5,12 @@ import { récupérerDépartementRégionParCodePostal } from '@potentiel-domain/i
 import { SchemaBase } from '@potentiel-libraries/schema';
 
 import type { Lauréat } from '../index.js';
-import { typesHistoriqueAbandon } from './historiqueAbandon.valueType.js';
-import { typesActionnariat } from './typeActionnariat.valueType.js';
-import { TypesNatureDeLExploitation } from './typeDeNatureDeLExploitation.valueType.js';
+import { types as typesHistoriqueAbandon } from './historiqueAbandon.valueType.js';
+import { types as typesActionnariat } from './typeActionnariat.valueType.js';
+import { types as typesDeNatureDeLExploitation } from './typeDeNatureDeLExploitation.valueType.js';
 import { typesFournisseur } from './typeFournisseur.valueType.js';
-import { typesGarantiesFinancières } from './typeGarantiesFinancières.valueType.js';
-import { typesTechnologie } from './typeTechnologie.valueType.js';
+import { types as typesGarantiesFinancières } from './typeGarantiesFinancières.valueType.js';
+import { types as typesTechnologie } from './typeTechnologie.valueType.js';
 import { typologies } from './typologieInstallation.valueType.js';
 
 export const dateDAutorisationSchema = SchemaBase.optionalDateSchema;
@@ -78,7 +78,7 @@ const dispositifDeStockageSchema = z
 
 const natureDeLExploitationOptionalSchema = z
   .object({
-    typeNatureDeLExploitation: z.enum(TypesNatureDeLExploitation),
+    typeNatureDeLExploitation: z.enum(typesDeNatureDeLExploitation),
     tauxPrévisionnelACI: SchemaBase.optionalPercentageSchema,
     tauxPrévisionnelACC: SchemaBase.optionalPercentageSchema,
   })

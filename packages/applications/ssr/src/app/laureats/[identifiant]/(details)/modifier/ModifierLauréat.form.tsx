@@ -184,7 +184,7 @@ export const ModifierLauréatForm: React.FC<ModifierLauréatFormProps> = ({
               candidature={candidature.technologie}
               label="Technologie"
               name="technologie"
-              options={Candidature.TypeTechnologie.typesTechnologie.map((type) => ({
+              options={Candidature.TypeTechnologie.types.map((type) => ({
                 value: type,
                 label: getTechnologieTypeLabel(type),
               }))}
