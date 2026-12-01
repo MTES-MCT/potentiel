@@ -22,34 +22,28 @@ export const NouveautésDétails = ({ nouveautés }: NouveautésDétailsProps) =
       <div>Aucune nouveauté à afficher</div>
     ) : (
       nouveautés.map(({ title, content, date, link }) => {
-        return link ? (
-          <Link
-            href={link.href}
-            {...(link.external && {
-              target: '_blank',
-              rel: 'noopener noreferrer',
-            })}
-            aria-label={`Voir l'article "${title}"${link.external ? ' dans un nouvel onglet' : ''}`}
-            className="nouveaute-link block h-full no-underline fr-background-contrast--blue-france"
-            key={date}
-          >
-            <article
-              className="relative flex h-full flex-col border border-dsfr-background-default-grey-active px-6 pt-4 pb-3
-      hover:bg-dsfr-background-default-grey-hover transition-colors"
-            >
-              {date && <FormattedDate date={date} className="text-xs mb-1" />}
-              <Heading6 as="h3">{title}</Heading6>
-              <p className="text-sm mt-2">{content}</p>
-            </article>
-          </Link>
-        ) : (
+        return (
           <article
-            className="flex h-full flex-col border border-dsfr-background-default-grey-active px-6 pt-4 pb-3"
             key={date}
+            className="relative flex h-full flex-col border border-dsfr-background-default-grey-active px-6 pt-4 pb-3"
           >
             {date && <FormattedDate date={date} className="text-xs mb-1" />}
             <Heading6 as="h3">{title}</Heading6>
             <p className="text-sm mt-2">{content}</p>
+            {link && (
+              <Link
+                href={link.href}
+                {...(link.external && {
+                  target: '_blank',
+                  rel: 'noopener noreferrer',
+                })}
+                aria-label={`Voir l'article "${title}"${link.external ? ' dans un nouvel onglet' : ''}`}
+                className="mt-auto self-end text-sm"
+                key={date}
+              >
+                En savoir plus
+              </Link>
+            )}
           </article>
         );
       })
