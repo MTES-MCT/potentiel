@@ -11,6 +11,7 @@ import { appelsOffreData } from '@potentiel-domain/inmemory-referential';
 
 const types = [
   'abandon',
+  'abandon-avec-confirmation-demandée',
   'recours',
   'mainlevée',
   'mise-en-demeure',
@@ -100,12 +101,25 @@ function getData(
 
   return match(type)
     .returnType<ModèleRéponseSignée.ModèleRéponseParType>()
+    .with('abandon-avec-confirmation-demandée', (type) => ({
+      type,
+      data: {
+        ...common,
+        referenceParagrapheAbandon:
+          appelOffre.donnéesCourriersRéponse.texteEngagementRéalisationEtModalitésAbandon
+            ?.référenceParagraphe ?? '!!!MANQUANT!!!',
+        contenuParagrapheAbandon:
+          appelOffre.donnéesCourriersRéponse.texteEngagementRéalisationEtModalitésAbandon
+            ?.dispositions ?? '!!!MANQUANT!!!',
+      },
+    }))
     .with('abandon', (type) => ({
       type,
       data: {
         ...common,
         status: 'accordé',
         aprèsConfirmation: true,
+        avecDemandeConfirmation: false,
         referenceParagrapheAbandon:
           appelOffre.donnéesCourriersRéponse.texteEngagementRéalisationEtModalitésAbandon
             ?.référenceParagraphe ?? '!!!MANQUANT!!!',

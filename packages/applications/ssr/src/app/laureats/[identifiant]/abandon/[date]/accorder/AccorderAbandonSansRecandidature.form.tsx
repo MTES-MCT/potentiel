@@ -167,6 +167,7 @@ export const AccorderAbandonSansRecandidatureForm = ({
                   className="mb-2"
                   url={Routes.Abandon.téléchargerModèleRéponse({
                     identifiantProjet,
+                    status: 'accordé',
                     ...(accorderMainLevée && { accorderMainlevéeGarantiesFinancières: true }),
                   })}
                   format="docx"
