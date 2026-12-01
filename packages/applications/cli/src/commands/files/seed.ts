@@ -66,11 +66,9 @@ export class SeedFilesCommand extends Command {
       }
       const documentOuArray = mapToDocumentProjet(event);
 
-      const documents = Array.isArray(documentOuArray)
-        ? documentOuArray
-        : documentOuArray
-          ? [documentOuArray]
-          : [];
+      const documents = [documentOuArray]
+        .flat()
+        .filter((document): document is DocumentProjet.ValueType => document !== undefined);
 
       if (documents.length === 0) {
         console.log(`document non défini pour ${event.type}`);
