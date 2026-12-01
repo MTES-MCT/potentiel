@@ -10,9 +10,10 @@ import type { UserFiltersType } from '@potentiel-domain/utilisateur';
 
 import { ModalWithForm } from '@/components/molecules/ModalWithForm';
 import { MultipleSelect } from '@/components/molecules/MultipleSelect';
+import type { formAction } from '@/utils/formAction';
+import { Form } from '../../form/Form';
 import { définirFiltresAction } from './définirFiltres.action';
 import { filtersList } from './filtersList';
-import { getFilterLabel } from './getfilterLabel';
 
 export type DéfinirFiltresFormProps = {
   userFilters: UserFiltersType;
@@ -37,7 +38,7 @@ export const DéfinirFiltresForm: FC<DéfinirFiltresFormProps> = ({ userFilters 
         onClick={() => setIsOpen(true)}
         size="small"
       />
-      {userFilters && <TagsList userFilters={userFilters} />}
+      {userFilters && <TagsList userFilters={userFilters} action={définirFiltresAction} />}
       <ModalWithForm
         id="définir-filtres-form"
         title=""
@@ -87,16 +88,45 @@ const FiltresTooltip = () => (
   />
 );
 
-const TagsList = ({ userFilters }: { userFilters: UserFiltersType }) => (
-  <ul className="flex flex-row flex-wrap gap-1">
-    {Object.entries(userFilters).map(([key, values]) =>
-      (Array.isArray(values) ? values : values ? [values] : []).map((value) => (
-        <li key={`tagFilter-${key}-${value}`}>
-          <Tag>
-            {key} : {getFilterLabel(value)}
-          </Tag>
-        </li>
-      )),
-    )}
-  </ul>
-);
+const removeFilter = (filters: UserFiltersType, key: string, value: string): UserFiltersType => ({
+  ...filters,
+  [key]: (filters[key as keyof UserFiltersType] ?? []).filter((v) => v !== value),
+});
+
+const TagsList = ({
+  userFilters,
+  action,
+}: {
+  userFilters: UserFiltersType;
+  action: ReturnType<typeof formAction>;
+}) => {
+  return (
+    <ul className="flex flex-row flex-wrap gap-1">
+      {Object.entries(userFilters).map(([key, values]) =>
+        values.map((value) => {
+          const remaining = removeFilter(userFilters, key, value);
+
+          return (
+            <li key={`tagFilter-${key}-${value}`}>
+              <Form action={action} omitMandatoryFieldsLegend>
+                {Object.entries(remaining).map(([k, vs]) =>
+                  vs.map((v) => <input key={`${k}-${v}`} type="hidden" name={k} value={v} />),
+                )}
+                <Tag
+                  dismissible
+                  nativeButtonProps={{
+                    type: 'submit',
+                    name: key,
+                    value: value,
+                  }}
+                >
+                  {key} : {value}
+                </Tag>
+              </Form>
+            </li>
+          );
+        }),
+      )}
+    </ul>
+  );
+};
