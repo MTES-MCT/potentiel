@@ -3,7 +3,7 @@ import { cache } from 'react';
 
 import type { AppelOffre } from '@potentiel-domain/appel-offre';
 
-export const getAppelOffresRegroupésParCycle = cache(async () => {
+export const getAppelOffreIds = cache(async () => {
   const appelOffres = await mediator.send<AppelOffre.ListerAppelOffreQuery>({
     type: 'AppelOffre.Query.ListerAppelOffre',
     data: {},
@@ -12,8 +12,8 @@ export const getAppelOffresRegroupésParCycle = cache(async () => {
   const parCycle = Object.groupBy(appelOffres.items, (ao) => ao.cycleAppelOffre);
 
   return {
-    total: appelOffres.items,
-    CRE4: parCycle['CRE4'] || [],
-    PPE2: parCycle['PPE2']|| [],
+    total: appelOffres.items.map((appelOffre) => appelOffre.id),
+    CRE4: (parCycle['CRE4'] || []).map((appelOffre) => appelOffre.id),
+    PPE2: (parCycle['PPE2'] || []).map((appelOffre) => appelOffre.id),
   };
 });

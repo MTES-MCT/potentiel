@@ -1,7 +1,9 @@
 import { mediator } from 'mediateur';
 import type { Metadata } from 'next';
+import { RedirectType, redirect } from 'next/navigation';
 import { z } from 'zod';
 
+import { Routes } from '@potentiel-applications/routes';
 import { AppelOffre } from '@potentiel-domain/appel-offre';
 import { Lauréat } from '@potentiel-domain/projet';
 
@@ -10,6 +12,7 @@ import {
   optionalStringArray,
   transformToOptionalEnumArray,
 } from '@/app/_helpers';
+import { getAppelOffreIds } from '@/app/_helpers/getAppelOffreIds';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
@@ -55,6 +58,11 @@ export default async function Page(props: PageProps) {
         cycle,
       } = paramsSchema.parse(searchParams);
 
+            const appelOffresRegroupés = await getAppelOffreIds();
+      const appelOffresFiltrésParCycle = cycle
+        ? cycle.flatMap((c) => appelOffresRegroupés[c])
+        : appelOffresRegroupés.total;
+
       const abandons = await mediator.send<Lauréat.Abandon.ListerDemandesAbandonQuery>({
         type: 'Lauréat.Abandon.Query.ListerDemandesAbandon',
         data: {
@@ -67,19 +75,11 @@ export default async function Page(props: PageProps) {
           statut: statut?.length
             ? statut.map((s) => Lauréat.Abandon.StatutAbandon.convertirEnValueType(s).statut)
             : undefined,
-          appelOffre: appelOffre,
+          appelOffre: appelOffre ? appelOffre : appelOffresFiltrésParCycle,
           preuveRecandidatureStatut,
           nomProjet,
           autoritéCompétente: autorite,
           estPartiEnPPA: PPA,
-          cycle,
-        },
-      });
-
-      const appelOffresFiltrésParCycle = await mediator.send<AppelOffre.ListerAppelOffreQuery>({
-        type: 'AppelOffre.Query.ListerAppelOffre',
-        data: {
-          cycle,
         },
       });
 
@@ -108,9 +108,9 @@ export default async function Page(props: PageProps) {
         {
           label: `Appel d'offres`,
           searchParamKey: 'appelOffre',
-          options: appelOffresFiltrésParCycle.items.map((appelOffre) => ({
-            label: appelOffre.id,
-            value: appelOffre.id,
+          options: appelOffresFiltrésParCycle.map((appelOffre) => ({
+            label: appelOffre,
+            value: appelOffre,
           })),
           multiple: true,
         },
@@ -156,6 +156,17 @@ export default async function Page(props: PageProps) {
             })),
         },
       ];
+
+      // on retire le searchParam "appelOffre" si l'AO ne fait pas partie du cycle passé en searchParam
+      if (
+        appelOffre?.length &&
+        cycle &&
+        !appelOffresFiltrésParCycle.find((ao) => appelOffre.includes(ao))
+      ) {
+        const newSearchParams = new URLSearchParams(searchParams);
+        newSearchParams.delete('appelOffre');
+        redirect(`${Routes.Abandon.lister()}?${newSearchParams}`, RedirectType.replace);
+      }
 
       return <AbandonListPage list={mapToListProps(abandons)} filters={filters} />;
     }),

@@ -29,6 +29,7 @@ export type ConsulterNombreDeGarantiesFinancièresÀInstruireQuery = Message<
   {
     utilisateur: string;
     date: DateTime.RawType;
+    appelOffres?: string[];
     userFilters?: UserFiltersType;
   },
   ConsulterNombreDeGarantiesFinancièresÀInstruireReadModel
@@ -39,25 +40,19 @@ export type ConsulterNombreDeGarantiesFinancièresÀInstruireDependencies = {
   count: Count;
 };
 
-// viovio ajouter par appelOffre
 type JoinLauréatProps = {
   régions: ReadonlyArray<Région.RawType>;
   statut?: StatutLauréat.RawType;
-  cycle?: UserFiltersType['cycle'];
+  appelOffres?: string[];
 };
 
-const joinLauréat = ({ régions, statut, cycle }: JoinLauréatProps) => ({
+const joinLauréat = ({ régions, statut, appelOffres }: JoinLauréatProps) => ({
   entity: 'lauréat' as const,
   on: 'identifiantProjet' as const,
   where: {
     localité: { région: Where.matchAny(régions) },
     statut: Where.equal(statut),
-    appelOffre:
-      cycle?.length === 1
-        ? cycle.includes('PPE2')
-          ? Where.like('PPE2')
-          : Where.notLike('PPE2')
-        : undefined,
+    appelOffre: appelOffres?.length ? Where.matchAny(appelOffres) : undefined,
   },
 });
 
@@ -83,6 +78,7 @@ export const registerConsulterNombreDeGarantiesFinancièresÀInstruireQuery = ({
     utilisateur,
     date,
     userFilters,
+    appelOffres,
   }) => {
     const scope = await getScopeProjetUtilisateur(Email.convertirEnValueType(utilisateur));
 
@@ -122,21 +118,21 @@ export const registerConsulterNombreDeGarantiesFinancièresÀInstruireQuery = ({
           dépôt: { soumisLe: Where.equalNull() },
         },
         join: [
-          joinLauréat({ régions, statut: StatutLauréat.actif.statut, cycle: userFilters?.cycle }),
+          joinLauréat({ régions, statut: StatutLauréat.actif.statut, appelOffres: appelOffres }),
           joinCandidature({ technologie: userFilters?.technologie }),
         ],
       }),
       count<GarantiesFinancièresEntity, JoinedEntities>('garanties-financieres', {
         where: { dépôt: { soumisLe: Where.notEqualNull() } },
         join: [
-          joinLauréat({ régions, cycle: userFilters?.cycle }),
+          joinLauréat({ régions, appelOffres: appelOffres }),
           joinCandidature({ technologie: userFilters?.technologie }),
         ],
       }),
       count<GarantiesFinancièresEntity, JoinedEntities>('garanties-financieres', {
         where: { dépôt: { soumisLe: Where.greaterOrEqual(date) } },
         join: [
-          joinLauréat({ régions, cycle: userFilters?.cycle }),
+          joinLauréat({ régions, appelOffres: appelOffres }),
           joinCandidature({ technologie: userFilters?.technologie }),
         ],
       }),
@@ -147,7 +143,7 @@ export const registerConsulterNombreDeGarantiesFinancièresÀInstruireQuery = ({
             statut: Where.matchAny(StatutMainlevéeGarantiesFinancières.statutsEnCours),
           },
           join: [
-            joinLauréat({ régions, cycle: userFilters?.cycle }),
+            joinLauréat({ régions, appelOffres: appelOffres }),
             joinCandidature({ technologie: userFilters?.technologie }),
           ],
         },
@@ -160,7 +156,7 @@ export const registerConsulterNombreDeGarantiesFinancièresÀInstruireQuery = ({
             demande: { demandéeLe: Where.greaterOrEqual(date) },
           },
           join: [
-            joinLauréat({ régions, cycle: userFilters?.cycle }),
+            joinLauréat({ régions, appelOffres: appelOffres }),
             joinCandidature({ technologie: userFilters?.technologie }),
           ],
         },

@@ -9,6 +9,7 @@ import { mapToPlainObject } from '@potentiel-domain/core';
 import type { Lauréat } from '@potentiel-domain/projet';
 
 import { transformToOptionalEnumArray } from '@/app/_helpers';
+import { getAppelOffreIds } from '@/app/_helpers/getAppelOffreIds';
 import { optionalStringArray } from '@/app/_helpers/optionalStringArray';
 import { getGarantiesFinancièresTypeLabel } from '@/app/laureats/[identifiant]/(details)/garanties-financieres/_helpers/getGarantiesFinancièresTypeLabel';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
@@ -40,25 +41,22 @@ export default async function Page(props: PageProps) {
     withUtilisateur(async (utilisateur) => {
       const { page, appelOffre, cycle } = searchParamsSchema.parse(searchParams);
 
+            const appelOffresRegroupés = await getAppelOffreIds();
+      const appelOffresFiltrésParCycle = cycle
+        ? cycle.flatMap((c) => appelOffresRegroupés[c])
+        : appelOffresRegroupés.total;
+
       const dépôtsEnCoursGarantiesFinancières =
         await mediator.send<Lauréat.GarantiesFinancières.ListerDépôtsGarantiesFinancièresQuery>({
           type: 'Lauréat.GarantiesFinancières.Query.ListerDépôtsGarantiesFinancières',
           data: {
             identifiantUtilisateur: utilisateur.identifiantUtilisateur.email,
-            ...(appelOffre && { appelOffre }),
-            cycle,
+            appelOffre: appelOffre ? appelOffre : appelOffresFiltrésParCycle,
             range: mapToRangeOptions({
               currentPage: page,
             }),
           },
         });
-
-      const appelOffresFiltrésParCycle = await mediator.send<AppelOffre.ListerAppelOffreQuery>({
-        type: 'AppelOffre.Query.ListerAppelOffre',
-        data: {
-          cycle,
-        },
-      });
 
       const filters: ListFilterItem<SearchParams>[] = [
         {
@@ -72,20 +70,20 @@ export default async function Page(props: PageProps) {
         {
           label: `Appel d'offres`,
           searchParamKey: 'appelOffre',
-          options: appelOffresFiltrésParCycle.items.map((appelOffre) => ({
-            label: appelOffre.id,
-            value: appelOffre.id,
+          options: appelOffresFiltrésParCycle.map((appelOffre) => ({
+            label: appelOffre,
+            value: appelOffre,
           })),
           multiple: true,
         },
       ];
 
       // on retire le searchParam "appelOffre" si l'AO ne fait pas partie du cycle passé en searchParam
-      // viovio à améliorer
+      // TODO: à adapter au lieu de dupliquer
       if (
         appelOffre?.length &&
         cycle &&
-        !appelOffresFiltrésParCycle.items.find((ao) => appelOffre.includes(ao.id))
+        !appelOffresFiltrésParCycle.find((ao) => appelOffre.includes(ao))
       ) {
         const newSearchParams = new URLSearchParams(searchParams);
         newSearchParams.delete('appelOffre');

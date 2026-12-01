@@ -1,12 +1,14 @@
 import { mediator } from 'mediateur';
 import type { Metadata } from 'next';
+import { RedirectType, redirect } from 'next/navigation';
 import z from 'zod';
 
+import { Routes } from '@potentiel-applications/routes';
 import { AppelOffre } from '@potentiel-domain/appel-offre';
 import { Lauréat } from '@potentiel-domain/projet';
 
 import { transformToOptionalEnumArray } from '@/app/_helpers';
-import { getAppelOffresRegroupésParCycle } from '@/app/_helpers/getAppelOffresRegroupésParCycle';
+import { getAppelOffreIds } from '@/app/_helpers/getAppelOffreIds';
 import { optionalStringArray } from '@/app/_helpers/optionalStringArray';
 import { getMotifMainlevéeLabel } from '@/app/laureats/[identifiant]/(details)/garanties-financieres/_helpers/getMotifMainlevéeLabel';
 import { getStatutMainlevéeLabel } from '@/app/laureats/[identifiant]/(details)/garanties-financieres/_helpers/statutMainlevéeLabels';
@@ -45,12 +47,17 @@ export default async function Page(props: PageProps) {
     withUtilisateur(async (utilisateur) => {
       const { page, appelOffre, motif, statut, cycle } = paramsSchema.parse(searchParams);
 
+      const appelOffresRegroupés = await getAppelOffreIds();
+      const appelOffresFiltrésParCycle = cycle
+        ? cycle.flatMap((c) => appelOffresRegroupés[c])
+        : appelOffresRegroupés.total;
+
       const demandeMainlevéeDesGarantiesFinancières =
         await mediator.send<Lauréat.GarantiesFinancières.ListerMainlevéesQuery>({
           type: 'Lauréat.GarantiesFinancières.Query.ListerMainlevées',
           data: {
             identifiantUtilisateur: utilisateur.identifiantUtilisateur.email,
-            appelOffre,
+            appelOffre: appelOffre ? appelOffre : appelOffresFiltrésParCycle,
             motif: motif
               ? Lauréat.GarantiesFinancières.MotifMainlevéeGarantiesFinancières.convertirEnValueType(
                   motif,
@@ -70,11 +77,6 @@ export default async function Page(props: PageProps) {
             }),
           },
         });
-
-      const appelOffresRegroupés = await getAppelOffresRegroupésParCycle();
-      const appelOffresFiltrésParCycle = cycle
-        ? cycle.flatMap((c) => appelOffresRegroupés[c])
-        : appelOffresRegroupés.total;
 
       const motifMainlevée = Lauréat.GarantiesFinancières.MotifMainlevéeGarantiesFinancières.motifs;
 
@@ -110,12 +112,26 @@ export default async function Page(props: PageProps) {
           label: `Appel d'offres`,
           searchParamKey: 'appelOffre',
           options: appelOffresFiltrésParCycle.map((appelOffre) => ({
-            label: appelOffre.id,
-            value: appelOffre.id,
+            label: appelOffre,
+            value: appelOffre,
           })),
           multiple: true,
         },
       ];
+
+      // on retire le searchParam "appelOffre" si l'AO ne fait pas partie du cycle passé en searchParam
+      if (
+        appelOffre?.length &&
+        cycle &&
+        !appelOffresFiltrésParCycle.find((ao) => appelOffre.includes(ao))
+      ) {
+        const newSearchParams = new URLSearchParams(searchParams);
+        newSearchParams.delete('appelOffre');
+        redirect(
+          `${Routes.GarantiesFinancières.demandeMainlevée.lister()}?${newSearchParams}`,
+          RedirectType.replace,
+        );
+      }
 
       return (
         <ListeDemandeMainlevéePage

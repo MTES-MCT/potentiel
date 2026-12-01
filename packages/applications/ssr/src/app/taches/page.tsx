@@ -4,7 +4,6 @@ import { RedirectType, redirect } from 'next/navigation';
 import { z } from 'zod';
 
 import { Routes } from '@potentiel-applications/routes';
-import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { mapToPlainObject } from '@potentiel-domain/core';
 import type { Lauréat } from '@potentiel-domain/projet';
 
@@ -13,6 +12,7 @@ import type { IdentifiantParameter } from '@/utils/identifiantParameter';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { mapToRangeOptions } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
+import { getAppelOffreIds } from '../_helpers/getAppelOffreIds';
 import { optionalStringArray } from '../_helpers/optionalStringArray';
 import { TâcheListPage } from './TâcheList.page';
 
@@ -48,10 +48,10 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
       const { page, appelOffre, cycle, catégorieTâche, nomProjet } =
         searchParamsSchema.parse(searchParams);
 
-      const appelOffresFiltrésParCycle = await mediator.send<AppelOffre.ListerAppelOffreQuery>({
-        type: 'AppelOffre.Query.ListerAppelOffre',
-        data: { cycle: cycle && [cycle] },
-      });
+      const appelOffresRegroupés = await getAppelOffreIds();
+      const appelOffresFiltrésParCycle = cycle
+        ? appelOffresRegroupés[cycle]
+        : appelOffresRegroupés.total;
 
       const tâches = await mediator.send<Lauréat.Tâche.ListerTâchesQuery>({
         type: 'Tâche.Query.ListerTâches',
@@ -60,9 +60,8 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
             currentPage: page,
           }),
           email: utilisateur.identifiantUtilisateur.email,
-          appelOffre,
+          appelOffre: appelOffre ? appelOffre : appelOffresFiltrésParCycle,
           catégorieTâche,
-          cycle,
           nomProjet,
         },
       });
@@ -79,9 +78,9 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
         {
           label: `Appel d'offres`,
           searchParamKey: 'appelOffre',
-          options: appelOffresFiltrésParCycle.items.map((appelOffre) => ({
-            label: appelOffre.id,
-            value: appelOffre.id,
+          options: appelOffresFiltrésParCycle.map((appelOffre) => ({
+            label: appelOffre,
+            value: appelOffre,
           })),
           multiple: true,
         },
@@ -99,7 +98,7 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
       if (
         appelOffre?.length &&
         cycle &&
-        !appelOffresFiltrésParCycle.items.find((ao) => appelOffre.includes(ao.id))
+        !appelOffresFiltrésParCycle.find((ao) => appelOffre.includes(ao))
       ) {
         const newSearchParams = new URLSearchParams(searchParams);
         newSearchParams.delete('appelOffre');
