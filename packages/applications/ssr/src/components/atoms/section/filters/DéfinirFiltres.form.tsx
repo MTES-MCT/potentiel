@@ -12,6 +12,7 @@ import { ModalWithForm } from '@/components/molecules/ModalWithForm';
 import { MultipleSelect } from '@/components/molecules/MultipleSelect';
 import { définirFiltresAction } from './définirFiltres.action';
 import { filtersList } from './filtersList';
+import { getFilterLabel } from './getfilterLabel';
 
 export type DéfinirFiltresFormProps = {
   userFilters: FiltersType;
@@ -92,7 +93,7 @@ const TagsList = ({ userFilters }: { userFilters: FiltersType }) => (
       values.map((value) => (
         <li key={`tagFilter-${key}-${value}`}>
           <Tag>
-            {key} : {value}
+            {key} : {getFilterLabel(value)}
           </Tag>
         </li>
       )),
