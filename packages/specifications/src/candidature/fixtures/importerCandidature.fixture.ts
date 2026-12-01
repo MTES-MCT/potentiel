@@ -4,7 +4,7 @@ import { AppelOffre } from '@potentiel-domain/appel-offre';
 import { DateTime } from '@potentiel-domain/common';
 import type { PlainType } from '@potentiel-domain/core';
 import { appelsOffreData } from '@potentiel-domain/inmemory-referential';
-import { Candidature, IdentifiantProjet, Lauréat } from '@potentiel-domain/projet';
+import { Candidature, IdentifiantProjet } from '@potentiel-domain/projet';
 
 import { getAppelOffresChampsSupplémentaires, getPériodeData } from '#helpers';
 import { AbstractFixture, type DeepPartial } from '../../fixture.js';
@@ -292,9 +292,7 @@ const getNatureDeLExploitationFixture = (
       : dépôtValue?.typeNatureDeLExploitation !== undefined
         ? dépôtValue.typeNatureDeLExploitation
         : champsRequis
-          ? faker.helpers.arrayElement(
-              Lauréat.NatureDeLExploitation.TypeDeNatureDeLExploitation.types,
-            )
+          ? faker.helpers.arrayElement(Candidature.TypeDeNatureDeLExploitation.types)
           : undefined;
 
   return typeNatureDeLExploitation === undefined

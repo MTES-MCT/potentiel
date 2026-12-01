@@ -3,7 +3,7 @@ import type { DateTime, Email } from '@potentiel-domain/common';
 import type { PlainType } from '@potentiel-domain/core';
 import type { Entity } from '@potentiel-domain/entity';
 
-import type { IdentifiantProjet, Lauréat } from '../index.js';
+import type { IdentifiantProjet } from '../index.js';
 import type { Fournisseur } from '../lauréat/fournisseur/index.js';
 import type { DispositifDeStockage } from '../lauréat/installation/index.js';
 import type {
@@ -13,6 +13,7 @@ import type {
   RaccordementDépôt,
   StatutCandidature,
   TypeActionnariat,
+  TypeDeNatureDeLExploitation,
   TypeGarantiesFinancières,
   TypeTechnologie,
   TypologieInstallation,
@@ -74,7 +75,7 @@ export type CandidatureEntity = Entity<
     obligationDeSolarisation?: boolean;
     autorisation?: { numéro: string; date: DateTime.RawType };
     natureDeLExploitation?: {
-      typeNatureDeLExploitation: Lauréat.NatureDeLExploitation.TypeDeNatureDeLExploitation.RawType;
+      typeNatureDeLExploitation: TypeDeNatureDeLExploitation.RawType;
       tauxPrévisionnelACI?: number;
       tauxPrévisionnelACC?: number;
     };

@@ -78,6 +78,8 @@ export type { CandidatureEvent } from './candidature.event.js';
 export * from './candidature.register.js';
 export * as Coordonnées from './coordonnées.valueType.js';
 export * as DocumentCandidature from './documentCandidature.valueType.js';
+//Schema
+export * as DépôtSchema from './dépôt.schema.js';
 export * as Dépôt from './dépôt.valueType.js';
 export type * from './détail/détailCandidature.entity.js';
 export type * as DétailCandidature from './détail/détailCandidature.valueType.js';
@@ -91,6 +93,8 @@ export * as Localité from './localité.valueType.js';
 export * as RaccordementDépôt from './raccordementDépôt.valueType.js';
 export * as StatutCandidature from './statutCandidature.valueType.js';
 export * as TypeActionnariat from './typeActionnariat.valueType.js';
+export * as TypeDeNatureDeLExploitation from './typeDeNatureDeLExploitation.valueType.js';
+export * as TypeFournisseur from './typeFournisseur.valueType.js';
 export * as TypeGarantiesFinancières from './typeGarantiesFinancières.valueType.js';
 // ValueType
 export * as TypeTechnologie from './typeTechnologie.valueType.js';

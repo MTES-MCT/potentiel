@@ -1,11 +1,13 @@
 import { describe, test } from 'node:test';
 
-import '../../utils/zod/setupLocale';
-
 import { assert, expect } from 'chai';
 
-import { assertError, deepEqualWithRichDiff } from './csv/_test-shared';
-import { dépôtSchema } from './dépôt.schema';
+import { setupLocale } from '@potentiel-libraries/schema';
+import { assertError, deepEqualWithRichDiff } from '@potentiel-libraries/schema/test';
+
+import { dépôtSchema } from './dépôt.schema.js';
+
+setupLocale();
 
 const minimumValues = {
   nomProjet: 'Nom du projet',

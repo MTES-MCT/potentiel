@@ -56,5 +56,4 @@ export type { FournisseurImportéEvent } from './importer/importerFournisseur.ev
 export type { ÉvaluationCarboneModifiéeEvent } from './modifier/modifierÉvaluationCarbone.event.js';
 export * as NoteÉvaluationCarbone from './noteÉvaluationCarbone.valueType.js';
 // ValueTypes
-export * as TypeFournisseur from './typeFournisseur.valueType.js';
 export type { MettreÀJourFournisseurUseCase, ModifierÉvaluationCarboneUseCase };

@@ -68,6 +68,9 @@
       "path": "../../libraries/monitoring"
     },
     {
+      "path": "../../libraries/schema"
+    },
+    {
       "path": "../../libraries/pdf"
     },
     {

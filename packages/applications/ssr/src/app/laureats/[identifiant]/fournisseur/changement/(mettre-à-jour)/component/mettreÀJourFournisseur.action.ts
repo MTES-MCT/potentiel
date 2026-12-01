@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation';
 import * as zod from 'zod';
 
 import { Routes } from '@potentiel-applications/routes';
-import { Lauréat } from '@potentiel-domain/projet';
+import { Candidature, Lauréat } from '@potentiel-domain/projet';
 import { Option } from '@potentiel-libraries/monads';
 
 import { type FormAction, type FormState, formAction } from '@/utils/formAction';
@@ -30,7 +30,7 @@ const schema = zod.discriminatedUnion('technologie', [
     fournisseurs: zod.array(
       zod.object({
         nomDuFabricant: zod.string().min(1, { message: 'Le nom du fabricant est requis' }),
-        typeFournisseur: zod.enum(Lauréat.Fournisseur.TypeFournisseur.typesFournisseurPV, {
+        typeFournisseur: zod.enum(Candidature.TypeFournisseur.typesFournisseurPV, {
           message: `Ce type de fournisseur n'est pas compatible avec la technologie PV`,
         }),
         lieuDeFabrication: zod.string().min(1, { message: 'Le lieu de fabrication est requis' }),
@@ -43,7 +43,7 @@ const schema = zod.discriminatedUnion('technologie', [
     fournisseurs: zod.array(
       zod.object({
         nomDuFabricant: zod.string().min(1, { message: 'Le nom du fabricant est requis' }),
-        typeFournisseur: zod.enum(Lauréat.Fournisseur.TypeFournisseur.typesFournisseurEolien, {
+        typeFournisseur: zod.enum(Candidature.TypeFournisseur.typesFournisseurEolien, {
           message: `Ce type de fournisseur n'est pas compatible avec la technologie Eolien`,
         }),
         lieuDeFabrication: zod.string().min(1, { message: 'Le lieu de fabrication est requis' }),

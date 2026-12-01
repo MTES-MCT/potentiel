@@ -11,16 +11,14 @@ import {
   type DétailCandidatureEntity,
   type Localité,
   TypeActionnariat,
+  TypeDeNatureDeLExploitation,
   type TypeDeTerrainDImplantation,
   TypologieInstallation,
   UnitéPuissance,
 } from '../../candidature/index.js';
 import { type GetScopeProjetUtilisateur, IdentifiantProjet } from '../../index.js';
 import { DispositifDeStockage } from '../../lauréat/installation/index.js';
-import {
-  type NatureDeLExploitationEntity,
-  TypeDeNatureDeLExploitation,
-} from '../../lauréat/nature-de-l-exploitation/index.js';
+import type { NatureDeLExploitationEntity } from '../../lauréat/nature-de-l-exploitation/index.js';
 import type { ÉliminéEntity } from '../éliminé.entity.js';
 
 export type ÉliminéEnrichiListItemReadModel = {

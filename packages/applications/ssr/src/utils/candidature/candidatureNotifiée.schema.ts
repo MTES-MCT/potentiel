@@ -1,20 +1,15 @@
 import { z } from 'zod';
 
 import { Candidature } from '@potentiel-domain/projet';
+import { booleanSchema, optionalEnumForCorrection } from '@potentiel-libraries/schema';
 
-import {
-  dateDAutorisationSchema,
-  dépôtBaseSchema,
-  numéroDAutorisationSchema,
-} from './dépôt.schema';
 import { identifiantProjetSchema } from './identifiantProjet.schema';
 import { instructionSchema } from './instruction.schema';
 import type { NestedKeysForSchema } from './nestedKeysForSchema';
-import { booleanSchema, optionalEnumForCorrection } from './schemaBase';
 
 export const doitRegenererAttestationSchema = booleanSchema.optional();
 
-const candidatureNotifiéeSchema = dépôtBaseSchema
+const candidatureNotifiéeSchema = Candidature.DépôtSchema.dépôtBaseSchema
   .pick({
     sociétéMère: true,
     nomReprésentantLégal: true,
@@ -33,17 +28,17 @@ const candidatureNotifiéeSchema = dépôtBaseSchema
     natureDeLExploitation: true,
   })
   .extend({
-    dateDAutorisation: dateDAutorisationSchema,
-    numéroDAutorisation: numéroDAutorisationSchema,
+    dateDAutorisation: Candidature.DépôtSchema.dateDAutorisationSchema,
+    numéroDAutorisation: Candidature.DépôtSchema.numéroDAutorisationSchema,
     actionnariat: optionalEnumForCorrection(z.enum(Candidature.TypeActionnariat.types)),
     noteTotale: instructionSchema.shape.noteTotale,
     volumeRéservé: instructionSchema.shape.volumeRéservé,
   })
-  .extend(dépôtBaseSchema.shape.localité.shape);
+  .extend(Candidature.DépôtSchema.dépôtBaseSchema.shape.localité.shape);
 
 const partialCandidatureNotifiéeSchema = candidatureNotifiéeSchema.partial();
 
-const lauréatSchema = dépôtBaseSchema
+const lauréatSchema = Candidature.DépôtSchema.dépôtBaseSchema
   .pick({
     sociétéMère: true,
     nomReprésentantLégal: true,
@@ -53,7 +48,7 @@ const lauréatSchema = dépôtBaseSchema
     evaluationCarboneSimplifiée: true,
     nomCandidat: true,
   })
-  .extend(dépôtBaseSchema.shape.localité.shape);
+  .extend(Candidature.DépôtSchema.dépôtBaseSchema.shape.localité.shape);
 
 const partialLauréatSchema = lauréatSchema.partial();
 

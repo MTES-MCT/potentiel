@@ -1,6 +1,6 @@
 import type { PlainType, ReadonlyValueType } from '@potentiel-domain/core';
 
-import * as TypeFournisseur from './typeFournisseur.valueType.js';
+import { TypeFournisseur } from '../../candidature/index.js';
 
 export type RawType = {
   typeFournisseur: TypeFournisseur.RawType;

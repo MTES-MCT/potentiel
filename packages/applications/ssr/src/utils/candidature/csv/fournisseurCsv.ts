@@ -1,7 +1,7 @@
-import { Lauréat } from '@potentiel-domain/projet';
+import { Candidature, type Lauréat } from '@potentiel-domain/projet';
 
 // Etat actuel des colonnes du CSV
-const labelCsvToTypeFournisseur: Record<string, Lauréat.Fournisseur.TypeFournisseur.RawType> = {
+const labelCsvToTypeFournisseur: Record<string, Candidature.TypeFournisseur.RawType> = {
   'Modules ou films': 'module-ou-films',
   Cellules: 'cellules',
   'Plaquettes de silicium (wafers)': 'plaquettes-silicium',
@@ -26,7 +26,7 @@ const mapDétailsToFournisseur = (key: string) => {
     key.replaceAll('’', "'").replaceAll('\n', '').match(regex)?.groups ?? {};
   if (type && labelCsvToTypeFournisseur[type]) {
     return {
-      type: Lauréat.Fournisseur.TypeFournisseur.convertirEnValueType(
+      type: Candidature.TypeFournisseur.convertirEnValueType(
         labelCsvToTypeFournisseur[type],
       ).formatter(),
       field,

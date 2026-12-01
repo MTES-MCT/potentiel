@@ -2,8 +2,6 @@ import { z } from 'zod';
 
 import { DateTime } from '@potentiel-domain/common';
 import { récupérerDépartementRégionParCodePostal } from '@potentiel-domain/inmemory-referential';
-import { Candidature, Lauréat } from '@potentiel-domain/projet';
-
 import {
   booleanSchema,
   optionalDateSchema,
@@ -15,7 +13,16 @@ import {
   requiredStringSchema,
   strictlyPositiveNumberSchema,
   stringToArray,
-} from './schemaBase';
+} from '@potentiel-libraries/schema';
+
+import type { Lauréat } from '../index.js';
+import { types as typesHistoriqueAbandon } from './historiqueAbandon.valueType.js';
+import { types as typesActionnariat } from './typeActionnariat.valueType.js';
+import { types as typesDeNatureDeLExploitation } from './typeDeNatureDeLExploitation.valueType.js';
+import { typesFournisseur } from './typeFournisseur.valueType.js';
+import { types as typesGarantiesFinancières } from './typeGarantiesFinancières.valueType.js';
+import { types as typesTechnologie } from './typeTechnologie.valueType.js';
+import { typologies } from './typologieInstallation.valueType.js';
 
 export const dateDAutorisationSchema = optionalDateSchema;
 export const numéroDAutorisationSchema = optionalStringSchema;
@@ -80,9 +87,7 @@ const dispositifDeStockageSchema = z
 
 const natureDeLExploitationOptionalSchema = z
   .object({
-    typeNatureDeLExploitation: z.enum(
-      Lauréat.NatureDeLExploitation.TypeDeNatureDeLExploitation.types,
-    ),
+    typeNatureDeLExploitation: z.enum(typesDeNatureDeLExploitation),
     tauxPrévisionnelACI: optionalPercentageSchema,
     tauxPrévisionnelACC: optionalPercentageSchema,
   })
@@ -221,13 +226,13 @@ export const dépôtBaseSchema = z.object({
   emailContact: requiredStringSchema.pipe(z.email()),
   puissanceALaPointe: booleanSchema.optional().default(false),
   evaluationCarboneSimplifiée: strictlyPositiveNumberSchema,
-  actionnariat: optionalEnum(z.enum(Candidature.TypeActionnariat.types)),
-  technologie: z.enum(Candidature.TypeTechnologie.types),
-  typeGarantiesFinancières: optionalEnum(z.enum(Candidature.TypeGarantiesFinancières.types)),
+  actionnariat: optionalEnum(z.enum(typesActionnariat)),
+  technologie: z.enum(typesTechnologie),
+  typeGarantiesFinancières: optionalEnum(z.enum(typesGarantiesFinancières)),
   dateÉchéanceGf: optionalDateSchema,
   dateConstitutionGf: optionalDateSchema,
   coefficientKChoisi: booleanSchema.optional(),
-  historiqueAbandon: z.enum(Candidature.HistoriqueAbandon.types),
+  historiqueAbandon: z.enum(typesHistoriqueAbandon),
   obligationDeSolarisation: booleanSchema.optional(),
   puissanceDeSite: optionalStrictlyPositiveNumberSchema,
   autorisation: autorisationSchema,
@@ -236,7 +241,7 @@ export const dépôtBaseSchema = z.object({
   coordonnées: coordonnéesSchema.optional(),
   typologieInstallation: z.array(
     z.object({
-      typologie: z.enum(Candidature.TypologieInstallation.typologies),
+      typologie: z.enum(typologies),
       détails: z.string().optional(),
     }),
   ),
@@ -257,7 +262,7 @@ export const dépôtBaseSchema = z.object({
   fournisseurs: z
     .array(
       z.object({
-        typeFournisseur: z.enum(Lauréat.Fournisseur.TypeFournisseur.typesFournisseur),
+        typeFournisseur: z.enum(typesFournisseur),
         nomDuFabricant: z.string(),
         lieuDeFabrication: z.string(),
       }),

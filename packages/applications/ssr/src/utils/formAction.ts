@@ -1,22 +1,21 @@
 import { unflatten } from 'flat';
 import { revalidatePath } from 'next/cache';
+import { cookies } from 'next/headers';
 import { redirect, unstable_rethrow } from 'next/navigation';
 import * as zod from 'zod';
 
 import { DomainError } from '@potentiel-domain/core';
 import { ImportCSV } from '@potentiel-libraries/csv';
 import { getLogger } from '@potentiel-libraries/monitoring';
+import { setupLocale } from '@potentiel-libraries/schema';
 
 import { applySearchParams } from '@/app/_helpers';
-
-import './zod/setupLocale';
-
-import { cookies } from 'next/headers';
-
 import { CsrfError, verifyCsrfToken } from './csrf';
 import { TooManyRequestsError } from './withRateLimit';
 import { callbackURLSchema } from './zod/auth';
 import { globalFormKeyError } from './zod/globalFormKeyError';
+
+setupLocale();
 
 export type ActionResult = {
   successMessage: string;

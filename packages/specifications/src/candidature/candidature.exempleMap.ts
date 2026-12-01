@@ -1,6 +1,6 @@
 import type { DateTime } from '@potentiel-domain/common';
 import type { PlainType } from '@potentiel-domain/core';
-import { Candidature, type IdentifiantProjet, Lauréat } from '@potentiel-domain/projet';
+import { Candidature, type IdentifiantProjet, type Lauréat } from '@potentiel-domain/projet';
 
 import {
   type FieldToExempleMapper,
@@ -114,13 +114,13 @@ export const dispositifDeStockageExempleMap: FieldToExempleMapper<Lauréat.Insta
   };
 
 export const natureDeLExploitationExempleMap: FieldToExempleMapper<{
-  typeNatureDeLExploitation: Lauréat.NatureDeLExploitation.TypeDeNatureDeLExploitation.RawType;
+  typeNatureDeLExploitation: Candidature.TypeDeNatureDeLExploitation.RawType;
   tauxPrévisionnelACI: number;
   tauxPrévisionnelACC: number;
 }> = {
   typeNatureDeLExploitation: [
     "type de nature de l'exploitation",
-    mapValueType(Lauréat.NatureDeLExploitation.TypeDeNatureDeLExploitation.convertirEnValueType),
+    mapValueType(Candidature.TypeDeNatureDeLExploitation.convertirEnValueType),
   ],
   tauxPrévisionnelACI: ['taux prévisionnel aci', mapNumber],
   tauxPrévisionnelACC: ['taux prévisionnel acc', mapNumber],

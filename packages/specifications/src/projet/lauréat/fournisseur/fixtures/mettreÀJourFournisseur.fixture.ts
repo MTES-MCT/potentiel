@@ -1,6 +1,6 @@
 import { faker } from '@faker-js/faker';
 
-import { Lauréat } from '@potentiel-domain/projet';
+import { Candidature, type Lauréat } from '@potentiel-domain/projet';
 
 import type { PièceJustificative } from '#helpers';
 import { AbstractFixture } from '../../../../fixture.js';
@@ -62,7 +62,7 @@ export class MettreÀJourFournisseurFixture
       misAJourLe: faker.date.recent().toISOString(),
       évaluationCarbone: faker.number.float({ fractionDigits: 4 }),
       fournisseurs: faker.helpers
-        .arrayElements(Lauréat.Fournisseur.TypeFournisseur.typesFournisseur)
+        .arrayElements(Candidature.TypeFournisseur.typesFournisseur)
         .map((typeFournisseur) => ({
           typeFournisseur,
           nomDuFabricant: faker.company.name(),

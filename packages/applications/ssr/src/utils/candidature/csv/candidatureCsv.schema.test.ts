@@ -2,9 +2,16 @@ import { describe, test } from 'node:test';
 
 import { assert, expect } from 'chai';
 
-import '../../zod/setupLocale';
+import { setupLocale } from '@potentiel-libraries/schema';
+import {
+  assertError,
+  assertNoError,
+  deepEqualWithRichDiff,
+} from '@potentiel-libraries/schema/test';
+
 import { type CandidatureCsvRowShape, type CandidatureShape, candidatureCsvSchema } from '..';
-import { assertError, assertNoError, deepEqualWithRichDiff } from './_test-shared';
+
+setupLocale();
 
 const minimumValues: Partial<Record<keyof CandidatureCsvRowShape, string>> = {
   "Appel d'offres": "appel d'offre",

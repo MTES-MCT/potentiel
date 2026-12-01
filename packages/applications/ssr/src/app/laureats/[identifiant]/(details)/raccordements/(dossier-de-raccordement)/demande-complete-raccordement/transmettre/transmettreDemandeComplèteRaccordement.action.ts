@@ -5,8 +5,8 @@ import * as zod from 'zod';
 
 import { Routes } from '@potentiel-applications/routes';
 import type { Lauréat } from '@potentiel-domain/projet';
+import { Candidature } from '@potentiel-domain/projet';
 
-import { référenceRaccordementSchema } from '@/utils/candidature';
 import { type FormAction, type FormState, formAction } from '@/utils/formAction';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import { singleDocument } from '@/utils/zod/document/singleDocument';
@@ -15,7 +15,7 @@ const schema = zod.object({
   identifiantProjet: zod.string().min(1),
   dateQualification: zod.string().min(1),
   identifiantGestionnaireReseau: zod.string().optional(),
-  referenceDossier: référenceRaccordementSchema,
+  referenceDossier: Candidature.DépôtSchema.référenceRaccordementSchema,
   accuseReception: singleDocument({ acceptedFileTypes: ['application/pdf'] }),
 });
 

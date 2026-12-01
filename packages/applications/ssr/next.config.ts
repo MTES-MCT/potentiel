@@ -42,6 +42,7 @@ const nextConfig: NextConfig = {
     '@potentiel-libraries/iso8601-datetime',
     '@potentiel-libraries/monads',
     '@potentiel-libraries/monitoring',
+    '@potentiel-libraries/schema',
     'mediateur',
     'pg-format',
   ],

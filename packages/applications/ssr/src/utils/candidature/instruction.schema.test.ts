@@ -1,11 +1,17 @@
 import { describe, test } from 'node:test';
 
-import '../zod/setupLocale';
-
 import { assert } from 'chai';
 
+import { setupLocale } from '@potentiel-libraries/schema';
+import {
+  assertError,
+  assertNoError,
+  deepEqualWithRichDiff,
+} from '@potentiel-libraries/schema/test';
+
 import { type InstructionSchemaShape, instructionSchema } from '.';
-import { assertError, assertNoError, deepEqualWithRichDiff } from './csv/_test-shared';
+
+setupLocale();
 
 const minimumValuesÉliminé: Partial<Record<keyof InstructionSchemaShape, string>> = {
   statut: 'éliminé',

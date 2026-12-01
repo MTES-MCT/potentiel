@@ -11,10 +11,12 @@ import {
   InvalidOperationError,
   OperationRejectedError,
 } from '@potentiel-domain/core';
+import { setupLocale } from '@potentiel-libraries/schema';
 
 import { CustomErrorPage } from '@/app/error/CustomError.page';
 import { withErrorHandling } from './withErrorHandling';
-import './zod/setupLocale';
+
+setupLocale();
 
 export const PageWithErrorHandling = async (
   render: () => Promise<JSX.Element>,

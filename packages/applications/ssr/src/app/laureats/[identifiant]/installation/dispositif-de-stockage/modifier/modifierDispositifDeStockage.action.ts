@@ -5,8 +5,8 @@ import * as zod from 'zod';
 
 import { Routes } from '@potentiel-applications/routes';
 import type { Lauréat } from '@potentiel-domain/projet';
+import { optionalStrictlyPositiveNumberSchema } from '@potentiel-libraries/schema';
 
-import { optionalStrictlyPositiveNumberSchema } from '@/utils/candidature/schemaBase';
 import { type FormAction, type FormState, formAction } from '@/utils/formAction';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import { manyDocuments } from '@/utils/zod/document/manyDocuments';
