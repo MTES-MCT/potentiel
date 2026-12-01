@@ -23,6 +23,11 @@ Fonctionnalité: Accorder mainlevée des garanties financières lors de l'instru
             | url                             | https://potentiel.beta.gouv.fr/laureats/.*/abandon                  |
             | mainlevée_garanties_financières | true                                                                |
 
+    Scénario: Impossible pour un utilisateur DGEC d'accorder la mainlevée avec l'abandon du projet
+        Etant donné une demande d'abandon en cours pour le projet lauréat
+        Quand la DGEC accorde la mainlevée des garanties financières avec l'abandon
+        Alors la DGEC devrait être informé que "Vous n'avez pas le rôle requis pour accorder la mainlevée des garanties financières"
+
     Scénario: Impossible d'accorder une mainlevée avec l'abandon si les garanties financières ne sont pas constituées
         Etant donné le projet lauréat "Du boulodrome de l'Estaque" avec :
             | appel d'offres | PPE2 - Petit PV Bâtiment |

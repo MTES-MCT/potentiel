@@ -20,6 +20,6 @@ defineParameterType({
 
 defineParameterType({
   name: 'dreal-dgec',
-  regexp: /DREAL|DGEC/,
+  regexp: /DREAL|dreal|DGEC|dgec/,
   transformer: (s) => s.toLowerCase() as 'dreal' | 'dgec',
 });
