@@ -74,13 +74,13 @@ type GarantiesFinancièresTile = Omit<DemandeTileProps, 'total' | 'new'> & {
 const garantiesFinancièresTiles: GarantiesFinancièresTile[] = [
   {
     key: 'dépôt',
-    titre: 'Garanties financières',
-    ariaLabel: 'Voir les demandes de garanties financières',
+    titre: 'Garanties financières à valider',
+    ariaLabel: 'Voir les garanties financières à valider',
     href: Routes.GarantiesFinancières.dépôt.lister(),
   },
   {
     key: 'demandeMainlevée',
-    titre: 'Mainlevée des garanties financières',
+    titre: 'Demandes de mainlevée',
     ariaLabel: 'Voir les demandes de mainlevée',
     href: Routes.GarantiesFinancières.demandeMainlevée.lister({
       statut: ['demandé', 'en-instruction'],
