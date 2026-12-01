@@ -6,6 +6,7 @@ import { AppelOffre } from '@potentiel-domain/appel-offre';
 import { Lauréat } from '@potentiel-domain/projet';
 
 import { transformToOptionalEnumArray } from '@/app/_helpers';
+import { getAppelOffresRegroupésParCycle } from '@/app/_helpers/getAppelOffresRegroupésParCycle';
 import { optionalStringArray } from '@/app/_helpers/optionalStringArray';
 import { getMotifMainlevéeLabel } from '@/app/laureats/[identifiant]/(details)/garanties-financieres/_helpers/getMotifMainlevéeLabel';
 import { getStatutMainlevéeLabel } from '@/app/laureats/[identifiant]/(details)/garanties-financieres/_helpers/statutMainlevéeLabels';
@@ -50,7 +51,6 @@ export default async function Page(props: PageProps) {
           data: {
             identifiantUtilisateur: utilisateur.identifiantUtilisateur.email,
             appelOffre,
-
             motif: motif
               ? Lauréat.GarantiesFinancières.MotifMainlevéeGarantiesFinancières.convertirEnValueType(
                   motif,
@@ -71,12 +71,10 @@ export default async function Page(props: PageProps) {
           },
         });
 
-      const appelOffresFiltrésParCycle = await mediator.send<AppelOffre.ListerAppelOffreQuery>({
-        type: 'AppelOffre.Query.ListerAppelOffre',
-        data: {
-          cycle,
-        },
-      });
+      const appelOffresRegroupés = await getAppelOffresRegroupésParCycle();
+      const appelOffresFiltrésParCycle = cycle
+        ? cycle.flatMap((c) => appelOffresRegroupés[c])
+        : appelOffresRegroupés.total;
 
       const motifMainlevée = Lauréat.GarantiesFinancières.MotifMainlevéeGarantiesFinancières.motifs;
 
@@ -111,7 +109,7 @@ export default async function Page(props: PageProps) {
         {
           label: `Appel d'offres`,
           searchParamKey: 'appelOffre',
-          options: appelOffresFiltrésParCycle.items.map((appelOffre) => ({
+          options: appelOffresFiltrésParCycle.map((appelOffre) => ({
             label: appelOffre.id,
             value: appelOffre.id,
           })),
