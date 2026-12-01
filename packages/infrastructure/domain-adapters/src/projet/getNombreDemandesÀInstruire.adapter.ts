@@ -33,8 +33,7 @@ export const getNombreDemandesÀInstruireAdapter: GetNombreDemandesÀInstruire =
   const technologies = userFilters ? userFilters.technologie : undefined;
   const cycle = userFilters ? userFilters.cycle : undefined;
 
-  // biome-ignore lint/suspicious/noExplicitAny: cas particulier
-  const params: any[] = [rôle, date, domaines];
+  const params: (string | string[])[] = [rôle, date, domaines];
 
   let paramIndex = 4;
 
