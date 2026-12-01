@@ -5,6 +5,7 @@ import { AbstractAggregate, type AggregateType } from '@potentiel-domain/core';
 import { Role } from '@potentiel-domain/utilisateur';
 
 import { IdentifiantProjet, Lauréat } from '../../index.js';
+import { RôleNonAutoriséPourAccorderMainlevéeError } from '../garanties-financières/mainlevée/mainlevéeGarantiesFinancières.error.js';
 import type { LauréatAggregate } from '../lauréat.aggregate.js';
 import { TypeTâche } from '../tâche/index.js';
 import type { TâcheAggregate } from '../tâche/tâche.aggregate.js';
@@ -147,6 +148,10 @@ export class AbandonAggregate extends AbstractAggregate<AbandonEvent, 'abandon',
     this.autoritéCompétente.peutInstruire(rôleUtilisateur);
 
     if (accorderMainlevéeGarantiesFinancières) {
+      if (!rôleUtilisateur.aLaPermission('garantiesFinancières.mainlevée.accorder')) {
+        throw new RôleNonAutoriséPourAccorderMainlevéeError();
+      }
+
       this.lauréat.garantiesFinancières.vérifierQueLesGarantiesFinancièresPeuventÊtreLevées(
         Lauréat.GarantiesFinancières.StatutMainlevéeGarantiesFinancières.accordé,
       );

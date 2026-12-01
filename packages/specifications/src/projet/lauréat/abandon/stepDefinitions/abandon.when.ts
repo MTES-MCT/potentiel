@@ -157,12 +157,10 @@ Quand(
 );
 
 Quand(
-  /la DREAL accorde la mainlevée des garanties financières avec l'abandon/,
-  async function (this: PotentielWorld) {
+  "la {dreal-dgec} accorde la mainlevée des garanties financières avec l'abandon",
+  async function (this: PotentielWorld, rôle: 'dreal' | 'dgec') {
     try {
       const identifiantProjet = this.lauréatWorld.identifiantProjet.formatter();
-
-      const rôle = Role.dreal.nom;
 
       const { accordéLe, accordéePar, réponseSignée } =
         this.lauréatWorld.abandonWorld.accorderAbandonFixture.créer({

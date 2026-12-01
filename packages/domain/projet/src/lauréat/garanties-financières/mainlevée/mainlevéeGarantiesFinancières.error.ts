@@ -1,4 +1,4 @@
-import { InvalidOperationError } from '@potentiel-domain/core';
+import { InvalidOperationError, OperationRejectedError } from '@potentiel-domain/core';
 
 export class ProjetNonAbandonnéError extends InvalidOperationError {
   constructor() {
@@ -65,5 +65,11 @@ export class MainlevéeDéjàRejetéeError extends InvalidOperationError {
 export class DernièreDemandeMainlevéeRejetéeEtAucuneEnCours extends InvalidOperationError {
   constructor() {
     super(`La dernière demande de mainlevée pour ce projet a été rejetée, aucune n'est en cours`);
+  }
+}
+
+export class RôleNonAutoriséPourAccorderMainlevéeError extends OperationRejectedError {
+  constructor() {
+    super(`Vous n'avez pas le rôle requis pour accorder la mainlevée des garanties financières`);
   }
 }
