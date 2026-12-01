@@ -185,6 +185,7 @@ Il existe plusieurs type de test dans le projet :
 ### <a id="specs">Les tests de specifications (scénarios métiers)</a>
 
 1. Pour lancer touts les tests, vous pouvez utiliser le script npm `specs` :
+
    ```shell
    npm run specs
    ```

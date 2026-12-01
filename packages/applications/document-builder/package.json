@@ -18,17 +18,17 @@
     "@potentiel-infrastructure/pg-event-sourcing": "*",
     "@potentiel-libraries/monads": "*",
     "@potentiel-libraries/monitoring": "*",
-    "@react-pdf/renderer": "4.5.1",
-    "docxtemplater": "3.61.0",
-    "pizzip": "3.1.8"
+    "@react-pdf/renderer": "4.9.0",
+    "docxtemplater": "3.71.1",
+    "pizzip": "3.3.0"
   },
   "devDependencies": {
     "@potentiel-config/tsconfig": "*",
-    "@storybook/react-vite": "10.5.10",
+    "@storybook/react-vite": "10.6.8",
     "@types/path-browserify": "1.0.3",
-    "native-copyfiles": "2.1.1",
+    "native-copyfiles": "2.1.3",
     "path-browserify": "1.0.1",
-    "storybook": "10.6.2",
+    "storybook": "10.6.8",
     "vite": "7.3.7"
   }
 }

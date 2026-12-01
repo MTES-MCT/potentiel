@@ -1,12 +1,13 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.4.15/schema.json",
+  "$schema": "node_modules/@biomejs/biome/configuration_schema.json",
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
   "files": {
     "ignoreUnknown": true,
     "includes": [
       "**",
       "!**/potentiel-keycloak",
-      "!packages/applications/notifications-email/src/templates/layouts/email.layout.html"
+      "!packages/applications/notifications-email/src/templates/layouts/email.layout.html",
+      "!**/*.drawio.svg"
     ]
   },
   "formatter": {
@@ -26,7 +27,7 @@
       "project": "recommended"
     },
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "style": {
         "noRestrictedImports": {
           "level": "error",
@@ -40,7 +41,8 @@
         "noUnusedImports": {
           "fix": "safe",
           "level": "error"
-        }
+        },
+        "noComponentHookFactories": "off"
       },
       "complexity": {
         "useLiteralKeys": "off"
@@ -56,6 +58,16 @@
   "plugins": ["./biome/no-await-bind.grit"],
   "javascript": {
     "formatter": { "quoteStyle": "single" }
+  },
+  "yaml": {
+    "formatter": {
+      "quoteStyle": "single"
+    }
+  },
+  "markdown": {
+    "parser": {
+      "frontmatter": true
+    }
   },
   "assist": {
     "enabled": true,
@@ -99,6 +111,16 @@
         "rules": {
           "style": {
             "noNonNullAssertion": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [".github/*.ts"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noUndeclaredEnvVars": "off"
           }
         }
       }

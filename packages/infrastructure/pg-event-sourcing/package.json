@@ -16,10 +16,10 @@
     "@potentiel-libraries/monitoring": "*",
     "@potentiel-libraries/pg-helpers": "*",
     "cockatiel": "3.2.1",
-    "pg": "8.16.3"
+    "pg": "8.23.1"
   },
   "devDependencies": {
     "@potentiel-config/tsconfig": "*",
-    "@types/pg": "8.15.5"
+    "@types/pg": "8.23.1"
   }
 }

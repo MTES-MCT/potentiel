@@ -146,7 +146,7 @@ Il est possible de crée un environnement temporaire pour une Pull Request, grâ
 Par défaut, seule l'authentification par lien magique est disponible.
 
 > Pour activer Keycloak sur la review app :
-> - ajouter `keycloak`à la variable AUTH_PROVIDERS 
+> - ajouter `keycloak`à la variable AUTH_PROVIDERS
 > - depuis la console admin de keycloak (Staging), realm `Potentiel`, Client`potentiel-web`: ajouter l'URL de la review app aux URLs autorisées.
 
 ### Manuellement
@@ -160,7 +160,7 @@ Une fois le premier déploiement terminé, modifier dans Resources le nombre d'i
 
 Lancer le script `scripts/review-app.sh` depuis la branche liée à la PR souhaitée (la PR doit exister), et suivre les instructions.
 
-La review app est automatiquement supprimée lorsque la PR est clôturée. 
+La review app est automatiquement supprimée lorsque la PR est clôturée.
 
 ## <a id="apporter-des-changements"></a> Apporter des changements
 
@@ -210,6 +210,7 @@ Une fois la maintenance effectuée, on peut repasser la valeur à `1` et bien pe
 ## Mises à jour des dépendences
 
 ### Github actions
+
 Les actions Github tierces sont systématiquement épinglées au SHA spécifique : l'utilisation de tag ou de branche est proscrite, afin d'éviter [des attaques](https://www.stephane-robert.info/docs/pipeline-cicd/github/securite/attaques-supply-chain/).
 
 L'outil [pin-github-action](https://github.com/mheap/pin-github-action) permet de maintenir ces SHA sans difficulté : il suffit de modifier la version en commentaire, et d'exécuter `npx pin-github-action --recursive .github/actions .github/workflows`

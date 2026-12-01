@@ -11,11 +11,11 @@
     "clean": "rm -rf dist tsconfig.tsbuildinfo"
   },
   "dependencies": {
-    "@date-fns/utc": "2.1.0",
+    "@date-fns/utc": "2.1.1",
     "@potentiel-domain/core": "*",
     "@potentiel-libraries/iso8601-datetime": "*",
     "@potentiel-libraries/monads": "*",
-    "date-fns": "4.1.0"
+    "date-fns": "4.4.0"
   },
   "devDependencies": {
     "@potentiel-config/tsconfig": "*",

@@ -17,13 +17,17 @@ export type Template<T> = {
 };
 
 export const getLabel = (labelOptions: Array<[Partial<Props>, string]>, props: Props) => {
-  let matcher = match(props).returnType<string | undefined>();
-
   for (const [condition, label] of labelOptions) {
-    matcher = matcher.with(condition as Partial<Props>, () => label);
+    const isMatch = match(props)
+      .with(condition as Partial<Props>, () => true)
+      .otherwise(() => false);
+
+    if (isMatch) {
+      return label;
+    }
   }
 
-  return matcher.otherwise(() => undefined);
+  return undefined;
 };
 
 const isField = <T>(node: Template<T> | Field<T>): node is Field<T> => {
