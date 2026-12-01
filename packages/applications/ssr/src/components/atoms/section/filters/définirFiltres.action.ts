@@ -32,7 +32,6 @@ const action: FormAction<FormState, typeof schema> = async (_, filtres) =>
     return {
       status: 'success',
       redirection: {
-        message: 'Filtres définis avec succès',
         url: Routes.TableauDeBord.consulter(),
       },
     };
