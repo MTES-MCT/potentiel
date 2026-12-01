@@ -170,6 +170,12 @@ export type RèglesMiseÀJourPorteur = RèglesMiseÀJourPorteurAvecInstruction &
 
 export type DomainesConcernésParMiseÀJour = keyof RèglesMiseÀJourPorteur;
 
+export type DomainesAvecInformationEnregistrée = {
+  [K in DomainesConcernésParMiseÀJour]: true extends RèglesMiseÀJourPorteur[K]['informationEnregistrée']
+    ? K
+    : never;
+}[DomainesConcernésParMiseÀJour];
+
 export type DomainesConcernésParMiseÀJourAvecInstruction =
   keyof RèglesMiseÀJourPorteurAvecInstruction;
 

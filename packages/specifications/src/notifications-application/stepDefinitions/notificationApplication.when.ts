@@ -43,7 +43,7 @@ Quand(
         type: 'NotificationApplication.UseCase.Supprimer',
         data: {
           typeNotificationValue: NotificationApplication.TypeNotification.changement.formatter(),
-          domaine: 'représentant-légal',
+          domaine: 'représentantLégal',
           identifiantProjetValue: this.lauréatWorld.identifiantProjet.formatter(),
           identifiantUtilisateurValue: this.utilisateurWorld.drealFixture.email,
           dateValue: DateTime.now().formatter(),

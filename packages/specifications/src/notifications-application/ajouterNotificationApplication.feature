@@ -11,7 +11,7 @@ Fonctionnalité: Ajouter une notification application suite à une information e
     Quand le porteur enregistre un changement de représentant légal le '2026-11-26'
     Alors une notification application a été ajoutée pour la dreal avec :
       | type    | changement         |
-      | domaine | représentant-légal |
+      | domaine | représentantLégal |
       | date    | 2026-11-26         |
 
   Scénario: Une DREAL d'une autre région n'est pas notifiée

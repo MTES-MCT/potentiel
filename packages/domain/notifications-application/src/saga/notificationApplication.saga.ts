@@ -46,7 +46,7 @@ const notificationApplicationAjoutéeHandler = async ({
       type: 'NotificationApplication.Command.Ajouter',
       data: {
         typeNotification: TypeNotification.changement,
-        domaine: 'représentant-légal',
+        domaine: 'représentantLégal',
         identifiantProjet: IdentifiantProjet.convertirEnValueType(identifiantProjet),
         identifiantUtilisateur: Email.convertirEnValueType(dreal.email),
         date: DateTime.convertirEnValueType(enregistréLe),
