@@ -12,6 +12,7 @@ type GetDemandesLinksProps = {
   estPorteur: boolean;
   autorité: 'dgec' | 'dreal' | undefined;
   keys: DemandeMenuItem['domaine'][];
+  type?: TypeDeGarantiesFinancièresÀInstruire;
   userFilters?: UserFiltersType;
 };
 
@@ -25,6 +26,7 @@ export const getDemandesLinks = ({
   estPorteur,
   autorité,
   keys,
+  type,
   userFilters,
 }: GetDemandesLinksProps) => {
   const demandesOrderedByLabel: DemandeMenuItem[] = [
@@ -40,7 +42,6 @@ export const getDemandesLinks = ({
       }),
       permission: 'abandon.lister.demandes',
     },
-
     {
       domaine: 'actionnaire',
       label: 'Actionnaire',
@@ -140,7 +141,6 @@ export const getDemandesLinks = ({
       }),
       permission: 'puissance.listerChangement',
     },
-
     {
       domaine: 'recours',
       label: 'Recours',
@@ -150,7 +150,6 @@ export const getDemandesLinks = ({
       }),
       permission: 'recours.consulter.liste',
     },
-
     {
       domaine: 'représentantLégal',
       label: 'Représentant légal',
@@ -162,5 +161,12 @@ export const getDemandesLinks = ({
     },
   ];
 
-  return demandesOrderedByLabel.filter((item) => keys.includes(item.domaine));
+  return type
+    ? demandesOrderedByLabel.filter(
+        (item) =>
+          item.domaine === 'garanties-financières' &&
+          item.type === type &&
+          keys.includes(item.domaine),
+      )
+    : demandesOrderedByLabel.filter((item) => keys.includes(item.domaine));
 };

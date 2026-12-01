@@ -9,7 +9,7 @@ type ListerMainlevéesFilters = {
   cycle?: UserFiltersType['cycle'];
 };
 
-type ListerDépôtFilters = {
+type ListerDépôtsFilters = {
   cycle?: UserFiltersType['cycle'];
 };
 
@@ -25,7 +25,7 @@ export const dépôt = {
     `/laureats/${encodeParameter(identifiantProjet)}/garanties-financieres/depot/soumettre`,
   modifier: (identifiantProjet: string) =>
     `/laureats/${encodeParameter(identifiantProjet)}/garanties-financieres/depot/modifier`,
-  lister: withFilters<ListerDépôtFilters>(`/garanties-financieres/depots-en-cours`),
+  lister: withFilters<ListerDépôtsFilters>(`/garanties-financieres/depots-en-cours`),
 };
 
 export const actuelles = {
