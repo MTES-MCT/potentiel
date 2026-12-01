@@ -41,7 +41,7 @@ export default async function Page(props: PageProps) {
     withUtilisateur(async (utilisateur) => {
       const { page, appelOffre, cycle } = searchParamsSchema.parse(searchParams);
 
-            const appelOffresRegroupés = await getAppelOffreIds();
+      const appelOffresRegroupés = await getAppelOffreIds();
       const appelOffresFiltrésParCycle = cycle
         ? cycle.flatMap((c) => appelOffresRegroupés[c])
         : appelOffresRegroupés.total;
