@@ -12,8 +12,8 @@
   },
   "imports": {
     "#projet": "./dist/index.js",
-    "#*.js": "./dist/*.js",
-    "#*": "./dist/*/index.js"
+    "#*": "./dist/*/index.js",
+    "#/*": "./dist/*"
   },
   "dependencies": {
     "@potentiel-domain/appel-offre": "*",
