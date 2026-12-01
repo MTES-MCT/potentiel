@@ -11,7 +11,9 @@
     "test": "tsx --test **/*.test.ts"
   },
   "imports": {
-    "#document-projet": "./dist/document-projet/index.js"
+    "#projet": "./dist/index.js",
+    "#*.js": "./dist/*.js",
+    "#*": "./dist/*/index.js"
   },
   "dependencies": {
     "@potentiel-domain/appel-offre": "*",
