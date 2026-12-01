@@ -2,11 +2,16 @@ import { describe, test } from 'node:test';
 
 import { assert } from 'chai';
 
-import { SetupLocale, TestShared } from '@potentiel-libraries/schema';
+import { setupLocale } from '@potentiel-libraries/schema';
+import {
+  assertError,
+  assertNoError,
+  deepEqualWithRichDiff,
+} from '@potentiel-libraries/schema/test';
 
 import { type InstructionSchemaShape, instructionSchema } from '.';
 
-SetupLocale.setup();
+setupLocale();
 
 const minimumValuesÉliminé: Partial<Record<keyof InstructionSchemaShape, string>> = {
   statut: 'éliminé',
@@ -25,24 +30,24 @@ describe('Schema instruction', () => {
     test('Cas nominal : éliminé', () => {
       const result = instructionSchema.safeParse(minimumValuesÉliminé);
 
-      TestShared.assertNoError(result);
+      assertNoError(result);
       const expected = {
         statut: 'éliminé',
         motifÉlimination: "un motif d'élimination",
         noteTotale: 1,
       };
-      TestShared.deepEqualWithRichDiff(result.data, expected);
+      deepEqualWithRichDiff(result.data, expected);
     });
 
     test('Cas nominal : classé', () => {
       const result = instructionSchema.safeParse(minimumValuesClassé);
-      TestShared.assertNoError(result);
+      assertNoError(result);
       const expected = {
         statut: 'classé',
         motifÉlimination: undefined,
         noteTotale: 1,
       };
-      TestShared.deepEqualWithRichDiff(result.data, expected);
+      deepEqualWithRichDiff(result.data, expected);
     });
   });
   describe('Erreurs courantes', () => {
@@ -52,7 +57,7 @@ describe('Schema instruction', () => {
         statut: 'invalide',
       });
       assert(!result.success, 'should be error');
-      TestShared.assertError(
+      assertError(
         result,
         ['statut'],
         'Option invalide : une valeur parmi "éliminé"|"classé" attendue',
@@ -64,7 +69,7 @@ describe('Schema instruction', () => {
         noteTotale: 'invalid',
       });
       assert(!result.success, 'should be error');
-      TestShared.assertError(result, ['noteTotale'], 'Le champ doit être un nombre');
+      assertError(result, ['noteTotale'], 'Le champ doit être un nombre');
     });
     test("Éliminé sans motif d'élimination", () => {
       const result = instructionSchema.safeParse({
@@ -72,7 +77,7 @@ describe('Schema instruction', () => {
         motifÉlimination: undefined,
       });
       assert(!result.success, 'should be error');
-      TestShared.assertError(
+      assertError(
         result,
         ['motifÉlimination'],
         '"motifÉlimination" est requis lorsque "statut" a la valeur "éliminé"',
@@ -84,7 +89,7 @@ describe('Schema instruction', () => {
         motifÉlimination: "un motif d'élimination",
       });
       assert(!result.success, 'should be error');
-      TestShared.assertError(
+      assertError(
         result,
         ['motifÉlimination'],
         '"motifÉlimination" ne devrait pas être renseigné lorsque "statut" a la valeur "classé"',

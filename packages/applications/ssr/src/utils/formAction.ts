@@ -7,7 +7,7 @@ import * as zod from 'zod';
 import { DomainError } from '@potentiel-domain/core';
 import { ImportCSV } from '@potentiel-libraries/csv';
 import { getLogger } from '@potentiel-libraries/monitoring';
-import { SetupLocale } from '@potentiel-libraries/schema';
+import { setupLocale } from '@potentiel-libraries/schema';
 
 import { applySearchParams } from '@/app/_helpers';
 import { CsrfError, verifyCsrfToken } from './csrf';
@@ -15,7 +15,7 @@ import { TooManyRequestsError } from './withRateLimit';
 import { callbackURLSchema } from './zod/auth';
 import { globalFormKeyError } from './zod/globalFormKeyError';
 
-SetupLocale.setup();
+setupLocale();
 
 export type ActionResult = {
   successMessage: string;

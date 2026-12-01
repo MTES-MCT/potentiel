@@ -2,18 +2,16 @@ import { z } from 'zod';
 
 import { récupérerDépartementRégionParCodePostal } from '@potentiel-domain/inmemory-referential';
 import type { Candidature } from '@potentiel-domain/projet';
-import { SchemaBase } from '@potentiel-libraries/schema';
-
-import { optionalCsvDateSchema, optionalOuiNonVideSchema } from './commonCsv.schema';
-
-const {
+import {
   optionalEnum,
   optionalStrictlyPositiveNumberSchema,
   optionalStringSchema,
   optionalStringWithDefaultValueSchema,
   strictlyPositiveNumberSchema,
   stringToArray,
-} = SchemaBase;
+} from '@potentiel-libraries/schema';
+
+import { optionalCsvDateSchema, optionalOuiNonVideSchema } from './commonCsv.schema';
 
 export const puissanceALaPointeCsvSchema = optionalOuiNonVideSchema.default(false);
 export const évaluationCarboneSimplifiéeCsvSchema = z

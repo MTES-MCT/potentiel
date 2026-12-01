@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 import { Candidature } from '@potentiel-domain/projet';
-import { SchemaBase } from '@potentiel-libraries/schema';
+import { conditionalRequiredError, optionalPercentageSchema } from '@potentiel-libraries/schema';
 
 import {
   appelOffreSchema,
@@ -127,7 +127,6 @@ export type CsvHeaders = ReadonlyArray<
 export type CandidatureHeaders = ReadonlyArray<keyof typeof candidatureCsvHeadersMapping>;
 
 const { dépôtSchema, numéroDAutorisationSchema } = Candidature.DépôtSchema;
-const { conditionalRequiredError, optionalPercentageSchema } = SchemaBase;
 
 const candidatureCsvRowSchema = z
   .object({

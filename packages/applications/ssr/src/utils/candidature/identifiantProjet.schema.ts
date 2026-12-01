@@ -1,6 +1,7 @@
-import { SchemaBase } from '@potentiel-libraries/schema';
-
-const { requiredStringSchema, optionalStringWithDefaultValueSchema } = SchemaBase;
+import {
+  optionalStringWithDefaultValueSchema,
+  requiredStringSchema,
+} from '@potentiel-libraries/schema';
 
 export const identifiantProjetSchema = requiredStringSchema;
 

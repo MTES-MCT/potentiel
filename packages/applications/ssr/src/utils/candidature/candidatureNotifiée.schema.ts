@@ -1,13 +1,13 @@
 import { z } from 'zod';
 
 import { Candidature } from '@potentiel-domain/projet';
-import { SchemaBase } from '@potentiel-libraries/schema';
+import { booleanSchema, optionalEnumForCorrection } from '@potentiel-libraries/schema';
 
 import { identifiantProjetSchema } from './identifiantProjet.schema';
 import { instructionSchema } from './instruction.schema';
 import type { NestedKeysForSchema } from './nestedKeysForSchema';
 
-export const doitRegenererAttestationSchema = SchemaBase.booleanSchema.optional();
+export const doitRegenererAttestationSchema = booleanSchema.optional();
 
 const candidatureNotifiéeSchema = Candidature.DépôtSchema.dépôtBaseSchema
   .pick({
@@ -30,7 +30,7 @@ const candidatureNotifiéeSchema = Candidature.DépôtSchema.dépôtBaseSchema
   .extend({
     dateDAutorisation: Candidature.DépôtSchema.dateDAutorisationSchema,
     numéroDAutorisation: Candidature.DépôtSchema.numéroDAutorisationSchema,
-    actionnariat: SchemaBase.optionalEnumForCorrection(z.enum(Candidature.TypeActionnariat.types)),
+    actionnariat: optionalEnumForCorrection(z.enum(Candidature.TypeActionnariat.types)),
     noteTotale: instructionSchema.shape.noteTotale,
     volumeRéservé: instructionSchema.shape.volumeRéservé,
   })

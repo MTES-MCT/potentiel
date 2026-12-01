@@ -2,11 +2,12 @@ import { describe, test } from 'node:test';
 
 import { assert, expect } from 'chai';
 
-import { SetupLocale, TestShared } from '@potentiel-libraries/schema';
+import { setupLocale } from '@potentiel-libraries/schema';
+import { assertError, deepEqualWithRichDiff } from '@potentiel-libraries/schema/test';
 
 import { dépôtSchema } from './dépôt.schema.js';
 
-SetupLocale.setup();
+setupLocale();
 
 const minimumValues = {
   nomProjet: 'Nom du projet',
@@ -75,7 +76,7 @@ describe('Schéma dépôt', () => {
     const result = dépôtSchema.safeParse(minimumValues);
 
     assert(result.success);
-    TestShared.deepEqualWithRichDiff(result.data, expectedMinimumValues);
+    deepEqualWithRichDiff(result.data, expectedMinimumValues);
   });
 
   describe('erreurs courantes', () => {
@@ -87,7 +88,7 @@ describe('Schéma dépôt', () => {
         });
 
         assert(result.error);
-        TestShared.assertError(result, [champ], 'Le champ est requis');
+        assertError(result, [champ], 'Le champ est requis');
       });
     }
 
@@ -98,7 +99,7 @@ describe('Schéma dépôt', () => {
       });
 
       assert(result.error);
-      TestShared.assertError(result, ['emailContact'], 'adresse e-mail invalide');
+      assertError(result, ['emailContact'], 'adresse e-mail invalide');
     });
 
     for (const champ of [
@@ -115,7 +116,7 @@ describe('Schéma dépôt', () => {
         });
 
         assert(result.error);
-        TestShared.assertError(result, [champ], 'Le champ doit être un nombre positif');
+        assertError(result, [champ], 'Le champ doit être un nombre positif');
       });
     }
 
@@ -127,7 +128,7 @@ describe('Schéma dépôt', () => {
         });
 
         assert(result.error);
-        TestShared.assertError(result, [champ], 'Le champ doit être un nombre');
+        assertError(result, [champ], 'Le champ doit être un nombre');
       });
     }
 
@@ -138,7 +139,7 @@ describe('Schéma dépôt', () => {
       });
 
       assert(result.error);
-      TestShared.assertError(
+      assertError(
         result,
         ['actionnariat'],
         'Option invalide : une valeur parmi "financement-collectif"|"gouvernance-partagée"|"financement-collectif-et-gouvernance-partagée"|"financement-participatif"|"investissement-participatif" attendue',
@@ -152,7 +153,7 @@ describe('Schéma dépôt', () => {
       });
 
       assert(result.error);
-      TestShared.assertError(
+      assertError(
         result,
         ['technologie'],
         'Option invalide : une valeur parmi "pv"|"eolien"|"hydraulique"|"N/A" attendue',
@@ -166,7 +167,7 @@ describe('Schéma dépôt', () => {
       });
 
       assert(result.error);
-      TestShared.assertError(
+      assertError(
         result,
         ['historiqueAbandon'],
         'Option invalide : une valeur parmi "première-candidature"|"abandon-classique"|"abandon-avec-recandidature"|"lauréat-autre-période" attendue',
@@ -180,7 +181,7 @@ describe('Schéma dépôt', () => {
       });
 
       assert(result.error);
-      TestShared.assertError(
+      assertError(
         result,
         ['historiqueAbandon'],
         'Option invalide : une valeur parmi "première-candidature"|"abandon-classique"|"abandon-avec-recandidature"|"lauréat-autre-période" attendue',
@@ -195,7 +196,7 @@ describe('Schéma dépôt', () => {
         });
 
         assert(result.error);
-        TestShared.assertError(
+        assertError(
           result,
           ['localité', 'codePostal'],
           'Le code postal ne correspond à aucune région / département',
@@ -209,7 +210,7 @@ describe('Schéma dépôt', () => {
         });
 
         assert(result.error);
-        TestShared.assertError(result, ['localité', 'codePostal'], 'Le champ est requis');
+        assertError(result, ['localité', 'codePostal'], 'Le champ est requis');
       });
 
       test("n'accepte pas un code postal inexistant", () => {
@@ -219,7 +220,7 @@ describe('Schéma dépôt', () => {
         });
 
         assert(result.error);
-        TestShared.assertError(
+        assertError(
           result,
           ['localité', 'codePostal'],
           'Le code postal ne correspond à aucune région / département',
@@ -267,7 +268,7 @@ describe('Schéma dépôt', () => {
         });
 
         assert(result.error);
-        TestShared.assertError(
+        assertError(
           result,
           ['coordonnées', 'latitude'],
           'La latitude doit être comprise entre -90 et 90',
@@ -281,7 +282,7 @@ describe('Schéma dépôt', () => {
         });
 
         assert(result.error);
-        TestShared.assertError(
+        assertError(
           result,
           ['coordonnées', 'longitude'],
           'La longitude doit être comprise entre -180 et 180',
@@ -297,7 +298,7 @@ describe('Schéma dépôt', () => {
         });
 
         assert(result.error);
-        TestShared.assertError(
+        assertError(
           result,
           ['numéroIdentification', 'siret'],
           'Le numéro SIRET doit être composé de 14 chiffres',
@@ -311,7 +312,7 @@ describe('Schéma dépôt', () => {
         });
 
         assert(result.error);
-        TestShared.assertError(
+        assertError(
           result,
           ['numéroIdentification', 'siren'],
           'Le numéro SIREN doit être composé de 9 chiffres',
@@ -328,7 +329,7 @@ describe('Schéma dépôt', () => {
       });
 
       assert(result.error);
-      TestShared.assertError(
+      assertError(
         result,
         ['typeGarantiesFinancières'],
         'Option invalide : une valeur parmi "consignation"|"avec-date-échéance"|"six-mois-après-achèvement"|"type-inconnu"|"exemption" attendue',
@@ -343,7 +344,7 @@ describe('Schéma dépôt', () => {
       });
 
       assert(result.error);
-      TestShared.assertError(
+      assertError(
         result,
         ['dateÉchéanceGf'],
         `La date d'échéance des garanties financières est requise lorsque le type est "avec date d'échéance"`,
@@ -358,7 +359,7 @@ describe('Schéma dépôt', () => {
       });
 
       assert(result.error);
-      TestShared.assertError(
+      assertError(
         result,
         ['dateÉchéanceGf'],
         `La date d'échéance des garanties financières ne doit pas être complétée lorsque le type n'est pas "avec date d'échéance"`,
@@ -392,7 +393,7 @@ describe('Schéma dépôt', () => {
       });
 
       assert(result.success);
-      TestShared.deepEqualWithRichDiff(result.data, {
+      deepEqualWithRichDiff(result.data, {
         ...expectedMinimumValues,
         ...champsSupplémentaires,
         coefficientKChoisi: true,
@@ -418,7 +419,7 @@ describe('Schéma dépôt', () => {
         });
 
         assert(result.error);
-        TestShared.assertError(result, [champ], 'La valeur doit être un booléen ou "oui" / "non"');
+        assertError(result, [champ], 'La valeur doit être un booléen ou "oui" / "non"');
       });
     }
 
@@ -431,7 +432,7 @@ describe('Schéma dépôt', () => {
       });
 
       assert(result.error);
-      TestShared.assertError(
+      assertError(
         result,
         [
           'dispositifDeStockage',
@@ -451,7 +452,7 @@ describe('Schéma dépôt', () => {
       });
 
       assert(result.error);
-      TestShared.assertError(
+      assertError(
         result,
         [
           'dispositifDeStockage',
@@ -473,7 +474,7 @@ describe('Schéma dépôt', () => {
       });
 
       assert(result.error);
-      TestShared.assertError(
+      assertError(
         result,
         [
           'dispositifDeStockage',
@@ -493,7 +494,7 @@ describe('Schéma dépôt', () => {
         },
       });
       assert(result.error);
-      TestShared.assertError(
+      assertError(
         result,
         ['autorisation'],
         "La date et le numéro de l'autorisation doivent être tous les deux renseignés.",
@@ -509,7 +510,7 @@ describe('Schéma dépôt', () => {
         });
 
         assert(result.error);
-        TestShared.assertError(
+        assertError(
           result,
           ['natureDeLExploitation', 'tauxPrévisionnelACI'],
           `Le taux prévisionnel ACI est requis lorsque la nature de l'exploitation est de type "autoconsommation individuelle" (vente avec injection du surplus)`,
@@ -524,7 +525,7 @@ describe('Schéma dépôt', () => {
         });
 
         assert(result.error);
-        TestShared.assertError(
+        assertError(
           result,
           ['natureDeLExploitation', 'tauxPrévisionnelACC'],
           `Le taux prévisionnel ACC est requis lorsque la nature de l'exploitation est de type "autoconsommation collective"`,
@@ -542,7 +543,7 @@ describe('Schéma dépôt', () => {
         });
 
         assert(result.error);
-        TestShared.assertError(
+        assertError(
           result,
           ['natureDeLExploitation', 'tauxPrévisionnelACI', 'tauxPrévisionnelACC'],
           `Les taux prévisionnels ACI et ACC sont requis lorsque la nature de l'exploitation est de type "autoconsommation individuelle et collective"`,
@@ -560,7 +561,7 @@ describe('Schéma dépôt', () => {
         });
 
         assert(result.error);
-        TestShared.assertError(
+        assertError(
           result,
           ['natureDeLExploitation', 'tauxPrévisionnelACI', 'tauxPrévisionnelACC'],
           `Les taux prévisionnels ACI et ACC doivent être vides lorsque l'exploitation est de type "vente avec injection en totalité"`,
@@ -578,7 +579,7 @@ describe('Schéma dépôt', () => {
         });
 
         assert(result.error);
-        TestShared.assertError(
+        assertError(
           result,
           ['natureDeLExploitation', 'tauxPrévisionnelACC'],
           `Le taux prévisionnel ACC doit être vide lorsque la nature de l'exploitation est de type "autoconsommation individuelle" (vente avec injection du surplus)`,
@@ -596,7 +597,7 @@ describe('Schéma dépôt', () => {
         });
 
         assert(result.error);
-        TestShared.assertError(
+        assertError(
           result,
           ['natureDeLExploitation', 'tauxPrévisionnelACI'],
           `Le taux prévisionnel ACI doit être vide lorsque la nature de l'exploitation est de type "autoconsommation collective"`,

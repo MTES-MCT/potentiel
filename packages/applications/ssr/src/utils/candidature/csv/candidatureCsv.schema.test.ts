@@ -2,11 +2,16 @@ import { describe, test } from 'node:test';
 
 import { assert, expect } from 'chai';
 
-import { SetupLocale, TestShared } from '@potentiel-libraries/schema';
+import { setupLocale } from '@potentiel-libraries/schema';
+import {
+  assertError,
+  assertNoError,
+  deepEqualWithRichDiff,
+} from '@potentiel-libraries/schema/test';
 
 import { type CandidatureCsvRowShape, type CandidatureShape, candidatureCsvSchema } from '..';
 
-SetupLocale.setup();
+setupLocale();
 
 const minimumValues: Partial<Record<keyof CandidatureCsvRowShape, string>> = {
   "Appel d'offres": "appel d'offre",
@@ -51,7 +56,7 @@ describe('Schema candidature CSV', () => {
     const result = candidatureCsvSchema.safeParse({
       ...minimumValuesEliminé,
     });
-    TestShared.assertNoError(result);
+    assertNoError(result);
     const expected: CandidatureShape = {
       appelOffre: "appel d'offre",
       période: 'période',
@@ -96,12 +101,12 @@ describe('Schema candidature CSV', () => {
       volumeRéservé: undefined,
     };
 
-    TestShared.deepEqualWithRichDiff(result.data, expected);
+    deepEqualWithRichDiff(result.data, expected);
   });
 
   test('Cas nominal : classé', () => {
     const result = candidatureCsvSchema.safeParse(minimumValuesClassé);
-    TestShared.assertNoError(result);
+    assertNoError(result);
     const expected: CandidatureShape = {
       appelOffre: "appel d'offre",
       période: 'période',
@@ -145,7 +150,7 @@ describe('Schema candidature CSV', () => {
       numéroIdentification: { siret: '54205118000096' },
       volumeRéservé: undefined,
     };
-    TestShared.deepEqualWithRichDiff(result.data, expected);
+    deepEqualWithRichDiff(result.data, expected);
   });
 
   test('Champs optionnels, spécifiques à certains AOs', () => {
@@ -167,7 +172,7 @@ describe('Schema candidature CSV', () => {
       "Taux d'autoconsommation individuelle (ACI) prévisionnel": '32',
     });
 
-    TestShared.assertNoError(result);
+    assertNoError(result);
 
     const expected: CandidatureShape = {
       appelOffre: "appel d'offre",
@@ -232,27 +237,27 @@ describe('Schema candidature CSV', () => {
       puissanceDuProjetInitial: 1,
     };
 
-    TestShared.deepEqualWithRichDiff(result.data, expected);
+    deepEqualWithRichDiff(result.data, expected);
   });
 
   describe('Erreurs courantes', () => {
     test('chaîne de caractères obligatoire sans valeur', () => {
       const result = candidatureCsvSchema.safeParse({});
-      TestShared.assertError(result, ["Appel d'offres"], 'Le champ est requis');
+      assertError(result, ["Appel d'offres"], 'Le champ est requis');
     });
 
     test('chaîne de caractères obligatoire avec valeur vide', () => {
       const result = candidatureCsvSchema.safeParse({
         "Appel d'offres": '',
       });
-      TestShared.assertError(result, ["Appel d'offres"], 'Le champ est requis');
+      assertError(result, ["Appel d'offres"], 'Le champ est requis');
     });
 
     test('chaîne de caractères obligatoire avec espaces', () => {
       const result = candidatureCsvSchema.safeParse({
         "Appel d'offres": ' ',
       });
-      TestShared.assertError(result, ["Appel d'offres"], 'Le champ est requis');
+      assertError(result, ["Appel d'offres"], 'Le champ est requis');
     });
 
     test('nombre avec caractères', () => {
@@ -261,8 +266,8 @@ describe('Schema candidature CSV', () => {
         puissance: 'abcd',
         'Note totale': 'abcd',
       });
-      TestShared.assertError(result, ['puissance'], 'Le champ doit être un nombre positif', 0);
-      TestShared.assertError(result, ['Note totale'], 'Le champ doit être un nombre', 1);
+      assertError(result, ['puissance'], 'Le champ doit être un nombre positif', 0);
+      assertError(result, ['Note totale'], 'Le champ doit être un nombre', 1);
     });
 
     test('nombre strictement positif optionnel vide', () => {
@@ -271,7 +276,7 @@ describe('Schema candidature CSV', () => {
         'Valeur de l’évaluation carbone des modules (kg eq CO2/kWc)': '',
       });
 
-      TestShared.assertNoError(result);
+      assertNoError(result);
     });
 
     test('nombre strictement positif requis vide', () => {
@@ -279,7 +284,7 @@ describe('Schema candidature CSV', () => {
         ...minimumValuesEliminé,
         puissance: '',
       });
-      TestShared.assertError(result, ['puissance'], 'Le champ doit être un nombre positif');
+      assertError(result, ['puissance'], 'Le champ doit être un nombre positif');
     });
 
     test('nombre strictement positif vaut 0', () => {
@@ -287,7 +292,7 @@ describe('Schema candidature CSV', () => {
         ...minimumValuesEliminé,
         puissance: 0,
       });
-      TestShared.assertError(result, ['puissance'], 'Le champ doit être un nombre positif');
+      assertError(result, ['puissance'], 'Le champ doit être un nombre positif');
     });
 
     test('nombre strictement positif avec valeur négative', () => {
@@ -295,7 +300,7 @@ describe('Schema candidature CSV', () => {
         ...minimumValuesEliminé,
         puissance: 0,
       });
-      TestShared.assertError(result, ['puissance'], 'Le champ doit être un nombre positif');
+      assertError(result, ['puissance'], 'Le champ doit être un nombre positif');
     });
 
     test('oui/non avec valeur invalide', () => {
@@ -303,7 +308,7 @@ describe('Schema candidature CSV', () => {
         ...minimumValuesEliminé,
         'Gouvernance partagée (Oui/Non)': 'peut-être',
       });
-      TestShared.assertError(
+      assertError(
         result,
         ['Gouvernance partagée (Oui/Non)'],
         'Option invalide : une valeur parmi "true"|"oui"|"false"|"non" attendue',
@@ -331,7 +336,7 @@ describe('Schema candidature CSV', () => {
         ...minimumValuesEliminé,
         'Classé ?': 'wrong',
       });
-      TestShared.assertError(
+      assertError(
         result,
         ['Classé ?'],
         'Option invalide : une valeur parmi "eliminé"|"éliminé"|"classé"|"retenu" attendue',
@@ -363,11 +368,7 @@ describe('Schema candidature CSV', () => {
         ...minimumValuesEliminé,
         'Adresse électronique du contact': 'wrong',
       });
-      TestShared.assertError(
-        result,
-        ['Adresse électronique du contact'],
-        'adresse e-mail invalide',
-      );
+      assertError(result, ['Adresse électronique du contact'], 'adresse e-mail invalide');
     });
 
     test('Date invalide', () => {
@@ -389,7 +390,7 @@ describe('Schema candidature CSV', () => {
         'Numéro SIREN ou SIRET*': '7v8 467 e51',
       });
       assert(!result.success);
-      TestShared.assertError(
+      assertError(
         result,
         ['Numéro SIREN ou SIRET*'],
         'Le champ doit contenir un nombre de caractères valide (14 pour un SIRET, 9 pour un SIREN)',
@@ -404,7 +405,7 @@ describe('Schema candidature CSV', () => {
         'Financement collectif (Oui/Non)': 'Oui',
         'Gouvernance partagée (Oui/Non)': 'Oui',
       });
-      TestShared.assertNoError(result);
+      assertNoError(result);
       expect(result.data.actionnariat).to.equal('financement-collectif-et-gouvernance-partagée');
     });
     test("Motif d'élimination n'est pas obligatoire si classé", () => {
@@ -415,7 +416,7 @@ describe('Schema candidature CSV', () => {
         "1. Garantie financière jusqu'à 6 mois après la date d'achèvement\n2. Garantie financière avec date d'échéance et à renouveler\n3. Consignation":
           '1',
       });
-      TestShared.assertNoError(result);
+      assertNoError(result);
     });
 
     test("Motif d'élimination est obligatoire si éliminé", () => {
@@ -458,7 +459,7 @@ describe('Schema candidature CSV', () => {
         "1. Garantie financière jusqu'à 6 mois après la date d'achèvement\n2. Garantie financière avec date d'échéance et à renouveler\n3. Consignation":
           '2',
       });
-      TestShared.assertNoError(result);
+      assertNoError(result);
     });
 
     test('notifiedOn est interdit', () => {
@@ -502,7 +503,7 @@ describe('Schema candidature CSV', () => {
         "1. Garantie financière jusqu'à 6 mois après la date d'achèvement\n2. Garantie financière avec date d'échéance et à renouveler\n3. Consignation":
           undefined,
       });
-      TestShared.assertNoError(result);
+      assertNoError(result);
     });
 
     test('Installation couplée à un dispositif de stockage requiert sa capacité et puissance', () => {
@@ -526,7 +527,7 @@ describe('Schema candidature CSV', () => {
           ...minimumValuesClassé,
           'Classé ?': 'Retenu',
         });
-        TestShared.assertNoError(result);
+        assertNoError(result);
         expect(result.data.statut).to.equal('classé');
       });
     });
@@ -537,7 +538,7 @@ describe('Schema candidature CSV', () => {
           'Evaluation carbone simplifiée indiquée au C. du formulaire de candidature et arrondie (kg eq CO2/kWc)':
             'N/A',
         });
-        TestShared.assertNoError(result);
+        assertNoError(result);
       });
       test('accepte vide', () => {
         const result = candidatureCsvSchema.safeParse({
@@ -545,7 +546,7 @@ describe('Schema candidature CSV', () => {
           'Evaluation carbone simplifiée indiquée au C. du formulaire de candidature et arrondie (kg eq CO2/kWc)':
             '',
         });
-        TestShared.assertNoError(result);
+        assertNoError(result);
       });
 
       test('accepte un nombre positif', () => {
@@ -582,7 +583,7 @@ describe('Schema candidature CSV', () => {
           ...minimumValuesClassé,
           CP: '33100',
         });
-        TestShared.assertNoError(result);
+        assertNoError(result);
       });
 
       test("n'accepte pas un code postal invalide", () => {
@@ -665,7 +666,7 @@ describe('Schema candidature CSV', () => {
           'N°, voie, lieu-dit 1': undefined,
           'N°, voie, lieu-dit 2': 'adresse',
         });
-        TestShared.assertNoError(result);
+        assertNoError(result);
       });
     });
 

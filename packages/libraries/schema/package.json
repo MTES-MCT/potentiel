@@ -5,6 +5,16 @@
   "types": "dist/index.d.ts",
   "private": true,
   "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./test": {
+      "types": "./dist/test/index.d.ts",
+      "import": "./dist/test/index.js"
+    }
+  },
   "scripts": {
     "build": "tsc",
     "test": "tsx --test **/*.test.ts",

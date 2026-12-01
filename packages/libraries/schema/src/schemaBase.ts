@@ -12,7 +12,7 @@ export const optionalStringWithDefaultValueSchema = z
   .optional()
   .transform((v) => v ?? '');
 
-export const _numberSchemaBase = z.union(
+const _numberSchemaBase = z.union(
   [
     z
       .string()
