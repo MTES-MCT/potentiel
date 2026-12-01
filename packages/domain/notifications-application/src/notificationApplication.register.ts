@@ -5,14 +5,19 @@ import {
   type ListerNotificationsApplicationDependencies,
   registerListerNotificationsApplicationQuery,
 } from './lister/listerNotificationsApplication.query.js';
+import { registerSupprimerNotificationApplicationCommand } from './supprimer/supprimerNotificationApplication.command.js';
+import { registerSupprimerNotificationApplicationUseCase } from './supprimer/supprimerNotificationApplication.usecase.js';
 
-type NotificationApplicationCommandsDependencies = { loadAggregate: LoadAggregate };
+type NotificationApplicationCommandDependencies = { loadAggregate: LoadAggregate };
 
 type NotificationApplicationQueriesDependencies = ListerNotificationsApplicationDependencies;
 
-export const registerNotificationApplicationCommands = ({
+export const registerNotificationApplicationUseCases = ({
   loadAggregate,
-}: NotificationApplicationCommandsDependencies) => {
+}: NotificationApplicationCommandDependencies) => {
+  registerSupprimerNotificationApplicationUseCase();
+  registerSupprimerNotificationApplicationCommand(loadAggregate);
+
   registerAjouterNotificationApplicationCommand(loadAggregate);
 };
 

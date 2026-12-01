@@ -3,6 +3,6 @@ import { loadAggregate } from '@potentiel-infrastructure/pg-event-sourcing';
 import { listProjection } from '@potentiel-infrastructure/pg-projection-read';
 
 export const setupNotificationsApplication = () => {
-  NotificationApplication.registerNotificationApplicationCommands({ loadAggregate });
+  NotificationApplication.registerNotificationApplicationUseCases({ loadAggregate });
   NotificationApplication.registerNotificationApplicationQueries({ list: listProjection });
 };

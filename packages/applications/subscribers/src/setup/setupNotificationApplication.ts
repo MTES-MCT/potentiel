@@ -14,7 +14,11 @@ export const setupNotificationApplication = () => {
     NotificationApplicationProjector.Execute
   >({
     name: 'projector',
-    eventType: ['RebuildTriggered', 'NotificationApplicationAjoutée-V1'],
+    eventType: [
+      'RebuildTriggered',
+      'NotificationApplicationAjoutée-V1',
+      'NotificationApplicationSupprimée-V1',
+    ],
     messageType: 'System.Projector.NotificationApplication',
   });
 

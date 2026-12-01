@@ -1,8 +1,7 @@
-import type { DateTime, Email } from '@potentiel-domain/common';
-import type { DomainEvent } from '@potentiel-domain/core';
-import type { IdentifiantProjet } from '@potentiel-domain/projet';
+import type { NotificationApplicationAjoutéeEvent } from './ajouter/ajouterNotificationApplication.event.js';
+import type { NotificationApplicationSuppriméeEvent } from './supprimer/supprimerNotificationApplication.event.js';
 
-type DomainesAvecChangement =
+export type DomainesAvecChangement =
   | 'fournisseur'
   | 'producteur'
   | 'nature-de-l-exploitation'
@@ -13,14 +12,6 @@ type DomainesAvecChangement =
   | 'puissance'
   | 'représentant-légal';
 
-export type NotificationApplicationEvent = NotificationApplicationAjoutéeEvent;
-
-export type NotificationApplicationAjoutéeEvent = DomainEvent<
-  'NotificationApplicationAjoutée-V1',
-  {
-    domaine: DomainesAvecChangement;
-    identifiantProjet: IdentifiantProjet.RawType;
-    dateChangement: DateTime.RawType;
-    identifiantUtilisateur: Email.RawType;
-  }
->;
+export type NotificationApplicationEvent =
+  | NotificationApplicationAjoutéeEvent
+  | NotificationApplicationSuppriméeEvent;

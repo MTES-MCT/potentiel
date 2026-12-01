@@ -1,13 +1,11 @@
 import { Then as Alors, type DataTable } from '@cucumber/cucumber';
 import { expect } from 'chai';
-import { mediator } from 'mediateur';
 
-import type { Email } from '@potentiel-domain/common';
 import { mapToPlainObject } from '@potentiel-domain/core';
-import type { NotificationApplication } from '@potentiel-domain/notifications-application';
 
 import { waitForExpect } from '#helpers';
 import type { PotentielWorld } from '../../potentiel.world.js';
+import { listerNotificationsApplication } from '../helpers/listerNotificationsApplication.js';
 
 Alors(
   `une notification application a été ajoutée pour la dreal avec :`,
@@ -31,24 +29,11 @@ Alors(
 );
 
 Alors(
-  `aucune notification application n'a été ajoutée pour la dreal`,
+  /la notification application a été supprimée$|aucune notification application n'a été ajoutée pour la dreal$/,
   async function (this: PotentielWorld) {
-    const identifiantUtilisateur = this.utilisateurWorld.drealFixture.email;
-
     await waitForExpect(async () => {
-      const items = await listerNotificationsApplication(identifiantUtilisateur);
-
+      const items = await listerNotificationsApplication(this.utilisateurWorld.drealFixture.email);
       expect(items).to.be.empty;
     });
   },
 );
-
-const listerNotificationsApplication = async (identifiantUtilisateur: Email.RawType) => {
-  const { items } =
-    await mediator.send<NotificationApplication.ListerNotificationsApplicationQuery>({
-      type: 'NotificationApplication.Query.ListerNotificationsApplication',
-      data: { identifiantUtilisateur },
-    });
-
-  return items;
-};

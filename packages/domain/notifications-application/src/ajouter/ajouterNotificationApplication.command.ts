@@ -5,7 +5,7 @@ import type { LoadAggregate } from '@potentiel-domain/core';
 import type { IdentifiantProjet } from '@potentiel-domain/projet';
 
 import { NotificationApplicationAggregate } from '../notificationApplication.aggregate.js';
-import type { NotificationApplicationAjoutéeEvent } from '../notificationApplication.event.js';
+import type { NotificationApplicationAjoutéeEvent } from './ajouterNotificationApplication.event.js';
 
 export type AjouterNotificationApplicationCommand = Message<
   'NotificationApplication.Command.Ajouter',
