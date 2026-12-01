@@ -4,8 +4,8 @@ import { DateTime } from '@potentiel-domain/common';
 
 import { TypeTâchePlanifiéeRaccordement } from '#lauréat/raccordement';
 import type { TâchePlanifiéeExecutéeEvent } from '#lauréat/tâche-planifiée';
+import type { AjouterTâchePlanifiéeCommand } from '#lauréat/tâche-planifiée/internal';
 import { IdentifiantProjet } from '#projet';
-import type { AjouterTâchePlanifiéeCommand } from '../../../tâche-planifiée/ajouter/ajouterTâchePlanifiée.command.js';
 
 export const handleTâchePlanifiéeExecutée = async ({
   payload: { typeTâchePlanifiée, identifiantProjet, exécutéeLe },

@@ -5,8 +5,8 @@ import { DateTime } from '@potentiel-domain/common';
 
 import { TypeTâchePlanifiéeGarantiesFinancières } from '#lauréat/garanties-financières';
 import type { TâchePlanifiéeExecutéeEvent } from '#lauréat/tâche-planifiée';
+import type { AjouterTâchePlanifiéeCommand } from '#lauréat/tâche-planifiée/internal';
 import { IdentifiantProjet } from '#projet';
-import type { AjouterTâchePlanifiéeCommand } from '../../../tâche-planifiée/ajouter/ajouterTâchePlanifiée.command.js';
 import type { ÉchoirGarantiesFinancièresCommand } from '../../actuelles/échoir/échoirGarantiesFinancières.command.js';
 
 export const handleTâchePlanifiéeExecutée = async ({

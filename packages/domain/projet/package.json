@@ -13,6 +13,7 @@
   "imports": {
     "#projet": "./dist/index.js",
     "#*": "./dist/*/index.js",
+    "#*/internal": "./dist/*/internal.index.js",
     "#/*": "./dist/*"
   },
   "dependencies": {

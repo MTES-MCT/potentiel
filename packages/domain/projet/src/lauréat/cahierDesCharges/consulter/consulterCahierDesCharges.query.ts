@@ -5,9 +5,9 @@ import type { Find } from '@potentiel-domain/entity';
 import { Option } from '@potentiel-libraries/monads';
 
 import type { CandidatureEntity } from '#candidature';
+import { mapToCandidatureReadModel } from '#candidature/internal';
 import type { LauréatEntity } from '#lauréat';
 import { CahierDesCharges, IdentifiantProjet } from '#projet';
-import { mapToReadModel as mapToCandidatureReadModel } from '../../../candidature/consulter/consulterCandidature.query.js';
 
 export type ConsulterCahierDesChargesReadModel = CahierDesCharges.ValueType;
 
