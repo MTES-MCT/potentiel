@@ -28,7 +28,9 @@ export const NouveautésDétails = ({ nouveautés }: NouveautésDétailsProps) =
             className="relative flex h-full flex-col border border-dsfr-background-default-grey-active px-6 pt-4 pb-3"
           >
             {date && <FormattedDate date={date} className="text-xs mb-1" />}
-            <Heading6 as="h3">{title}</Heading6>
+            <Heading6 as="h3" className="text-dsfr-text-title-blueFrance-default">
+              {title}
+            </Heading6>
             <p className="text-sm mt-2">{content}</p>
             {link && (
               <Link
