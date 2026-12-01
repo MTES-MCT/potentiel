@@ -2,8 +2,6 @@ import z from 'zod';
 import { fr as zodFr } from 'zod/locales';
 
 export const setupLocale = () => {
-  z.config(zodFr());
-
   z.config({
     ...zodFr(),
     customError: (issue) => {
