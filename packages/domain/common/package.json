@@ -19,6 +19,6 @@
   },
   "devDependencies": {
     "@potentiel-config/tsconfig": "*",
-    "tsx": "4.20.4"
+    "tsx": "4.23.15"
   }
 }

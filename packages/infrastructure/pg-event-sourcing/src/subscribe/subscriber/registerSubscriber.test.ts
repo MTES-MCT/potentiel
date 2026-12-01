@@ -107,7 +107,7 @@ describe('register-subscription', () => {
       name: subscriberName,
       streamCategory,
     };
-    actual.should.be.deep.equal(expected);
+    expect(actual).to.deep.equal(expected);
   });
 
   it(`
