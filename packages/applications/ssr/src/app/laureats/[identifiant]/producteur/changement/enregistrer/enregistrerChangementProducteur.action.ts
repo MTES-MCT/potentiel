@@ -10,12 +10,12 @@ import { type FormAction, type FormState, formAction } from '@/utils/formAction'
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import { singleDocument } from '@/utils/zod/document/singleDocument';
 
-const { dépôtSchema, sirenSchema } = Candidature.DépôtSchema;
+const { dépôtSchema, siretSchema } = Candidature.DépôtSchema;
 
 const schema = zod.object({
   identifiantProjet: zod.string().min(1),
   producteur: dépôtSchema.shape.nomCandidat,
-  siret: sirenSchema,
+  siret: siretSchema,
   raison: zod.string().optional(),
   piecesJustificatives: singleDocument({
     acceptedFileTypes: ['application/pdf'],
