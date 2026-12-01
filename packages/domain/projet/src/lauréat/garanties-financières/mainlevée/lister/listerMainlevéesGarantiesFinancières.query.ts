@@ -1,5 +1,6 @@
 import { type Message, type MessageHandler, mediator } from 'mediateur';
 
+import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { DateTime, Email } from '@potentiel-domain/common';
 import {
   type Joined,
@@ -65,6 +66,7 @@ export type ListerMainlevéesQuery = Message<
     appelOffre?: Array<string>;
     motif?: MotifMainlevéeGarantiesFinancières.RawType;
     statut?: Array<StatutMainlevéeGarantiesFinancières.RawType>;
+    cycle?: Array<AppelOffre.Cycle>;
     identifiantUtilisateur: string;
   },
   ListerMainlevéesReadModel
@@ -84,6 +86,7 @@ export const registerListerMainlevéesQuery = ({
   const handler: MessageHandler<ListerMainlevéesQuery> = async ({
     range,
     appelOffre,
+    cycle,
     motif,
     statut,
     identifiantUtilisateur,
@@ -114,7 +117,13 @@ export const registerListerMainlevéesQuery = ({
             entity: 'lauréat',
             on: 'identifiantProjet',
             where: {
-              appelOffre: appelOffre?.length ? Where.matchAny(appelOffre) : undefined,
+              appelOffre: appelOffre?.length
+                ? Where.matchAny(appelOffre)
+                : cycle?.length === 1
+                  ? cycle.includes('PPE2')
+                    ? Where.like('PPE2')
+                    : Where.notLike('PPE2')
+                  : undefined,
               localité: {
                 région: Where.matchAny(scope.régions),
               },

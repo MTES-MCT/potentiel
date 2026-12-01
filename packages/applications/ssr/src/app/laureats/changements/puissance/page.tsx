@@ -61,6 +61,7 @@ export default async function Page(props: PageProps) {
           autoritéCompétente: autorite,
           appelOffre,
           nomProjet,
+          cycle,
         },
       });
 
