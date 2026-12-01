@@ -1,5 +1,3 @@
-import Notice from '@codegouvfr/react-dsfr/Notice';
-
 import { Routes } from '@potentiel-applications/routes';
 import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import type { Lauréat } from '@potentiel-domain/projet';
@@ -28,12 +26,9 @@ export const DemandesDétails = ({
   garantiesFinancières,
 }: DemandesDétailsProps) => (
   <div className="flex flex-col gap-4">
-    <Notice
-      severity="info"
-      title=""
-      description="Une demande récente est une demande datant de moins d'un mois."
-      className="w-fit"
-    />
+    <div className="italic text-sm">
+      Une demande récente est une demande datant de moins d'un mois.
+    </div>
     <div className="flex flex-row flex-wrap gap-2">
       {demandes.map(({ domain, total, new: newCount }) => (
         <DemandeTile

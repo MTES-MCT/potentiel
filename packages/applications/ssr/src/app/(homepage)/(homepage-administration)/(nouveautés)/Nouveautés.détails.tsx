@@ -1,8 +1,8 @@
-import Card from '@codegouvfr/react-dsfr/Card';
-
 import type { DateTime } from '@potentiel-domain/common';
 
 import { FormattedDate } from '@/components/atoms/FormattedDate';
+import { Heading6 } from '@/components/atoms/headings';
+import { Link } from '@/components/atoms/LinkNoPrefetch';
 
 export type NouveautésDétailsProps = {
   nouveautés: Array<{
@@ -21,30 +21,32 @@ export const NouveautésDétails = ({ nouveautés }: NouveautésDétailsProps) =
     {nouveautés.length === 0 ? (
       <div>Aucune nouveauté à afficher</div>
     ) : (
-      nouveautés.map((n) => {
+      nouveautés.map(({ title, content, date, link }) => {
         return (
-          <Card
-            background
-            border
-            title={n.title}
-            key={n.title}
-            desc={n.content ?? undefined}
-            detail={n.date ? <FormattedDate date={n.date} /> : undefined}
-            titleAs="h3"
-            size="small"
-            {...(n.link
-              ? {
-                  enlargeLink: true as const,
-                  linkProps: {
-                    href: n.link.href,
-                    ...(n.link.external && {
-                      target: '_blank',
-                      'aria-label': `${n.title} dans un nouvel onglet`,
-                    }),
-                  },
-                }
-              : { enlargeLink: false as const })}
-          />
+          <article
+            key={date}
+            className="relative flex h-full flex-col border border-dsfr-background-default-grey-active px-6 pt-4 pb-3"
+          >
+            {date && <FormattedDate date={date} className="text-xs mb-1" />}
+            <Heading6 as="h3" className="text-dsfr-text-title-blueFrance-default">
+              {title}
+            </Heading6>
+            <p className="text-sm mt-2">{content}</p>
+            {link && (
+              <Link
+                href={link.href}
+                {...(link.external && {
+                  target: '_blank',
+                  rel: 'noopener noreferrer',
+                })}
+                aria-label={`Voir l'article "${title}"${link.external ? ' dans un nouvel onglet' : ''}`}
+                className="mt-auto self-end text-sm"
+                key={date}
+              >
+                En savoir plus
+              </Link>
+            )}
+          </article>
         );
       })
     )}
