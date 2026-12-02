@@ -7,6 +7,7 @@ import type { ListerUtilisateursQuery } from '@potentiel-domain/utilisateur';
 import { Option } from '@potentiel-libraries/monads';
 
 import type { AjouterNotificationCommand } from '../ajouter/ajouterNotification.command.js';
+import type { NotificationAjoutéeEvent } from '../notification.export.js';
 
 export type SubscriptionEvent =
   Lauréat.ReprésentantLégal.ChangementReprésentantLégalEnregistréEvent;
@@ -14,6 +15,7 @@ export type SubscriptionEvent =
 export type Execute = Message<'System.Notification.Saga.Execute', SubscriptionEvent>;
 
 const notificationAjoutéeHandler = async ({
+  type,
   payload: { identifiantProjet, enregistréLe },
 }: SubscriptionEvent) => {
   const projet = await mediator.send<Lauréat.ConsulterLauréatQuery>({
@@ -40,11 +42,13 @@ const notificationAjoutéeHandler = async ({
     return;
   }
 
+  const domaine = mapEventToDomain[type];
+
   for (const dreal of dreals.items) {
     await mediator.send<AjouterNotificationCommand>({
       type: 'Notification.Command.Ajouter',
       data: {
-        domaine: 'représentantLégal',
+        domaine,
         identifiantProjet: IdentifiantProjet.convertirEnValueType(identifiantProjet),
         identifiantUtilisateur: Email.convertirEnValueType(dreal.email),
         date: DateTime.convertirEnValueType(enregistréLe),
@@ -60,4 +64,11 @@ export const register = () => {
       .exhaustive();
   };
   mediator.register('System.Notification.Saga.Execute', handler);
+};
+
+const mapEventToDomain: Record<
+  SubscriptionEvent['type'],
+  NotificationAjoutéeEvent['payload']['domaine']
+> = {
+  'ChangementReprésentantLégalEnregistré-V1': 'représentantLégal',
 };
