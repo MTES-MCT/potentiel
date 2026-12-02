@@ -1,5 +1,5 @@
 import { type Message, type MessageHandler, mediator } from 'mediateur';
-import { match } from 'ts-pattern';
+import { match, P } from 'ts-pattern';
 
 import { DateTime, Email } from '@potentiel-domain/common';
 import { IdentifiantProjet, type Lauréat } from '@potentiel-domain/projet';
@@ -10,7 +10,8 @@ import type { AjouterNotificationCommand } from '../ajouter/ajouterNotification.
 import type { NotificationAjoutéeEvent } from '../notification.export.js';
 
 export type SubscriptionEvent =
-  Lauréat.ReprésentantLégal.ChangementReprésentantLégalEnregistréEvent;
+  | Lauréat.ReprésentantLégal.ChangementReprésentantLégalEnregistréEvent
+  | Lauréat.Actionnaire.ChangementActionnaireEnregistréEvent;
 
 export type Execute = Message<'System.Notification.Saga.Execute', SubscriptionEvent>;
 
@@ -60,7 +61,15 @@ const notificationAjoutéeHandler = async ({
 export const register = () => {
   const handler: MessageHandler<Execute> = async (event) => {
     await match(event)
-      .with({ type: 'ChangementReprésentantLégalEnregistré-V1' }, notificationAjoutéeHandler)
+      .with(
+        {
+          type: P.union(
+            'ChangementReprésentantLégalEnregistré-V1',
+            'ChangementActionnaireEnregistré-V1',
+          ),
+        },
+        notificationAjoutéeHandler,
+      )
       .exhaustive();
   };
   mediator.register('System.Notification.Saga.Execute', handler);
@@ -71,4 +80,5 @@ const mapEventToDomain: Record<
   NotificationAjoutéeEvent['payload']['domaine']
 > = {
   'ChangementReprésentantLégalEnregistré-V1': 'représentantLégal',
+  'ChangementActionnaireEnregistré-V1': 'actionnaire',
 };
