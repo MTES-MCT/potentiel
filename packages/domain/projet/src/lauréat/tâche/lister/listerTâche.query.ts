@@ -28,7 +28,6 @@ export type ListerTâchesQuery = Message<
     appelOffre?: Array<string>;
     range?: RangeOptions;
     catégorieTâche?: string;
-    cycle?: string;
     nomProjet?: string;
     identifiantProjet?: IdentifiantProjet.RawType;
   },
@@ -49,7 +48,6 @@ export const registerListerTâchesQuery = ({
     range,
     appelOffre,
     catégorieTâche,
-    cycle,
     nomProjet,
     identifiantProjet,
   }) => {
@@ -76,14 +74,7 @@ export const registerListerTâchesQuery = ({
         entity: 'lauréat',
         on: 'identifiantProjet',
         where: {
-          appelOffre:
-            appelOffre && appelOffre.length > 0
-              ? Where.matchAny(appelOffre)
-              : cycle
-                ? cycle === 'PPE2'
-                  ? Where.like('PPE2')
-                  : Where.notLike('PPE2')
-                : undefined,
+          appelOffre: appelOffre && appelOffre.length > 0 ? Where.matchAny(appelOffre) : undefined,
           nomProjet: Where.like(nomProjet),
         },
       },

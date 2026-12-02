@@ -17,7 +17,10 @@ export async function UserBasedRoleNavigation() {
   const utilisateur = await getSessionUser({ headers: await headers() });
 
   const navigationItems = utilisateur
-    ? await getNavigationItemsBasedOnRole({ utilisateur, showNombreDemande: true })
+    ? await getNavigationItemsBasedOnRole({
+        utilisateur,
+        showNombreDemande: true,
+      })
     : [];
 
   return <NavLinks items={navigationItems} />;
@@ -77,6 +80,7 @@ export const getNavigationItemsBasedOnRole = async ({
     autorité,
     keys: ['abandon', 'délai', 'recours', 'garanties-financières'],
   });
+
   const modificationsMenuLinks = getDemandesLinks({
     estPorteur,
     autorité,

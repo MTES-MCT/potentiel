@@ -1,3 +1,4 @@
+import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import type { DateTime } from '@potentiel-domain/common';
 import type { Lauréat } from '@potentiel-domain/projet';
 
@@ -7,6 +8,7 @@ import { encodeParameter } from '../encodeParameter.js';
 type ListerFilters = {
   statut?: Array<Lauréat.Délai.StatutDemandeDélai.RawType>;
   autorite?: Lauréat.Délai.AutoritéCompétente.RawType;
+  cycle?: Array<AppelOffre.Cycle>;
 };
 
 export const demander = (identifiantProjet: string) =>

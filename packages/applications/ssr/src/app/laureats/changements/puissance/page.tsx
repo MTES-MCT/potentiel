@@ -1,8 +1,10 @@
 import { mediator } from 'mediateur';
 import type { Metadata } from 'next';
+import { RedirectType, redirect } from 'next/navigation';
 import { z } from 'zod';
 
-import type { AppelOffre } from '@potentiel-domain/appel-offre';
+import { Routes } from '@potentiel-applications/routes';
+import { AppelOffre } from '@potentiel-domain/appel-offre';
 import { mapToPlainObject } from '@potentiel-domain/core';
 import { Lauréat } from '@potentiel-domain/projet';
 
@@ -11,6 +13,7 @@ import {
   optionalStringArray,
   transformToOptionalEnumArray,
 } from '@/app/_helpers';
+import { getAppelOffresParCycle } from '@/app/_helpers/getAppelOffresParCycle';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
@@ -32,6 +35,7 @@ const paramsSchema = z.object({
   appelOffre: optionalStringArray,
   statut: transformToOptionalEnumArray(z.enum(Lauréat.Puissance.StatutChangementPuissance.statuts)),
   autorite: z.enum(Lauréat.Puissance.AutoritéCompétente.autoritésCompétentes).optional(),
+  cycle: transformToOptionalEnumArray(z.enum(AppelOffre.cycles)),
 });
 
 type SearchParams = keyof z.infer<typeof paramsSchema>;
@@ -41,7 +45,13 @@ export default async function Page(props: PageProps) {
 
   return PageWithErrorHandling(async () =>
     withUtilisateur(async (utilisateur) => {
-      const { page, nomProjet, appelOffre, statut, autorite } = paramsSchema.parse(searchParams);
+      const { page, nomProjet, appelOffre, statut, autorite, cycle } =
+        paramsSchema.parse(searchParams);
+
+      const appelOffresRegroupés = await getAppelOffresParCycle();
+      const appelOffresFiltrésParCycle = cycle
+        ? cycle.flatMap((c) => appelOffresRegroupés[c])
+        : appelOffresRegroupés.total;
 
       const changements = await mediator.send<Lauréat.Puissance.ListerChangementPuissanceQuery>({
         type: 'Lauréat.Puissance.Query.ListerChangementPuissance',
@@ -57,14 +67,9 @@ export default async function Page(props: PageProps) {
               )
             : undefined,
           autoritéCompétente: autorite,
-          appelOffre,
+          appelOffre: appelOffre ? appelOffre : appelOffresFiltrésParCycle,
           nomProjet,
         },
-      });
-
-      const appelOffres = await mediator.send<AppelOffre.ListerAppelOffreQuery>({
-        type: 'AppelOffre.Query.ListerAppelOffre',
-        data: {},
       });
 
       const filters: ListFilterItem<SearchParams>[] = [
@@ -80,11 +85,20 @@ export default async function Page(props: PageProps) {
             })),
         },
         {
+          label: "Cycle d'appels d'offres",
+          searchParamKey: 'cycle',
+          options: [
+            { label: 'PPE2', value: 'PPE2' },
+            { label: 'CRE4', value: 'CRE4' },
+          ],
+          multiple: true,
+        },
+        {
           label: `Appel d'offres`,
           searchParamKey: 'appelOffre',
-          options: appelOffres.items.map((appelOffre) => ({
-            label: appelOffre.id,
-            value: appelOffre.id,
+          options: appelOffresFiltrésParCycle.map((appelOffre) => ({
+            label: appelOffre,
+            value: appelOffre,
           })),
           multiple: true,
         },
@@ -97,6 +111,20 @@ export default async function Page(props: PageProps) {
           })),
         },
       ];
+
+      // on retire le searchParam "appelOffre" si l'AO ne fait pas partie du cycle passé en searchParam
+      if (
+        appelOffre?.length &&
+        cycle &&
+        !appelOffresFiltrésParCycle.find((ao) => appelOffre.includes(ao))
+      ) {
+        const newSearchParams = new URLSearchParams(searchParams);
+        newSearchParams.delete('appelOffre');
+        redirect(
+          `${Routes.Puissance.changement.lister()}?${newSearchParams}`,
+          RedirectType.replace,
+        );
+      }
 
       return <ChangementPuissanceListPage list={mapToListProps(changements)} filters={filters} />;
     }),

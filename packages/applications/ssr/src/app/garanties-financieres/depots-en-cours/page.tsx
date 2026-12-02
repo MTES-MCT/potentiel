@@ -4,10 +4,12 @@ import { RedirectType, redirect } from 'next/navigation';
 import { z } from 'zod';
 
 import { Routes } from '@potentiel-applications/routes';
-import type { AppelOffre } from '@potentiel-domain/appel-offre';
+import { AppelOffre } from '@potentiel-domain/appel-offre';
 import { mapToPlainObject } from '@potentiel-domain/core';
 import type { Lauréat } from '@potentiel-domain/projet';
 
+import { transformToOptionalEnumArray } from '@/app/_helpers';
+import { getAppelOffresParCycle } from '@/app/_helpers/getAppelOffresParCycle';
 import { optionalStringArray } from '@/app/_helpers/optionalStringArray';
 import { getGarantiesFinancièresTypeLabel } from '@/app/laureats/[identifiant]/(details)/garanties-financieres/_helpers/getGarantiesFinancièresTypeLabel';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
@@ -26,7 +28,7 @@ type PageProps = {
 const searchParamsSchema = z.object({
   page: z.coerce.number().default(1),
   appelOffre: optionalStringArray,
-  cycle: z.enum(['CRE4', 'PPE2']).optional(),
+  cycle: transformToOptionalEnumArray(z.enum(AppelOffre.cycles)),
 });
 
 type SearchParams = keyof z.infer<typeof searchParamsSchema>;
@@ -39,23 +41,22 @@ export default async function Page(props: PageProps) {
     withUtilisateur(async (utilisateur) => {
       const { page, appelOffre, cycle } = searchParamsSchema.parse(searchParams);
 
+      const appelOffresRegroupés = await getAppelOffresParCycle();
+      const appelOffresFiltrésParCycle = cycle
+        ? cycle.flatMap((c) => appelOffresRegroupés[c])
+        : appelOffresRegroupés.total;
+
       const dépôtsEnCoursGarantiesFinancières =
         await mediator.send<Lauréat.GarantiesFinancières.ListerDépôtsGarantiesFinancièresQuery>({
           type: 'Lauréat.GarantiesFinancières.Query.ListerDépôtsGarantiesFinancières',
           data: {
             identifiantUtilisateur: utilisateur.identifiantUtilisateur.email,
-            ...(appelOffre && { appelOffre }),
-            cycle,
+            appelOffre: appelOffre ? appelOffre : appelOffresFiltrésParCycle,
             range: mapToRangeOptions({
               currentPage: page,
             }),
           },
         });
-
-      const appelOffresFiltrésParCycle = await mediator.send<AppelOffre.ListerAppelOffreQuery>({
-        type: 'AppelOffre.Query.ListerAppelOffre',
-        data: { cycle },
-      });
 
       const filters: ListFilterItem<SearchParams>[] = [
         {
@@ -69,9 +70,9 @@ export default async function Page(props: PageProps) {
         {
           label: `Appel d'offres`,
           searchParamKey: 'appelOffre',
-          options: appelOffresFiltrésParCycle.items.map((appelOffre) => ({
-            label: appelOffre.id,
-            value: appelOffre.id,
+          options: appelOffresFiltrésParCycle.map((appelOffre) => ({
+            label: appelOffre,
+            value: appelOffre,
           })),
           multiple: true,
         },
@@ -81,7 +82,7 @@ export default async function Page(props: PageProps) {
       if (
         appelOffre?.length &&
         cycle &&
-        !appelOffresFiltrésParCycle.items.find((ao) => appelOffre.includes(ao.id))
+        !appelOffresFiltrésParCycle.find((ao) => appelOffre.includes(ao))
       ) {
         const newSearchParams = new URLSearchParams(searchParams);
         newSearchParams.delete('appelOffre');

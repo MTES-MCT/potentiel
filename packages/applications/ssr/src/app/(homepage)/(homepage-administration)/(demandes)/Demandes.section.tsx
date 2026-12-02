@@ -21,9 +21,16 @@ export const DemandesSection = () =>
       const autorité = utilisateur.estDreal() ? 'dreal' : 'dgec';
 
       const [nombreDemandesÀInstruire, nombreGarantiesFinancièresÀInstruire] = await Promise.all([
-        getNombreDemandesÀInstruire(utilisateur.identifiantUtilisateur.email, autorité),
+        getNombreDemandesÀInstruire(
+          utilisateur.identifiantUtilisateur.email,
+          autorité,
+          utilisateur.filtres,
+        ),
         utilisateur.estDreal()
-          ? getNombreDeGarantiesFinancièresÀInstruire(utilisateur.identifiantUtilisateur.email)
+          ? getNombreDeGarantiesFinancièresÀInstruire(
+              utilisateur.identifiantUtilisateur.email,
+              utilisateur.filtres,
+            )
           : undefined,
       ]);
 
@@ -53,6 +60,7 @@ export const DemandesSection = () =>
             demandes={demandes}
             garantiesFinancières={nombreGarantiesFinancièresÀInstruire}
             autorité={autorité}
+            userFilters={utilisateur.filtres}
           />
         </Section>
       );

@@ -42,7 +42,6 @@ export type ListerGarantiesFinancièresEnAttenteQuery = Message<
   {
     appelOffre?: Array<string>;
     motif?: MotifDemandeGarantiesFinancières.RawType;
-    cycle?: string;
     statut?: StatutLauréat.RawType;
     identifiantUtilisateur: string;
     range?: RangeOptions;
@@ -66,7 +65,6 @@ export const registerListerGarantiesFinancièresEnAttenteQuery = ({
     motif,
     identifiantUtilisateur,
     range,
-    cycle,
     statut,
   }) => {
     const scope = await getScopeProjetUtilisateur(
@@ -97,13 +95,7 @@ export const registerListerGarantiesFinancièresEnAttenteQuery = ({
           entity: 'lauréat',
           on: 'identifiantProjet',
           where: {
-            appelOffre: appelOffre?.length
-              ? Where.matchAny(appelOffre)
-              : cycle
-                ? cycle === 'PPE2'
-                  ? Where.like('PPE2')
-                  : Where.notLike('PPE2')
-                : undefined,
+            appelOffre: appelOffre?.length ? Where.matchAny(appelOffre) : undefined,
             localité: {
               région: Where.matchAny(scope.régions),
             },

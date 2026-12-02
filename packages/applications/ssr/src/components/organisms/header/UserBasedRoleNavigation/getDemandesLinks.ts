@@ -1,6 +1,7 @@
 import { Routes } from '@potentiel-applications/routes';
 import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import type { Lauréat } from '@potentiel-domain/projet';
+import type { UserFiltersType } from '@potentiel-domain/utilisateur';
 
 import type { MenuItem } from './UserBasedRoleNavigation';
 
@@ -11,6 +12,8 @@ type GetDemandesLinksProps = {
   estPorteur: boolean;
   autorité: 'dgec' | 'dreal' | undefined;
   keys: DemandeMenuItem['domaine'][];
+  type?: TypeDeGarantiesFinancièresÀInstruire;
+  userFilters?: UserFiltersType;
 };
 
 export type DemandeMenuItem = MenuItem &
@@ -19,7 +22,13 @@ export type DemandeMenuItem = MenuItem &
     | { domaine: 'garanties-financières'; type: TypeDeGarantiesFinancièresÀInstruire }
   );
 
-export const getDemandesLinks = ({ estPorteur, autorité, keys }: GetDemandesLinksProps) => {
+export const getDemandesLinks = ({
+  estPorteur,
+  autorité,
+  keys,
+  type,
+  userFilters,
+}: GetDemandesLinksProps) => {
   const demandesOrderedByLabel: DemandeMenuItem[] = [
     {
       domaine: 'abandon',
@@ -29,23 +38,23 @@ export const getDemandesLinks = ({ estPorteur, autorité, keys }: GetDemandesLin
           ? ['demandé', 'en-instruction', 'confirmé', 'confirmation-demandée']
           : ['demandé', 'en-instruction', 'confirmé'],
         autorite: autorité,
+        cycle: userFilters?.cycle,
       }),
       permission: 'abandon.lister.demandes',
     },
-
     {
       domaine: 'actionnaire',
       label: 'Actionnaire',
-      url: Routes.Actionnaire.changement.lister({ statut: ['demandé'] }),
+      url: Routes.Actionnaire.changement.lister({ statut: ['demandé'], cycle: userFilters?.cycle }),
       permission: 'actionnaire.listerChangement',
     },
-
     {
       domaine: 'délai',
       label: 'Délai',
       url: Routes.Délai.lister({
         statut: ['demandé', 'en-instruction'],
         autorite: autorité,
+        cycle: userFilters?.cycle,
       }),
       permission: 'délai.listerDemandes',
     },
@@ -56,6 +65,7 @@ export const getDemandesLinks = ({ estPorteur, autorité, keys }: GetDemandesLin
       label: 'Demandes de mainlevée',
       url: Routes.GarantiesFinancières.demandeMainlevée.lister({
         statut: ['demandé', 'en-instruction'],
+        cycle: userFilters?.cycle,
       }),
       permission: 'garantiesFinancières.mainlevée.lister',
     },
@@ -78,7 +88,7 @@ export const getDemandesLinks = ({ estPorteur, autorité, keys }: GetDemandesLin
       domaine: 'garanties-financières',
       type: 'dépôt',
       label: 'Garanties financières à valider',
-      url: Routes.GarantiesFinancières.dépôt.lister(),
+      url: Routes.GarantiesFinancières.dépôt.lister({ cycle: userFilters?.cycle }),
       permission: 'garantiesFinancières.dépôt.lister',
     },
 
@@ -114,7 +124,10 @@ export const getDemandesLinks = ({ estPorteur, autorité, keys }: GetDemandesLin
       domaine: 'garanties-financières',
       type: 'projetEnAttente',
       label: 'Projets sans garanties financières',
-      url: Routes.GarantiesFinancières.enAttente.lister({ statut: 'actif' }),
+      url: Routes.GarantiesFinancières.enAttente.lister({
+        statut: 'actif',
+        cycle: userFilters?.cycle,
+      }),
       permission: 'garantiesFinancières.enAttente.lister',
     },
 
@@ -124,24 +137,36 @@ export const getDemandesLinks = ({ estPorteur, autorité, keys }: GetDemandesLin
       url: Routes.Puissance.changement.lister({
         statut: ['demandé'],
         autorite: autorité,
+        cycle: userFilters?.cycle,
       }),
       permission: 'puissance.listerChangement',
     },
-
     {
       domaine: 'recours',
       label: 'Recours',
-      url: Routes.Recours.lister({ statut: ['demandé', 'en-instruction'] }),
+      url: Routes.Recours.lister({
+        statut: ['demandé', 'en-instruction'],
+        cycle: userFilters?.cycle,
+      }),
       permission: 'recours.consulter.liste',
     },
-
     {
       domaine: 'représentantLégal',
       label: 'Représentant légal',
-      url: Routes.ReprésentantLégal.changement.lister({ statut: ['demandé'] }),
+      url: Routes.ReprésentantLégal.changement.lister({
+        statut: ['demandé'],
+        cycle: userFilters?.cycle,
+      }),
       permission: 'représentantLégal.listerChangement',
     },
   ];
 
-  return demandesOrderedByLabel.filter((item) => keys.includes(item.domaine));
+  return type
+    ? demandesOrderedByLabel.filter(
+        (item) =>
+          item.domaine === 'garanties-financières' &&
+          item.type === type &&
+          keys.includes(item.domaine),
+      )
+    : demandesOrderedByLabel.filter((item) => keys.includes(item.domaine));
 };

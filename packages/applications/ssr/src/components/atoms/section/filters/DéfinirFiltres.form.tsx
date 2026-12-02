@@ -6,7 +6,7 @@ import Tooltip from '@codegouvfr/react-dsfr/Tooltip';
 import { type FC, useState } from 'react';
 
 import { AppelOffre } from '@potentiel-domain/appel-offre';
-import type { FiltersType } from '@potentiel-domain/utilisateur';
+import type { UserFiltersType } from '@potentiel-domain/utilisateur';
 
 import { ModalWithForm } from '@/components/molecules/ModalWithForm';
 import { MultipleSelect } from '@/components/molecules/MultipleSelect';
@@ -15,13 +15,13 @@ import { filtersList } from './filtersList';
 import { getFilterLabel } from './getfilterLabel';
 
 export type DéfinirFiltresFormProps = {
-  userFilters: FiltersType;
+  userFilters: UserFiltersType;
 };
 
 export const DéfinirFiltresForm: FC<DéfinirFiltresFormProps> = ({ userFilters }) => {
   const [isOpen, setIsOpen] = useState(false);
 
-  const [filters, setFilters] = useState<FiltersType>(
+  const [filters, setFilters] = useState<UserFiltersType>(
     userFilters ?? {
       technologie: AppelOffre.technologies.map((t) => t),
       cycle: AppelOffre.cycles.map((t) => t),
@@ -55,21 +55,21 @@ export const DéfinirFiltresForm: FC<DéfinirFiltresFormProps> = ({ userFilters 
           action: définirFiltresAction,
           children: (
             <div className="flex flex-col gap-2">
-              {filtersList.map((filter) => (
+              {filtersList.map(({ label, options, inputName }) => (
                 <MultipleSelect
-                  key={`filter-${filter.label}`}
+                  key={`filter-${label}`}
                   noSearch
-                  label={filter.label}
-                  options={filter.options}
+                  label={label}
+                  options={options}
                   disabled={false}
-                  selected={filters[filter.inputName]}
+                  selected={filters[inputName]}
                   onChange={(value) =>
                     setFilters((f) => ({
                       ...f,
-                      [filter.inputName]: value,
+                      [inputName]: value,
                     }))
                   }
-                  formName={filter.inputName}
+                  formName={inputName}
                 />
               ))}
             </div>
@@ -87,10 +87,10 @@ const FiltresTooltip = () => (
   />
 );
 
-const TagsList = ({ userFilters }: { userFilters: FiltersType }) => (
+const TagsList = ({ userFilters }: { userFilters: UserFiltersType }) => (
   <ul className="flex flex-row flex-wrap gap-1">
     {Object.entries(userFilters).map(([key, values]) =>
-      values.map((value) => (
+      (Array.isArray(values) ? values : values ? [values] : []).map((value) => (
         <li key={`tagFilter-${key}-${value}`}>
           <Tag>
             {key} : {getFilterLabel(value)}

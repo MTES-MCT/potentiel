@@ -1,3 +1,4 @@
+import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import type { Lauréat } from '@potentiel-domain/projet';
 
 import { withFilters } from '../_helpers/withFilters.js';
@@ -6,6 +7,7 @@ import { encodeParameter } from '../encodeParameter.js';
 type ListerFilters = {
   statut?: Array<Lauréat.Abandon.StatutAbandon.RawType>;
   autorite?: Lauréat.Abandon.AutoritéCompétente.RawType;
+  cycle?: Array<AppelOffre.Cycle>;
 };
 
 export const lister = withFilters<ListerFilters>(`/laureats/changements/abandon`);

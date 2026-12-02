@@ -46,7 +46,6 @@ export type ListerDépôtsGarantiesFinancièresQuery = Message<
   'Lauréat.GarantiesFinancières.Query.ListerDépôtsGarantiesFinancières',
   {
     appelOffre?: Array<string>;
-    cycle?: string;
     identifiantUtilisateur: string;
     range?: RangeOptions;
   },
@@ -68,7 +67,6 @@ export const registerListerDépôtsGarantiesFinancièresQuery = ({
     appelOffre,
     identifiantUtilisateur,
     range,
-    cycle,
   }) => {
     const scope = await getScopeProjetUtilisateur(
       Email.convertirEnValueType(identifiantUtilisateur),
@@ -89,13 +87,7 @@ export const registerListerDépôtsGarantiesFinancièresQuery = ({
           entity: 'lauréat',
           on: 'identifiantProjet',
           where: {
-            appelOffre: appelOffre?.length
-              ? Where.matchAny(appelOffre)
-              : cycle
-                ? cycle === 'PPE2'
-                  ? Where.like('PPE2')
-                  : Where.notLike('PPE2')
-                : undefined,
+            appelOffre: appelOffre?.length ? Where.matchAny(appelOffre) : undefined,
             localité: {
               région: Where.matchAny(scope.régions),
             },

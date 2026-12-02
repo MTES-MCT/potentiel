@@ -1,3 +1,4 @@
+import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import type { DateTime } from '@potentiel-domain/common';
 import type { Éliminé } from '@potentiel-domain/projet';
 
@@ -6,6 +7,7 @@ import { encodeParameter } from '../encodeParameter.js';
 
 type ListerFilters = {
   statut?: Array<Éliminé.Recours.StatutRecours.RawType>;
+  cycle?: Array<AppelOffre.Cycle>;
 };
 
 export const lister = withFilters<ListerFilters>(`/recours`);
