@@ -2,7 +2,7 @@ import { type IWorldOptions, World } from '@cucumber/cucumber';
 
 import { CandidatureWorld } from './candidature/candidature.world.js';
 import { GestionnaireRéseauWorld } from './gestionnaireRéseau/gestionnaireRéseau.world.js';
-import { NotificationApplicationWorld } from './notifications-application/notificationApplication.world.js';
+import { NotificationWorld } from './notifications/notification.world.js';
 import { NotificationEmailWorld } from './notifications-email/notificationEmail.world.js';
 import { AccèsWorld } from './projet/accès/accès.world.js';
 import { LauréatWorld } from './projet/lauréat/lauréat.world.js';
@@ -73,10 +73,10 @@ export class PotentielWorld extends World {
     return this.#notificationEmailWorld;
   }
 
-  #notificationApplicationWorld!: NotificationApplicationWorld;
+  #notificationWorld!: NotificationWorld;
 
-  get notificationApplicationWorld() {
-    return this.#notificationApplicationWorld;
+  get notificationWorld() {
+    return this.#notificationWorld;
   }
 
   #error!: Error;
@@ -109,6 +109,6 @@ export class PotentielWorld extends World {
     this.#accèsWorld = new AccèsWorld();
     this.#utilisateurWorld = new UtilisateurWorld(this);
     this.#notificationEmailWorld = new NotificationEmailWorld();
-    this.#notificationApplicationWorld = new NotificationApplicationWorld(this);
+    this.#notificationWorld = new NotificationWorld(this);
   }
 }

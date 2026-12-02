@@ -12,7 +12,7 @@
       "path": "../../domain/inmemory-referential"
     },
     {
-      "path": "../../domain/notifications-application"
+      "path": "../../domain/notifications"
     },
     {
       "path": "../../domain/projet"

@@ -3,7 +3,7 @@ import {
   type HistoriqueProjector,
   ReprésentantLégalProjector,
 } from '@potentiel-applications/projectors';
-import type { NotificationApplication } from '@potentiel-domain/notifications-application';
+import type { Notification } from '@potentiel-domain/notifications';
 import { Lauréat } from '@potentiel-domain/projet';
 
 import { createSubscriptionSetup } from '../../createSubscriptionSetup.js';
@@ -52,14 +52,13 @@ export const setupReprésentantLégal = () => {
     messageType: 'System.NotificationEmail.Lauréat.ReprésentantLégal',
   });
 
-  représentantLégal.addSubscription<
-    NotificationApplication.Saga.SubscriptionEvent,
-    NotificationApplication.Saga.Execute
-  >({
-    name: 'notification-application-saga',
-    eventType: ['ChangementReprésentantLégalEnregistré-V1'],
-    messageType: 'System.NotificationApplication.Saga.Execute',
-  });
+  représentantLégal.addSubscription<Notification.Saga.SubscriptionEvent, Notification.Saga.Execute>(
+    {
+      name: 'notification-saga',
+      eventType: ['ChangementReprésentantLégalEnregistré-V1'],
+      messageType: 'System.Notification.Saga.Execute',
+    },
+  );
 
   représentantLégal.addSubscription<
     HistoriqueProjector.SubscriptionEvent,

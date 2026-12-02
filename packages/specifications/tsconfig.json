@@ -18,7 +18,7 @@
       "path": "../domain/core"
     },
     {
-      "path": "../domain/notifications-application"
+      "path": "../domain/notifications"
     },
     {
       "path": "../domain/période"

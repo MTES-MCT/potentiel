@@ -6,7 +6,7 @@ import { getLogger } from '@potentiel-libraries/monitoring';
 
 import { setupAppelOffre } from './setupAppelOffre.js';
 import { setupDocumentProjet } from './setupDocumentProjet.js';
-import { setupNotificationsApplication } from './setupNotificationsApplication.js';
+import { setupNotifications } from './setupNotifications.js';
 import { setupNotificationsEmail } from './setupNotificationsEmail.js';
 import { setupNouveautés } from './setupNouveautés.js';
 import { setupProjet } from './setupProjet.js';
@@ -43,7 +43,7 @@ export const bootstrap = async ({
   setupProjet();
   setupRéseau();
   setupNouveautés();
-  setupNotificationsApplication();
+  setupNotifications();
 
   getLogger().info('Application bootstrapped');
 };

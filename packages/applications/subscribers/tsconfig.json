@@ -33,7 +33,7 @@
       "path": "../projectors"
     },
     {
-      "path": "../../domain/notifications-application"
+      "path": "../../domain/notifications"
     }
   ]
 }

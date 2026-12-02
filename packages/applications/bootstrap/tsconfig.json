@@ -30,7 +30,7 @@
       "path": "../../domain/utilisateur"
     },
     {
-      "path": "../../domain/notifications-application"
+      "path": "../../domain/notifications"
     },
     {
       "path": "../../infrastructure/domain-adapters"
