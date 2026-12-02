@@ -14,6 +14,7 @@ import type { formAction } from '@/utils/formAction';
 import { Form } from '../../form/Form';
 import { définirFiltresAction } from './définirFiltres.action';
 import { filtersList } from './filtersList';
+import { getFilterLabel } from './getfilterLabel';
 
 export type DéfinirFiltresFormProps = {
   userFilters: UserFiltersType;
@@ -120,7 +121,7 @@ const TagsList = ({
                     value: value,
                   }}
                 >
-                  {key} : {value}
+                  {key} : {getFilterLabel(value)}
                 </Tag>
               </Form>
             </li>
