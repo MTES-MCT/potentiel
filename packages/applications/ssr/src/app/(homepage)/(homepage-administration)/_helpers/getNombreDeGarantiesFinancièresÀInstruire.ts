@@ -5,11 +5,11 @@ import { DateTime } from '@potentiel-domain/common';
 import type { Lauréat } from '@potentiel-domain/projet';
 import type { UserFiltersType } from '@potentiel-domain/utilisateur';
 
-import { getAppelOffreParCycle } from '@/app/_helpers/getAppelOffreParCycle';
+import { getAppelOffresParCycle } from '@/app/_helpers/getAppelOffresParCycle';
 
 export const getNombreDeGarantiesFinancièresÀInstruire = cache(
   async (utilisateur: string, userFilters?: UserFiltersType) => {
-    const appelOffresRegroupés = await getAppelOffreParCycle();
+    const appelOffresRegroupés = await getAppelOffresParCycle();
     const appelOffresFiltrésParCycle = userFilters?.cycle
       ? userFilters.cycle.flatMap((c) => appelOffresRegroupés[c])
       : appelOffresRegroupés.total;

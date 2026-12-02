@@ -12,7 +12,7 @@ import {
   optionalStringArray,
   transformToOptionalEnumArray,
 } from '@/app/_helpers';
-import { getAppelOffreParCycle } from '@/app/_helpers/getAppelOffreParCycle';
+import { getAppelOffresParCycle } from '@/app/_helpers/getAppelOffresParCycle';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
@@ -58,7 +58,7 @@ export default async function Page(props: PageProps) {
         cycle,
       } = paramsSchema.parse(searchParams);
 
-      const appelOffresRegroupés = await getAppelOffreParCycle();
+      const appelOffresRegroupés = await getAppelOffresParCycle();
       const appelOffresFiltrésParCycle = cycle
         ? cycle.flatMap((c) => appelOffresRegroupés[c])
         : appelOffresRegroupés.total;

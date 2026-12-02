@@ -12,7 +12,7 @@ import type { IdentifiantParameter } from '@/utils/identifiantParameter';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { mapToRangeOptions } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
-import { getAppelOffreParCycle } from '../_helpers/getAppelOffreParCycle';
+import { getAppelOffresParCycle } from '../_helpers/getAppelOffresParCycle';
 import { optionalStringArray } from '../_helpers/optionalStringArray';
 import { TâcheListPage } from './TâcheList.page';
 
@@ -48,7 +48,7 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
       const { page, appelOffre, cycle, catégorieTâche, nomProjet } =
         searchParamsSchema.parse(searchParams);
 
-      const appelOffresRegroupés = await getAppelOffreParCycle();
+      const appelOffresRegroupés = await getAppelOffresParCycle();
       const appelOffresFiltrésParCycle = cycle
         ? appelOffresRegroupés[cycle]
         : appelOffresRegroupés.total;
