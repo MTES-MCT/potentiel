@@ -1,11 +1,8 @@
-import {
-  registerNotificationsCommands,
-  type SendEmailPort,
-} from '@potentiel-applications/notifications-email';
+import { Notification } from '@potentiel-domain/notifications';
+import { loadAggregate } from '@potentiel-infrastructure/pg-event-sourcing';
+import { listProjection } from '@potentiel-infrastructure/pg-projection-read';
 
-export type SetupNotificationsDependencies = {
-  sendEmail: SendEmailPort;
-};
-export const setupNotifications = (dependencies: SetupNotificationsDependencies) => {
-  registerNotificationsCommands(dependencies);
+export const setupNotifications = () => {
+  Notification.registerNotificationUseCases({ loadAggregate });
+  Notification.registerNotificationQueries({ list: listProjection });
 };

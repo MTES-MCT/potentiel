@@ -204,7 +204,7 @@ Quand(
   },
 );
 
-async function enregistrerChangement(
+export async function enregistrerChangement(
   this: PotentielWorld,
   partialFixture: CréerDemandeChangementReprésentantLégalFixture,
 ) {

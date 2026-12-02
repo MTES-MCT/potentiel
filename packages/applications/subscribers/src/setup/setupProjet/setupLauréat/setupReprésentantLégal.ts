@@ -3,6 +3,7 @@ import {
   type HistoriqueProjector,
   ReprésentantLégalProjector,
 } from '@potentiel-applications/projectors';
+import type { Notification } from '@potentiel-domain/notifications';
 import { Lauréat } from '@potentiel-domain/projet';
 
 import { createSubscriptionSetup } from '../../createSubscriptionSetup.js';
@@ -48,8 +49,16 @@ export const setupReprésentantLégal = () => {
       'ChangementReprésentantLégalRejeté-V1',
       'ChangementReprésentantLégalEnregistré-V1',
     ],
-    messageType: 'System.Notification.Lauréat.ReprésentantLégal',
+    messageType: 'System.NotificationEmail.Lauréat.ReprésentantLégal',
   });
+
+  représentantLégal.addSubscription<Notification.Saga.SubscriptionEvent, Notification.Saga.Execute>(
+    {
+      name: 'notification-saga',
+      eventType: ['ChangementReprésentantLégalEnregistré-V1'],
+      messageType: 'System.Notification.Saga.Execute',
+    },
+  );
 
   représentantLégal.addSubscription<
     HistoriqueProjector.SubscriptionEvent,

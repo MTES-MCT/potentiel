@@ -1,0 +1,30 @@
+{
+  "extends": "@potentiel-config/tsconfig/tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src"
+  },
+  "references": [
+    {
+      "path": "../appel-offre"
+    },
+    {
+      "path": "../common"
+    },
+    {
+      "path": "../core"
+    },
+    {
+      "path": "../entity"
+    },
+    {
+      "path": "../utilisateur"
+    },
+    {
+      "path": "../projet"
+    },
+    {
+      "path": "../../libraries/monads"
+    }
+  ]
+}
