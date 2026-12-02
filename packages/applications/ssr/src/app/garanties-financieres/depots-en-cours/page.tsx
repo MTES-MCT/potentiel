@@ -79,7 +79,6 @@ export default async function Page(props: PageProps) {
       ];
 
       // on retire le searchParam "appelOffre" si l'AO ne fait pas partie du cycle passé en searchParam
-      // TODO: à adapter au lieu de dupliquer
       if (
         appelOffre?.length &&
         cycle &&
