@@ -10,6 +10,7 @@ import { Lauréat } from '@potentiel-domain/projet';
 
 import {
   getAutoritéCompétenteLabel,
+  getTechnologieTypeLabel,
   optionalStringArray,
   transformToOptionalEnumArray,
 } from '@/app/_helpers';
@@ -38,6 +39,7 @@ const paramsSchema = z.object({
   autorite: z.enum(Lauréat.Délai.AutoritéCompétente.autoritésCompétentes).optional(),
   motif: z.enum(Lauréat.Délai.MotifDemandeDélai.motifs).optional(),
   cycle: transformToOptionalEnumArray(z.enum(AppelOffre.cycles)),
+  technologie: transformToOptionalEnumArray(z.enum(AppelOffre.technologies)),
 });
 
 type SearchParams = keyof z.infer<typeof paramsSchema>;
@@ -46,7 +48,7 @@ export default async function Page(props: PageProps) {
   const searchParams = await props.searchParams;
   return PageWithErrorHandling(async () =>
     withUtilisateur(async (utilisateur) => {
-      const { page, nomProjet, appelOffre, statut, autorite, motif, cycle } =
+      const { page, nomProjet, appelOffre, statut, autorite, motif, cycle, technologie } =
         paramsSchema.parse(searchParams);
 
       const appelOffresRegroupés = await getAppelOffresParCycle();
@@ -69,6 +71,7 @@ export default async function Page(props: PageProps) {
           nomProjet,
           autoritéCompétente: autorite,
           motif,
+          technologie,
         },
       });
 
@@ -116,6 +119,14 @@ export default async function Page(props: PageProps) {
           options: Lauréat.Délai.MotifDemandeDélai.motifs.map((motif) => ({
             label: getMotifDemandeDélaiLabel(motif),
             value: motif,
+          })),
+        },
+        {
+          label: 'Technologie',
+          searchParamKey: 'technologie',
+          options: AppelOffre.technologies.map((technologie) => ({
+            label: getTechnologieTypeLabel(technologie),
+            value: technologie,
           })),
         },
       ];

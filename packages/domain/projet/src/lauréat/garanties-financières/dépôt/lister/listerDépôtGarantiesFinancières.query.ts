@@ -1,5 +1,6 @@
 import { type Message, type MessageHandler, mediator } from 'mediateur';
 
+import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { DateTime, Email } from '@potentiel-domain/common';
 import {
   type Joined,
@@ -9,6 +10,7 @@ import {
   Where,
 } from '@potentiel-domain/entity';
 
+import type { CandidatureEntity } from '../../../../candidature/index.js';
 import {
   Candidature,
   type DocumentProjet,
@@ -46,6 +48,7 @@ export type ListerDépôtsGarantiesFinancièresQuery = Message<
   'Lauréat.GarantiesFinancières.Query.ListerDépôtsGarantiesFinancières',
   {
     appelOffre?: Array<string>;
+    technologie?: Array<AppelOffre.Technologie>;
     identifiantUtilisateur: string;
     range?: RangeOptions;
   },
@@ -57,7 +60,7 @@ export type ListerDépôtsGarantiesFinancièresDependencies = {
   getScopeProjetUtilisateur: GetScopeProjetUtilisateur;
 };
 
-type JoinedEntities = [LauréatEntity, LeftJoin<PowerPurchaseAgreementEntity>];
+type JoinedEntities = [LauréatEntity, CandidatureEntity, LeftJoin<PowerPurchaseAgreementEntity>];
 
 export const registerListerDépôtsGarantiesFinancièresQuery = ({
   list,
@@ -65,6 +68,7 @@ export const registerListerDépôtsGarantiesFinancièresQuery = ({
 }: ListerDépôtsGarantiesFinancièresDependencies) => {
   const handler: MessageHandler<ListerDépôtsGarantiesFinancièresQuery> = async ({
     appelOffre,
+    technologie,
     identifiantUtilisateur,
     range,
   }) => {
@@ -91,6 +95,13 @@ export const registerListerDépôtsGarantiesFinancièresQuery = ({
             localité: {
               région: Where.matchAny(scope.régions),
             },
+          },
+        },
+        {
+          entity: 'candidature',
+          on: 'identifiantProjet',
+          where: {
+            technologie: technologie?.length ? Where.matchAny(technologie) : undefined,
           },
         },
         {

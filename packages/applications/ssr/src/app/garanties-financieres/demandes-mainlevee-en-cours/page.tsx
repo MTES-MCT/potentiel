@@ -7,7 +7,7 @@ import { Routes } from '@potentiel-applications/routes';
 import { AppelOffre } from '@potentiel-domain/appel-offre';
 import { Lauréat } from '@potentiel-domain/projet';
 
-import { transformToOptionalEnumArray } from '@/app/_helpers';
+import { getTechnologieTypeLabel, transformToOptionalEnumArray } from '@/app/_helpers';
 import { getAppelOffresParCycle } from '@/app/_helpers/getAppelOffresParCycle';
 import { optionalStringArray } from '@/app/_helpers/optionalStringArray';
 import { getMotifMainlevéeLabel } from '@/app/laureats/[identifiant]/(details)/garanties-financieres/_helpers/getMotifMainlevéeLabel';
@@ -37,6 +37,7 @@ const paramsSchema = z.object({
   ),
   motif: z.enum(Lauréat.GarantiesFinancières.MotifMainlevéeGarantiesFinancières.motifs).optional(),
   cycle: transformToOptionalEnumArray(z.enum(AppelOffre.cycles)),
+  technologie: transformToOptionalEnumArray(z.enum(AppelOffre.technologies)),
 });
 
 type SearchParams = keyof z.infer<typeof paramsSchema>;
@@ -45,7 +46,8 @@ export default async function Page(props: PageProps) {
   const searchParams = await props.searchParams;
   return PageWithErrorHandling(async () =>
     withUtilisateur(async (utilisateur) => {
-      const { page, appelOffre, motif, statut, cycle } = paramsSchema.parse(searchParams);
+      const { page, appelOffre, motif, statut, cycle, technologie } =
+        paramsSchema.parse(searchParams);
 
       const appelOffresRegroupés = await getAppelOffresParCycle();
       const appelOffresFiltrésParCycle = cycle
@@ -58,6 +60,7 @@ export default async function Page(props: PageProps) {
           data: {
             identifiantUtilisateur: utilisateur.identifiantUtilisateur.email,
             appelOffre: appelOffre ? appelOffre : appelOffresFiltrésParCycle,
+            technologie,
             motif: motif
               ? Lauréat.GarantiesFinancières.MotifMainlevéeGarantiesFinancières.convertirEnValueType(
                   motif,
@@ -116,6 +119,14 @@ export default async function Page(props: PageProps) {
             value: appelOffre,
           })),
           multiple: true,
+        },
+        {
+          label: 'Technologie',
+          searchParamKey: 'technologie',
+          options: AppelOffre.technologies.map((technologie) => ({
+            label: getTechnologieTypeLabel(technologie),
+            value: technologie,
+          })),
         },
       ];
 

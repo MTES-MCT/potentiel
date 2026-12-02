@@ -1,14 +1,10 @@
 import { type Message, type MessageHandler, mediator } from 'mediateur';
 
+import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { DateTime, Email } from '@potentiel-domain/common';
-import {
-  type Joined,
-  type List,
-  type ListOptions,
-  type RangeOptions,
-  Where,
-} from '@potentiel-domain/entity';
+import { type Joined, type List, type RangeOptions, Where } from '@potentiel-domain/entity';
 
+import type { CandidatureEntity } from '../../../../candidature/index.js';
 import { type GetScopeProjetUtilisateur, IdentifiantProjet } from '../../../../index.js';
 import type { LauréatEntity } from '../../../lauréat.entity.js';
 import {
@@ -38,6 +34,7 @@ export type ListerChangementReprésentantLégalQuery = Message<
     utilisateur: Email.RawType;
     statut?: Array<StatutChangementReprésentantLégal.RawType>;
     appelOffre?: Array<string>;
+    technologie?: Array<AppelOffre.Technologie>;
     nomProjet?: string;
     range?: RangeOptions;
   },
@@ -58,11 +55,15 @@ export const registerListerChangementReprésentantLégalQuery = ({
     statut,
     appelOffre,
     nomProjet,
+    technologie,
     range,
   }) => {
     const scope = await getScopeProjetUtilisateur(Email.convertirEnValueType(utilisateur));
 
-    const options: ListOptions<ChangementReprésentantLégalEntity, LauréatEntity> = {
+    const demandes = await list<
+      ChangementReprésentantLégalEntity,
+      [LauréatEntity, CandidatureEntity]
+    >('changement-représentant-légal', {
       range,
       orderBy: {
         demande: {
@@ -73,23 +74,27 @@ export const registerListerChangementReprésentantLégalQuery = ({
         identifiantProjet: Where.matchAny(scope.identifiantProjets),
         statut: Where.matchAny(statut),
       },
-      join: {
-        entity: 'lauréat',
-        on: 'identifiantProjet',
-        where: {
-          appelOffre: appelOffre?.length ? Where.matchAny(appelOffre) : undefined,
-          nomProjet: Where.like(nomProjet),
-          localité: {
-            région: Where.matchAny(scope.régions),
+      join: [
+        {
+          entity: 'lauréat',
+          on: 'identifiantProjet',
+          where: {
+            appelOffre: appelOffre?.length ? Where.matchAny(appelOffre) : undefined,
+            nomProjet: Where.like(nomProjet),
+            localité: {
+              région: Where.matchAny(scope.régions),
+            },
           },
         },
-      },
-    };
-
-    const demandes = await list<ChangementReprésentantLégalEntity, LauréatEntity>(
-      'changement-représentant-légal',
-      options,
-    );
+        {
+          entity: 'candidature',
+          on: 'identifiantProjet',
+          where: {
+            technologie: technologie?.length ? Where.matchAny(technologie) : undefined,
+          },
+        },
+      ],
+    });
 
     return {
       ...demandes,

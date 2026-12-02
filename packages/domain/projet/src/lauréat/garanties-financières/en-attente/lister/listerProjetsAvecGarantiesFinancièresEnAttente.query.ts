@@ -1,5 +1,6 @@
 import { type Message, type MessageHandler, mediator } from 'mediateur';
 
+import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { DateTime, Email } from '@potentiel-domain/common';
 import {
   type Joined,
@@ -9,6 +10,7 @@ import {
   Where,
 } from '@potentiel-domain/entity';
 
+import type { CandidatureEntity } from '../../../../candidature/index.js';
 import { type GetScopeProjetUtilisateur, IdentifiantProjet } from '../../../../index.js';
 import { StatutLauréat } from '../../../index.js';
 import type { LauréatEntity } from '../../../lauréat.entity.js';
@@ -41,6 +43,7 @@ export type ListerGarantiesFinancièresEnAttenteQuery = Message<
   'Lauréat.GarantiesFinancières.Query.ListerGarantiesFinancièresEnAttente',
   {
     appelOffre?: Array<string>;
+    technologie?: Array<AppelOffre.Technologie>;
     motif?: MotifDemandeGarantiesFinancières.RawType;
     statut?: StatutLauréat.RawType;
     identifiantUtilisateur: string;
@@ -54,7 +57,7 @@ export type ListerGarantiesFinancièresEnAttenteDependencies = {
   getScopeProjetUtilisateur: GetScopeProjetUtilisateur;
 };
 
-type JoinedEntities = [LauréatEntity, LeftJoin<PowerPurchaseAgreementEntity>];
+type JoinedEntities = [LauréatEntity, CandidatureEntity, LeftJoin<PowerPurchaseAgreementEntity>];
 
 export const registerListerGarantiesFinancièresEnAttenteQuery = ({
   list,
@@ -62,6 +65,7 @@ export const registerListerGarantiesFinancièresEnAttenteQuery = ({
 }: ListerGarantiesFinancièresEnAttenteDependencies) => {
   const handler: MessageHandler<ListerGarantiesFinancièresEnAttenteQuery> = async ({
     appelOffre,
+    technologie,
     motif,
     identifiantUtilisateur,
     range,
@@ -100,6 +104,13 @@ export const registerListerGarantiesFinancièresEnAttenteQuery = ({
               région: Where.matchAny(scope.régions),
             },
             statut: Where.equal(statut),
+          },
+        },
+        {
+          entity: 'candidature',
+          on: 'identifiantProjet',
+          where: {
+            technologie: technologie?.length ? Where.matchAny(technologie) : undefined,
           },
         },
         {

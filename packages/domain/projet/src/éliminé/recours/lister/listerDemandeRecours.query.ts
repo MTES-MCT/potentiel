@@ -1,5 +1,6 @@
 import { type Message, type MessageHandler, mediator } from 'mediateur';
 
+import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { DateTime, Email } from '@potentiel-domain/common';
 import { type Joined, type List, type RangeOptions, Where } from '@potentiel-domain/entity';
 
@@ -33,6 +34,7 @@ export type ListerDemandeRecoursQuery = Message<
     statut?: Array<StatutRecours.RawType>;
     appelOffre?: Array<string>;
     nomProjet?: string;
+    technologie?: Array<AppelOffre.Technologie>;
     range?: RangeOptions;
   },
   ListerDemandeRecoursReadModel
@@ -52,6 +54,7 @@ export const registerListerDemandeRecoursQuery = ({
     appelOffre,
     nomProjet,
     utilisateur,
+    technologie,
     range,
   }) => {
     const scope = await getScopeProjetUtilisateur(Email.convertirEnValueType(utilisateur));
@@ -74,6 +77,7 @@ export const registerListerDemandeRecoursQuery = ({
             localité: {
               région: Where.matchAny(scope.régions),
             },
+            technologie: technologie?.length ? Where.matchAny(technologie) : undefined,
           },
         },
       },

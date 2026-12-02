@@ -1,8 +1,10 @@
 import { type Message, type MessageHandler, mediator } from 'mediateur';
 
+import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { DateTime, Email } from '@potentiel-domain/common';
 import { type Joined, type List, type RangeOptions, Where } from '@potentiel-domain/entity';
 
+import type { CandidatureEntity } from '../../../../candidature/index.js';
 import { type GetScopeProjetUtilisateur, IdentifiantProjet } from '../../../../index.js';
 import type { LauréatEntity } from '../../../lauréat.entity.js';
 import {
@@ -33,6 +35,7 @@ export type ListerChangementActionnaireQuery = Message<
     utilisateur: Email.RawType;
     statut?: Array<StatutChangementActionnaire.RawType>;
     appelOffre?: Array<string>;
+    technologie?: Array<AppelOffre.Technologie>;
     nomProjet?: string;
     range?: RangeOptions;
   },
@@ -54,10 +57,11 @@ export const registerListerChangementActionnaireQuery = ({
     nomProjet,
     utilisateur,
     range,
+    technologie,
   }) => {
     const scope = await getScopeProjetUtilisateur(Email.convertirEnValueType(utilisateur));
 
-    const demandes = await list<ChangementActionnaireEntity, LauréatEntity>(
+    const demandes = await list<ChangementActionnaireEntity, [LauréatEntity, CandidatureEntity]>(
       'changement-actionnaire',
       {
         range,
@@ -66,17 +70,26 @@ export const registerListerChangementActionnaireQuery = ({
             demandéLe: 'descending',
           },
         },
-        join: {
-          entity: 'lauréat',
-          on: 'identifiantProjet',
-          where: {
-            appelOffre: appelOffre?.length ? Where.matchAny(appelOffre) : undefined,
-            nomProjet: Where.like(nomProjet),
-            localité: {
-              région: Where.matchAny(scope.régions),
+        join: [
+          {
+            entity: 'lauréat',
+            on: 'identifiantProjet',
+            where: {
+              appelOffre: appelOffre?.length ? Where.matchAny(appelOffre) : undefined,
+              nomProjet: Where.like(nomProjet),
+              localité: {
+                région: Where.matchAny(scope.régions),
+              },
             },
           },
-        },
+          {
+            entity: 'candidature',
+            on: 'identifiantProjet',
+            where: {
+              technologie: technologie?.length ? Where.matchAny(technologie) : undefined,
+            },
+          },
+        ],
         where: {
           identifiantProjet: Where.matchAny(scope.identifiantProjets),
           statut: Where.matchAny(statut),

@@ -8,6 +8,7 @@ import { encodeParameter } from '../encodeParameter.js';
 type ListerFilters = {
   statut?: Array<Éliminé.Recours.StatutRecours.RawType>;
   cycle?: Array<AppelOffre.Cycle>;
+  technologie?: Array<AppelOffre.Technologie>;
 };
 
 export const lister = withFilters<ListerFilters>(`/recours`);

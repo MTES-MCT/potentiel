@@ -9,6 +9,7 @@ type ListerFilters = {
   statut?: Array<Lauréat.Délai.StatutDemandeDélai.RawType>;
   autorite?: Lauréat.Délai.AutoritéCompétente.RawType;
   cycle?: Array<AppelOffre.Cycle>;
+  technologie?: Array<AppelOffre.Technologie>;
 };
 
 export const demander = (identifiantProjet: string) =>

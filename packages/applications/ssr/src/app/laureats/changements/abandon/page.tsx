@@ -9,6 +9,7 @@ import { Lauréat } from '@potentiel-domain/projet';
 
 import {
   getAutoritéCompétenteLabel,
+  getTechnologieTypeLabel,
   optionalStringArray,
   transformToOptionalEnumArray,
 } from '@/app/_helpers';
@@ -38,6 +39,7 @@ const paramsSchema = z.object({
   autorite: z.enum(Lauréat.Abandon.AutoritéCompétente.autoritésCompétentes).optional(),
   PPA: z.stringbool().optional(),
   cycle: transformToOptionalEnumArray(z.enum(AppelOffre.cycles)),
+  technologie: transformToOptionalEnumArray(z.enum(AppelOffre.technologies)),
 });
 
 type SearchParams = keyof z.infer<typeof paramsSchema>;
@@ -56,6 +58,7 @@ export default async function Page(props: PageProps) {
         autorite,
         PPA,
         cycle,
+        technologie,
       } = paramsSchema.parse(searchParams);
 
       const appelOffresRegroupés = await getAppelOffresParCycle();
@@ -80,6 +83,7 @@ export default async function Page(props: PageProps) {
           nomProjet,
           autoritéCompétente: autorite,
           estPartiEnPPA: PPA,
+          technologie,
         },
       });
 
@@ -154,6 +158,14 @@ export default async function Page(props: PageProps) {
               label: statut.replace('-', ' ').toLocaleLowerCase(),
               value: statut,
             })),
+        },
+        {
+          label: 'Technologie',
+          searchParamKey: 'technologie',
+          options: AppelOffre.technologies.map((technologie) => ({
+            label: getTechnologieTypeLabel(technologie),
+            value: technologie,
+          })),
         },
       ];
 
