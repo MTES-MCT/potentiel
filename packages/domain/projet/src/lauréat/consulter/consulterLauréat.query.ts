@@ -11,8 +11,8 @@ import {
   type TypeTechnologie,
   type UnitéPuissance,
 } from '#candidature';
+import { mapToCandidatureReadModel } from '#candidature/internal';
 import { Candidature, type DocumentProjet, IdentifiantProjet } from '#projet';
-import { mapToReadModel as mapToCandidatureReadModel } from '../../candidature/consulter/consulterCandidature.query.js';
 import { getCoefficientKLauréat } from '../_helpers/getCoefficientKLauréat.js';
 import { StatutLauréat } from '../index.js';
 import type { LauréatEntity } from '../lauréat.entity.js';
