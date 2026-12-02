@@ -1,8 +1,8 @@
 import { match } from 'ts-pattern';
 
-import type { FiltersType } from '@potentiel-domain/utilisateur';
+import type { UserFiltersType } from '@potentiel-domain/utilisateur';
 
-export const getFilterLabel = (value: FiltersType[keyof FiltersType][number]) => {
+export const getFilterLabel = (value: UserFiltersType[keyof UserFiltersType][number]) => {
   return match(value)
     .with('CRE4', () => 'CRE4')
     .with('PPE2', () => 'PPE2')
