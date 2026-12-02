@@ -7,7 +7,6 @@ import type { ListerUtilisateursQuery } from '@potentiel-domain/utilisateur';
 import { Option } from '@potentiel-libraries/monads';
 
 import type { AjouterNotificationApplicationCommand } from '../ajouter/ajouterNotificationApplication.command.js';
-import * as TypeNotification from '../typeNotification.valueType.js';
 
 export type SubscriptionEvent =
   Lauréat.ReprésentantLégal.ChangementReprésentantLégalEnregistréEvent;
@@ -45,7 +44,6 @@ const notificationApplicationAjoutéeHandler = async ({
     await mediator.send<AjouterNotificationApplicationCommand>({
       type: 'NotificationApplication.Command.Ajouter',
       data: {
-        typeNotification: TypeNotification.changement,
         domaine: 'représentantLégal',
         identifiantProjet: IdentifiantProjet.convertirEnValueType(identifiantProjet),
         identifiantUtilisateur: Email.convertirEnValueType(dreal.email),

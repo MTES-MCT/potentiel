@@ -20,16 +20,11 @@ export class NotificationApplicationAggregate extends AbstractAggregate<
     return Email.convertirEnValueType(this.aggregateId.split('|')[1]);
   }
 
-  async ajouter({
-    typeNotification,
-    domaine,
-    identifiantProjet,
-    date,
-  }: AjouterNotificationApplicationOptions) {
+  async ajouter({ domaine, identifiantProjet, date }: AjouterNotificationApplicationOptions) {
     const event: NotificationApplicationAjoutéeEvent = {
       type: 'NotificationApplicationAjoutée-V1',
       payload: {
-        typeNotification: typeNotification.formatter(),
+        typeNotification: 'information-enregistrée',
         domaine,
         identifiantProjet: identifiantProjet.formatter(),
         date: date.formatter(),
@@ -44,16 +39,11 @@ export class NotificationApplicationAggregate extends AbstractAggregate<
     await this.publish(event);
   }
 
-  async supprimer({
-    typeNotification,
-    domaine,
-    identifiantProjet,
-    date,
-  }: SupprimerNotificationApplicationOptions) {
+  async supprimer({ domaine, identifiantProjet, date }: SupprimerNotificationApplicationOptions) {
     const event: NotificationApplicationSuppriméeEvent = {
       type: 'NotificationApplicationSupprimée-V1',
       payload: {
-        typeNotification: typeNotification.formatter(),
+        typeNotification: 'information-enregistrée',
         domaine,
         identifiantProjet: identifiantProjet.formatter(),
         date: date.formatter(),
@@ -92,7 +82,6 @@ export class NotificationApplicationAggregate extends AbstractAggregate<
     this.#notifications.delete(formatterCléNotification(payload));
   }
 }
-
 
 type FormatterCléNotificationProps = Pick<
   NotificationApplicationAjoutéeEvent['payload'],
