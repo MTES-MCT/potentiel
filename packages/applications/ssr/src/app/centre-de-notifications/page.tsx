@@ -4,24 +4,22 @@ import { RedirectType, redirect } from 'next/navigation';
 import { z } from 'zod';
 
 import { Routes } from '@potentiel-applications/routes';
-import { mapToPlainObject } from '@potentiel-domain/core';
-import type { Lauréat } from '@potentiel-domain/projet';
+import { AppelOffre } from '@potentiel-domain/appel-offre';
+import type { Notification } from '@potentiel-domain/notifications';
 
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import type { IdentifiantParameter } from '@/utils/identifiantParameter';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
-import { mapToRangeOptions } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import { getAppelOffresParCycle } from '../_helpers/getAppelOffresParCycle';
 import { optionalStringArray } from '../_helpers/optionalStringArray';
-import { TâcheListPage } from './TâcheList.page';
 
 const searchParamsSchema = z.object({
   page: z.coerce.number().default(1),
   appelOffre: optionalStringArray,
-  cycle: z.enum(['CRE4', 'PPE2']).optional(),
-  catégorieTâche: z.string().optional(),
-  nomProjet: z.string().optional(),
+  cycle: z.enum(AppelOffre.cycles).optional(),
+  // array string
+  // ajouter domaines
 });
 
 type SearchParams = keyof z.infer<typeof searchParamsSchema>;
@@ -31,41 +29,28 @@ type PageProps = {
 };
 
 export const metadata: Metadata = {
-  title: 'Liste des tâches',
-};
-
-const catégoriesTâchesFilters = {
-  abandon: "Demandes d'abandon",
-  'garanties-financières': 'Garanties financières',
-  raccordement: 'Raccordements',
-  producteur: 'Producteur',
+  title: 'Liste des notifications',
 };
 
 export default async function Page(props: IdentifiantParameter & PageProps) {
   const searchParams = await props.searchParams;
   return PageWithErrorHandling(async () =>
     withUtilisateur(async (utilisateur) => {
-      const { page, appelOffre, cycle, catégorieTâche, nomProjet } =
-        searchParamsSchema.parse(searchParams);
+      const { page, appelOffre, cycle } = searchParamsSchema.parse(searchParams);
 
       const appelOffresRegroupés = await getAppelOffresParCycle();
       const appelOffresFiltrésParCycle = cycle
         ? appelOffresRegroupés[cycle]
         : appelOffresRegroupés.total;
 
-      const tâches = await mediator.send<Lauréat.Tâche.ListerTâchesQuery>({
-        type: 'Tâche.Query.ListerTâches',
-        data: {
-          range: mapToRangeOptions({
-            currentPage: page,
-          }),
-          email: utilisateur.identifiantUtilisateur.email,
-          appelOffre: appelOffre ? appelOffre : appelOffresFiltrésParCycle,
-          catégorieTâche,
-          nomProjet,
-        },
+      const { items } = await mediator.send<Notification.ListerNotificationsQuery>({
+        type: 'Notification.Query.ListerNotifications',
+        data: { identifiantUtilisateur: utilisateur.identifiantUtilisateur.email },
       });
 
+      console.log(items);
+
+      // filtres par domaine, cycle et AO
       const filters: ListFilterItem<SearchParams>[] = [
         {
           label: "Cycle d'appels d'offres",
@@ -84,14 +69,6 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
           })),
           multiple: true,
         },
-        {
-          label: `Catégorie`,
-          searchParamKey: 'catégorieTâche',
-          options: Object.entries(catégoriesTâchesFilters).map(([value, label]) => ({
-            value,
-            label,
-          })),
-        },
       ];
 
       // on retire le searchParam "appelOffre" si l'AO ne fait pas partie du cycle passé en searchParam
@@ -105,13 +82,7 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
         redirect(`${Routes.Tache.lister}?${newSearchParams}`, RedirectType.replace);
       }
 
-      return (
-        <TâcheListPage
-          list={mapToPlainObject(tâches)}
-          filters={filters}
-          search={{ label: 'Rechercher par nom de projet', params: 'nomProjet' }}
-        />
-      );
+      return <>coucou</>;
     }),
   );
 }
