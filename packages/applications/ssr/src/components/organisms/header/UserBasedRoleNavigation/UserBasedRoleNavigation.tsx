@@ -4,10 +4,10 @@ import { headers } from 'next/headers';
 
 import { Routes } from '@potentiel-applications/routes';
 import type { Lauréat } from '@potentiel-domain/projet';
-import type { Role, UserFiltersType, Utilisateur } from '@potentiel-domain/utilisateur';
+import type { Role, Utilisateur } from '@potentiel-domain/utilisateur';
 
-import { getNombreDeGarantiesFinancièresÀInstruire } from '@/app/(homepage)/(homepage-administration)/_helpers/getNombreDeGarantiesFinancièresÀInstruire';
 import { getNombreDemandesÀInstruire } from '@/app/_helpers/getNombreDemandesÀInstruire';
+import { getNombreDeGarantiesFinancièresÀInstruire } from '@/app/(homepage)/(homepage-administration)/_helpers/getNombreDeGarantiesFinancièresÀInstruire';
 import { getSessionUser } from '@/auth/getSessionUser';
 import { NavLinks } from '../NavLinks';
 import { getDemandesLinks } from './getDemandesLinks';
@@ -20,7 +20,6 @@ export async function UserBasedRoleNavigation() {
     ? await getNavigationItemsBasedOnRole({
         utilisateur,
         showNombreDemande: true,
-        userFilters: utilisateur.filtres,
       })
     : [];
 
@@ -52,13 +51,11 @@ const mapToMenuProps = (items: MenuItem[], rôle: Role.ValueType): Array<MenuPro
 type GetNavigationItemsBasedOnRoleProps = {
   utilisateur: Utilisateur.ValueType;
   showNombreDemande: boolean;
-  userFilters?: UserFiltersType;
 };
 
 export const getNavigationItemsBasedOnRole = async ({
   utilisateur,
   showNombreDemande,
-  userFilters,
 }: GetNavigationItemsBasedOnRoleProps) => {
   const { rôle, identifiantUtilisateur } = utilisateur;
 
