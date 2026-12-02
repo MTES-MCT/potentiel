@@ -20,7 +20,7 @@ export type DemandeMenuItem = MenuItem &
   );
 
 export const getDemandesLinks = ({ estPorteur, autorité, keys }: GetDemandesLinksProps) => {
-  const demandes: DemandeMenuItem[] = [
+  const demandesOrderedByLabel: DemandeMenuItem[] = [
     {
       domaine: 'abandon',
       label: 'Abandon',
@@ -51,6 +51,16 @@ export const getDemandesLinks = ({ estPorteur, autorité, keys }: GetDemandesLin
     },
 
     {
+      domaine: 'garanties-financières',
+      type: 'demandeMainlevée',
+      label: 'Demandes de mainlevée',
+      url: Routes.GarantiesFinancières.demandeMainlevée.lister({
+        statut: ['demandé', 'en-instruction'],
+      }),
+      permission: 'garantiesFinancières.mainlevée.lister',
+    },
+
+    {
       domaine: 'dispositifDeStockage',
       label: 'Dispositif de stockage',
       url: Routes.Installation.changement.dispositifDeStockage.lister,
@@ -62,6 +72,14 @@ export const getDemandesLinks = ({ estPorteur, autorité, keys }: GetDemandesLin
       label: 'Fournisseur',
       url: Routes.Fournisseur.changement.lister,
       permission: 'fournisseur.listerChangement',
+    },
+
+    {
+      domaine: 'garanties-financières',
+      type: 'dépôt',
+      label: 'Garanties financières à valider',
+      url: Routes.GarantiesFinancières.dépôt.lister(),
+      permission: 'garantiesFinancières.dépôt.lister',
     },
 
     {
@@ -86,6 +104,21 @@ export const getDemandesLinks = ({ estPorteur, autorité, keys }: GetDemandesLin
     },
 
     {
+      domaine: 'producteur',
+      label: 'Producteur',
+      url: Routes.Producteur.changement.lister,
+      permission: 'producteur.listerChangement',
+    },
+
+    {
+      domaine: 'garanties-financières',
+      type: 'projetEnAttente',
+      label: 'Projets sans garanties financières',
+      url: Routes.GarantiesFinancières.enAttente.lister({ statut: 'actif' }),
+      permission: 'garantiesFinancières.enAttente.lister',
+    },
+
+    {
       domaine: 'puissance',
       label: 'Puissance',
       url: Routes.Puissance.changement.lister({
@@ -93,13 +126,6 @@ export const getDemandesLinks = ({ estPorteur, autorité, keys }: GetDemandesLin
         autorite: autorité,
       }),
       permission: 'puissance.listerChangement',
-    },
-
-    {
-      domaine: 'producteur',
-      label: 'Producteur',
-      url: Routes.Producteur.changement.lister,
-      permission: 'producteur.listerChangement',
     },
 
     {
@@ -115,33 +141,7 @@ export const getDemandesLinks = ({ estPorteur, autorité, keys }: GetDemandesLin
       url: Routes.ReprésentantLégal.changement.lister({ statut: ['demandé'] }),
       permission: 'représentantLégal.listerChangement',
     },
-
-    {
-      domaine: 'garanties-financières',
-      type: 'dépôt',
-      label: 'Garanties financières à valider',
-      url: Routes.GarantiesFinancières.dépôt.lister(),
-      permission: 'garantiesFinancières.dépôt.lister',
-    },
-
-    {
-      domaine: 'garanties-financières',
-      type: 'projetEnAttente',
-      label: 'Projets sans garanties financières',
-      url: Routes.GarantiesFinancières.enAttente.lister({ statut: 'actif' }),
-      permission: 'garantiesFinancières.enAttente.lister',
-    },
-
-    {
-      domaine: 'garanties-financières',
-      type: 'demandeMainlevée',
-      label: 'Demandes de mainlevée',
-      url: Routes.GarantiesFinancières.demandeMainlevée.lister({
-        statut: ['demandé', 'en-instruction'],
-      }),
-      permission: 'garantiesFinancières.mainlevée.lister',
-    },
   ];
 
-  return demandes.filter((item) => keys.includes(item.domaine));
+  return demandesOrderedByLabel.filter((item) => keys.includes(item.domaine));
 };
