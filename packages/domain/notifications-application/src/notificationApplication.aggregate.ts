@@ -5,10 +5,6 @@ import { AbstractAggregate } from '@potentiel-domain/core';
 
 import type { NotificationApplicationAjoutéeEvent } from './ajouter/ajouterNotificationApplication.event.js';
 import type { AjouterNotificationApplicationOptions } from './ajouter/ajouterNotificationApplication.options.js';
-import {
-  type FormatterCléNotificationProps,
-  formatterCléNotification,
-} from './formatterCléNotification.js';
 import { NotificationApplicationInexistanteError } from './notificationApplication.error.js';
 import type { NotificationApplicationEvent } from './notificationApplication.event.js';
 import type { NotificationApplicationSuppriméeEvent } from './supprimer/supprimerNotificationApplication.event.js';
@@ -96,3 +92,16 @@ export class NotificationApplicationAggregate extends AbstractAggregate<
     this.#notifications.delete(formatterCléNotification(payload));
   }
 }
+
+
+type FormatterCléNotificationProps = Pick<
+  NotificationApplicationAjoutéeEvent['payload'],
+  'typeNotification' | 'domaine' | 'identifiantProjet' | 'date'
+>;
+
+const formatterCléNotification = ({
+  typeNotification,
+  domaine,
+  identifiantProjet,
+  date,
+}: FormatterCléNotificationProps) => `${typeNotification}#${identifiantProjet}#${domaine}#${date}`;
