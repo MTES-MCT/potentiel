@@ -11,7 +11,8 @@ import type { NotificationAjoutéeEvent } from '../notification.export.js';
 
 export type SubscriptionEvent =
   | Lauréat.ReprésentantLégal.ChangementReprésentantLégalEnregistréEvent
-  | Lauréat.Actionnaire.ChangementActionnaireEnregistréEvent;
+  | Lauréat.Actionnaire.ChangementActionnaireEnregistréEvent
+  | Lauréat.Puissance.ChangementPuissanceEnregistréEvent;
 
 export type Execute = Message<'System.Notification.Saga.Execute', SubscriptionEvent>;
 
@@ -66,6 +67,7 @@ export const register = () => {
           type: P.union(
             'ChangementReprésentantLégalEnregistré-V1',
             'ChangementActionnaireEnregistré-V1',
+            'ChangementPuissanceEnregistré-V1',
           ),
         },
         notificationAjoutéeHandler,
@@ -81,4 +83,5 @@ const mapEventToDomain: Record<
 > = {
   'ChangementReprésentantLégalEnregistré-V1': 'représentantLégal',
   'ChangementActionnaireEnregistré-V1': 'actionnaire',
+  'ChangementPuissanceEnregistré-V1': 'puissance',
 };
