@@ -49,9 +49,13 @@ export const DemandeTile = ({
       title={titre}
       desc={
         nEstPasÀInstruire ? (
-          <span className="font-semibold">
-            {total ? total : 'Aucun'} {total > 1 ? 'projets' : 'projet'}
-          </span>
+          total ? (
+            <span className="font-semibold">
+              {total} {total > 1 ? 'projets' : 'projet'}
+            </span>
+          ) : (
+            <span>Aucun projet</span>
+          )
         ) : (
           commonDesc
         )
