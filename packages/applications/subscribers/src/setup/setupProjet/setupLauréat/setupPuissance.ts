@@ -1,5 +1,6 @@
 import { PuissanceNotificationEmail } from '@potentiel-applications/notifications-email';
 import { type HistoriqueProjector, PuissanceProjector } from '@potentiel-applications/projectors';
+import type { Notification } from '@potentiel-domain/notifications';
 
 import { createSubscriptionSetup } from '../../createSubscriptionSetup.js';
 
@@ -45,6 +46,12 @@ export const setupPuissance = () => {
     name: 'history',
     eventType: 'all',
     messageType: 'System.Projector.Historique',
+  });
+
+  puissance.addSubscription<Notification.Saga.SubscriptionEvent, Notification.Saga.Execute>({
+    name: 'notification-saga',
+    eventType: ['ChangementPuissanceEnregistré-V1'],
+    messageType: 'System.Notification.Saga.Execute',
   });
 
   return puissance;

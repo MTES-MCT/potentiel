@@ -5,7 +5,7 @@ import { appelsOffreData } from '@potentiel-domain/inmemory-referential';
 import type { PièceJustificative } from '#helpers';
 import { AbstractFixture } from '../../../../../fixture.js';
 
-interface EnregistrerChangementPuissance {
+export interface EnregistrerChangementPuissance {
   readonly pièceJustificative: PièceJustificative;
   readonly demandéLe: string;
   readonly demandéPar: string;
