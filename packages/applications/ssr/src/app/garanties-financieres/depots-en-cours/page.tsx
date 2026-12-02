@@ -29,6 +29,7 @@ const searchParamsSchema = z.object({
   page: z.coerce.number().default(1),
   appelOffre: optionalStringArray,
   cycle: transformToOptionalEnumArray(z.enum(AppelOffre.cycles)),
+  technologie: transformToOptionalEnumArray(z.enum(AppelOffre.technologies)),
 });
 
 type SearchParams = keyof z.infer<typeof searchParamsSchema>;

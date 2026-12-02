@@ -1,8 +1,10 @@
 import { type Message, type MessageHandler, mediator } from 'mediateur';
 
+import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { DateTime, Email } from '@potentiel-domain/common';
 import { type Joined, type List, type RangeOptions, Where } from '@potentiel-domain/entity';
 
+import type { CandidatureEntity } from '../../../../candidature/index.js';
 import { type GetScopeProjetUtilisateur, IdentifiantProjet } from '../../../../index.js';
 import type { LauréatEntity } from '../../../lauréat.entity.js';
 import { AutoritéCompétente, MotifDemandeDélai, StatutDemandeDélai } from '../../index.js';
@@ -32,6 +34,7 @@ export type ListerDemandeDélaiQuery = Message<
     statuts?: StatutDemandeDélai.RawType[];
     identifiantProjet?: IdentifiantProjet.RawType;
     appelOffre?: Array<string>;
+    technologie?: Array<AppelOffre.Technologie>;
     nomProjet?: string;
     autoritéCompétente?: AutoritéCompétente.RawType;
     motif?: MotifDemandeDélai.RawType;
@@ -57,39 +60,52 @@ export const registerListerDemandeDélaiQuery = ({
     range,
     identifiantProjet,
     autoritéCompétente,
+    technologie,
     motif,
   }) => {
     const scope = await getScopeProjetUtilisateur(Email.convertirEnValueType(utilisateur), {
       identifiantProjets: identifiantProjet && [identifiantProjet],
     });
 
-    const demandes = await list<DemandeDélaiEntity, LauréatEntity>('demande-délai', {
-      range,
-      orderBy: {
-        demande: {
-          demandéLe: 'descending',
+    const demandes = await list<DemandeDélaiEntity, [LauréatEntity, CandidatureEntity]>(
+      'demande-délai',
+      {
+        range,
+        orderBy: {
+          demande: {
+            demandéLe: 'descending',
+          },
         },
-      },
-      join: {
-        entity: 'lauréat',
-        on: 'identifiantProjet',
+        join: [
+          {
+            entity: 'lauréat',
+            on: 'identifiantProjet',
+            where: {
+              appelOffre: appelOffre?.length ? Where.matchAny(appelOffre) : undefined,
+              nomProjet: Where.like(nomProjet),
+              localité: {
+                région: Where.matchAny(scope.régions),
+              },
+            },
+          },
+          {
+            entity: 'candidature',
+            on: 'identifiantProjet',
+            where: {
+              technologie: technologie?.length ? Where.matchAny(technologie) : undefined,
+            },
+          },
+        ],
         where: {
-          appelOffre: appelOffre?.length ? Where.matchAny(appelOffre) : undefined,
-          nomProjet: Where.like(nomProjet),
-          localité: {
-            région: Where.matchAny(scope.régions),
+          identifiantProjet: Where.matchAny(scope.identifiantProjets),
+          statut: Where.matchAny(statuts),
+          autoritéCompétente: Where.equal(autoritéCompétente),
+          demande: {
+            motif: Where.equal(motif),
           },
         },
       },
-      where: {
-        identifiantProjet: Where.matchAny(scope.identifiantProjets),
-        statut: Where.matchAny(statuts),
-        autoritéCompétente: Where.equal(autoritéCompétente),
-        demande: {
-          motif: Where.equal(motif),
-        },
-      },
-    });
+    );
 
     return {
       ...demandes,

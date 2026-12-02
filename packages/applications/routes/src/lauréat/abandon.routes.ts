@@ -8,6 +8,7 @@ type ListerFilters = {
   statut?: Array<Lauréat.Abandon.StatutAbandon.RawType>;
   autorite?: Lauréat.Abandon.AutoritéCompétente.RawType;
   cycle?: Array<AppelOffre.Cycle>;
+  technologie?: Array<AppelOffre.Technologie>;
 };
 
 export const lister = withFilters<ListerFilters>(`/laureats/changements/abandon`);

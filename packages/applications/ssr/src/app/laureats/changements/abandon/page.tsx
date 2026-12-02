@@ -38,6 +38,7 @@ const paramsSchema = z.object({
   autorite: z.enum(Lauréat.Abandon.AutoritéCompétente.autoritésCompétentes).optional(),
   PPA: z.stringbool().optional(),
   cycle: transformToOptionalEnumArray(z.enum(AppelOffre.cycles)),
+  technologie: transformToOptionalEnumArray(z.enum(AppelOffre.technologies)),
 });
 
 type SearchParams = keyof z.infer<typeof paramsSchema>;

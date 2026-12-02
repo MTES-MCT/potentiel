@@ -8,6 +8,7 @@ type ListerFilters = {
   statut?: Array<Lauréat.Puissance.StatutChangementPuissance.RawType>;
   autorite?: Lauréat.Puissance.AutoritéCompétente.RawType;
   cycle?: Array<AppelOffre.Cycle>;
+  technologie?: Array<AppelOffre.Technologie>;
 };
 
 export const modifier = (identifiantProjet: string) =>

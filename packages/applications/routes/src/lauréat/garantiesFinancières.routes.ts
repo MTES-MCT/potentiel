@@ -7,15 +7,18 @@ import { encodeParameter } from '../encodeParameter.js';
 type ListerMainlevéesFilters = {
   statut?: Lauréat.GarantiesFinancières.StatutMainlevéeGarantiesFinancières.RawType[];
   cycle?: Array<AppelOffre.Cycle>;
+  technologie?: Array<AppelOffre.Technologie>;
 };
 
 type ListerDépôtsFilters = {
   cycle?: Array<AppelOffre.Cycle>;
+  technologie?: Array<AppelOffre.Technologie>;
 };
 
 type ListerEnAttenteFilters = {
   statut?: Lauréat.StatutLauréat.RawType;
   cycle?: Array<AppelOffre.Cycle>;
+  technologie?: Array<AppelOffre.Technologie>;
 };
 
 export const dépôt = {

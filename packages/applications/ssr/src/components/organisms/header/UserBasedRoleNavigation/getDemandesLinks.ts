@@ -39,13 +39,18 @@ export const getDemandesLinks = ({
           : ['demandé', 'en-instruction', 'confirmé'],
         autorite: autorité,
         cycle: userFilters?.cycle,
+        technologie: userFilters?.technologie,
       }),
       permission: 'abandon.lister.demandes',
     },
     {
       domaine: 'actionnaire',
       label: 'Actionnaire',
-      url: Routes.Actionnaire.changement.lister({ statut: ['demandé'], cycle: userFilters?.cycle }),
+      url: Routes.Actionnaire.changement.lister({
+        statut: ['demandé'],
+        cycle: userFilters?.cycle,
+        technologie: userFilters?.technologie,
+      }),
       permission: 'actionnaire.listerChangement',
     },
     {
@@ -55,6 +60,7 @@ export const getDemandesLinks = ({
         statut: ['demandé', 'en-instruction'],
         autorite: autorité,
         cycle: userFilters?.cycle,
+        technologie: userFilters?.technologie,
       }),
       permission: 'délai.listerDemandes',
     },
@@ -66,6 +72,7 @@ export const getDemandesLinks = ({
       url: Routes.GarantiesFinancières.demandeMainlevée.lister({
         statut: ['demandé', 'en-instruction'],
         cycle: userFilters?.cycle,
+        technologie: userFilters?.technologie,
       }),
       permission: 'garantiesFinancières.mainlevée.lister',
     },
@@ -88,7 +95,10 @@ export const getDemandesLinks = ({
       domaine: 'garanties-financières',
       type: 'dépôt',
       label: 'Garanties financières à valider',
-      url: Routes.GarantiesFinancières.dépôt.lister({ cycle: userFilters?.cycle }),
+      url: Routes.GarantiesFinancières.dépôt.lister({
+        cycle: userFilters?.cycle,
+        technologie: userFilters?.technologie,
+      }),
       permission: 'garantiesFinancières.dépôt.lister',
     },
 
@@ -127,6 +137,7 @@ export const getDemandesLinks = ({
       url: Routes.GarantiesFinancières.enAttente.lister({
         statut: 'actif',
         cycle: userFilters?.cycle,
+        technologie: userFilters?.technologie,
       }),
       permission: 'garantiesFinancières.enAttente.lister',
     },
@@ -138,6 +149,7 @@ export const getDemandesLinks = ({
         statut: ['demandé'],
         autorite: autorité,
         cycle: userFilters?.cycle,
+        technologie: userFilters?.technologie,
       }),
       permission: 'puissance.listerChangement',
     },
@@ -147,6 +159,7 @@ export const getDemandesLinks = ({
       url: Routes.Recours.lister({
         statut: ['demandé', 'en-instruction'],
         cycle: userFilters?.cycle,
+        technologie: userFilters?.technologie,
       }),
       permission: 'recours.consulter.liste',
     },
@@ -156,6 +169,7 @@ export const getDemandesLinks = ({
       url: Routes.ReprésentantLégal.changement.lister({
         statut: ['demandé'],
         cycle: userFilters?.cycle,
+        technologie: userFilters?.technologie,
       }),
       permission: 'représentantLégal.listerChangement',
     },

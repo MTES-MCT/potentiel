@@ -33,6 +33,7 @@ const paramsSchema = z.object({
     z.enum(Lauréat.ReprésentantLégal.StatutChangementReprésentantLégal.statuts),
   ),
   cycle: transformToOptionalEnumArray(z.enum(AppelOffre.cycles)),
+  technologie: transformToOptionalEnumArray(z.enum(AppelOffre.technologies)),
 });
 
 type SearchParams = keyof z.infer<typeof paramsSchema>;
