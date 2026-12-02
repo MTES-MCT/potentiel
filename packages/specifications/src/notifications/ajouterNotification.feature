@@ -5,7 +5,8 @@ Fonctionnalité: Ajouter une notification suite à une information enregistrée
   Contexte:
     Etant donné le projet lauréat "Du boulodrome de Marseille" avec :
       | appel d'offres | PPE2 - Petit PV Bâtiment |
-    Et la dreal "Dreal du sud" associée à la région du projet
+      | région         | Bretagne                 |
+    Et la dreal "Dreal de Bretagne" associée à la région du projet
 
   Scénario: Ajouter une notification suite à un changement de représentant légal enregistré
     Quand le porteur enregistre un changement de représentant légal le '2026-11-26'
