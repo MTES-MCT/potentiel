@@ -21,6 +21,7 @@ import {
   Raccordement,
   ReprésentantLégal,
 } from './lauréat/index.js';
+import { Notification } from './notification/index.js';
 import { PlanDuSite } from './plan-du-site/index.js';
 import { Projet } from './projet/index.js';
 import { Période } from './période/index.js';
@@ -63,6 +64,7 @@ export const Routes = {
   Tache,
   Utilisateur,
   PlanDuSite,
+  Notification,
 };
 
 export { FiltersSearchParams } from './_helpers/filterSearchParams.js';
