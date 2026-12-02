@@ -1,5 +1,6 @@
 import { type Message, type MessageHandler, mediator } from 'mediateur';
 
+import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { DateTime, Email } from '@potentiel-domain/common';
 import {
   type Joined,
@@ -9,6 +10,7 @@ import {
   Where,
 } from '@potentiel-domain/entity';
 
+import type { CandidatureEntity } from '../../../../candidature/index.js';
 import {
   type DocumentProjet,
   type GetScopeProjetUtilisateur,
@@ -65,6 +67,7 @@ export type ListerMainlevéesQuery = Message<
     appelOffre?: Array<string>;
     motif?: MotifMainlevéeGarantiesFinancières.RawType;
     statut?: Array<StatutMainlevéeGarantiesFinancières.RawType>;
+    technologie?: Array<AppelOffre.Technologie>;
     identifiantUtilisateur: string;
   },
   ListerMainlevéesReadModel
@@ -75,7 +78,7 @@ export type ListerMainlevéesQueryDependencies = {
   getScopeProjetUtilisateur: GetScopeProjetUtilisateur;
 };
 
-type JoinedEntities = [LauréatEntity, LeftJoin<PowerPurchaseAgreementEntity>];
+type JoinedEntities = [LauréatEntity, CandidatureEntity, LeftJoin<PowerPurchaseAgreementEntity>];
 
 export const registerListerMainlevéesQuery = ({
   list,
@@ -86,6 +89,7 @@ export const registerListerMainlevéesQuery = ({
     appelOffre,
     motif,
     statut,
+    technologie,
     identifiantUtilisateur,
     identifiantProjet,
   }) => {
@@ -118,6 +122,13 @@ export const registerListerMainlevéesQuery = ({
               localité: {
                 région: Where.matchAny(scope.régions),
               },
+            },
+          },
+          {
+            entity: 'candidature',
+            on: 'identifiantProjet',
+            where: {
+              technologie: technologie?.length ? Where.matchAny(technologie) : undefined,
             },
           },
           {

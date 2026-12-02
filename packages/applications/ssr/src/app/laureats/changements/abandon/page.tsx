@@ -9,6 +9,7 @@ import { Lauréat } from '@potentiel-domain/projet';
 
 import {
   getAutoritéCompétenteLabel,
+  getTechnologieTypeLabel,
   optionalStringArray,
   transformToOptionalEnumArray,
 } from '@/app/_helpers';
@@ -57,6 +58,7 @@ export default async function Page(props: PageProps) {
         autorite,
         PPA,
         cycle,
+        technologie,
       } = paramsSchema.parse(searchParams);
 
       const appelOffresRegroupés = await getAppelOffresParCycle();
@@ -81,6 +83,7 @@ export default async function Page(props: PageProps) {
           nomProjet,
           autoritéCompétente: autorite,
           estPartiEnPPA: PPA,
+          technologie,
         },
       });
 
@@ -155,6 +158,14 @@ export default async function Page(props: PageProps) {
               label: statut.replace('-', ' ').toLocaleLowerCase(),
               value: statut,
             })),
+        },
+        {
+          label: 'Technologie',
+          searchParamKey: 'technologie',
+          options: AppelOffre.technologies.map((technologie) => ({
+            label: getTechnologieTypeLabel(technologie),
+            value: technologie,
+          })),
         },
       ];
 

@@ -1,5 +1,6 @@
 import { type Message, type MessageHandler, mediator } from 'mediateur';
 
+import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { DateTime, Email } from '@potentiel-domain/common';
 import {
   type Joined,
@@ -10,6 +11,7 @@ import {
   Where,
 } from '@potentiel-domain/entity';
 
+import type { CandidatureEntity } from '../../../../candidature/index.js';
 import { type GetScopeProjetUtilisateur, IdentifiantProjet } from '../../../../index.js';
 import type { LauréatEntity } from '../../../lauréat.entity.js';
 import type { PowerPurchaseAgreementEntity } from '../../../power-purchase-agreement/powerPurchaseAgreement.entity.js';
@@ -45,6 +47,7 @@ export type ListerDemandesAbandonQuery = Message<
     recandidature?: boolean;
     statut?: Array<StatutAbandon.RawType>;
     appelOffre?: Array<string>;
+    technologie?: Array<AppelOffre.Technologie>;
     preuveRecandidatureStatut?: StatutPreuveRecandidature.RawType;
     nomProjet?: string;
     autoritéCompétente?: AutoritéCompétente.RawType;
@@ -59,7 +62,7 @@ export type ListerDemandesAbandonDependencies = {
   getScopeProjetUtilisateur: GetScopeProjetUtilisateur;
 };
 
-type JoinedEntities = [LauréatEntity, LeftJoin<PowerPurchaseAgreementEntity>];
+type JoinedEntities = [LauréatEntity, CandidatureEntity, LeftJoin<PowerPurchaseAgreementEntity>];
 
 export const registerListerDemandesAbandonQuery = ({
   list,
@@ -72,6 +75,7 @@ export const registerListerDemandesAbandonQuery = ({
     preuveRecandidatureStatut,
     nomProjet,
     autoritéCompétente,
+    technologie,
     utilisateur,
     range,
     estPartiEnPPA,
@@ -102,6 +106,13 @@ export const registerListerDemandesAbandonQuery = ({
             appelOffre: appelOffre?.length ? Where.matchAny(appelOffre) : undefined,
             nomProjet: Where.like(nomProjet),
             localité: { région: Where.matchAny(scope.régions) },
+          },
+        },
+        {
+          entity: 'candidature',
+          on: 'identifiantProjet',
+          where: {
+            technologie: technologie?.length ? Where.matchAny(technologie) : undefined,
           },
         },
         {

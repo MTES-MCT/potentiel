@@ -1,5 +1,6 @@
 import { type Message, type MessageHandler, mediator } from 'mediateur';
 
+import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { DateTime, Email } from '@potentiel-domain/common';
 import { type Joined, type List, type RangeOptions, Where } from '@potentiel-domain/entity';
 
@@ -35,6 +36,7 @@ export type ListerChangementPuissanceQuery = Message<
     utilisateur: Email.RawType;
     statut?: Array<StatutChangementPuissance.RawType>;
     appelOffre?: Array<string>;
+    technologie?: Array<AppelOffre.Technologie>;
     nomProjet?: string;
     autoritéCompétente?: AutoritéCompétente.RawType;
     range?: RangeOptions;
@@ -57,6 +59,7 @@ export const registerListerChangementPuissanceQuery = ({
     nomProjet,
     utilisateur,
     autoritéCompétente,
+    technologie,
     range,
   }) => {
     const scope = await getScopeProjetUtilisateur(Email.convertirEnValueType(utilisateur));
@@ -84,6 +87,9 @@ export const registerListerChangementPuissanceQuery = ({
           {
             entity: 'candidature',
             on: 'identifiantProjet',
+            where: {
+              technologie: technologie?.length ? Where.matchAny(technologie) : undefined,
+            },
           },
         ],
         where: {
