@@ -1,12 +1,12 @@
+import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import type { Lauréat } from '@potentiel-domain/projet';
-import type { UserFiltersType } from '@potentiel-domain/utilisateur';
 
 import { withFilters } from '../_helpers/withFilters.js';
 import { encodeParameter } from '../encodeParameter.js';
 
 type ListerFilters = {
   statut?: Array<Lauréat.ReprésentantLégal.StatutChangementReprésentantLégal.RawType>;
-  cycle?: UserFiltersType['cycle'];
+  cycle?: Array<AppelOffre.Cycle>;
 };
 
 export const modifier = (identifiantProjet: string) =>
