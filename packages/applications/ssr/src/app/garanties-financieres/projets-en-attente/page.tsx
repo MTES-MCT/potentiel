@@ -11,7 +11,7 @@ import { Lauréat } from '@potentiel-domain/projet';
 import type { Role } from '@potentiel-domain/utilisateur';
 
 import { transformToOptionalEnumArray } from '@/app/_helpers';
-import { getAppelOffreIds } from '@/app/_helpers/getAppelOffreIds';
+import { getAppelOffreParCycle } from '@/app/_helpers/getAppelOffreParCycle';
 import { getStatutLauréatLabel } from '@/app/_helpers/getStatutLauréatLabel';
 import { optionalStringArray } from '@/app/_helpers/optionalStringArray';
 import { getGarantiesFinancièresMotifLabel } from '@/app/laureats/[identifiant]/(details)/garanties-financieres/_helpers/getGarantiesFinancièresMotifLabel';
@@ -49,7 +49,7 @@ export default async function Page(props: PageProps) {
     withUtilisateur(async (utilisateur) => {
       const { page, appelOffre, cycle, motif, statut } = searchParamsSchema.parse(searchParams);
 
-      const appelOffresRegroupés = await getAppelOffreIds();
+      const appelOffresRegroupés = await getAppelOffreParCycle();
       const appelOffresFiltrésParCycle = cycle
         ? cycle.flatMap((c) => appelOffresRegroupés[c])
         : appelOffresRegroupés.total;

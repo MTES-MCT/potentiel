@@ -13,7 +13,7 @@ import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
-import { getAppelOffreIds } from '../_helpers/getAppelOffreIds';
+import { getAppelOffreParCycle } from '../_helpers/getAppelOffreParCycle';
 import { RecoursListPage } from './RecoursList.page';
 
 type PageProps = {
@@ -38,7 +38,7 @@ export default async function Page(props: PageProps) {
     withUtilisateur(async (utilisateur) => {
       const { page, nomProjet, appelOffre, statut, cycle } = paramsSchema.parse(searchParams);
 
-      const appelOffresRegroupés = await getAppelOffreIds();
+      const appelOffresRegroupés = await getAppelOffreParCycle();
       const appelOffresFiltrésParCycle = cycle
         ? cycle.flatMap((c) => appelOffresRegroupés[c])
         : appelOffresRegroupés.total;

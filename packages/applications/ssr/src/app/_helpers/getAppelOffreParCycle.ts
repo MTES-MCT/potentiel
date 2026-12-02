@@ -3,7 +3,7 @@ import { cache } from 'react';
 
 import type { AppelOffre } from '@potentiel-domain/appel-offre';
 
-export const getAppelOffreIds = cache(async () => {
+export const getAppelOffreParCycle = cache(async () => {
   const appelOffres = await mediator.send<AppelOffre.ListerAppelOffreQuery>({
     type: 'AppelOffre.Query.ListerAppelOffre',
     data: {},

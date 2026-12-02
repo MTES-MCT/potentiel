@@ -13,7 +13,7 @@ import {
   optionalStringArray,
   transformToOptionalEnumArray,
 } from '@/app/_helpers';
-import { getAppelOffreIds } from '@/app/_helpers/getAppelOffreIds';
+import { getAppelOffreParCycle } from '@/app/_helpers/getAppelOffreParCycle';
 import {
   DemandeDélaiListPage,
   type DemandeDélaiListPageProps,
@@ -49,7 +49,7 @@ export default async function Page(props: PageProps) {
       const { page, nomProjet, appelOffre, statut, autorite, motif, cycle } =
         paramsSchema.parse(searchParams);
 
-      const appelOffresRegroupés = await getAppelOffreIds();
+      const appelOffresRegroupés = await getAppelOffreParCycle();
       const appelOffresFiltrésParCycle = cycle
         ? cycle.flatMap((c) => appelOffresRegroupés[c])
         : appelOffresRegroupés.total;
