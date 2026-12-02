@@ -8,7 +8,11 @@ import { AppelOffre } from '@potentiel-domain/appel-offre';
 import { mapToPlainObject } from '@potentiel-domain/core';
 import { Lauréat } from '@potentiel-domain/projet';
 
-import { getTechnologieTypeLabel, optionalStringArray, transformToOptionalEnumArray } from '@/app/_helpers';
+import {
+  getTechnologieTypeLabel,
+  optionalStringArray,
+  transformToOptionalEnumArray,
+} from '@/app/_helpers';
 import { getAppelOffresParCycle } from '@/app/_helpers/getAppelOffresParCycle';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
@@ -42,7 +46,8 @@ export default async function Page(props: PageProps) {
   const searchParams = await props.searchParams;
   return PageWithErrorHandling(async () =>
     withUtilisateur(async (utilisateur) => {
-      const { page, nomProjet, appelOffre, statut, cycle, technologie } = paramsSchema.parse(searchParams);
+      const { page, nomProjet, appelOffre, statut, cycle, technologie } =
+        paramsSchema.parse(searchParams);
 
       const appelOffresRegroupés = await getAppelOffresParCycle();
       const appelOffresFiltrésParCycle = cycle

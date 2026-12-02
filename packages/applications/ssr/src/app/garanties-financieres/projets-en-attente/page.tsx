@@ -48,7 +48,8 @@ export default async function Page(props: PageProps) {
   const searchParams = await props.searchParams;
   return PageWithErrorHandling(async () =>
     withUtilisateur(async (utilisateur) => {
-      const { page, appelOffre, cycle, motif, statut, technologie } = searchParamsSchema.parse(searchParams);
+      const { page, appelOffre, cycle, motif, statut, technologie } =
+        searchParamsSchema.parse(searchParams);
 
       const appelOffresRegroupés = await getAppelOffresParCycle();
       const appelOffresFiltrésParCycle = cycle
