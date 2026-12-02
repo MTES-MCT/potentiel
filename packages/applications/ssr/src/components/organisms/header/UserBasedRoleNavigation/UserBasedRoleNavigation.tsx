@@ -6,8 +6,8 @@ import { Routes } from '@potentiel-applications/routes';
 import type { Lauréat } from '@potentiel-domain/projet';
 import type { Role, UserFiltersType, Utilisateur } from '@potentiel-domain/utilisateur';
 
-import { getNombreDemandesÀInstruire } from '@/app/_helpers/getNombreDemandesÀInstruire';
 import { getNombreDeGarantiesFinancièresÀInstruire } from '@/app/(homepage)/(homepage-administration)/_helpers/getNombreDeGarantiesFinancièresÀInstruire';
+import { getNombreDemandesÀInstruire } from '@/app/_helpers/getNombreDemandesÀInstruire';
 import { getSessionUser } from '@/auth/getSessionUser';
 import { NavLinks } from '../NavLinks';
 import { getDemandesLinks } from './getDemandesLinks';
@@ -82,7 +82,6 @@ export const getNavigationItemsBasedOnRole = async ({
     estPorteur,
     autorité,
     keys: ['abandon', 'délai', 'recours', 'garanties-financières'],
-    userFilters,
   });
 
   const modificationsMenuLinks = getDemandesLinks({
@@ -103,14 +102,14 @@ export const getNavigationItemsBasedOnRole = async ({
 
   const demandesÀInstruire =
     showNombreDemande && autorité
-      ? await getNombreDemandesÀInstruire(identifiantUtilisateur.email, autorité, userFilters)
+      ? await getNombreDemandesÀInstruire(identifiantUtilisateur.email, autorité)
       : [];
 
   const demandesGarantiesFinancièresÀInstruire:
     | Lauréat.GarantiesFinancières.ConsulterNombreDeGarantiesFinancièresÀInstruireReadModel
     | undefined =
     showNombreDemande && autorité === 'dreal'
-      ? await getNombreDeGarantiesFinancièresÀInstruire(identifiantUtilisateur.email, userFilters)
+      ? await getNombreDeGarantiesFinancièresÀInstruire(identifiantUtilisateur.email)
       : undefined;
 
   for (const menuItem of [...démarchesMenuLinks, ...modificationsMenuLinks]) {
