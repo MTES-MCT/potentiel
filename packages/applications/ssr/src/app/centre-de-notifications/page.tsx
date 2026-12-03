@@ -50,7 +50,7 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
         data: { identifiantUtilisateur: utilisateur.identifiantUtilisateur.email },
       });
 
-      // filtres par domaine, cycle et AO
+      // Ajouter filtres par domaine
       const filters: ListFilterItem<SearchParams>[] = [
         {
           label: "Cycle d'appels d'offres",
@@ -71,7 +71,6 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
         },
       ];
 
-      // on va en profiter pour faire une refacto de ça
       // on retire le searchParam "appelOffre" si l'AO ne fait pas partie du cycle passé en searchParam
       if (
         appelOffre?.length &&
