@@ -1,28 +1,24 @@
+import type { RegisteredLinkProps } from '@codegouvfr/react-dsfr/link';
+import Link from 'next/link';
 import type React from 'react';
 
 import type { Iso8601DateTime } from '@potentiel-libraries/iso8601-datetime';
 
 import { FormattedDate } from '../atoms/FormattedDate';
 
-export type ListItemProps = {
+type ListItemProps = {
   heading: React.ReactNode;
   children: React.ReactNode;
   actions: React.ReactNode;
 } & (
-  | {
-      miseÀJourLe: Iso8601DateTime;
-      subtext?: never;
-    }
-  | {
-      miseÀJourLe?: never;
-      subtext?: React.ReactNode;
-    }
+  | { miseÀJourLe: Iso8601DateTime; subtext?: never }
+  | { miseÀJourLe?: never; subtext?: React.ReactNode }
 );
 
 export const ListItem: React.FC<ListItemProps> = ({
+  heading,
   actions,
   children,
-  heading,
   miseÀJourLe,
   subtext,
 }) => (
@@ -42,5 +38,22 @@ export const ListItem: React.FC<ListItemProps> = ({
         {actions}
       </div>
     </div>
+  </div>
+);
+
+type LinkListItemProps = ListItemProps & {
+  link: { linkProps: RegisteredLinkProps };
+};
+
+export const LinkListItem: React.FC<LinkListItemProps> = ({ link, ...listItemProps }) => (
+  <div className="relative w-full border-2 !no-underline border-theme-white hover:border-dsfr-background-lifted-grey-default p-4">
+    <ListItem {...listItemProps} />
+    <Link
+      className="absolute inset-0 z-10 !no-underline"
+      style="text-decoration: none !important;"
+      {...link.linkProps}
+    >
+      <span className="sr-only">{/* libeller le lien, ex. titre de l'item */}</span>
+    </Link>
   </div>
 );

@@ -4,12 +4,13 @@ import { match } from 'ts-pattern';
 
 import { Routes } from '@potentiel-applications/routes';
 import type { AppelOffre } from '@potentiel-domain/appel-offre';
-import { DateTime } from '@potentiel-domain/common';
 import type { PlainType } from '@potentiel-domain/core';
 import type { Notification } from '@potentiel-domain/notifications';
 import { IdentifiantProjet } from '@potentiel-domain/projet';
 
-import { ListItem } from '@/components/molecules/ListItem';
+import { FormattedDate } from '@/components/atoms/FormattedDate';
+import { TertiaryLink } from '@/components/atoms/form/TertiaryLink';
+import { LinkListItem } from '@/components/molecules/ListItem';
 import { ProjectListItemHeading } from '@/components/molecules/projet/liste/ProjectListItemHeading';
 
 export type NotificationListItemProps = PlainType<
@@ -22,17 +23,30 @@ export const NotificationListItem: FC<NotificationListItemProps> = ({
   domaine,
 }) => {
   return (
-    <ListItem
-      miseÀJourLe={DateTime.bind(date).formatter()}
+    <LinkListItem
+      link={{
+        linkProps: {
+          href: mapDomaineNotificationToLink(
+            domaine,
+            IdentifiantProjet.bind(identifiantProjet).formatter(),
+            date.date,
+          ),
+          'aria-label': 'Lien vers le changement',
+        },
+      }}
+      subtext={<span>Date du changement : {<FormattedDate date={date.date} />}</span>}
       heading={
         <ProjectListItemHeading
-          prefix="Changement du représentant légal du projet [TEST] Projet 68"
+          prefix="Changement du représentant légal du projet"
           identifiantProjet={IdentifiantProjet.bind(identifiantProjet)}
           nomProjet={'coucou'}
         />
       }
       actions={
         <Button
+          size="small"
+          iconId="ri-delete-bin-line"
+          priority="tertiary no outline"
           linkProps={{
             href: mapDomaineNotificationToLink(
               domaine,
@@ -41,13 +55,21 @@ export const NotificationListItem: FC<NotificationListItemProps> = ({
             ),
             'aria-label': 'Lien vers le changement',
           }}
-        >
-          Détails
-        </Button>
+          // biome-ignore lint/correctness/noChildrenProp: meilleur affichage du bouton avec cette astuce
+          children={undefined}
+        />
       }
     >
-      <div className="text-lg font-bold">{domaine}</div>
-    </ListItem>
+      <TertiaryLink
+        href={mapDomaineNotificationToLink(
+          domaine,
+          IdentifiantProjet.bind(identifiantProjet).formatter(),
+          date.date,
+        )}
+      >
+        Consulter le changement
+      </TertiaryLink>
+    </LinkListItem>
   );
 };
 

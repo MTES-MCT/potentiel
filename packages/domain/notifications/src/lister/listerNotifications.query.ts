@@ -33,6 +33,8 @@ export type ListerNotificationsDependencies = {
   list: List;
 };
 
+// viovio join lauréat
+
 export const registerListerNotificationsQuery = ({ list }: ListerNotificationsDependencies) => {
   const handler: MessageHandler<ListerNotificationsQuery> = async ({
     identifiantUtilisateur,
