@@ -2,19 +2,22 @@
 @notifications
 Fonctionnalité: Ajouter une notification suite à une information enregistrée
 
-  Contexte:
-    Etant donné le projet lauréat "Du boulodrome de Marseille" avec :
-      | appel d'offres | PPE2 - Bâtiment |
-      | période        | 12              |
-      | région         | Bretagne        |
-    Et la dreal "Dreal de Bretagne" associée à la région du projet
-
   Scénario: Une DREAL d'une autre région n'est pas notifiée
+    Etant donné le projet lauréat "Du boulodrome de Lille" avec :
+      | appel d'offres | PPE2 - Petit PV Bâtiment |
+      | période        | 1                        |
+      | région         | Bretagne                 |
+    Et la dreal "Dreal de Bretagne" associée à la région du projet
     Etant donné la dreal "Dreal du nord" de la région "Hauts-de-France"
     Quand le porteur enregistre un changement de représentant légal le '2026-11-26'
     Alors aucune notification n'a été ajoutée pour la dreal
 
   Scénario: Ajouter une notification suite à un changement de représentant légal enregistré
+    Etant donné le projet lauréat "Du boulodrome de Strasbourg" avec :
+      | appel d'offres | PPE2 - Petit PV Bâtiment |
+      | période        | 1                        |
+      | région         | Grand Est                |
+    Et la dreal "Dreal du Grand Est" associée à la région du projet
     Quand le porteur enregistre un changement de représentant légal le '2026-11-26'
     Alors une notification a été ajoutée pour la dreal avec :
       | type    | changement        |
@@ -22,6 +25,10 @@ Fonctionnalité: Ajouter une notification suite à une information enregistrée
       | date    | 2026-11-26        |
 
   Scénario: Ajouter une notification suite à un changement d'actionnaire enregistré
+    Etant donné le projet lauréat "Du boulodrome de Nantes" avec :
+      | appel d'offres | PPE2 - Autoconsommation métropole |
+      | région         | Pays de la Loire                  |
+    Et la dreal "Dreal du Pays de la Loire" associée à la région du projet
     Quand le porteur enregistre un changement d'actionnaire le '2026-02-12'
     Alors une notification a été ajoutée pour la dreal avec :
       | type    | changement  |
@@ -29,7 +36,11 @@ Fonctionnalité: Ajouter une notification suite à une information enregistrée
       | date    | 2026-02-12  |
 
   Scénario: Ajouter une notification suite à un changement de puissance enregistré
-    Quand le porteur enregistre un changement de puissance le '2026-04-02'
+    Etant donné le projet lauréat "Du boulodrome de Paris" avec :
+      | appel d'offres | PPE2 - Autoconsommation métropole |
+      | région         | Île-de-France                     |
+    Et la dreal "Dreal d'Île-de-France" associée à la région du projet
+      | date d'enregistrement | 2026-04-02 |
     Alors une notification a été ajoutée pour la dreal avec :
       | type    | changement |
       | domaine | puissance  |
