@@ -39,7 +39,7 @@ export const setupReprésentantLégal = () => {
     ReprésentantLégalNotificationEmail.SubscriptionEvent,
     ReprésentantLégalNotificationEmail.Execute
   >({
-    name: 'notifications',
+    name: 'notifications-email',
     eventType: [
       'ReprésentantLégalModifié-V1',
       'ChangementReprésentantLégalDemandé-V1',

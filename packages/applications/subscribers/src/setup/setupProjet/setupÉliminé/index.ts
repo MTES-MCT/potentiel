@@ -19,7 +19,7 @@ export const setupÉliminé = () => {
     ÉliminéNotificationEmail.SubscriptionEvent,
     ÉliminéNotificationEmail.Execute
   >({
-    name: 'notifications',
+    name: 'notifications-email',
     eventType: ['ÉliminéNotifié-V1'],
     messageType: 'System.NotificationEmail.Éliminé',
   });

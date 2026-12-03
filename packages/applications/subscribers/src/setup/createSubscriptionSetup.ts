@@ -25,7 +25,7 @@ export const createSubscriptionSetup = <TCategory extends string>(streamCategory
   type SubscriptionOptions<TEvent extends DomainEvent, TMessage extends Message<string, TEvent>> = {
     messageType: TMessage['type'];
     eventType: Subscriber<TEvent>['eventType'];
-    name: 'projector' | 'history' | 'notifications' | `${string}-saga`;
+    name: 'projector' | 'history' | 'notifications-email' | `${string}-saga`;
     maxConcurrency?: number;
   };
 

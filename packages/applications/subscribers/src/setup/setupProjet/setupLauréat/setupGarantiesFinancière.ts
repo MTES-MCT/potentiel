@@ -53,7 +53,7 @@ export const setupGarantiesFinancières: SetupProjet = ({
     GarantiesFinancièresNotificationEmail.SubscriptionEvent,
     GarantiesFinancièresNotificationEmail.Execute
   >({
-    name: 'notifications',
+    name: 'notifications-email',
     eventType: [
       'DépôtGarantiesFinancièresSoumis-V1',
       'DépôtGarantiesFinancièresEnCoursValidé-V1',

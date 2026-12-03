@@ -24,7 +24,7 @@ export const setupProducteur = () => {
     ProducteurNotificationEmail.SubscriptionEvent,
     ProducteurNotificationEmail.Execute
   >({
-    name: 'notifications',
+    name: 'notifications-email',
     eventType: ['ProducteurModifié-V1', 'ChangementProducteurEnregistré-V1'],
     messageType: 'System.NotificationEmail.Lauréat.Producteur',
   });

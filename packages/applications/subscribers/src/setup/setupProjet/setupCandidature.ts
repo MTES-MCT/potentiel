@@ -35,7 +35,7 @@ export const setupCandidature: SetupCandidature = () => {
     CandidatureNotificationEmail.SubscriptionEvent,
     CandidatureNotificationEmail.Execute
   >({
-    name: 'notifications',
+    name: 'notifications-email',
     eventType: ['CandidatureCorrigée-V2'],
     messageType: 'System.NotificationEmail.Candidature',
   });

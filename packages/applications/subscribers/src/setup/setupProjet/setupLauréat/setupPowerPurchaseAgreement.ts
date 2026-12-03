@@ -28,7 +28,7 @@ export const setupPowerPurchaseAgreement = () => {
     PowerPurchaseAgreementNotificationEmail.SubscriptionEvent,
     PowerPurchaseAgreementNotificationEmail.Execute
   >({
-    name: 'notifications',
+    name: 'notifications-email',
     eventType: ['SignalementPowerPurchaseAgreementAnnulé-V1', 'PowerPurchaseAgreementSignalé-V1'],
     messageType: 'System.NotificationEmail.Lauréat.PowerPurchaseAgreement',
   });

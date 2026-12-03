@@ -31,7 +31,7 @@ export const setupAbandon = () => {
     AbandonNotificationEmail.SubscriptionEvent,
     AbandonNotificationEmail.Execute
   >({
-    name: 'notifications',
+    name: 'notifications-email',
     eventType: [
       'AbandonDemandé-V1',
       'AbandonDemandé-V2',

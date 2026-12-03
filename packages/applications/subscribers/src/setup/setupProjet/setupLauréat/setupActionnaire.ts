@@ -31,7 +31,7 @@ export const setupActionnaire = () => {
     ActionnaireNotificationEmail.SubscriptionEvent,
     ActionnaireNotificationEmail.Execute
   >({
-    name: 'notifications',
+    name: 'notifications-email',
     eventType: [
       'ActionnaireModifié-V1',
       'ChangementActionnaireDemandé-V1',

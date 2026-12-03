@@ -27,7 +27,7 @@ export const setupTâchePlanifiée = () => {
     TâchePlanifiéeNotificationEmail.SubscriptionEvent,
     TâchePlanifiéeNotificationEmail.Execute
   >({
-    name: 'notifications',
+    name: 'notifications-email',
     eventType: ['TâchePlanifiéeExecutée-V1'],
     messageType: 'System.NotificationEmail.TâchePlanifiée',
   });

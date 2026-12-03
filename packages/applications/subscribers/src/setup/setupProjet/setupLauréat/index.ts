@@ -46,7 +46,7 @@ export const setupLauréat: SetupProjet = (dependencies) => {
     LauréatNotificationEmail.SubscriptionEvent,
     LauréatNotificationEmail.Execute
   >({
-    name: 'notifications',
+    name: 'notifications-email',
     eventType: [
       'LauréatNotifié-V2',
       'ChangementNomProjetEnregistré-V1',

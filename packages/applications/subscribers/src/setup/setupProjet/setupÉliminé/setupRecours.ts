@@ -26,7 +26,7 @@ export const setupRecours = () => {
     RecoursNotificationEmail.SubscriptionEvent,
     RecoursNotificationEmail.Execute
   >({
-    name: 'notifications',
+    name: 'notifications-email',
     eventType: [
       'RecoursDemandé-V1',
       'RecoursAccordé-V2',

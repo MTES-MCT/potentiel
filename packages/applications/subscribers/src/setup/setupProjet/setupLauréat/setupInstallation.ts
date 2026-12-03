@@ -25,7 +25,7 @@ export const setupInstallation = () => {
     InstallationNotificationEmail.SubscriptionEvent,
     InstallationNotificationEmail.Execute
   >({
-    name: 'notifications',
+    name: 'notifications-email',
     eventType: [
       'InstallateurModifié-V1',
       'TypologieInstallationModifiée-V1',

@@ -21,7 +21,7 @@ export const setupAccès = () => {
 
   AccèsNotificationEmail.register();
   accès.addSubscription<AccèsNotificationEmail.SubscriptionEvent, AccèsNotificationEmail.Execute>({
-    name: 'notifications',
+    name: 'notifications-email',
     eventType: ['AccèsProjetAutorisé-V1', 'AccèsProjetRetiré-V1'],
     messageType: 'System.NotificationEmail.Accès',
   });

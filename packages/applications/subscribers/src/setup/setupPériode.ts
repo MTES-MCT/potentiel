@@ -18,7 +18,7 @@ export const setupPériode = () => {
     PériodeNotificationEmail.SubscriptionEvent,
     PériodeNotificationEmail.Execute
   >({
-    name: 'notifications',
+    name: 'notifications-email',
     eventType: ['PériodeNotifiée-V1'],
     messageType: 'System.NotificationEmail.Période',
   });

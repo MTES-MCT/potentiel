@@ -28,7 +28,7 @@ export const setupPuissance = () => {
     PuissanceNotificationEmail.SubscriptionEvent,
     PuissanceNotificationEmail.Execute
   >({
-    name: 'notifications',
+    name: 'notifications-email',
     eventType: [
       'PuissanceModifiée-V1',
       'ChangementPuissanceDemandé-V1',

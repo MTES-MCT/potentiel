@@ -20,7 +20,7 @@ export const setupFournisseur = () => {
     FournisseurNotificationEmail.SubscriptionEvent,
     FournisseurNotificationEmail.Execute
   >({
-    name: 'notifications',
+    name: 'notifications-email',
     eventType: [
       'ÉvaluationCarboneSimplifiéeModifiée-V1',
       'ChangementFournisseurEnregistré-V1',

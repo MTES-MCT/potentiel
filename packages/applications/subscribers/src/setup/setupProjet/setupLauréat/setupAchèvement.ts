@@ -32,7 +32,7 @@ export const setupAchèvement = () => {
     AchèvementNotificationEmail.SubscriptionEvent,
     AchèvementNotificationEmail.Execute
   >({
-    name: 'notifications',
+    name: 'notifications-email',
     eventType: [
       'DateAchèvementTransmise-V1',
       'AttestationConformitéTransmise-V2',

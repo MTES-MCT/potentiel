@@ -31,7 +31,7 @@ export const setupDélai = () => {
 
   DélaiNotificationEmail.registerDélaiNotifications();
   délai.addSubscription<DélaiNotificationEmail.SubscriptionEvent, DélaiNotificationEmail.Execute>({
-    name: 'notifications',
+    name: 'notifications-email',
     eventType: [
       'DélaiDemandé-V2',
       'DemandeDélaiAnnulée-V2',

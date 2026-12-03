@@ -30,7 +30,7 @@ export const setupUtilisateur = () => {
     UtilisateurNotificationEmail.SubscriptionEvent,
     UtilisateurNotificationEmail.Execute
   >({
-    name: 'notifications',
+    name: 'notifications-email',
     eventType: ['PorteurInvité-V1', 'UtilisateurInvité-V2', 'RôleUtilisateurModifié-V1'],
     messageType: 'System.NotificationEmail.Utilisateur',
   });
