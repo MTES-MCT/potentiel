@@ -5,6 +5,7 @@ import { z } from 'zod';
 
 import { Routes } from '@potentiel-applications/routes';
 import { AppelOffre } from '@potentiel-domain/appel-offre';
+import { mapToPlainObject } from '@potentiel-domain/core';
 import type { Notification } from '@potentiel-domain/notifications';
 
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
@@ -13,6 +14,7 @@ import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import { getAppelOffresParCycle } from '../_helpers/getAppelOffresParCycle';
 import { optionalStringArray } from '../_helpers/optionalStringArray';
+import { NotificationsListPage } from './NotificationsList.page';
 
 const searchParamsSchema = z.object({
   page: z.coerce.number().default(1),
@@ -43,12 +45,10 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
         ? appelOffresRegroupés[cycle]
         : appelOffresRegroupés.total;
 
-      const { items } = await mediator.send<Notification.ListerNotificationsQuery>({
+      const notifications = await mediator.send<Notification.ListerNotificationsQuery>({
         type: 'Notification.Query.ListerNotifications',
         data: { identifiantUtilisateur: utilisateur.identifiantUtilisateur.email },
       });
-
-      console.log(items);
 
       // filtres par domaine, cycle et AO
       const filters: ListFilterItem<SearchParams>[] = [
@@ -71,6 +71,7 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
         },
       ];
 
+      // on va en profiter pour faire une refacto de ça
       // on retire le searchParam "appelOffre" si l'AO ne fait pas partie du cycle passé en searchParam
       if (
         appelOffre?.length &&
@@ -82,7 +83,13 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
         redirect(`${Routes.Tache.lister}?${newSearchParams}`, RedirectType.replace);
       }
 
-      return <>coucou</>;
+      return (
+        <NotificationsListPage
+          list={mapToPlainObject(notifications)}
+          filters={filters}
+          search={{ label: 'Rechercher par nom de projet', params: 'nomProjet' }}
+        />
+      );
     }),
   );
 }
