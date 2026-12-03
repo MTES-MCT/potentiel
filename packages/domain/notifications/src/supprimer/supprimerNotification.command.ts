@@ -24,13 +24,13 @@ export const registerSupprimerNotificationCommand = (loadAggregate: LoadAggregat
     identifiantProjet,
     date,
   }) => {
-    const Notification = await loadAggregate(
+    const notification = await loadAggregate(
       NotificationAggregate,
       `notification|${identifiantUtilisateur.formatter()}`,
       undefined,
     );
 
-    await Notification.supprimer({
+    await notification.supprimer({
       domaine,
       identifiantProjet,
       date,

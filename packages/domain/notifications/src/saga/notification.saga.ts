@@ -4,10 +4,10 @@ import { match, P } from 'ts-pattern';
 import { DateTime, Email } from '@potentiel-domain/common';
 import { IdentifiantProjet, type Lauréat } from '@potentiel-domain/projet';
 import type { ListerUtilisateursQuery } from '@potentiel-domain/utilisateur';
+import type { Event } from '@potentiel-infrastructure/pg-event-sourcing';
 import { Option } from '@potentiel-libraries/monads';
 
 import type { AjouterNotificationCommand } from '../ajouter/ajouterNotification.command.js';
-import type { NotificationAjoutéeEvent } from '../notification.export.js';
 
 export type SubscriptionEvent =
   | Lauréat.ReprésentantLégal.ChangementReprésentantLégalEnregistréEvent
@@ -19,9 +19,9 @@ export type SubscriptionEvent =
 export type Execute = Message<'System.Notification.Saga.Execute', SubscriptionEvent>;
 
 const notificationAjoutéeHandler = async ({
-  type,
+  stream_id,
   payload: { identifiantProjet, enregistréLe },
-}: SubscriptionEvent) => {
+}: SubscriptionEvent & Event) => {
   const projet = await mediator.send<Lauréat.ConsulterLauréatQuery>({
     type: 'Lauréat.Query.ConsulterLauréat',
     data: {
@@ -46,7 +46,7 @@ const notificationAjoutéeHandler = async ({
     return;
   }
 
-  const domaine = mapEventToDomain[type];
+  const domaine = stream_id.split('|')[0];
 
   for (const dreal of dreals.items) {
     await mediator.send<AjouterNotificationCommand>({
@@ -79,15 +79,4 @@ export const register = () => {
       .exhaustive();
   };
   mediator.register('System.Notification.Saga.Execute', handler);
-};
-
-const mapEventToDomain: Record<
-  SubscriptionEvent['type'],
-  NotificationAjoutéeEvent['payload']['domaine']
-> = {
-  'ChangementReprésentantLégalEnregistré-V1': 'représentantLégal',
-  'ChangementActionnaireEnregistré-V1': 'actionnaire',
-  'ChangementPuissanceEnregistré-V1': 'puissance',
-  'ChangementFournisseurEnregistré-V1': 'fournisseur',
-  'ChangementProducteurEnregistré-V1': 'producteur',
 };
