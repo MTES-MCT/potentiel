@@ -694,6 +694,11 @@ const référencielPermissions = {
       lister: 'Tâche.Query.ListerTâches',
     },
   },
+  notifications: {
+    query: {
+      lister: 'Notification.Query.ListerNotifications',
+    },
+  },
   historique: {
     query: {
       lister: 'Lauréat.Query.ListerHistoriqueProjet',
@@ -865,6 +870,9 @@ const policies = {
       référencielPermissions.tâche.query.consulterNombre,
       référencielPermissions.tâche.query.lister,
     ],
+  },
+  notification: {
+    lister: [référencielPermissions.notifications.query.lister],
   },
   garantiesFinancières: {
     dépôt: {
@@ -2168,6 +2176,9 @@ const drealPolicies: ReadonlyArray<Policy> = [
 
   // Tâche
   'tâche.consulter',
+
+  // Notifications
+  'notification.lister',
 
   // Statistiques
   'statistiquesDGEC.consulter',
