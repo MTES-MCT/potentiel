@@ -108,7 +108,9 @@ const mapToListProps = (
       nomProjet: item.nomProjet,
       statut: mapToPlainObject(item.statut),
       miseÀJourLe: mapToPlainObject(item.miseÀJourLe),
-      autoritéCompétente: mapToPlainObject(item.autoritéCompétente),
+      autoritéCompétente: item.autoritéCompétente
+        ? mapToPlainObject(item.autoritéCompétente)
+        : undefined,
     })),
     pagination,
     total: readModel.total,
