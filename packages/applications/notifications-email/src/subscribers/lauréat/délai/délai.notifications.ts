@@ -14,7 +14,7 @@ import {
 
 export type SubscriptionEvent = Lauréat.Délai.DélaiEvent;
 
-export type Execute = Message<'System.Notification.Lauréat.Délai', SubscriptionEvent>;
+export type Execute = Message<'System.NotificationEmail.Lauréat.Délai', SubscriptionEvent>;
 
 export const registerDélaiNotifications = () => {
   const handler: MessageHandler<Execute> = async (event) =>
@@ -43,5 +43,5 @@ export const registerDélaiNotifications = () => {
       )
       .exhaustive();
 
-  mediator.register('System.Notification.Lauréat.Délai', handler);
+  mediator.register('System.NotificationEmail.Lauréat.Délai', handler);
 };

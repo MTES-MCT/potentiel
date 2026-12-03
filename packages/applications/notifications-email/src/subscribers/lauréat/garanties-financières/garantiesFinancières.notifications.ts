@@ -21,7 +21,7 @@ import { handleDemandeMainlevéeAnnulée } from './handlers/mainlevée/demandeMa
 export type SubscriptionEvent = Lauréat.GarantiesFinancières.GarantiesFinancièresEvent;
 
 export type Execute = Message<
-  'System.Notification.Lauréat.GarantiesFinancières',
+  'System.NotificationEmail.Lauréat.GarantiesFinancières',
   SubscriptionEvent
 >;
 
@@ -116,5 +116,5 @@ export const register = () => {
     );
   };
 
-  mediator.register('System.Notification.Lauréat.GarantiesFinancières', handler);
+  mediator.register('System.NotificationEmail.Lauréat.GarantiesFinancières', handler);
 };

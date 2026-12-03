@@ -7,7 +7,7 @@ import { handleChangementProducteurEnregistré, handleProducteurModifié } from 
 
 export type SubscriptionEvent = Lauréat.Producteur.ProducteurEvent;
 
-export type Execute = Message<'System.Notification.Lauréat.Producteur', SubscriptionEvent>;
+export type Execute = Message<'System.NotificationEmail.Lauréat.Producteur', SubscriptionEvent>;
 
 export const register = () => {
   const handler: MessageHandler<Execute> = async (event) => {
@@ -23,5 +23,5 @@ export const register = () => {
       .exhaustive();
   };
 
-  mediator.register('System.Notification.Lauréat.Producteur', handler);
+  mediator.register('System.NotificationEmail.Lauréat.Producteur', handler);
 };

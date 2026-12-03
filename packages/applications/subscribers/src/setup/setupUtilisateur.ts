@@ -1,4 +1,4 @@
-import { UtilisateurNotification } from '@potentiel-applications/notifications-email';
+import { UtilisateurNotificationEmail } from '@potentiel-applications/notifications-email';
 import { UtilisateurProjector } from '@potentiel-applications/projectors';
 
 import { createSubscriptionSetup } from './createSubscriptionSetup.js';
@@ -24,15 +24,15 @@ export const setupUtilisateur = () => {
     },
   );
 
-  UtilisateurNotification.register();
+  UtilisateurNotificationEmail.register();
 
   utilisateur.addSubscription<
-    UtilisateurNotification.SubscriptionEvent,
-    UtilisateurNotification.Execute
+    UtilisateurNotificationEmail.SubscriptionEvent,
+    UtilisateurNotificationEmail.Execute
   >({
-    name: 'notifications',
+    name: 'notifications-email',
     eventType: ['PorteurInvité-V1', 'UtilisateurInvité-V2', 'RôleUtilisateurModifié-V1'],
-    messageType: 'System.Notification.Utilisateur',
+    messageType: 'System.NotificationEmail.Utilisateur',
   });
 
   return utilisateur;

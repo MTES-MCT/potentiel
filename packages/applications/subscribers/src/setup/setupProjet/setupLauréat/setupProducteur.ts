@@ -1,4 +1,4 @@
-import { ProducteurNotification } from '@potentiel-applications/notifications-email';
+import { ProducteurNotificationEmail } from '@potentiel-applications/notifications-email';
 import { type HistoriqueProjector, ProducteurProjector } from '@potentiel-applications/projectors';
 
 import { createSubscriptionSetup } from '../../createSubscriptionSetup.js';
@@ -19,14 +19,14 @@ export const setupProducteur = () => {
     messageType: 'System.Projector.Lauréat.Producteur',
   });
 
-  ProducteurNotification.register();
+  ProducteurNotificationEmail.register();
   producteur.addSubscription<
-    ProducteurNotification.SubscriptionEvent,
-    ProducteurNotification.Execute
+    ProducteurNotificationEmail.SubscriptionEvent,
+    ProducteurNotificationEmail.Execute
   >({
-    name: 'notifications',
+    name: 'notifications-email',
     eventType: ['ProducteurModifié-V1', 'ChangementProducteurEnregistré-V1'],
-    messageType: 'System.Notification.Lauréat.Producteur',
+    messageType: 'System.NotificationEmail.Lauréat.Producteur',
   });
 
   producteur.addSubscription<HistoriqueProjector.SubscriptionEvent, HistoriqueProjector.Execute>({

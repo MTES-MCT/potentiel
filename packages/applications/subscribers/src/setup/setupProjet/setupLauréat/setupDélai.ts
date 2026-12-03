@@ -1,4 +1,4 @@
-import { DélaiNotification } from '@potentiel-applications/notifications-email';
+import { DélaiNotificationEmail } from '@potentiel-applications/notifications-email';
 import { DélaiProjector, type HistoriqueProjector } from '@potentiel-applications/projectors';
 
 import { createSubscriptionSetup } from '../../createSubscriptionSetup.js';
@@ -29,9 +29,9 @@ export const setupDélai = () => {
     messageType: 'System.Projector.Lauréat.Délai',
   });
 
-  DélaiNotification.registerDélaiNotifications();
-  délai.addSubscription<DélaiNotification.SubscriptionEvent, DélaiNotification.Execute>({
-    name: 'notifications',
+  DélaiNotificationEmail.registerDélaiNotifications();
+  délai.addSubscription<DélaiNotificationEmail.SubscriptionEvent, DélaiNotificationEmail.Execute>({
+    name: 'notifications-email',
     eventType: [
       'DélaiDemandé-V2',
       'DemandeDélaiAnnulée-V2',
@@ -40,7 +40,7 @@ export const setupDélai = () => {
       'DélaiAccordé-V2',
       'DemandeDélaiCorrigée-V2',
     ],
-    messageType: 'System.Notification.Lauréat.Délai',
+    messageType: 'System.NotificationEmail.Lauréat.Délai',
   });
 
   délai.addSubscription<HistoriqueProjector.SubscriptionEvent, HistoriqueProjector.Execute>({

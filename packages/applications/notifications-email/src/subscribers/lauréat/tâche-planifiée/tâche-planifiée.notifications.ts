@@ -18,7 +18,7 @@ type TypeTâchePlanifiée =
 export type SubscriptionEvent = Lauréat.TâchePlanifiée.TâchePlanifiéeExecutéeEvent &
   Event & { payload: { typeTâchePlanifiée: TypeTâchePlanifiée } };
 
-export type Execute = Message<'System.Notification.TâchePlanifiée', SubscriptionEvent>;
+export type Execute = Message<'System.NotificationEmail.TâchePlanifiée', SubscriptionEvent>;
 
 export const register = () => {
   const handler: MessageHandler<Execute> = async (event) => {
@@ -74,5 +74,5 @@ export const register = () => {
       .exhaustive();
   };
 
-  mediator.register('System.Notification.TâchePlanifiée', handler);
+  mediator.register('System.NotificationEmail.TâchePlanifiée', handler);
 };

@@ -23,7 +23,7 @@ export const handleReprésentantLégalRappelInstructionÀDeuxMois = async ({
       "Aucune règle d'instruction automatique pour le changement de représentant légal trouvée",
       {
         identifiantProjet: identifiantProjet.formatter(),
-        application: 'notifications',
+        application: 'notifications-email',
       },
     );
     return;

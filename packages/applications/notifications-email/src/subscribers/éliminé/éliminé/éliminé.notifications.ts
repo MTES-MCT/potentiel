@@ -7,7 +7,7 @@ import { handleÉliminéNotifié } from './handlers/éliminéNotifié.handler.js
 
 export type SubscriptionEvent = Éliminé.ÉliminéNotifiéEvent;
 
-export type Execute = Message<'System.Notification.Éliminé', SubscriptionEvent>;
+export type Execute = Message<'System.NotificationEmail.Éliminé', SubscriptionEvent>;
 
 export const register = () => {
   const handler: MessageHandler<Execute> = async (event) => {
@@ -16,5 +16,5 @@ export const register = () => {
       .exhaustive();
   };
 
-  mediator.register('System.Notification.Éliminé', handler);
+  mediator.register('System.NotificationEmail.Éliminé', handler);
 };

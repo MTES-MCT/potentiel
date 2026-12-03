@@ -1,4 +1,4 @@
-import { PériodeNotification } from '@potentiel-applications/notifications-email';
+import { PériodeNotificationEmail } from '@potentiel-applications/notifications-email';
 import { PériodeProjector } from '@potentiel-applications/projectors';
 
 import { createSubscriptionSetup } from './createSubscriptionSetup.js';
@@ -13,11 +13,14 @@ export const setupPériode = () => {
     messageType: 'System.Projector.Période',
   });
 
-  PériodeNotification.register();
-  période.addSubscription<PériodeNotification.SubscriptionEvent, PériodeNotification.Execute>({
-    name: 'notifications',
+  PériodeNotificationEmail.register();
+  période.addSubscription<
+    PériodeNotificationEmail.SubscriptionEvent,
+    PériodeNotificationEmail.Execute
+  >({
+    name: 'notifications-email',
     eventType: ['PériodeNotifiée-V1'],
-    messageType: 'System.Notification.Période',
+    messageType: 'System.NotificationEmail.Période',
   });
 
   return période;

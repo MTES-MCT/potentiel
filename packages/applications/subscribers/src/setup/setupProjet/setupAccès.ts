@@ -1,4 +1,4 @@
-import { AccèsNotification } from '@potentiel-applications/notifications-email';
+import { AccèsNotificationEmail } from '@potentiel-applications/notifications-email';
 import { AccèsProjector } from '@potentiel-applications/projectors';
 import type { UtilisateurSaga } from '@potentiel-domain/utilisateur';
 
@@ -19,11 +19,11 @@ export const setupAccès = () => {
     messageType: 'System.Projector.Accès',
   });
 
-  AccèsNotification.register();
-  accès.addSubscription<AccèsNotification.SubscriptionEvent, AccèsNotification.Execute>({
-    name: 'notifications',
+  AccèsNotificationEmail.register();
+  accès.addSubscription<AccèsNotificationEmail.SubscriptionEvent, AccèsNotificationEmail.Execute>({
+    name: 'notifications-email',
     eventType: ['AccèsProjetAutorisé-V1', 'AccèsProjetRetiré-V1'],
-    messageType: 'System.Notification.Accès',
+    messageType: 'System.NotificationEmail.Accès',
   });
 
   accès.addSubscription<UtilisateurSaga.SubscriptionEvent, UtilisateurSaga.Execute>({

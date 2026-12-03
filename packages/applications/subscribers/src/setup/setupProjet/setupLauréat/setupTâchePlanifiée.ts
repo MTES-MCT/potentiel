@@ -1,4 +1,4 @@
-import { TâchePlanifiéeNotification } from '@potentiel-applications/notifications-email';
+import { TâchePlanifiéeNotificationEmail } from '@potentiel-applications/notifications-email';
 import { TâchePlanifiéeProjector } from '@potentiel-applications/projectors';
 import type { Lauréat } from '@potentiel-domain/projet';
 
@@ -22,14 +22,14 @@ export const setupTâchePlanifiée = () => {
     messageType: 'System.Projector.TâchePlanifiée',
   });
 
-  TâchePlanifiéeNotification.register();
+  TâchePlanifiéeNotificationEmail.register();
   tâchePlanifiée.addSubscription<
-    TâchePlanifiéeNotification.SubscriptionEvent,
-    TâchePlanifiéeNotification.Execute
+    TâchePlanifiéeNotificationEmail.SubscriptionEvent,
+    TâchePlanifiéeNotificationEmail.Execute
   >({
-    name: 'notifications',
+    name: 'notifications-email',
     eventType: ['TâchePlanifiéeExecutée-V1'],
-    messageType: 'System.Notification.TâchePlanifiée',
+    messageType: 'System.NotificationEmail.TâchePlanifiée',
   });
 
   tâchePlanifiée.addSubscription<

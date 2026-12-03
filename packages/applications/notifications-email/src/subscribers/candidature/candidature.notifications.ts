@@ -7,11 +7,11 @@ import { handleCandidatureCorrigée } from './handlers/index.js';
 
 export type SubscriptionEvent = Candidature.CandidatureCorrigéeEvent;
 
-export type Execute = Message<'System.Notification.Candidature', SubscriptionEvent>;
+export type Execute = Message<'System.NotificationEmail.Candidature', SubscriptionEvent>;
 
 export const register = () => {
   const handler: MessageHandler<Execute> = async (event) =>
     match(event).with({ type: 'CandidatureCorrigée-V2' }, handleCandidatureCorrigée).exhaustive();
 
-  mediator.register('System.Notification.Candidature', handler);
+  mediator.register('System.NotificationEmail.Candidature', handler);
 };

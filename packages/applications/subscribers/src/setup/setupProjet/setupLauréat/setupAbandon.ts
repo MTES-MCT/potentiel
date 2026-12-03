@@ -1,4 +1,4 @@
-import { AbandonNotification } from '@potentiel-applications/notifications-email';
+import { AbandonNotificationEmail } from '@potentiel-applications/notifications-email';
 import { AbandonProjector, type HistoriqueProjector } from '@potentiel-applications/projectors';
 import type { Lauréat } from '@potentiel-domain/projet';
 
@@ -26,9 +26,12 @@ export const setupAbandon = () => {
     messageType: 'System.Projector.Lauréat.Abandon',
   });
 
-  AbandonNotification.register();
-  abandon.addSubscription<AbandonNotification.SubscriptionEvent, AbandonNotification.Execute>({
-    name: 'notifications',
+  AbandonNotificationEmail.register();
+  abandon.addSubscription<
+    AbandonNotificationEmail.SubscriptionEvent,
+    AbandonNotificationEmail.Execute
+  >({
+    name: 'notifications-email',
     eventType: [
       'AbandonDemandé-V1',
       'AbandonDemandé-V2',
@@ -40,7 +43,7 @@ export const setupAbandon = () => {
       'PreuveRecandidatureDemandée-V1',
       'AbandonPasséEnInstruction-V1',
     ],
-    messageType: 'System.Notification.Lauréat.Abandon',
+    messageType: 'System.NotificationEmail.Lauréat.Abandon',
   });
 
   abandon.addSubscription<HistoriqueProjector.SubscriptionEvent, HistoriqueProjector.Execute>({

@@ -10,7 +10,7 @@ import {
 
 export type SubscriptionEvent = Accès.AccèsEvent;
 
-export type Execute = Message<'System.Notification.Accès', SubscriptionEvent>;
+export type Execute = Message<'System.NotificationEmail.Accès', SubscriptionEvent>;
 
 export const register = () => {
   const handler: MessageHandler<Execute> = async (event) =>
@@ -27,5 +27,5 @@ export const register = () => {
       )
       .otherwise(() => Promise.resolve());
 
-  mediator.register('System.Notification.Accès', handler);
+  mediator.register('System.NotificationEmail.Accès', handler);
 };

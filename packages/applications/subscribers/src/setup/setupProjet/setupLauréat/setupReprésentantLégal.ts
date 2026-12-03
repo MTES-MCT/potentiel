@@ -1,4 +1,4 @@
-import { ReprésentantLégalNotification } from '@potentiel-applications/notifications-email';
+import { ReprésentantLégalNotificationEmail } from '@potentiel-applications/notifications-email';
 import {
   type HistoriqueProjector,
   ReprésentantLégalProjector,
@@ -34,12 +34,12 @@ export const setupReprésentantLégal = () => {
     messageType: 'System.Projector.Lauréat.ReprésentantLégal',
   });
 
-  ReprésentantLégalNotification.register();
+  ReprésentantLégalNotificationEmail.register();
   représentantLégal.addSubscription<
-    ReprésentantLégalNotification.SubscriptionEvent,
-    ReprésentantLégalNotification.Execute
+    ReprésentantLégalNotificationEmail.SubscriptionEvent,
+    ReprésentantLégalNotificationEmail.Execute
   >({
-    name: 'notifications',
+    name: 'notifications-email',
     eventType: [
       'ReprésentantLégalModifié-V1',
       'ChangementReprésentantLégalDemandé-V1',

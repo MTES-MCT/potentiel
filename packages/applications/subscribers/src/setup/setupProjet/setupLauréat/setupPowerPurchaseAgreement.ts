@@ -1,4 +1,4 @@
-import { PowerPurchaseAgreementNotification } from '@potentiel-applications/notifications-email';
+import { PowerPurchaseAgreementNotificationEmail } from '@potentiel-applications/notifications-email';
 import {
   type HistoriqueProjector,
   PowerPurchaseAgreementProjector,
@@ -23,14 +23,14 @@ export const setupPowerPurchaseAgreement = () => {
     messageType: 'System.Projector.Lauréat.PowerPurchaseAgreement',
   });
 
-  PowerPurchaseAgreementNotification.register();
+  PowerPurchaseAgreementNotificationEmail.register();
   powerPurchaseAgreement.addSubscription<
-    PowerPurchaseAgreementNotification.SubscriptionEvent,
-    PowerPurchaseAgreementNotification.Execute
+    PowerPurchaseAgreementNotificationEmail.SubscriptionEvent,
+    PowerPurchaseAgreementNotificationEmail.Execute
   >({
-    name: 'notifications',
+    name: 'notifications-email',
     eventType: ['SignalementPowerPurchaseAgreementAnnulé-V1', 'PowerPurchaseAgreementSignalé-V1'],
-    messageType: 'System.Notification.Lauréat.PowerPurchaseAgreement',
+    messageType: 'System.NotificationEmail.Lauréat.PowerPurchaseAgreement',
   });
 
   powerPurchaseAgreement.addSubscription<

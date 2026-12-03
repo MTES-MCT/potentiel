@@ -1,4 +1,4 @@
-import { InstallationNotification } from '@potentiel-applications/notifications-email';
+import { InstallationNotificationEmail } from '@potentiel-applications/notifications-email';
 import {
   type HistoriqueProjector,
   InstallationProjector,
@@ -20,12 +20,12 @@ export const setupInstallation = () => {
     messageType: 'System.Projector.Lauréat.Installation',
   });
 
-  InstallationNotification.register();
+  InstallationNotificationEmail.register();
   installation.addSubscription<
-    InstallationNotification.SubscriptionEvent,
-    InstallationNotification.Execute
+    InstallationNotificationEmail.SubscriptionEvent,
+    InstallationNotificationEmail.Execute
   >({
-    name: 'notifications',
+    name: 'notifications-email',
     eventType: [
       'InstallateurModifié-V1',
       'TypologieInstallationModifiée-V1',
@@ -33,7 +33,7 @@ export const setupInstallation = () => {
       'ChangementInstallateurEnregistré-V1',
       'ChangementDispositifDeStockageEnregistré-V1',
     ],
-    messageType: 'System.Notification.Lauréat.Installation',
+    messageType: 'System.NotificationEmail.Lauréat.Installation',
   });
 
   installation.addSubscription<HistoriqueProjector.SubscriptionEvent, HistoriqueProjector.Execute>({

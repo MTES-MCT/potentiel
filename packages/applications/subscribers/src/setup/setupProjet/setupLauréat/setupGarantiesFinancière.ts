@@ -1,4 +1,4 @@
-import { GarantiesFinancièresNotification } from '@potentiel-applications/notifications-email';
+import { GarantiesFinancièresNotificationEmail } from '@potentiel-applications/notifications-email';
 import {
   GarantiesFinancièreProjector,
   type HistoriqueProjector,
@@ -48,12 +48,12 @@ export const setupGarantiesFinancières: SetupProjet = ({
     messageType: 'System.Projector.Lauréat.GarantiesFinancières',
   });
 
-  GarantiesFinancièresNotification.register();
+  GarantiesFinancièresNotificationEmail.register();
   garantiesFinancières.addSubscription<
-    GarantiesFinancièresNotification.SubscriptionEvent,
-    GarantiesFinancièresNotification.Execute
+    GarantiesFinancièresNotificationEmail.SubscriptionEvent,
+    GarantiesFinancièresNotificationEmail.Execute
   >({
-    name: 'notifications',
+    name: 'notifications-email',
     eventType: [
       'DépôtGarantiesFinancièresSoumis-V1',
       'DépôtGarantiesFinancièresEnCoursValidé-V1',
@@ -71,7 +71,7 @@ export const setupGarantiesFinancières: SetupProjet = ({
       'DemandeMainlevéeGarantiesFinancièresRejetée-V1',
       'DemandeMainlevéeGarantiesFinancièresAnnulée-V1',
     ],
-    messageType: 'System.Notification.Lauréat.GarantiesFinancières',
+    messageType: 'System.NotificationEmail.Lauréat.GarantiesFinancières',
   });
 
   garantiesFinancières.addSubscription<
