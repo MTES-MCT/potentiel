@@ -1,44 +1,37 @@
 import { type Message, type MessageHandler, mediator } from 'mediateur';
 
-import { Email } from '@potentiel-domain/common';
 import { type Count, Where } from '@potentiel-domain/entity';
 
-import type { GetScopeProjetUtilisateur } from '../../../index.js';
-import { NotificationEntity } from '../notification.entity.js';
+import type { NotificationEntity } from '../notification.entity.js';
 
-export type ConsulterNombreNotificationsReadModel = {
-  nombreNotifications: number;
-};
+export type ConsulterNombreNotificationsReadModel = number;
 
 export type ConsulterNombreNotificationsQuery = Message<
   'Notification.Query.ConsulterNombreNotifications',
   {
-    email: string;
+    identifiantUtilisateur: string;
   },
   ConsulterNombreNotificationsReadModel
 >;
 
 export type ConsulterNombreNotificationsQueryDependencies = {
-  getScopeProjetUtilisateur: GetScopeProjetUtilisateur;
   count: Count;
 };
 
 export const registerConsulterNombreNotificationsQuery = ({
-  getScopeProjetUtilisateur,
   count,
 }: ConsulterNombreNotificationsQueryDependencies) => {
-  const handler: MessageHandler<ConsulterNombreNotificationsQuery> = async ({ email }) => {
-    const scope = await getScopeProjetUtilisateur(Email.convertirEnValueType(email));
-
-    const nombreNotifications = await count<NotificationEntity>('tâche', {
+  const handler: MessageHandler<ConsulterNombreNotificationsQuery> = async ({
+    identifiantUtilisateur,
+  }) => {
+    const nombreNotifications = await count<NotificationEntity>('notification', {
       where: {
-        identifiantProjet: Where.matchAny(scope.identifiantProjets ?? []),
+        identifiantUtilisateur: Where.equal(identifiantUtilisateur),
       },
     });
 
-    return {
-      nombreNotifications,
-    };
+    return nombreNotifications;
   };
+
   mediator.register('Notification.Query.ConsulterNombreNotifications', handler);
 };

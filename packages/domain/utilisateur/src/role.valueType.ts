@@ -697,6 +697,7 @@ const référencielPermissions = {
   notifications: {
     query: {
       lister: 'Notification.Query.ListerNotifications',
+      consulterNombre: 'Notification.Query.ConsulterNombreNotifications',
     },
   },
   historique: {
@@ -872,7 +873,10 @@ const policies = {
     ],
   },
   notification: {
-    lister: [référencielPermissions.notifications.query.lister],
+    lister: [
+      référencielPermissions.notifications.query.lister,
+      référencielPermissions.notifications.query.consulterNombre,
+    ],
   },
   garantiesFinancières: {
     dépôt: {
