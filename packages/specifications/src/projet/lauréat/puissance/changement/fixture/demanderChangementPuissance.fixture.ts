@@ -5,14 +5,14 @@ import { appelsOffreData } from '@potentiel-domain/inmemory-referential';
 import type { PièceJustificative } from '#helpers';
 import { AbstractFixture } from '../../../../../fixture.js';
 
-interface DemanderChangementPuissance {
+export type DemanderChangementPuissance = {
   readonly pièceJustificative: PièceJustificative;
   readonly demandéLe: string;
   readonly demandéPar: string;
   readonly raison: string;
   readonly ratioPuissance: number;
   readonly puissanceDeSite?: number;
-}
+};
 
 export class DemanderChangementPuissanceFixture
   extends AbstractFixture<DemanderChangementPuissance>
@@ -56,7 +56,6 @@ export class DemanderChangementPuissanceFixture
 
   créer(
     partialData?: Partial<DemanderChangementPuissance> & {
-      ratioPuissance: number;
       appelOffres?: string;
     },
   ): Readonly<DemanderChangementPuissance> {

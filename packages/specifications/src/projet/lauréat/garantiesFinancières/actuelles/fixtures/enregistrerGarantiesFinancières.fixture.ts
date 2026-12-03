@@ -16,8 +16,6 @@ export type EnregistrerGarantiesFinancières = {
   readonly enregistréPar: string;
 };
 
-export type EnregistrerGarantiesFinancièresProps = Partial<EnregistrerGarantiesFinancières>;
-
 export class EnregistrerGarantiesFinancièresFixture extends AbstractFixture<EnregistrerGarantiesFinancières> {
   #type!: EnregistrerGarantiesFinancières['type'];
   get type() {
@@ -57,7 +55,7 @@ export class EnregistrerGarantiesFinancièresFixture extends AbstractFixture<Enr
   }
 
   créer(
-    partialData?: EnregistrerGarantiesFinancièresProps,
+    partialData?: Partial<EnregistrerGarantiesFinancières>,
   ): Readonly<EnregistrerGarantiesFinancières> {
     const type =
       partialData?.type ??

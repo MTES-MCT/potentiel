@@ -11,13 +11,13 @@ import type { GarantiesFinancièresWorld } from '../garantiesFinancières.world.
 import { DemanderGarantiesFinancièresFixture } from './fixtures/demanderGarantiesFinancières.fixture.js';
 import { EnregistrerAttestationGarantiesFinancièresFixture } from './fixtures/enregistrerAttestationGarantiesFinancières.fixture.js';
 import {
+  type EnregistrerGarantiesFinancières,
   EnregistrerGarantiesFinancièresFixture,
-  type EnregistrerGarantiesFinancièresProps,
 } from './fixtures/enregistrerGarantiesFinancières.fixture.js';
 import { ImporterGarantiesFinancièresFixture } from './fixtures/importerGarantiesFinancières.fixture.js';
 import {
+  type ModifierGarantiesFinancières,
   ModifierGarantiesFinancièresFixture,
-  type ModifierGarantiesFinancièresProps,
 } from './fixtures/modifierGarantiesFinancières.fixture.js';
 
 export class GarantiesFinancièresActuellesWorld {
@@ -37,7 +37,7 @@ export class GarantiesFinancièresActuellesWorld {
 
   mapExempleToFixtureValues(exemple: Record<string, string>) {
     const garantiesFinancièresMap: FieldToExempleMapper<
-      EnregistrerGarantiesFinancièresProps & ModifierGarantiesFinancièresProps
+      EnregistrerGarantiesFinancières & ModifierGarantiesFinancières
     > = {
       type: ['type GF'],
       dateConstitution: ['date de constitution', mapDateTime],

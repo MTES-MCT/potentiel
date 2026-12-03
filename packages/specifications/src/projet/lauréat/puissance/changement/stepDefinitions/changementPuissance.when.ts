@@ -29,15 +29,12 @@ Quand(
   'le porteur enregistre un changement de puissance pour le projet lauréat avec :',
   async function (this: PotentielWorld, dataTable: DataTable) {
     const exemple = dataTable.rowsHash();
-    const { ratioPuissance, puissanceDeSite, demandéLe } =
-      this.lauréatWorld.puissanceWorld.mapExempleToFixtureValues(exemple);
 
     try {
-      await enregistrerChangementPuissance.call(this, {
-        ratioPuissance,
-        puissanceDeSite,
-        demandéLe,
-      });
+      await enregistrerChangementPuissance.call(
+        this,
+        this.lauréatWorld.puissanceWorld.mapExempleToFixtureValues(exemple),
+      );
     } catch (error) {
       this.error = error as Error;
     }
@@ -113,7 +110,7 @@ Quand(
 );
 export async function demanderChangementPuissance(
   this: PotentielWorld,
-  ratioPuissanceValue: number,
+  ratioPuissanceValue?: number,
   puissanceDeSiteValue?: number,
 ) {
   const { identifiantProjet } = this.lauréatWorld;
@@ -122,7 +119,9 @@ export async function demanderChangementPuissance(
     this.lauréatWorld.puissanceWorld.changementPuissanceWorld.demanderChangementPuissanceFixture.créer(
       {
         demandéPar: this.utilisateurWorld.porteurFixture.email,
-        ratioPuissance: ratioPuissanceValue,
+        ...(ratioPuissanceValue !== undefined && {
+          ratioPuissance: ratioPuissanceValue,
+        }),
         ...(puissanceDeSiteValue !== undefined && {
           puissanceDeSite: puissanceDeSiteValue,
         }),
