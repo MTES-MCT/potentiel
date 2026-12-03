@@ -1,8 +1,8 @@
 import type { DateTime } from '@potentiel-domain/common';
 import type { Entity } from '@potentiel-domain/entity';
 
-import type { TypologieInstallation } from '../../candidature/index.js';
-import type { IdentifiantProjet } from '../../index.js';
+import type { TypologieInstallation } from '#candidature';
+import type { IdentifiantProjet } from '#projet';
 import type { DispositifDeStockage } from './index.js';
 
 export type InstallationEntity = Entity<

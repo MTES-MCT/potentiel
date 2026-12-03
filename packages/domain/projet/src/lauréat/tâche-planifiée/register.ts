@@ -1,4 +1,4 @@
-import type { GetProjetAggregateRoot } from '../../index.js';
+import type { GetProjetAggregateRoot } from '#projet';
 import { registerAjouterTâchePlanifiéeCommand } from './ajouter/ajouterTâchePlanifiée.command.js';
 import { registerAnnulerTâchePlanifiéeCommand } from './annuler/annulerTâchePlanifiée.command.js';
 import { registerAnnulerTâchePlanifiéeUseCase } from './annuler/annulerTâchePlanifiée.usecase.js';

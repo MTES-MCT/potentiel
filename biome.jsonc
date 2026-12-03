@@ -106,6 +106,28 @@
   },
   "overrides": [
     {
+      "includes": ["packages/domain/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  { "group": "**/dist/**" },
+                  { "group": "**/src/**" },
+                  {
+                    "group": "../../../**",
+                    "message": "Use a package import instead of traversing more than two parent directories."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
       "includes": ["**/*.test.ts", "**/*.stories.tsx", "packages/specifications/**"],
       "linter": {
         "rules": {

@@ -4,7 +4,7 @@ import { DateTime } from '@potentiel-domain/common';
 import type { Find } from '@potentiel-domain/entity';
 import { Option } from '@potentiel-libraries/monads';
 
-import { type DocumentProjet, IdentifiantProjet } from '../../../index.js';
+import { type DocumentProjet, IdentifiantProjet } from '#projet';
 import type { DemandeRecoursEntity } from '../demandeRecours.entity.js';
 import { DocumentRecours } from '../index.js';
 import type { RecoursEntity } from '../recours.entity.js';

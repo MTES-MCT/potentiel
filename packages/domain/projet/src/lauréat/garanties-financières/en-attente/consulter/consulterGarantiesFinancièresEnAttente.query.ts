@@ -4,9 +4,9 @@ import { DateTime, Email } from '@potentiel-domain/common';
 import type { Find } from '@potentiel-domain/entity';
 import { Option } from '@potentiel-libraries/monads';
 
-import { IdentifiantProjet } from '../../../../index.js';
-import type { GarantiesFinancièresEntity } from '../../garantiesFinancières.entity.js';
-import { MotifDemandeGarantiesFinancières } from '../../index.js';
+import type { GarantiesFinancièresEntity } from '#lauréat/garanties-financières';
+import { MotifDemandeGarantiesFinancières } from '#lauréat/garanties-financières';
+import { IdentifiantProjet } from '#projet';
 
 export type ConsulterGarantiesFinancièresEnAttenteReadModel = {
   identifiantProjet: IdentifiantProjet.ValueType;

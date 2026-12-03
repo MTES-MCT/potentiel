@@ -1,8 +1,8 @@
 import type { DateTime, Email } from '@potentiel-domain/common';
 import type { DomainEvent } from '@potentiel-domain/core';
 
-import type { IdentifiantProjet } from '../../../../index.js';
-import type { MotifDemandeDélai } from '../../index.js';
+import type { MotifDemandeDélai } from '#lauréat/délai';
+import type { IdentifiantProjet } from '#projet';
 
 /**
  * @deprecated Évènement déprécié, utiliser DemandeDélaiSupprimée-V2 à la place.

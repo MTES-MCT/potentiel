@@ -2,10 +2,13 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 
 import { DateTime, Email } from '@potentiel-domain/common';
 
-import type { DéplacerDossierProjetCommand } from '../../../../document-projet/index.js';
-import { IdentifiantProjet } from '../../../../index.js';
-import { DocumentRaccordement, TypeDocumentsRaccordement } from '../../index.js';
-import * as RéférenceDossierRaccordement from '../../référenceDossierRaccordement.valueType.js';
+import type { DéplacerDossierProjetCommand } from '#document-projet';
+import {
+  DocumentRaccordement,
+  RéférenceDossierRaccordement,
+  TypeDocumentsRaccordement,
+} from '#lauréat/raccordement';
+import { IdentifiantProjet } from '#projet';
 import type { ModifierTypeDocumentCommand } from './modifierTypeDocumentRaccordement.command.js';
 
 export type ModifierTypeDocumentUseCase = Message<

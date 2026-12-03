@@ -1,4 +1,4 @@
-import type { GetProjetAggregateRoot } from '../../getProjetAggregateRoot.port.js';
+import type { GetProjetAggregateRoot } from '#projet';
 import { registerAccorderRecoursCommand } from './accorder/accorderRecours.command.js';
 import { registerAccorderRecoursUseCase } from './accorder/accorderRecours.usecase.js';
 import { registerAnnulerRecoursCommand } from './annuler/annulerRecours.command.js';

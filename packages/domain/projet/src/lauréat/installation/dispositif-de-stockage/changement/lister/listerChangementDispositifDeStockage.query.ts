@@ -3,9 +3,8 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 import { DateTime, Email } from '@potentiel-domain/common';
 import { type Joined, type List, type RangeOptions, Where } from '@potentiel-domain/entity';
 
-import type { GetScopeProjetUtilisateur } from '../../../../../getScopeProjetUtilisateur.port.js';
-import { IdentifiantProjet, type Lauréat } from '../../../../../index.js';
-import { DispositifDeStockage } from '../../../index.js';
+import { DispositifDeStockage } from '#lauréat/installation';
+import { type GetScopeProjetUtilisateur, IdentifiantProjet, type Lauréat } from '#projet';
 import type { ChangementDispositifDeStockageEntity } from '../changementDispositifDeStockage.entity.js';
 
 type ChangementDispositifDeStockageItemReadModel = {

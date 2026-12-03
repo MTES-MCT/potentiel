@@ -1,6 +1,6 @@
 import type { Entity } from '@potentiel-domain/entity';
 
-import type { IdentifiantProjet } from '../../index.js';
+import type { IdentifiantProjet } from '#projet';
 
 export type TypeDeTerrainDImplantation =
   | 'cas 1'

@@ -1,7 +1,7 @@
 import type { DateTime, Email } from '@potentiel-domain/common';
 import type { DomainEvent } from '@potentiel-domain/core';
 
-import type { IdentifiantProjet } from '../../../index.js';
+import type { IdentifiantProjet } from '#projet';
 
 /**
  * Représente l'initiation de l'achèvement par le Porteur.

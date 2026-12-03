@@ -2,7 +2,7 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 
 import { DateTime, Email } from '@potentiel-domain/common';
 
-import { IdentifiantProjet } from '../../../../index.js';
+import { IdentifiantProjet } from '#projet';
 import type { AnnulerAbandonCommand } from './annulerAbandon.command.js';
 
 export type AnnulerAbandonUseCase = Message<

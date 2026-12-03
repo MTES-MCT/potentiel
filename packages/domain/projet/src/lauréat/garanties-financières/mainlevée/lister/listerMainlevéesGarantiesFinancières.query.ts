@@ -10,20 +10,16 @@ import {
   Where,
 } from '@potentiel-domain/entity';
 
-import type { CandidatureEntity } from '../../../../candidature/index.js';
-import {
-  type DocumentProjet,
-  type GetScopeProjetUtilisateur,
-  IdentifiantProjet,
-} from '../../../../index.js';
-import type { LauréatEntity } from '../../../index.js';
-import type { PowerPurchaseAgreementEntity } from '../../../power-purchase-agreement/powerPurchaseAgreement.entity.js';
+import type { CandidatureEntity } from '#candidature';
+import type { LauréatEntity } from '#lauréat';
 import {
   DocumentMainlevée,
   type MainlevéeGarantiesFinancièresEntity,
   MotifMainlevéeGarantiesFinancières,
   StatutMainlevéeGarantiesFinancières,
-} from '../../index.js';
+} from '#lauréat/garanties-financières';
+import type { PowerPurchaseAgreementEntity } from '#lauréat/power-purchase-agreement';
+import { type DocumentProjet, type GetScopeProjetUtilisateur, IdentifiantProjet } from '#projet';
 
 export type ListerMainlevéeItemReadModel = {
   identifiantProjet: IdentifiantProjet.ValueType;

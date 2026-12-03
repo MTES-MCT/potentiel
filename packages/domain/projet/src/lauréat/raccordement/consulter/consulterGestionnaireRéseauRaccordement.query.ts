@@ -5,7 +5,7 @@ import type { Find } from '@potentiel-domain/entity';
 import { GestionnaireRéseau } from '@potentiel-domain/reseau';
 import { Option } from '@potentiel-libraries/monads';
 
-import { IdentifiantProjet } from '../../../index.js';
+import { IdentifiantProjet } from '#projet';
 import type { RaccordementEntity } from '../raccordement.entity.js';
 
 export type ConsulterGestionnaireRéseauRaccordementReadModel =

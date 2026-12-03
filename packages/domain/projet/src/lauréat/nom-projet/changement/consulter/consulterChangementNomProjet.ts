@@ -5,8 +5,8 @@ import type { Find } from '@potentiel-domain/entity';
 import { Option } from '@potentiel-libraries/monads';
 
 import type { DocumentProjet } from '#document-projet';
-import { IdentifiantProjet } from '../../../../index.js';
-import { type ChangementNomProjetEntity, DocumentNomProjet } from '../../../index.js';
+import { type ChangementNomProjetEntity, DocumentNomProjet } from '#lauréat';
+import { IdentifiantProjet } from '#projet';
 
 export type ConsulterChangementNomProjetReadModel = {
   identifiantProjet: IdentifiantProjet.ValueType;

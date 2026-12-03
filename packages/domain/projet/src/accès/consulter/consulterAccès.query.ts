@@ -4,7 +4,7 @@ import { Email } from '@potentiel-domain/common';
 import type { Find } from '@potentiel-domain/entity';
 import { Option } from '@potentiel-libraries/monads';
 
-import { IdentifiantProjet } from '../../index.js';
+import { IdentifiantProjet } from '#projet';
 import type { AccèsEntity } from '../accès.entity.js';
 
 export type ConsulterAccèsReadModel = {

@@ -2,10 +2,9 @@ import { match, P } from 'ts-pattern';
 
 import { AbstractAggregate } from '@potentiel-domain/core';
 
-import { ChampNonAttenduError } from '../../candidature/candidature.error.js';
-import { TypologieInstallation } from '../../candidature/index.js';
-import type { Candidature, Lauréat } from '../../index.js';
-import { AucuneModificationApportéeError } from '../../projet.error.js';
+import { TypologieInstallation } from '#candidature';
+import type { Candidature, Lauréat } from '#projet';
+import { AucuneModificationApportéeError, ChampNonAttenduError } from '../../projet.error.js';
 import type { LauréatAggregate } from '../lauréat.aggregate.js';
 import type { ChangementDispositifDeStockageEnregistréEvent } from './dispositif-de-stockage/changement/enregistrer/enregistrerChangementDispositifDeStockage.event.js';
 import type { EnregistrerChangementDispositifDeStockageOptions } from './dispositif-de-stockage/changement/enregistrer/enregistrerChangementDispositifDeStockage.options.js';

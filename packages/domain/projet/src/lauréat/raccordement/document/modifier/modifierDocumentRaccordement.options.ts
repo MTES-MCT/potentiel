@@ -1,7 +1,10 @@
 import type { DateTime, Email } from '@potentiel-domain/common';
 import type { Role } from '@potentiel-domain/utilisateur';
 
-import type { RéférenceDossierRaccordement, TypeDocumentsRaccordement } from '../../index.js';
+import type {
+  RéférenceDossierRaccordement,
+  TypeDocumentsRaccordement,
+} from '#lauréat/raccordement';
 
 export type ModifierDocumentOptions = {
   dateSignature: DateTime.ValueType;

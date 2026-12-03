@@ -2,12 +2,8 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 
 import type { DateTime, Email } from '@potentiel-domain/common';
 
-import type {
-  DocumentProjet,
-  GetProjetAggregateRoot,
-  IdentifiantProjet,
-} from '../../../../index.js';
-import type { MotifDemandeDélai } from '../../index.js';
+import type { MotifDemandeDélai } from '#lauréat/délai';
+import type { DocumentProjet, GetProjetAggregateRoot, IdentifiantProjet } from '#projet';
 
 export type DemanderDélaiCommand = Message<
   'Lauréat.Délai.Command.DemanderDélai',

@@ -3,9 +3,9 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 import { DateTime, Email } from '@potentiel-domain/common';
 import { Role } from '@potentiel-domain/utilisateur';
 
-import type { EnregistrerDocumentProjetCommand } from '../../../../document-projet/index.js';
-import { IdentifiantProjet } from '../../../../index.js';
-import { DocumentProducteur, NuméroIdentification } from '../../index.js';
+import type { EnregistrerDocumentProjetCommand } from '#document-projet';
+import { DocumentProducteur, NuméroIdentification } from '#lauréat/producteur';
+import { IdentifiantProjet } from '#projet';
 import type { CorrigerNuméroIdentificationCommand } from './corrigerNuméroIdentification.command.js';
 
 export type CorrigerNuméroIdentificationUseCase = Message<

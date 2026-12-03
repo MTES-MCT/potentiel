@@ -3,7 +3,7 @@ import { match } from 'ts-pattern';
 import { DateTime } from '@potentiel-domain/common';
 import { AbstractAggregate } from '@potentiel-domain/core';
 
-import { IdentifiantProjet } from '../../index.js';
+import { IdentifiantProjet } from '#projet';
 import type { TâchePlanifiéeAjoutéeEvent } from './ajouter/ajouterTâchePlanifiée.event.js';
 import type { AjouterOptions } from './ajouter/ajouterTâchePlanifiée.option.js';
 import type { TâchePlanifiéeAnnuléeEvent } from './annuler/annulerTâchePlanifiée.event.js';

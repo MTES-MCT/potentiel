@@ -4,7 +4,7 @@ import { DateTime, Email } from '@potentiel-domain/common';
 import { GestionnaireRéseau } from '@potentiel-domain/reseau';
 import { Role } from '@potentiel-domain/utilisateur';
 
-import { IdentifiantProjet } from '../../../../index.js';
+import { IdentifiantProjet } from '#projet';
 import type { ModifierGestionnaireRéseauRaccordementCommand } from './modifierGestionnaireRéseauRaccordement.command.js';
 
 export type ModifierGestionnaireRéseauRaccordementUseCase = Message<

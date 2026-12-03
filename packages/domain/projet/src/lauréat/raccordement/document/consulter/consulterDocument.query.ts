@@ -5,12 +5,12 @@ import { type List, Where } from '@potentiel-domain/entity';
 import { Option } from '@potentiel-libraries/monads';
 
 import type { DocumentProjet } from '#document-projet';
-import type { Raccordement } from '../../../index.js';
+import type { Raccordement } from '#lauréat';
 import type {
   DocumentRaccordementSubEntity,
   DossierRaccordementEntity,
-} from '../../dossierRaccordement.entity.js';
-import { DocumentRaccordement, TypeDocumentsRaccordement } from '../../index.js';
+} from '#lauréat/raccordement';
+import { DocumentRaccordement, TypeDocumentsRaccordement } from '#lauréat/raccordement';
 
 export type ConsulterDocumentReadModel = {
   type: TypeDocumentsRaccordement.ValueType;

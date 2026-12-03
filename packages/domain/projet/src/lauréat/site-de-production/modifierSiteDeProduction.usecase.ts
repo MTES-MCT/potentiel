@@ -2,9 +2,9 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 
 import { DateTime, Email } from '@potentiel-domain/common';
 
-import { Coordonnées, Localité } from '../../candidature/index.js';
-import type { EnregistrerDocumentProjetCommand } from '../../document-projet/index.js';
-import { IdentifiantProjet } from '../../index.js';
+import { Coordonnées, Localité } from '#candidature';
+import type { EnregistrerDocumentProjetCommand } from '#document-projet';
+import { IdentifiantProjet } from '#projet';
 import { DocumentSiteDeProduction } from '../index.js';
 import type { ModifierSiteDeProductionCommand } from './modifierSiteDeProduction.command.js';
 

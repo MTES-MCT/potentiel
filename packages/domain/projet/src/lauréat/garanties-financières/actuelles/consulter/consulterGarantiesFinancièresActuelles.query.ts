@@ -4,13 +4,13 @@ import { DateTime, Email } from '@potentiel-domain/common';
 import type { Find } from '@potentiel-domain/entity';
 import { Option } from '@potentiel-libraries/monads';
 
-import { type DocumentProjet, IdentifiantProjet } from '../../../../index.js';
-import type { GarantiesFinancièresEntity } from '../../garantiesFinancières.entity.js';
+import type { GarantiesFinancièresEntity } from '#lauréat/garanties-financières';
 import {
   DocumentGarantiesFinancières,
   GarantiesFinancières,
   StatutGarantiesFinancières,
-} from '../../index.js';
+} from '#lauréat/garanties-financières';
+import { type DocumentProjet, IdentifiantProjet } from '#projet';
 
 export type ConsulterGarantiesFinancièresActuellesReadModel = {
   identifiantProjet: IdentifiantProjet.ValueType;

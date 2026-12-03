@@ -5,6 +5,10 @@
   "types": "dist/index.d.ts",
   "private": true,
   "type": "module",
+  "imports": {
+    "#*.js": "./dist/*.js",
+    "#*": "./dist/*/index.js"
+  },
   "scripts": {
     "build": "tsc",
     "clean": "rm -rf dist tsconfig.tsbuildinfo"

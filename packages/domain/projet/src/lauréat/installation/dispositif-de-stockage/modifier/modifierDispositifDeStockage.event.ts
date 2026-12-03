@@ -1,8 +1,8 @@
 import type { DateTime, Email } from '@potentiel-domain/common';
 import type { DomainEvent } from '@potentiel-domain/core';
 
-import type { IdentifiantProjet } from '../../../../index.js';
-import type { DispositifDeStockage } from '../../index.js';
+import type { DispositifDeStockage } from '#lauréat/installation';
+import type { IdentifiantProjet } from '#projet';
 
 export type DispositifDeStockageModifiéEvent = DomainEvent<
   'DispositifDeStockageModifié-V1',

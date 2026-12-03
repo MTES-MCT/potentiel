@@ -10,13 +10,9 @@ import {
 } from '@potentiel-domain/entity';
 import { GestionnaireRéseau } from '@potentiel-domain/reseau';
 
-import { Localité, UnitéPuissance } from '../../../candidature/index.js';
-import {
-  type Candidature,
-  type GetScopeProjetUtilisateur,
-  IdentifiantProjet,
-} from '../../../index.js';
-import { type LauréatEntity, type Puissance, StatutLauréat } from '../../index.js';
+import { Localité, UnitéPuissance } from '#candidature';
+import { type LauréatEntity, type Puissance, StatutLauréat } from '#lauréat';
+import { type Candidature, type GetScopeProjetUtilisateur, IdentifiantProjet } from '#projet';
 import type { DossierRaccordementEntity } from '../dossierRaccordement.entity.js';
 import type { RaccordementEntity } from '../raccordement.entity.js';
 

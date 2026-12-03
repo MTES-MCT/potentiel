@@ -4,7 +4,7 @@ import type { DateTime } from '@potentiel-domain/common';
 import { Email } from '@potentiel-domain/common';
 import { type List, type RangeOptions, Where } from '@potentiel-domain/entity';
 
-import type { GetScopeProjetUtilisateur } from '../../../index.js';
+import type { GetScopeProjetUtilisateur } from '#projet';
 import {
   type DonnéesProjetPourAchèvementJoins,
   type DonnéesProjetPourAchèvementReadModel,

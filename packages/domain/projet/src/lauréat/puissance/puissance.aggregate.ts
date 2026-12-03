@@ -2,8 +2,7 @@ import { match } from 'ts-pattern';
 
 import { AbstractAggregate } from '@potentiel-domain/core';
 
-import { ChampNonAttenduError } from '../../candidature/candidature.error.js';
-import { AucuneModificationApportéeError } from '../../projet.error.js';
+import { AucuneModificationApportéeError, ChampNonAttenduError } from '../../projet.error.js';
 import type { LauréatAggregate } from '../lauréat.aggregate.js';
 import type { ChangementPuissanceAccordéEvent } from './changement/accorder/accorderChangementPuissance.event.js';
 import type { AccorderChangementPuissanceOptions } from './changement/accorder/accorderChangementPuissance.options.js';

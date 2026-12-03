@@ -1,7 +1,7 @@
 import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import type { DateTime, Email } from '@potentiel-domain/common';
 
-import type { IdentifiantProjet } from '../../../index.js';
+import type { IdentifiantProjet } from '#projet';
 
 export type ChoisirCahierDesChargesOptions = {
   identifiantProjet: IdentifiantProjet.ValueType;

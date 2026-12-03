@@ -4,7 +4,7 @@ import { DateTime, Email } from '@potentiel-domain/common';
 import type { Find } from '@potentiel-domain/entity';
 import { Option } from '@potentiel-libraries/monads';
 
-import { type DocumentProjet, IdentifiantProjet } from '../../../index.js';
+import { type DocumentProjet, IdentifiantProjet } from '#projet';
 import type { AchèvementEntity } from '../achèvement.entity.js';
 import { DateAchèvementPrévisionnel, DocumentAchèvement } from '../index.js';
 

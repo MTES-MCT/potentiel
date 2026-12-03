@@ -1,7 +1,7 @@
 import type { DateTime, Email } from '@potentiel-domain/common';
 
-import type { DocumentProjet, IdentifiantProjet } from '../../../../index.js';
-import type { Fournisseur } from '../../index.js';
+import type { Fournisseur } from '#lauréat/fournisseur';
+import type { DocumentProjet, IdentifiantProjet } from '#projet';
 
 export type ModifierFournisseurOptions = {
   identifiantProjet: IdentifiantProjet.ValueType;

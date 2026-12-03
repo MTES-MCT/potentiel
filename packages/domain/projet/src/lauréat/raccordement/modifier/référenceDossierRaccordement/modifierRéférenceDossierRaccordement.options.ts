@@ -1,7 +1,7 @@
 import type { DateTime, Email } from '@potentiel-domain/common';
 import type { Role } from '@potentiel-domain/utilisateur';
 
-import type { RéférenceDossierRaccordement } from '../../index.js';
+import type { RéférenceDossierRaccordement } from '#lauréat/raccordement';
 
 export type ModifierRéférenceDossierRaccordementOptions = {
   référenceDossierRaccordementActuelle: RéférenceDossierRaccordement.ValueType;

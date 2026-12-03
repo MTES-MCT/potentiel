@@ -3,7 +3,7 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 import { type List, Where } from '@potentiel-domain/entity';
 import { GestionnaireRéseau } from '@potentiel-domain/reseau';
 
-import { IdentifiantProjet, type Lauréat } from '../../../index.js';
+import { IdentifiantProjet, type Lauréat } from '#projet';
 import * as RéférenceDossierRaccordement from '../référenceDossierRaccordement.valueType.js';
 
 export type RechercherDossierRaccordementReadModel = ReadonlyArray<{

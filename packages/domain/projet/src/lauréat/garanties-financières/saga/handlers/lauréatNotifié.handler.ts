@@ -3,12 +3,12 @@ import { mediator } from 'mediateur';
 import { DateTime } from '@potentiel-domain/common';
 import { Option } from '@potentiel-libraries/monads';
 
-import type { EnregistrerDocumentProjetCommand } from '../../../../document-projet/index.js';
-import type { Candidature, Éliminé } from '../../../../index.js';
-import type { LauréatNotifiéEvent } from '../../../notifier/lauréatNotifié.event.js';
+import type { EnregistrerDocumentProjetCommand } from '#document-projet';
+import type { LauréatNotifiéEvent } from '#lauréat';
+import { DocumentGarantiesFinancières, GarantiesFinancières } from '#lauréat/garanties-financières';
+import type { RécupererConstitutionGarantiesFinancièresPort } from '#lauréat/garanties-financières/port';
+import type { Candidature, Éliminé } from '#projet';
 import type { ImporterGarantiesFinancièresCommand } from '../../actuelles/importer/importerGarantiesFinancières.command.js';
-import { DocumentGarantiesFinancières, GarantiesFinancières } from '../../index.js';
-import type { RécupererConstitutionGarantiesFinancièresPort } from '../../port/index.js';
 
 export const handleLauréatNotifié = async (
   { payload: { identifiantProjet, notifiéLe } }: LauréatNotifiéEvent,

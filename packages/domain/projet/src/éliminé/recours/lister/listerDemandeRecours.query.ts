@@ -4,8 +4,7 @@ import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { DateTime, Email } from '@potentiel-domain/common';
 import { type Joined, type List, type RangeOptions, Where } from '@potentiel-domain/entity';
 
-import type { GetScopeProjetUtilisateur } from '../../../getScopeProjetUtilisateur.port.js';
-import { type Candidature, IdentifiantProjet } from '../../../index.js';
+import { type Candidature, type GetScopeProjetUtilisateur, IdentifiantProjet } from '#projet';
 import type { DemandeRecoursEntity } from '../demandeRecours.entity.js';
 import { AutoritéCompétente, StatutRecours } from '../index.js';
 

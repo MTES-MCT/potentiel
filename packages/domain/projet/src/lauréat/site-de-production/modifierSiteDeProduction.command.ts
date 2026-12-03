@@ -2,8 +2,8 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 
 import type { DateTime, Email } from '@potentiel-domain/common';
 
-import type { Coordonnées, Localité } from '../../candidature/index.js';
-import type { DocumentProjet, GetProjetAggregateRoot, IdentifiantProjet } from '../../index.js';
+import type { Coordonnées, Localité } from '#candidature';
+import type { DocumentProjet, GetProjetAggregateRoot, IdentifiantProjet } from '#projet';
 
 export type ModifierSiteDeProductionCommand = Message<
   'Lauréat.Command.ModifierSiteDeProduction',

@@ -1,6 +1,6 @@
 import type { DateTime, Email } from '@potentiel-domain/common';
 
-import type { DocumentProjet } from '../../../index.js';
+import type { DocumentProjet } from '#projet';
 
 export type ModifierAchèvementOptions = {
   identifiantUtilisateur: Email.ValueType;

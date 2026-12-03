@@ -2,9 +2,9 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 
 import { DateTime, Email } from '@potentiel-domain/common';
 
-import type { EnregistrerDocumentProjetCommand } from '../../../../document-projet/index.js';
-import { IdentifiantProjet } from '../../../../index.js';
-import { DocumentProducteur, NuméroIdentification } from '../../index.js';
+import type { EnregistrerDocumentProjetCommand } from '#document-projet';
+import { DocumentProducteur, NuméroIdentification } from '#lauréat/producteur';
+import { IdentifiantProjet } from '#projet';
 import type { EnregistrerChangementProducteurCommand } from './enregistrerChangement.command.js';
 
 export type EnregistrerChangementProducteurUseCase = Message<

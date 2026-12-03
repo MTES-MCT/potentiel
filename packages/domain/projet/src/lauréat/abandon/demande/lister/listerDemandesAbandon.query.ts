@@ -11,16 +11,16 @@ import {
   Where,
 } from '@potentiel-domain/entity';
 
-import type { CandidatureEntity } from '../../../../candidature/index.js';
-import { type GetScopeProjetUtilisateur, IdentifiantProjet } from '../../../../index.js';
-import type { LauréatEntity } from '../../../lauréat.entity.js';
-import type { PowerPurchaseAgreementEntity } from '../../../power-purchase-agreement/powerPurchaseAgreement.entity.js';
+import type { CandidatureEntity } from '#candidature';
+import type { LauréatEntity } from '#lauréat';
 import {
   AutoritéCompétente,
   type DemandeAbandonEntity,
   StatutAbandon,
   StatutPreuveRecandidature,
-} from '../../index.js';
+} from '#lauréat/abandon';
+import type { PowerPurchaseAgreementEntity } from '#lauréat/power-purchase-agreement';
+import { type GetScopeProjetUtilisateur, IdentifiantProjet } from '#projet';
 
 type DemandeAbandonListItemReadModel = {
   identifiantProjet: IdentifiantProjet.ValueType;

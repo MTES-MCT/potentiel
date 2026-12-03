@@ -1,4 +1,4 @@
-import type { GetProjetAggregateRoot } from '../../index.js';
+import type { GetProjetAggregateRoot } from '#projet';
 import { registerAccorderDemandeDélaiCommand } from './demande/accorder/accorderDemandeDélai.command.js';
 import { registerAccorderDemandeDélaiUseCase } from './demande/accorder/accorderDemandeDélai.usecase.js';
 import { registerAnnulerDemandeDélaiCommand } from './demande/annuler/annulerDemandeDélai.command.js';

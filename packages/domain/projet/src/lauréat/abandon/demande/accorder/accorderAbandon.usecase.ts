@@ -3,9 +3,9 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 import { DateTime, Email } from '@potentiel-domain/common';
 import { Role } from '@potentiel-domain/utilisateur';
 
-import type { EnregistrerDocumentProjetCommand } from '../../../../document-projet/index.js';
-import { IdentifiantProjet, Lauréat } from '../../../../index.js';
-import { DocumentAbandon } from '../../index.js';
+import type { EnregistrerDocumentProjetCommand } from '#document-projet';
+import { DocumentAbandon } from '#lauréat/abandon';
+import { IdentifiantProjet, Lauréat } from '#projet';
 import type { AccorderAbandonCommand } from './accorderAbandon.command.js';
 
 export type AccorderAbandonUseCase = Message<

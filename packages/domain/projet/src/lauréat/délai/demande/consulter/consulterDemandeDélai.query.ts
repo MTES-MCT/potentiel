@@ -4,14 +4,14 @@ import { DateTime, Email } from '@potentiel-domain/common';
 import type { Find } from '@potentiel-domain/entity';
 import { Option } from '@potentiel-libraries/monads';
 
-import { type DocumentProjet, IdentifiantProjet } from '../../../../index.js';
-import { Délai } from '../../../index.js';
+import { Délai } from '#lauréat';
 import {
   AutoritéCompétente,
   DocumentDélai,
   MotifDemandeDélai,
   type StatutDemandeDélai,
-} from '../../index.js';
+} from '#lauréat/délai';
+import { type DocumentProjet, IdentifiantProjet } from '#projet';
 import type { DemandeDélaiEntity } from '../demandeDélai.entity.js';
 
 export type ConsulterDemandeDélaiReadModel = {

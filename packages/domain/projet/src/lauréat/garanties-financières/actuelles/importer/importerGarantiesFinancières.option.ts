@@ -1,6 +1,6 @@
 import type { DateTime } from '@potentiel-domain/common';
 
-import type { GarantiesFinancières } from '../../index.js';
+import type { GarantiesFinancières } from '#lauréat/garanties-financières';
 
 export type ImporterOptions = {
   garantiesFinancières: GarantiesFinancières.ValueType;

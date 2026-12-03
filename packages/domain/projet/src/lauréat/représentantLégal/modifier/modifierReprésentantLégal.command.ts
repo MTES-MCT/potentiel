@@ -2,7 +2,7 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 
 import type { DateTime, Email } from '@potentiel-domain/common';
 
-import type { GetProjetAggregateRoot, IdentifiantProjet } from '../../../index.js';
+import type { GetProjetAggregateRoot, IdentifiantProjet } from '#projet';
 import type { TypeReprésentantLégal } from '../index.js';
 
 export type ModifierReprésentantLégalCommand = Message<

@@ -1,7 +1,7 @@
 import { type Message, type MessageHandler, mediator } from 'mediateur';
 
-import type { EnregistrerDocumentSubstitutPort } from '../../../../document-projet/index.js';
-import type { GetProjetAggregateRoot, IdentifiantProjet } from '../../../../index.js';
+import type { EnregistrerDocumentSubstitutPort } from '#document-projet';
+import type { GetProjetAggregateRoot, IdentifiantProjet } from '#projet';
 
 export type SupprimerDocumentProjetSensibleCommand = Message<
   'Lauréat.ReprésentantLégal.Command.SupprimerDocumentProjetSensible',

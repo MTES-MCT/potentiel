@@ -1,7 +1,7 @@
 import type { DateTime, Email } from '@potentiel-domain/common';
 
 import type { DocumentProjet } from '#document-projet';
-import type { MotifDemandeDélai } from '../../index.js';
+import type { MotifDemandeDélai } from '#lauréat/délai';
 
 export type DemanderDélaiOptions = {
   nombreDeMois: number;

@@ -2,7 +2,7 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 
 import type { GestionnaireRéseau } from '@potentiel-domain/reseau';
 
-import type { GetProjetAggregateRoot, IdentifiantProjet } from '../../../index.js';
+import type { GetProjetAggregateRoot, IdentifiantProjet } from '#projet';
 
 export type AttribuerGestionnaireRéseauCommand = Message<
   'Lauréat.Raccordement.Command.AttribuerGestionnaireRéseau',

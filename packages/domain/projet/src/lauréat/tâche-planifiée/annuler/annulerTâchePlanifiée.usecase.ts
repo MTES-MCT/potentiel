@@ -1,6 +1,6 @@
 import { type Message, type MessageHandler, mediator } from 'mediateur';
 
-import { IdentifiantProjet } from '../../../index.js';
+import { IdentifiantProjet } from '#projet';
 import type { AnnulerTâchePlanifiéeCommand } from './annulerTâchePlanifiée.command.js';
 
 export type AnnulerTâchePlanifiéeUseCase = Message<

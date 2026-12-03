@@ -1,6 +1,6 @@
 import type { AppelOffre } from '@potentiel-domain/appel-offre';
 
-import { defaultModifications } from '../../constants.js';
+import { defaultModifications } from '#constants';
 
 const CDCModifié30082022: AppelOffre.CahierDesChargesModifié = {
   type: 'modifié',

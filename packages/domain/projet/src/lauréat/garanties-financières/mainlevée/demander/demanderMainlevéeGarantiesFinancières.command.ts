@@ -2,8 +2,8 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 
 import type { DateTime, Email } from '@potentiel-domain/common';
 
-import type { GetProjetAggregateRoot, IdentifiantProjet } from '../../../../index.js';
-import type { MotifMainlevéeGarantiesFinancières } from '../../index.js';
+import type { MotifMainlevéeGarantiesFinancières } from '#lauréat/garanties-financières';
+import type { GetProjetAggregateRoot, IdentifiantProjet } from '#projet';
 
 export type DemanderMainlevéeGarantiesFinancièresCommand = Message<
   'Lauréat.GarantiesFinancières.Command.DemanderMainlevée',

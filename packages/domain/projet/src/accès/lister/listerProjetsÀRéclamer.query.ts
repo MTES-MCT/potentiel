@@ -2,7 +2,7 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 
 import { type LeftJoin, type List, type RangeOptions, Where } from '@potentiel-domain/entity';
 
-import { type Candidature, IdentifiantProjet } from '../../index.js';
+import { type Candidature, IdentifiantProjet } from '#projet';
 import type { AccèsEntity } from '../accès.entity.js';
 
 export type ProjetÀRéclamerReadModel = {

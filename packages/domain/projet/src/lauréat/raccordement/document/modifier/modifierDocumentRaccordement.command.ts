@@ -3,9 +3,11 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 import type { DateTime, Email } from '@potentiel-domain/common';
 import type { Role } from '@potentiel-domain/utilisateur';
 
-import type { GetProjetAggregateRoot, IdentifiantProjet } from '../../../../index.js';
-import type { TypeDocumentsRaccordement } from '../../index.js';
-import type * as RéférenceDossierRaccordement from '../../référenceDossierRaccordement.valueType.js';
+import type {
+  RéférenceDossierRaccordement,
+  TypeDocumentsRaccordement,
+} from '#lauréat/raccordement';
+import type { GetProjetAggregateRoot, IdentifiantProjet } from '#projet';
 
 export type ModifierDocumentCommand = Message<
   'Lauréat.Raccordement.Command.ModifierDocument',

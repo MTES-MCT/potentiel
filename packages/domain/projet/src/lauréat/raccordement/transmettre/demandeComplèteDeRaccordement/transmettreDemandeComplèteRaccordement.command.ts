@@ -2,8 +2,8 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 
 import { DateTime, type Email } from '@potentiel-domain/common';
 
-import type { GetProjetAggregateRoot, IdentifiantProjet } from '../../../../index.js';
-import type * as RéférenceDossierRaccordement from '../../référenceDossierRaccordement.valueType.js';
+import type { RéférenceDossierRaccordement } from '#lauréat/raccordement';
+import type { GetProjetAggregateRoot, IdentifiantProjet } from '#projet';
 
 export type TransmettreDemandeComplèteRaccordementCommand = Message<
   'Lauréat.Raccordement.Command.TransmettreDemandeComplèteRaccordement',

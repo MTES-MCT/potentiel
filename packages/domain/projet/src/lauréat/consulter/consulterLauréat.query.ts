@@ -5,14 +5,14 @@ import { DateTime, Email } from '@potentiel-domain/common';
 import type { Find, Joined, LeftJoin } from '@potentiel-domain/entity';
 import { Option } from '@potentiel-libraries/monads';
 
-import { mapToReadModel as mapToCandidatureReadModel } from '../../candidature/consulter/consulterCandidature.query.js';
 import {
   type CandidatureEntity,
   Localité,
   type TypeTechnologie,
   type UnitéPuissance,
-} from '../../candidature/index.js';
-import { Candidature, type DocumentProjet, IdentifiantProjet } from '../../index.js';
+} from '#candidature';
+import { mapToCandidatureReadModel } from '#candidature/internal';
+import { Candidature, type DocumentProjet, IdentifiantProjet } from '#projet';
 import { getCoefficientKLauréat } from '../_helpers/getCoefficientKLauréat.js';
 import { StatutLauréat } from '../index.js';
 import type { LauréatEntity } from '../lauréat.entity.js';

@@ -1,6 +1,9 @@
 import type { DateTime, Email } from '@potentiel-domain/common';
 
-import type { RéférenceDossierRaccordement, TypeDocumentsRaccordement } from '../../index.js';
+import type {
+  RéférenceDossierRaccordement,
+  TypeDocumentsRaccordement,
+} from '#lauréat/raccordement';
 
 export type ModifierTypeDocumentOptions = {
   référenceDossierRaccordement: RéférenceDossierRaccordement.ValueType;

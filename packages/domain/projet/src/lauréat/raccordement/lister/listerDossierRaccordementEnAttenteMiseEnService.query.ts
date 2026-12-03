@@ -3,9 +3,9 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 import type { DateTime } from '@potentiel-domain/common';
 import { type Joined, type List, type RangeOptions, Where } from '@potentiel-domain/entity';
 
-import { type Candidature, IdentifiantProjet } from '../../../index.js';
-import { type Puissance, type Raccordement, StatutLauréat } from '../../index.js';
-import type { LauréatEntity } from '../../lauréat.entity.js';
+import type { LauréatEntity } from '#lauréat';
+import { type Puissance, type Raccordement, StatutLauréat } from '#lauréat';
+import { type Candidature, IdentifiantProjet } from '#projet';
 import { type DossierRaccordementEntity, RéférenceDossierRaccordement } from '../index.js';
 
 type DossierRaccordementEnAttenteMiseEnService = {

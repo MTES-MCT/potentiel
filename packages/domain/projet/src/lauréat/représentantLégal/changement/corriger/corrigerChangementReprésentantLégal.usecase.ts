@@ -2,9 +2,12 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 
 import { DateTime, Email } from '@potentiel-domain/common';
 
-import type { CorrigerDocumentProjetCommand } from '../../../../document-projet/index.js';
-import { IdentifiantProjet } from '../../../../index.js';
-import { DocumentChangementReprésentantLégal, TypeReprésentantLégal } from '../../index.js';
+import type { CorrigerDocumentProjetCommand } from '#document-projet';
+import {
+  DocumentChangementReprésentantLégal,
+  TypeReprésentantLégal,
+} from '#lauréat/représentantLégal';
+import { IdentifiantProjet } from '#projet';
 import type { CorrigerChangementReprésentantLégalCommand } from './corrigerChangementReprésentantLégal.command.js';
 
 export type CorrigerChangementReprésentantLégalUseCase = Message<

@@ -2,7 +2,7 @@ import { match } from 'ts-pattern';
 
 import { AbstractAggregate } from '@potentiel-domain/core';
 
-import { Lauréat } from '../../index.js';
+import { Lauréat } from '#projet';
 import { AucuneModificationApportéeError } from '../../projet.error.js';
 import type { LauréatAggregate } from '../lauréat.aggregate.js';
 import type { EnregistrerChangementFournisseurOptions } from './changement/miseAJour/enregistrerChangement.option.js';

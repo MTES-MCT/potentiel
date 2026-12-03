@@ -1,4 +1,4 @@
-import type { GetProjetAggregateRoot } from '../../getProjetAggregateRoot.port.js';
+import type { GetProjetAggregateRoot } from '#projet';
 import {
   type ConsulterChangementFournisseurDependencies,
   registerConsulterChangementFournisseurQuery,
@@ -7,8 +7,8 @@ import {
   type ListerChangementFournisseurDependencies,
   registerListerChangementFournisseurQuery,
 } from './changement/lister/listerChangementFournisseur.query.js';
-import { registerMettreÀJourFournisseurCommand } from './changement/miseAJour/common/mettreÀJourFournisseur.command.js';
-import { registerMettreÀJourFournisseurUseCase } from './changement/miseAJour/common/mettreÀJourFournisseur.usecase.js';
+import { registerMettreÀJourFournisseurCommand } from './changement/miseAJour/mettreÀJourFournisseur.command.js';
+import { registerMettreÀJourFournisseurUseCase } from './changement/miseAJour/mettreÀJourFournisseur.usecase.js';
 import {
   type ConsulterFournisseurDependencies,
   registerConsulterFournisseurQuery,

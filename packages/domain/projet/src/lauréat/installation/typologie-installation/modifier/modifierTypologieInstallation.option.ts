@@ -1,7 +1,7 @@
 import type { DateTime, Email } from '@potentiel-domain/common';
 
+import type { TypologieInstallation } from '#candidature';
 import type { DocumentProjet } from '#document-projet';
-import type { TypologieInstallation } from '../../../../candidature/index.js';
 
 export type ModifierTypologieInstallationOptions = {
   identifiantUtilisateur: Email.ValueType;

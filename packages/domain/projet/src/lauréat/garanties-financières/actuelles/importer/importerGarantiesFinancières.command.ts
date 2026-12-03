@@ -2,8 +2,8 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 
 import type { DateTime } from '@potentiel-domain/common';
 
-import type { GetProjetAggregateRoot, IdentifiantProjet } from '../../../../index.js';
-import type { GarantiesFinancières } from '../../index.js';
+import type { GarantiesFinancières } from '#lauréat/garanties-financières';
+import type { GetProjetAggregateRoot, IdentifiantProjet } from '#projet';
 
 export type ImporterGarantiesFinancièresCommand = Message<
   'Lauréat.GarantiesFinancières.Command.Importer',

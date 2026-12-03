@@ -2,8 +2,8 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 
 import { DateTime, Email } from '@potentiel-domain/common';
 
-import type { EnregistrerDocumentProjetCommand } from '../../../document-projet/index.js';
-import { IdentifiantProjet } from '../../../index.js';
+import type { EnregistrerDocumentProjetCommand } from '#document-projet';
+import { IdentifiantProjet } from '#projet';
 import { DocumentPuissance } from '../index.js';
 import type { ModifierPuissanceCommand } from './modifierPuissance.command.js';
 

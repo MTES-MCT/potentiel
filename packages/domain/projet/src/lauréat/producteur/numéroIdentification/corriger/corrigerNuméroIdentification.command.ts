@@ -3,12 +3,8 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 import type { DateTime, Email } from '@potentiel-domain/common';
 import type { Role } from '@potentiel-domain/utilisateur';
 
-import type {
-  DocumentProjet,
-  GetProjetAggregateRoot,
-  IdentifiantProjet,
-} from '../../../../index.js';
-import type { NuméroIdentification } from '../../index.js';
+import type { NuméroIdentification } from '#lauréat/producteur';
+import type { DocumentProjet, GetProjetAggregateRoot, IdentifiantProjet } from '#projet';
 
 export type CorrigerNuméroIdentificationCommand = Message<
   'Lauréat.Producteur.Command.CorrigerNuméroIdentification',

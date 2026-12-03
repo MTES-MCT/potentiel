@@ -1,8 +1,8 @@
 import type { DateTime, Email } from '@potentiel-domain/common';
 import type { DomainEvent } from '@potentiel-domain/core';
 
-import type { IdentifiantProjet } from '../../../../index.js';
-import type { Fournisseur } from '../../index.js';
+import type { Fournisseur } from '#lauréat/fournisseur';
+import type { IdentifiantProjet } from '#projet';
 
 export type FournisseurModifiéEvent = DomainEvent<
   'FournisseurModifié-V1',

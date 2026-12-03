@@ -4,14 +4,14 @@ import { DateTime, Email } from '@potentiel-domain/common';
 import { type Joined, type List, Where } from '@potentiel-domain/entity';
 import { Option } from '@potentiel-libraries/monads';
 
-import { type DocumentProjet, IdentifiantProjet } from '../../../../index.js';
-import type { LauréatEntity } from '../../../index.js';
+import type { LauréatEntity } from '#lauréat';
 import {
   DocumentMainlevée,
   type MainlevéeGarantiesFinancièresEntity,
   MotifMainlevéeGarantiesFinancières,
   StatutMainlevéeGarantiesFinancières,
-} from '../../index.js';
+} from '#lauréat/garanties-financières';
+import { type DocumentProjet, IdentifiantProjet } from '#projet';
 
 export type ConsulterMainlevéeEnCoursReadModel = {
   identifiantProjet: IdentifiantProjet.ValueType;

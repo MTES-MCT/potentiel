@@ -1,4 +1,4 @@
-import type { GetProjetAggregateRoot } from '../../index.js';
+import type { GetProjetAggregateRoot } from '#projet';
 import { registerAccorderChangementActionnaireUseCase } from './changement/accorder/accorderChangementActionnaire.usecase.js';
 import { registerAccorderChangementActionnaireCommand } from './changement/accorder/accorderChangementActionnairet.command.js';
 import { registerAnnulerChangementActionnaireCommand } from './changement/annuler/annulerChangementActionnaire.command.js';

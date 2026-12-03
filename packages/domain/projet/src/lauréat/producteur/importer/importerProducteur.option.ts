@@ -1,6 +1,6 @@
 import type { DateTime, Email } from '@potentiel-domain/common';
 
-import type { IdentifiantProjet } from '../../../index.js';
+import type { IdentifiantProjet } from '#projet';
 import type { NuméroIdentification } from '../index.js';
 
 export type ImporterOptions = {

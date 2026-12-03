@@ -7,22 +7,22 @@ import type {
   RangeOptions,
 } from '@potentiel-domain/entity';
 
-import type { ÉliminéEvent } from '../../../éliminé/index.js';
-import type { HistoriqueRecoursProjetListItemReadModel } from '../../../éliminé/recours/index.js';
-import type { HistoriqueAbandonProjetListItemReadModel } from '../../abandon/index.js';
-import type { AchèvementEvent } from '../../achèvement/index.js';
-import type { HistoriqueActionnaireProjetListItemReadModel } from '../../actionnaire/index.js';
-import type { HistoriqueDélaiProjetListItemReadModel } from '../../délai/index.js';
-import type { HistoriqueFournisseurProjetListItemReadModel } from '../../fournisseur/index.js';
-import type { GarantiesFinancièresEvent } from '../../garanties-financières/index.js';
-import type { HistoriqueInstallationProjetListItemReadModel } from '../../installation/index.js';
-import type { LauréatEvent } from '../../lauréat.event.js';
-import type { HistoriqueNatureDeLExploitationProjetListItemReadModel } from '../../nature-de-l-exploitation/index.js';
-import type { HistoriquePowerPurchaseAgreementProjetListItemReadModel } from '../../power-purchase-agreement/index.js';
-import type { HistoriqueProducteurProjetListItemReadModel } from '../../producteur/index.js';
-import type { HistoriquePuissanceProjetListItemReadModel } from '../../puissance/index.js';
-import type { HistoriqueRaccordementProjetListItemReadModel } from '../../raccordement/index.js';
-import type { HistoriqueReprésentantLégalProjetListItemReadModel } from '../../représentantLégal/index.js';
+import type { LauréatEvent } from '#lauréat';
+import type { HistoriqueAbandonProjetListItemReadModel } from '#lauréat/abandon';
+import type { AchèvementEvent } from '#lauréat/achèvement';
+import type { HistoriqueActionnaireProjetListItemReadModel } from '#lauréat/actionnaire';
+import type { HistoriqueDélaiProjetListItemReadModel } from '#lauréat/délai';
+import type { HistoriqueFournisseurProjetListItemReadModel } from '#lauréat/fournisseur';
+import type { GarantiesFinancièresEvent } from '#lauréat/garanties-financières';
+import type { HistoriqueInstallationProjetListItemReadModel } from '#lauréat/installation';
+import type { HistoriqueNatureDeLExploitationProjetListItemReadModel } from '#lauréat/nature-de-l-exploitation';
+import type { HistoriquePowerPurchaseAgreementProjetListItemReadModel } from '#lauréat/power-purchase-agreement';
+import type { HistoriqueProducteurProjetListItemReadModel } from '#lauréat/producteur';
+import type { HistoriquePuissanceProjetListItemReadModel } from '#lauréat/puissance';
+import type { HistoriqueRaccordementProjetListItemReadModel } from '#lauréat/raccordement';
+import type { HistoriqueReprésentantLégalProjetListItemReadModel } from '#lauréat/représentantLégal';
+import type { ÉliminéEvent } from '#éliminé';
+import type { HistoriqueRecoursProjetListItemReadModel } from '#éliminé/recours';
 
 export type HistoriqueLauréatProjetListItemReadModel = HistoryRecord<'lauréat', LauréatEvent>;
 export type HistoriqueÉliminéProjetListItemReadModel = HistoryRecord<'éliminé', ÉliminéEvent>;

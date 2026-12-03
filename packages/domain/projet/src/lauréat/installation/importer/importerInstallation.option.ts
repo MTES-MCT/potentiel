@@ -1,6 +1,6 @@
 import type { DateTime, Email } from '@potentiel-domain/common';
 
-import type { TypologieInstallation } from '../../../candidature/index.js';
+import type { TypologieInstallation } from '#candidature';
 import type { DispositifDeStockage } from '../index.js';
 
 export type ImporterOptions = {

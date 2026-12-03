@@ -4,7 +4,7 @@ import type { DateTime, Email } from '@potentiel-domain/common';
 import type { GestionnaireRéseau } from '@potentiel-domain/reseau';
 import type { Role } from '@potentiel-domain/utilisateur';
 
-import type { GetProjetAggregateRoot, IdentifiantProjet } from '../../../../index.js';
+import type { GetProjetAggregateRoot, IdentifiantProjet } from '#projet';
 
 export type ModifierGestionnaireRéseauRaccordementCommand = Message<
   'Lauréat.Raccordement.Command.ModifierGestionnaireRéseauRaccordement',

@@ -3,7 +3,7 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 import type { DateTime, Email } from '@potentiel-domain/common';
 
 import type { DocumentProjet } from '#document-projet';
-import type { GetProjetAggregateRoot, IdentifiantProjet } from '../../../../index.js';
+import type { GetProjetAggregateRoot, IdentifiantProjet } from '#projet';
 
 export type EnregistrerChangementNomProjetCommand = Message<
   'Lauréat.Command.EnregistrerChangementNomProjet',

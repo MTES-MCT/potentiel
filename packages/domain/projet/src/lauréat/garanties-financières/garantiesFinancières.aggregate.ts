@@ -3,7 +3,7 @@ import { match, P } from 'ts-pattern';
 import { DateTime } from '@potentiel-domain/common';
 import { AbstractAggregate, type AggregateType } from '@potentiel-domain/core';
 
-import type { TypeGarantiesFinancières } from '../../candidature/index.js';
+import type { TypeGarantiesFinancières } from '#candidature';
 import { AucuneModificationApportéeError } from '../../projet.error.js';
 import type { LauréatAggregate } from '../lauréat.aggregate.js';
 import { TypeTâche } from '../tâche/index.js';

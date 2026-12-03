@@ -114,9 +114,3 @@ export class ChampRequisError extends InvalidOperationError {
     super(`Le champ ${champ} est requis pour cet appel d'offres`);
   }
 }
-
-export class ChampNonAttenduError extends InvalidOperationError {
-  constructor(champ: string) {
-    super(`Le champ ${champ} ne peut être renseigné pour cet appel d'offres`);
-  }
-}

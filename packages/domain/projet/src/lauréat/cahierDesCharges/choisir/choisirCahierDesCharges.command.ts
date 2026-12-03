@@ -3,7 +3,7 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import type { DateTime, Email } from '@potentiel-domain/common';
 
-import type { GetProjetAggregateRoot, IdentifiantProjet } from '../../../index.js';
+import type { GetProjetAggregateRoot, IdentifiantProjet } from '#projet';
 
 export type ChoisirCahierDesChargesCommand = Message<
   'Lauréat.Command.ChoisirCahierDesCharges',

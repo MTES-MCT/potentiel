@@ -3,8 +3,8 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 import { DateTime } from '@potentiel-domain/common';
 import { type List, Where } from '@potentiel-domain/entity';
 
-import { IdentifiantProjet } from '../../../../index.js';
-import { type DemandeAbandonEntity, StatutPreuveRecandidature } from '../../index.js';
+import { type DemandeAbandonEntity, StatutPreuveRecandidature } from '#lauréat/abandon';
+import { IdentifiantProjet } from '#projet';
 
 type AbandonsAvecRecandidatureÀRelancerReadModel = {
   résultats: Array<{

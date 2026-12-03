@@ -7,11 +7,10 @@ import type { Find } from '@potentiel-domain/entity';
 import { Role, Région, type UtilisateurEntity } from '@potentiel-domain/utilisateur';
 import { Option } from '@potentiel-libraries/monads';
 
-import type { CandidatureEntity } from '../../candidature/index.js';
-import type { GetScopeProjetUtilisateur } from '../../getScopeProjetUtilisateur.port.js';
-import { IdentifiantProjet } from '../../index.js';
-import type { LauréatEntity } from '../../lauréat/index.js';
-import type { RaccordementEntity } from '../../lauréat/raccordement/index.js';
+import type { CandidatureEntity } from '#candidature';
+import type { LauréatEntity } from '#lauréat';
+import type { RaccordementEntity } from '#lauréat/raccordement';
+import { type GetScopeProjetUtilisateur, IdentifiantProjet } from '#projet';
 
 export type VérifierAccèsProjetQuery = Message<
   'System.Projet.Accès.Query.VérifierAccèsProjet',
