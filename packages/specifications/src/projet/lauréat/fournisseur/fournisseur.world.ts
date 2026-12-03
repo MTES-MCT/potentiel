@@ -15,6 +15,9 @@ export class FournisseurWorld {
       évaluationCarbone: exemple['évaluation carbone']
         ? Number(exemple['évaluation carbone'])
         : undefined,
+      misAJourLe: exemple[`date d'enregistrement`]
+        ? DateTime.convertirEnValueType(new Date(exemple[`date d'enregistrement`])).formatter()
+        : undefined,
     };
   }
 

@@ -40,9 +40,21 @@ Fonctionnalité: Ajouter une notification suite à une information enregistrée
       | appel d'offres | PPE2 - Autoconsommation métropole |
       | région         | Île-de-France                     |
     Et la dreal "Dreal d'Île-de-France" associée à la région du projet
+    Quand le porteur enregistre un changement de puissance pour le projet lauréat avec :
       | date d'enregistrement | 2026-04-02 |
     Alors une notification a été ajoutée pour la dreal avec :
       | type    | changement |
       | domaine | puissance  |
       | date    | 2026-04-02 |
 
+  Scénario: Ajouter une notification suite à un changement de fournisseur enregistré
+    Etant donné le projet lauréat "Du boulodrome de Toulouse" avec :
+      | appel d'offres | PPE2 - Eolien |
+      | région         | Occitanie     |
+    Et la dreal "Dreal d'Occitanie" associée à la région du projet
+    Quand le porteur enregistre un changement de fournisseur avec :
+      | date d'enregistrement | 2026-12-03 |
+    Alors une notification a été ajoutée pour la dreal avec :
+      | type    | changement  |
+      | domaine | fournisseur |
+      | date    | 2026-12-03  |
