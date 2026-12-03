@@ -1,4 +1,4 @@
-import { ÉliminéNotification } from '@potentiel-applications/notifications-email';
+import { ÉliminéNotificationEmail } from '@potentiel-applications/notifications-email';
 import { type HistoriqueProjector, ÉliminéProjector } from '@potentiel-applications/projectors';
 
 import { createSubscriptionSetup, mergeSubscriptionSetup } from '../../createSubscriptionSetup.js';
@@ -14,11 +14,14 @@ export const setupÉliminé = () => {
     messageType: 'System.Projector.Eliminé',
   });
 
-  ÉliminéNotification.register();
-  éliminé.addSubscription<ÉliminéNotification.SubscriptionEvent, ÉliminéNotification.Execute>({
+  ÉliminéNotificationEmail.register();
+  éliminé.addSubscription<
+    ÉliminéNotificationEmail.SubscriptionEvent,
+    ÉliminéNotificationEmail.Execute
+  >({
     name: 'notifications',
     eventType: ['ÉliminéNotifié-V1'],
-    messageType: 'System.Notification.Éliminé',
+    messageType: 'System.NotificationEmail.Éliminé',
   });
 
   éliminé.addSubscription<HistoriqueProjector.SubscriptionEvent, HistoriqueProjector.Execute>({

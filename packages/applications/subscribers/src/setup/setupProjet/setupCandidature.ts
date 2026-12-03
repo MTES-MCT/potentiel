@@ -1,5 +1,5 @@
 import { AttestationSaga } from '@potentiel-applications/document-builder';
-import { CandidatureNotification } from '@potentiel-applications/notifications-email';
+import { CandidatureNotificationEmail } from '@potentiel-applications/notifications-email';
 import { CandidatureProjector, type HistoriqueProjector } from '@potentiel-applications/projectors';
 import type { ProjetSaga } from '@potentiel-domain/projet';
 
@@ -30,14 +30,14 @@ export const setupCandidature: SetupCandidature = () => {
     },
   );
 
-  CandidatureNotification.register();
+  CandidatureNotificationEmail.register();
   candidature.addSubscription<
-    CandidatureNotification.SubscriptionEvent,
-    CandidatureNotification.Execute
+    CandidatureNotificationEmail.SubscriptionEvent,
+    CandidatureNotificationEmail.Execute
   >({
     name: 'notifications',
     eventType: ['CandidatureCorrigée-V2'],
-    messageType: 'System.Notification.Candidature',
+    messageType: 'System.NotificationEmail.Candidature',
   });
 
   AttestationSaga.register();

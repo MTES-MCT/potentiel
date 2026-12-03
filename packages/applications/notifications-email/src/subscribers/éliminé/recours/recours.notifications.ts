@@ -13,7 +13,7 @@ import {
 
 export type SubscriptionEvent = Éliminé.Recours.RecoursEvent;
 
-export type Execute = Message<'System.Notification.Eliminé.Recours', SubscriptionEvent>;
+export type Execute = Message<'System.NotificationEmail.Éliminé.Recours', SubscriptionEvent>;
 
 export const register = () => {
   const handler: MessageHandler<Execute> = async (event) => {
@@ -26,5 +26,5 @@ export const register = () => {
       .exhaustive();
   };
 
-  mediator.register('System.Notification.Eliminé.Recours', handler);
+  mediator.register('System.NotificationEmail.Éliminé.Recours', handler);
 };

@@ -1,4 +1,4 @@
-import { FournisseurNotification } from '@potentiel-applications/notifications-email';
+import { FournisseurNotificationEmail } from '@potentiel-applications/notifications-email';
 import { FournisseurProjector, type HistoriqueProjector } from '@potentiel-applications/projectors';
 
 import { createSubscriptionSetup } from '../../createSubscriptionSetup.js';
@@ -15,10 +15,10 @@ export const setupFournisseur = () => {
     },
   );
 
-  FournisseurNotification.register();
+  FournisseurNotificationEmail.register();
   fournisseur.addSubscription<
-    FournisseurNotification.SubscriptionEvent,
-    FournisseurNotification.Execute
+    FournisseurNotificationEmail.SubscriptionEvent,
+    FournisseurNotificationEmail.Execute
   >({
     name: 'notifications',
     eventType: [
@@ -26,7 +26,7 @@ export const setupFournisseur = () => {
       'ChangementFournisseurEnregistré-V1',
       'FournisseurModifié-V1',
     ],
-    messageType: 'System.Notification.Lauréat.Fournisseur',
+    messageType: 'System.NotificationEmail.Lauréat.Fournisseur',
   });
 
   fournisseur.addSubscription<HistoriqueProjector.SubscriptionEvent, HistoriqueProjector.Execute>({

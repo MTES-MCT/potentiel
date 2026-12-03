@@ -11,7 +11,7 @@ import {
 
 export type SubscriptionEvent = Lauréat.Fournisseur.FournisseurEvent;
 
-export type Execute = Message<'System.Notification.Lauréat.Fournisseur', SubscriptionEvent>;
+export type Execute = Message<'System.NotificationEmail.Lauréat.Fournisseur', SubscriptionEvent>;
 
 export const register = () => {
   const handler: MessageHandler<Execute> = async (event) => {
@@ -31,5 +31,5 @@ export const register = () => {
       .exhaustive();
   };
 
-  mediator.register('System.Notification.Lauréat.Fournisseur', handler);
+  mediator.register('System.NotificationEmail.Lauréat.Fournisseur', handler);
 };

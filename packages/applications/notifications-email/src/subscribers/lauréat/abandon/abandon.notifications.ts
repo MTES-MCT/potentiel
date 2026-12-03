@@ -16,7 +16,7 @@ import {
 
 export type SubscriptionEvent = Lauréat.Abandon.AbandonEvent;
 
-export type Execute = Message<'System.Notification.Lauréat.Abandon', SubscriptionEvent>;
+export type Execute = Message<'System.NotificationEmail.Lauréat.Abandon', SubscriptionEvent>;
 
 export const register = () => {
   const handler: MessageHandler<Execute> = async (event) => {
@@ -33,5 +33,5 @@ export const register = () => {
       .exhaustive();
   };
 
-  mediator.register('System.Notification.Lauréat.Abandon', handler);
+  mediator.register('System.NotificationEmail.Lauréat.Abandon', handler);
 };

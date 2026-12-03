@@ -1,4 +1,4 @@
-import { LauréatNotification } from '@potentiel-applications/notifications-email';
+import { LauréatNotificationEmail } from '@potentiel-applications/notifications-email';
 import { type HistoriqueProjector, LauréatProjector } from '@potentiel-applications/projectors';
 import type { Lauréat } from '@potentiel-domain/projet';
 
@@ -41,8 +41,11 @@ export const setupLauréat: SetupProjet = (dependencies) => {
     messageType: 'System.Projector.Lauréat',
   });
 
-  LauréatNotification.register();
-  lauréat.addSubscription<LauréatNotification.SubscriptionEvent, LauréatNotification.Execute>({
+  LauréatNotificationEmail.register();
+  lauréat.addSubscription<
+    LauréatNotificationEmail.SubscriptionEvent,
+    LauréatNotificationEmail.Execute
+  >({
     name: 'notifications',
     eventType: [
       'LauréatNotifié-V2',
@@ -51,7 +54,7 @@ export const setupLauréat: SetupProjet = (dependencies) => {
       'NomProjetModifié-V1',
       'SiteDeProductionModifié-V1',
     ],
-    messageType: 'System.Notification.Lauréat',
+    messageType: 'System.NotificationEmail.Lauréat',
   });
 
   lauréat.addSubscription<HistoriqueProjector.SubscriptionEvent, HistoriqueProjector.Execute>({

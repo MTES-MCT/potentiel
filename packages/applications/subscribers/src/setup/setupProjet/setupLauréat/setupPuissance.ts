@@ -1,4 +1,4 @@
-import { PuissanceNotification } from '@potentiel-applications/notifications-email';
+import { PuissanceNotificationEmail } from '@potentiel-applications/notifications-email';
 import { type HistoriqueProjector, PuissanceProjector } from '@potentiel-applications/projectors';
 
 import { createSubscriptionSetup } from '../../createSubscriptionSetup.js';
@@ -23,22 +23,23 @@ export const setupPuissance = () => {
     messageType: 'System.Projector.Lauréat.Puissance',
   });
 
-  PuissanceNotification.register();
-  puissance.addSubscription<PuissanceNotification.SubscriptionEvent, PuissanceNotification.Execute>(
-    {
-      name: 'notifications',
-      eventType: [
-        'PuissanceModifiée-V1',
-        'ChangementPuissanceDemandé-V1',
-        'ChangementPuissanceAnnulé-V1',
-        'ChangementPuissanceSupprimé-V1',
-        'ChangementPuissanceAccordé-V1',
-        'ChangementPuissanceRejeté-V1',
-        'ChangementPuissanceEnregistré-V1',
-      ],
-      messageType: 'System.Notification.Lauréat.Puissance',
-    },
-  );
+  PuissanceNotificationEmail.register();
+  puissance.addSubscription<
+    PuissanceNotificationEmail.SubscriptionEvent,
+    PuissanceNotificationEmail.Execute
+  >({
+    name: 'notifications',
+    eventType: [
+      'PuissanceModifiée-V1',
+      'ChangementPuissanceDemandé-V1',
+      'ChangementPuissanceAnnulé-V1',
+      'ChangementPuissanceSupprimé-V1',
+      'ChangementPuissanceAccordé-V1',
+      'ChangementPuissanceRejeté-V1',
+      'ChangementPuissanceEnregistré-V1',
+    ],
+    messageType: 'System.NotificationEmail.Lauréat.Puissance',
+  });
 
   puissance.addSubscription<HistoriqueProjector.SubscriptionEvent, HistoriqueProjector.Execute>({
     name: 'history',

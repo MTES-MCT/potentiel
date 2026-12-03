@@ -1,4 +1,4 @@
-import { AchèvementNotification } from '@potentiel-applications/notifications-email';
+import { AchèvementNotificationEmail } from '@potentiel-applications/notifications-email';
 import { AchèvementProjector, type HistoriqueProjector } from '@potentiel-applications/projectors';
 
 import { createSubscriptionSetup } from '../../createSubscriptionSetup.js';
@@ -27,10 +27,10 @@ export const setupAchèvement = () => {
     messageType: 'System.Projector.Lauréat.Achèvement',
   });
 
-  AchèvementNotification.register();
+  AchèvementNotificationEmail.register();
   achèvement.addSubscription<
-    AchèvementNotification.SubscriptionEvent,
-    AchèvementNotification.Execute
+    AchèvementNotificationEmail.SubscriptionEvent,
+    AchèvementNotificationEmail.Execute
   >({
     name: 'notifications',
     eventType: [
@@ -39,7 +39,7 @@ export const setupAchèvement = () => {
       'AttestationConformitéModifiée-V2',
       'AchèvementModifié-V2',
     ],
-    messageType: 'System.Notification.Lauréat.Achèvement',
+    messageType: 'System.NotificationEmail.Lauréat.Achèvement',
   });
 
   achèvement.addSubscription<HistoriqueProjector.SubscriptionEvent, HistoriqueProjector.Execute>({

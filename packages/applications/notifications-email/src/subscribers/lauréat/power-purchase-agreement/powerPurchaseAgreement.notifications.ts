@@ -9,7 +9,7 @@ import { handleSignalementPowerPurchaseAgreementAnnulé } from './handlers/signa
 export type SubscriptionEvent = Lauréat.PowerPurchaseAgreement.PowerPurchaseAgreementEvents;
 
 export type Execute = Message<
-  'System.Notification.Lauréat.PowerPurchaseAgreement',
+  'System.NotificationEmail.Lauréat.PowerPurchaseAgreement',
   SubscriptionEvent
 >;
 
@@ -24,5 +24,5 @@ export const register = () => {
       .exhaustive();
   };
 
-  mediator.register('System.Notification.Lauréat.PowerPurchaseAgreement', handler);
+  mediator.register('System.NotificationEmail.Lauréat.PowerPurchaseAgreement', handler);
 };

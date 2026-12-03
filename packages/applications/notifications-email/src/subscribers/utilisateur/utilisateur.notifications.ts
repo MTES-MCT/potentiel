@@ -18,7 +18,7 @@ export type SubscriptionEvent =
   | UtilisateurInvitéEvent
   | RôleUtilisateurModifiéEvent;
 
-export type Execute = Message<'System.Notification.Utilisateur', SubscriptionEvent>;
+export type Execute = Message<'System.NotificationEmail.Utilisateur', SubscriptionEvent>;
 
 export const register = () => {
   const handler: MessageHandler<Execute> = async (event) =>
@@ -28,5 +28,5 @@ export const register = () => {
       .with({ type: 'RôleUtilisateurModifié-V1' }, handleRôleUtilisateurModifié)
       .exhaustive();
 
-  mediator.register('System.Notification.Utilisateur', handler);
+  mediator.register('System.NotificationEmail.Utilisateur', handler);
 };

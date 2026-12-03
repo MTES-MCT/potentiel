@@ -1,4 +1,4 @@
-import { ActionnaireNotification } from '@potentiel-applications/notifications-email';
+import { ActionnaireNotificationEmail } from '@potentiel-applications/notifications-email';
 import { ActionnaireProjector, type HistoriqueProjector } from '@potentiel-applications/projectors';
 
 import { createSubscriptionSetup } from '../../createSubscriptionSetup.js';
@@ -25,11 +25,11 @@ export const setupActionnaire = () => {
     },
   );
 
-  ActionnaireNotification.register();
+  ActionnaireNotificationEmail.register();
 
   actionnaire.addSubscription<
-    ActionnaireNotification.SubscriptionEvent,
-    ActionnaireNotification.Execute
+    ActionnaireNotificationEmail.SubscriptionEvent,
+    ActionnaireNotificationEmail.Execute
   >({
     name: 'notifications',
     eventType: [
@@ -41,7 +41,7 @@ export const setupActionnaire = () => {
       'ChangementActionnaireRejeté-V1',
       'ChangementActionnaireEnregistré-V1',
     ],
-    messageType: 'System.Notification.Lauréat.Actionnaire',
+    messageType: 'System.NotificationEmail.Lauréat.Actionnaire',
   });
 
   actionnaire.addSubscription<HistoriqueProjector.SubscriptionEvent, HistoriqueProjector.Execute>({

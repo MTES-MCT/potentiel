@@ -1,4 +1,4 @@
-import { RecoursNotification } from '@potentiel-applications/notifications-email';
+import { RecoursNotificationEmail } from '@potentiel-applications/notifications-email';
 import { type HistoriqueProjector, RecoursProjector } from '@potentiel-applications/projectors';
 
 import { createSubscriptionSetup } from '../../createSubscriptionSetup.js';
@@ -21,8 +21,11 @@ export const setupRecours = () => {
     messageType: 'System.Projector.Eliminé.Recours',
   });
 
-  RecoursNotification.register();
-  recours.addSubscription<RecoursNotification.SubscriptionEvent, RecoursNotification.Execute>({
+  RecoursNotificationEmail.register();
+  recours.addSubscription<
+    RecoursNotificationEmail.SubscriptionEvent,
+    RecoursNotificationEmail.Execute
+  >({
     name: 'notifications',
     eventType: [
       'RecoursDemandé-V1',
@@ -31,7 +34,7 @@ export const setupRecours = () => {
       'RecoursRejeté-V1',
       'RecoursPasséEnInstruction-V1',
     ],
-    messageType: 'System.Notification.Eliminé.Recours',
+    messageType: 'System.NotificationEmail.Éliminé.Recours',
   });
 
   recours.addSubscription<HistoriqueProjector.SubscriptionEvent, HistoriqueProjector.Execute>({
