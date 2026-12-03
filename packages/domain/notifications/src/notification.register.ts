@@ -2,6 +2,10 @@ import type { LoadAggregate } from '@potentiel-domain/core';
 
 import { registerAjouterNotificationCommand } from './ajouter/ajouterNotification.command.js';
 import {
+  type ConsulterNombreNotificationsQueryDependencies,
+  registerConsulterNombreNotificationsQuery,
+} from './consulter-nombre/consulterNombreNotifications.query.js';
+import {
   type ListerNotificationsDependencies,
   registerListerNotificationsQuery,
 } from './lister/listerNotifications.query.js';
@@ -10,7 +14,8 @@ import { registerSupprimerNotificationUseCase } from './supprimer/supprimerNotif
 
 type NotificationCommandDependencies = { loadAggregate: LoadAggregate };
 
-type NotificationQueriesDependencies = ListerNotificationsDependencies;
+type NotificationQueriesDependencies = ListerNotificationsDependencies &
+  ConsulterNombreNotificationsQueryDependencies;
 
 export const registerNotificationUseCases = ({
   loadAggregate,
@@ -23,4 +28,5 @@ export const registerNotificationUseCases = ({
 
 export const registerNotificationQueries = (dependencies: NotificationQueriesDependencies) => {
   registerListerNotificationsQuery(dependencies);
+  registerConsulterNombreNotificationsQuery(dependencies);
 };
