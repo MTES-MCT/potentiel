@@ -98,63 +98,43 @@ async function InboxHeaderQuickAccessItem({ utilisateur }: { utilisateur: Utilis
       },
     });
 
-    const nombre = 0;
-
-    return nombre === 0 ? (
-      <HeaderQuickAccessItem
-        quickAccessItem={{
-          iconId: 'ri-mail-check-line',
-          buttonProps: {
-            disabled: true,
-            'aria-disabled': true,
-          },
-          text: 'Tâches',
-        }}
-      />
-    ) : (
+    return (
       <Badge badgeContent={nombreTâches} max={99} color="primary" overlap="circular">
         <HeaderQuickAccessItem
           quickAccessItem={{
-            iconId: 'fr-icon-list-ordered',
+            iconId: nombreTâches === 0 ? 'ri-mail-check-line' : 'fr-icon-list-ordered',
             linkProps: {
               href: Routes.Tache.lister,
               prefetch: false,
             },
-            text: <div className="mr-3">Tâches</div>,
+            text: <div className="mr-4">Tâches</div>,
           }}
         />
       </Badge>
     );
   }
 
-  const notifications = await mediator.send<Notification.ListerNotificationsQuery>({
-    type: 'Notification.Query.ListerNotifications',
+  const nombreNotifications = await mediator.send<Notification.ConsulterNombreNotificationsQuery>({
+    type: 'Notification.Query.ConsulterNombreNotifications',
     data: { identifiantUtilisateur: utilisateur.identifiantUtilisateur.email },
   });
 
-  const nombre = 0;
-
-  return nombre === 0 ? (
-    <HeaderQuickAccessItem
-      quickAccessItem={{
-        iconId: 'ri-mail-check-line',
-        buttonProps: {
-          disabled: true,
-          'aria-disabled': true,
-        },
-        text: 'Tâches',
-      }}
-    />
-  ) : (
-    <Badge badgeContent={nombreTâches} max={99} color="primary" overlap="circular">
+  return (
+    <Badge
+      badgeContent={nombreNotifications}
+      max={99}
+      showZero={false}
+      color="primary"
+      overlap="circular"
+    >
       <HeaderQuickAccessItem
         quickAccessItem={{
-          iconId: 'fr-icon-list-ordered',
+          iconId: nombreNotifications === 0 ? 'ri-mail-check-line' : 'ri-mail-unread-line',
           linkProps: {
-            href: Routes.Tache.lister,
+            href: Routes.Notification.lister,
             prefetch: false,
           },
-          text: <div className="mr-3">Tâches</div>,
+          text: <div className="mr-7">Centre de notifications</div>,
         }}
       />
     </Badge>
