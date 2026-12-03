@@ -58,3 +58,17 @@ Fonctionnalité: Ajouter une notification suite à une information enregistrée
       | type    | changement  |
       | domaine | fournisseur |
       | date    | 2026-12-03  |
+
+  Scénario: Ajouter une notification suite à un changement de producteur enregistré
+    Etant donné le projet lauréat "Du boulodrome de Nice" avec :
+      | appel d'offres | PPE2 - Eolien              |
+      | région         | Provence-Alpes-Côte d'Azur |
+    Et la dreal "Dreal de Provence-Alpes-Côte d'Azur" associée à la région du projet
+    Quand le porteur enregistre un changement de producteur avec :
+      | date d'enregistrement | 2026-01-01 |
+    Alors une notification a été ajoutée pour la dreal avec :
+      | type    | changement |
+      | domaine | producteur |
+      | date    | 2026-01-01 |
+
+

@@ -3,6 +3,7 @@ import { DateTime, Email } from '@potentiel-domain/common';
 import { appelsOffreData } from '@potentiel-domain/inmemory-referential';
 import { type Candidature, type IdentifiantProjet, Lauréat } from '@potentiel-domain/projet';
 
+import { mapDateTime, mapNumber, mapToExemple } from '#helpers';
 import { MettreÀJourFournisseurFixture } from './fixtures/mettreÀJourFournisseur.fixture.js';
 import { ModifierÉvaluationCarboneFixture } from './fixtures/modifierÉvaluationCarbone.fixture.js';
 
@@ -11,14 +12,10 @@ export class FournisseurWorld {
   readonly mettreÀJourFournisseur = new MettreÀJourFournisseurFixture();
 
   mapExempleToFixtureValues(exemple: Record<string, string>) {
-    return {
-      évaluationCarbone: exemple['évaluation carbone']
-        ? Number(exemple['évaluation carbone'])
-        : undefined,
-      misAJourLe: exemple[`date d'enregistrement`]
-        ? DateTime.convertirEnValueType(new Date(exemple[`date d'enregistrement`])).formatter()
-        : undefined,
-    };
+    return mapToExemple<{ évaluationCarbone: number; misAJourLe: DateTime.RawType }>(exemple, {
+      évaluationCarbone: ['évaluation carbone', mapNumber],
+      misAJourLe: [`date d'enregistrement`, mapDateTime],
+    });
   }
 
   mapToExpected(

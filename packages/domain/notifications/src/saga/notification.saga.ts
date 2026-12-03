@@ -13,7 +13,8 @@ export type SubscriptionEvent =
   | Lauréat.ReprésentantLégal.ChangementReprésentantLégalEnregistréEvent
   | Lauréat.Actionnaire.ChangementActionnaireEnregistréEvent
   | Lauréat.Puissance.ChangementPuissanceEnregistréEvent
-  | Lauréat.Fournisseur.ChangementFournisseurEnregistréEvent;
+  | Lauréat.Fournisseur.ChangementFournisseurEnregistréEvent
+  | Lauréat.Producteur.ChangementProducteurEnregistréEvent;
 
 export type Execute = Message<'System.Notification.Saga.Execute', SubscriptionEvent>;
 
@@ -70,6 +71,7 @@ export const register = () => {
             'ChangementActionnaireEnregistré-V1',
             'ChangementPuissanceEnregistré-V1',
             'ChangementFournisseurEnregistré-V1',
+            'ChangementProducteurEnregistré-V1',
           ),
         },
         notificationAjoutéeHandler,
@@ -87,4 +89,5 @@ const mapEventToDomain: Record<
   'ChangementActionnaireEnregistré-V1': 'actionnaire',
   'ChangementPuissanceEnregistré-V1': 'puissance',
   'ChangementFournisseurEnregistré-V1': 'fournisseur',
+  'ChangementProducteurEnregistré-V1': 'producteur',
 };
