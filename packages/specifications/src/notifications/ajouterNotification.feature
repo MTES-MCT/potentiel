@@ -20,9 +20,9 @@ Fonctionnalité: Ajouter une notification suite à une information enregistrée
     Et la dreal "Dreal du Grand Est" associée à la région du projet
     Quand le porteur enregistre un changement de représentant légal le '2026-11-26'
     Alors une notification a été ajoutée pour la dreal avec :
-      | type    | changement        |
-      | domaine | représentantLégal |
-      | date    | 2026-11-26        |
+      | type    | changement         |
+      | domaine | représentant-légal |
+      | date    | 2026-11-26         |
 
   Scénario: Ajouter une notification suite à un changement d'actionnaire enregistré
     Etant donné le projet lauréat "Du boulodrome de Nantes" avec :
