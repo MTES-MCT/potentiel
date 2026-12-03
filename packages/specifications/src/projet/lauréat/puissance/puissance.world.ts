@@ -26,6 +26,9 @@ export class PuissanceWorld {
       puissanceDeSite: exemple['puissance de site']
         ? Number(exemple['puissance de site'])
         : undefined,
+      demandéLe: exemple[`date d'enregistrement`]
+        ? DateTime.convertirEnValueType(new Date(exemple[`date d'enregistrement`])).formatter()
+        : undefined,
     };
   }
 
