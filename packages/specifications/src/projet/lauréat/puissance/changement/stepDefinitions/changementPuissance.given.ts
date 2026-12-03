@@ -14,7 +14,7 @@ EtantDonné(
     const exemple = dataTable.rowsHash();
     try {
       await demanderChangementPuissance.call(this, {
-        ratioPuissanceValue: Number(exemple['ratio puissance']),
+        ratioPuissance: Number(exemple['ratio puissance']),
       });
     } catch (error) {
       this.error = error as Error;
@@ -28,7 +28,7 @@ EtantDonné(
     const exemple = dataTable.rowsHash();
     try {
       await demanderChangementPuissance.call(this, {
-        ratioPuissanceValue: Number(exemple['ratio puissance']),
+        ratioPuissance: Number(exemple['ratio puissance']),
       });
       await accorderChangementPuissance.call(this);
     } catch (error) {
@@ -42,7 +42,7 @@ EtantDonné(
     const exemple = dataTable.rowsHash();
     try {
       await demanderChangementPuissance.call(this, {
-        ratioPuissanceValue: Number(exemple['ratio puissance']),
+        ratioPuissance: Number(exemple['ratio puissance']),
       });
       await rejeterChangementPuissance.call(this);
     } catch (error) {
@@ -57,7 +57,7 @@ EtantDonné(
     const exemple = dataTable.rowsHash();
     try {
       await demanderChangementPuissance.call(this, {
-        ratioPuissanceValue: Number(exemple['ratio puissance']),
+        ratioPuissance: Number(exemple['ratio puissance']),
       });
       await annulerChangementPuissance.call(this);
     } catch (error) {

@@ -5,7 +5,7 @@ import { Candidature, type Lauréat } from '@potentiel-domain/projet';
 import type { PièceJustificative } from '#helpers';
 import { AbstractFixture } from '../../../../fixture.js';
 
-export interface EnregistrerChangementFournisseur {
+export type EnregistrerChangementFournisseur = {
   readonly évaluationCarbone: number;
   readonly fournisseurs: Array<Lauréat.Fournisseur.Fournisseur.RawType>;
   readonly raison: string;
@@ -13,7 +13,7 @@ export interface EnregistrerChangementFournisseur {
   readonly misAJourPar: string;
 
   readonly pièceJustificative: PièceJustificative;
-}
+};
 
 export class MettreÀJourFournisseurFixture
   extends AbstractFixture<EnregistrerChangementFournisseur>

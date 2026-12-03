@@ -3,13 +3,13 @@ import { faker } from '@faker-js/faker';
 import type { PièceJustificative } from '#helpers';
 import { AbstractFixture } from '../../../../fixture.js';
 
-interface EnregistrerChangementProducteur {
+export type EnregistrerChangementProducteur = {
   readonly pièceJustificative: PièceJustificative;
   readonly enregistréLe: string;
   readonly enregistréPar: string;
   readonly producteur: string;
   readonly siret: string;
-}
+};
 
 export class EnregistrerChangementProducteurFixture
   extends AbstractFixture<EnregistrerChangementProducteur>

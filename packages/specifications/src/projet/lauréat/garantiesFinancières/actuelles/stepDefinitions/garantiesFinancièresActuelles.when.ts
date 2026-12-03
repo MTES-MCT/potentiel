@@ -1,7 +1,7 @@
 import { type DataTable, When as Quand } from '@cucumber/cucumber';
 
 import type { PotentielWorld } from '../../../../../potentiel.world.js';
-import type { ModifierGarantiesFinancièresProps } from '../fixtures/modifierGarantiesFinancières.fixture.js';
+import type { ModifierGarantiesFinancières } from '../fixtures/modifierGarantiesFinancières.fixture.js';
 import {
   enregistrerAttestation,
   enregistrerGarantiesFinancièresActuelles,
@@ -54,7 +54,7 @@ Quand(
         dateConstitution,
         attestation,
         estUnNouveauDocument: false,
-      } satisfies ModifierGarantiesFinancièresProps);
+      } satisfies Partial<ModifierGarantiesFinancières>);
     } catch (e) {
       this.error = e as Error;
     }
