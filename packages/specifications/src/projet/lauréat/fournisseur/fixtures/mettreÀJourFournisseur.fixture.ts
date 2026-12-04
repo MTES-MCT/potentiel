@@ -5,7 +5,7 @@ import { Candidature, type Lauréat } from '@potentiel-domain/projet';
 import type { PièceJustificative } from '#helpers';
 import { AbstractFixture } from '../../../../fixture.js';
 
-export type EnregistrerChangementFournisseur = {
+export type MettreÀJourFournisseur = {
   readonly évaluationCarbone: number;
   readonly fournisseurs: Array<Lauréat.Fournisseur.Fournisseur.RawType>;
   readonly raison: string;
@@ -16,12 +16,12 @@ export type EnregistrerChangementFournisseur = {
 };
 
 export class MettreÀJourFournisseurFixture
-  extends AbstractFixture<EnregistrerChangementFournisseur>
-  implements EnregistrerChangementFournisseur
+  extends AbstractFixture<MettreÀJourFournisseur>
+  implements MettreÀJourFournisseur
 {
   #pièceJustificative!: PièceJustificative;
 
-  get pièceJustificative(): EnregistrerChangementFournisseur['pièceJustificative'] {
+  get pièceJustificative(): MettreÀJourFournisseur['pièceJustificative'] {
     return this.#pièceJustificative;
   }
 
@@ -56,8 +56,8 @@ export class MettreÀJourFournisseurFixture
   }
 
   créer(
-    partialFixture: Partial<Readonly<EnregistrerChangementFournisseur>> & { misAJourPar: string },
-  ): Readonly<EnregistrerChangementFournisseur> {
+    partialFixture: Partial<Readonly<MettreÀJourFournisseur>> & { misAJourPar: string },
+  ): Readonly<MettreÀJourFournisseur> {
     const fixture = {
       misAJourLe: faker.date.recent().toISOString(),
       évaluationCarbone: faker.number.float({ fractionDigits: 4 }),

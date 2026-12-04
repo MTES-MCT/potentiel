@@ -71,4 +71,21 @@ Fonctionnalité: Ajouter une notification suite à une information enregistrée
       | domaine | producteur |
       | date    | 2026-01-01 |
 
+  Scénario: Ajouter une notification suite à un changement de nature de l'exploitation enregistré
+    Etant donné le projet lauréat "Du boulodrome de Grenoble" avec :
+      | appel d'offres                   | PPE2 - Eolien                 |
+      | région                           | Auvergne-Rhône-Alpes          |
+      | type de nature de l'exploitation | autoconsommation-individuelle |
+      | taux prévisionnel aci            | 99                            |
+    Et la dreal "Dreal d'Auvergne-Rhône-Alpes" associée à la région du projet
+    Quand le porteur enregistre un changement de nature de l'exploitation du projet lauréat avec :
+      | date d'enregistrement            | 2026-12-04                                  |
+      | type de nature de l'exploitation | autoconsommation-individuelle-et-collective |
+      | taux prévisionnel aci            | 40                                          |
+      | taux prévisionnel acc            | 50                                          |
+    Alors une notification a été ajoutée pour la dreal avec :
+      | type    | changement               |
+      | domaine | nature-de-l-exploitation |
+      | date    | 2026-12-04               |
+
 
