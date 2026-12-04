@@ -3,6 +3,7 @@ import {
   type HistoriqueProjector,
   InstallationProjector,
 } from '@potentiel-applications/projectors';
+import type { Notification } from '@potentiel-domain/notifications';
 
 import { createSubscriptionSetup } from '../../createSubscriptionSetup.js';
 
@@ -34,6 +35,12 @@ export const setupInstallation = () => {
       'ChangementDispositifDeStockageEnregistré-V1',
     ],
     messageType: 'System.NotificationEmail.Lauréat.Installation',
+  });
+
+  installation.addSubscription<Notification.Saga.SubscriptionEvent, Notification.Saga.Execute>({
+    name: 'notification-saga',
+    eventType: ['ChangementDispositifDeStockageEnregistré-V1'],
+    messageType: 'System.Notification.Saga.Execute',
   });
 
   installation.addSubscription<HistoriqueProjector.SubscriptionEvent, HistoriqueProjector.Execute>({
