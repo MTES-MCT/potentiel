@@ -1,10 +1,19 @@
 import { Given as EtantDonné } from '@cucumber/cucumber';
+import { faker } from '@faker-js/faker';
 
+import type { Candidature } from '@potentiel-domain/projet';
+import { executeQuery } from '@potentiel-libraries/pg-helpers';
+
+import {
+  créerDépôt,
+  getValidFakeIdentifiantProjet,
+} from '../../candidature/fixtures/importerCandidature.fixture.js';
 import { importerCandidature } from '../../candidature/stepDefinitions/candidature.given.js';
 import { waitForSagasNotificationsAndProjectionsToFinish } from '../../helpers/waitForSagasNotificationsAndProjectionsToFinish.js';
 import type { PotentielWorld } from '../../potentiel.world.js';
+import type { CandidatAvecInstruction } from '../fixtures/importerPériode.fixture.js';
 import type { Candidat } from '../fixtures/notifierPériode.fixture.js';
-import { notifierPériode } from './période.when.js';
+import { importerPériode, notifierPériode } from './période.when.js';
 
 const candidats = [
   {
@@ -95,6 +104,51 @@ const candidats = [
   },
 ] satisfies Candidat[];
 
+EtantDonné(`une période avec des candidats à importer`, async function (this: PotentielWorld) {
+  const candidats = getCandidatsValidesÀImporter();
+  this.périodeWorld.importerPériodeFixture.ajouterCandidatsÀImporter(candidats);
+});
+
+EtantDonné(
+  `une période avec une candidature invalide à importer`,
+  async function (this: PotentielWorld) {
+    const identifiantProjetCandidatureInvalide = getValidFakeIdentifiantProjet({
+      appelOffre: 'PPE2 - Eolien',
+      période: '1',
+    });
+    const candidatInvalide = {
+      dépôt: {
+        ...créerDépôt(identifiantProjetCandidatureInvalide),
+        typeGarantiesFinancières:
+          'avec-date-échéance' as Candidature.TypeGarantiesFinancières.RawType,
+        dateÉchéanceGf: undefined,
+      },
+      identifiant: identifiantProjetCandidatureInvalide.formatter(),
+      instruction: {
+        statut: 'classé' as Candidature.Instruction.RawType['statut'],
+        noteTotale: faker.number.int({ min: 0, max: 100 }),
+      },
+    };
+
+    this.périodeWorld.importerPériodeFixture.ajouterCandidatsÀImporter(
+      getCandidatsValidesÀImporter(),
+    );
+    this.périodeWorld.importerPériodeFixture.ajouterCandidatsInvalides([candidatInvalide]);
+  },
+);
+
+EtantDonné(`un import de période initié en erreur`, async function (this: PotentielWorld) {
+  // On désinscrit la saga pour que l'import reste en cours (aucun PériodeImportée émis)
+  await executeQuery(
+    `delete from event_store.subscriber where stream_category = 'période' and subscriber_name = 'periode-saga'`,
+  );
+  await importerPériode.call(this);
+});
+
+EtantDonné(`une période importée`, async function (this: PotentielWorld) {
+  await importerPériode.call(this);
+});
+
 EtantDonné(`une période avec des candidats importés`, async function (this: PotentielWorld) {
   await importerCandidatsPériode.call(this, candidats);
 });
@@ -164,3 +218,25 @@ async function importerCandidatsPériode(this: PotentielWorld, candidats: Candid
     candidats.filter((c) => c.statut === 'éliminé'),
   );
 }
+
+const getCandidatsValidesÀImporter = () => {
+  const candidats: CandidatAvecInstruction[] = [];
+  for (let i = 0; i < faker.number.int({ min: 1, max: 10 }); i++) {
+    const identifiantProjet = getValidFakeIdentifiantProjet({
+      appelOffre: 'PPE2 - Eolien',
+      période: '1',
+    });
+
+    const dépôt = créerDépôt(identifiantProjet);
+
+    candidats.push({
+      dépôt,
+      identifiant: identifiantProjet.formatter(),
+      instruction: {
+        statut: faker.helpers.arrayElement(['classé', 'éliminé']),
+        noteTotale: faker.number.int({ min: 0, max: 100 }),
+      },
+    });
+  }
+  return candidats;
+};

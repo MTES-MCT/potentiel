@@ -94,8 +94,20 @@ export class CandidatureWorld {
       projet: dépôtValue,
     });
 
+    const convertirPuissanceEnMWc = (puissance: number) => Number((puissance / 1000).toFixed(6));
+
+    const puissance = appelOffres.puissanceInitialeCandidatureEnKWc
+      ? convertirPuissanceEnMWc(dépôtValue.puissance)
+      : dépôtValue.puissance;
+
+    const puissanceDeSite = dépôtValue.puissanceDeSite
+      ? appelOffres.puissanceInitialeCandidatureEnKWc
+        ? convertirPuissanceEnMWc(dépôtValue.puissanceDeSite)
+        : dépôtValue.puissanceDeSite
+      : undefined;
+
     const expected: Candidature.ConsulterCandidatureReadModel = {
-      dépôt: Candidature.Dépôt.convertirEnValueType(dépôtValue),
+      dépôt: Candidature.Dépôt.convertirEnValueType({ ...dépôtValue, puissance, puissanceDeSite }),
 
       instruction: Candidature.Instruction.convertirEnValueType(instructionValue),
       identifiantProjet,

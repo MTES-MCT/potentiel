@@ -1,10 +1,16 @@
 import { mediator } from 'mediateur';
 
+import { DateTime } from '@potentiel-domain/common';
 import { Période } from '@potentiel-domain/periode';
 import type { Candidature } from '@potentiel-domain/projet';
 import { Role, Zone } from '@potentiel-domain/utilisateur';
 
-import { buildUrl, listerCocontractantRecipients, listerRecipients } from '#helpers';
+import {
+  buildUrl,
+  formatDateForEmail,
+  listerCocontractantRecipients,
+  listerRecipients,
+} from '#helpers';
 import { sendEmail } from '#sendEmail';
 
 export const handlePériodeNotifiée = async ({
@@ -47,7 +53,7 @@ export const handlePériodeNotifiée = async ({
       values: {
         appel_offre: identifiantPériodeValueType.appelOffre,
         période: identifiantPériodeValueType.période,
-        date_notification: new Date(notifiéeLe).toLocaleDateString('fr-FR'),
+        date_notification: formatDateForEmail(DateTime.convertirEnValueType(notifiéeLe).date),
         url: buildUrl(''),
       },
     });

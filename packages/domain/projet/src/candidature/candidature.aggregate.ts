@@ -204,6 +204,10 @@ export class CandidatureAggregate extends AbstractAggregate<
         identifiantProjet: this.projet.identifiantProjet.formatter(),
         ...candidature.instruction.formatter(),
         ...candidature.dépôt.formatter(),
+        puissance: this.convertirPuissanceEnMwc(candidature.dépôt.puissance),
+        puissanceDeSite: candidature.dépôt.puissanceDeSite
+          ? this.convertirPuissanceEnMwc(candidature.dépôt.puissanceDeSite)
+          : undefined,
         importéLe: candidature.importéLe.formatter(),
         importéPar: candidature.importéPar.formatter(),
       },
@@ -291,6 +295,14 @@ export class CandidatureAggregate extends AbstractAggregate<
     };
 
     await this.publish(event);
+  }
+
+  private convertirPuissanceEnMwc(puissance: number) {
+    if (!this.projet.appelOffre.puissanceInitialeCandidatureEnKWc) {
+      return puissance;
+    }
+
+    return Number((puissance / 1000).toFixed(6));
   }
 
   private async importerDétailCandidature({

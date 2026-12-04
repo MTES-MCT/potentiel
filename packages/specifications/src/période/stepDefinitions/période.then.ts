@@ -19,14 +19,11 @@ import { Option } from '@potentiel-libraries/monads';
 import { convertReadableStreamToString, waitForExpect } from '#helpers';
 import type { PotentielWorld } from '../../potentiel.world.js';
 
-Alors(
-  `la période devrait être notifiée avec les lauréats et les éliminés`,
-  async function (this: PotentielWorld) {
-    await waitForExpect(
-      async () => await vérifierPériode.call(this, this.périodeWorld.identifiantPériode),
-    );
-  },
-);
+Alors(`la période devrait être consultable`, async function (this: PotentielWorld) {
+  await waitForExpect(
+    async () => await vérifierPériode.call(this, this.périodeWorld.identifiantPériode),
+  );
+});
 
 Alors(
   `les lauréats et éliminés devraient être consultables`,
@@ -67,6 +64,34 @@ Alors(
           result.format.should.be.equal('application/pdf');
         }
       });
+    }
+  },
+);
+
+Alors(
+  'les candidatures de la période importée devraient être consultables',
+  async function (this: PotentielWorld) {
+    for (const expected of this.périodeWorld.importerPériodeFixture.candidatsValides) {
+      const actual = await mediator.send<Candidature.ConsulterCandidatureQuery>({
+        type: 'Candidature.Query.ConsulterCandidature',
+        data: { identifiantProjet: expected.identifiant },
+      });
+
+      assert(Option.isSome(actual), `Aucune candidature consultable pour ${expected.identifiant}`);
+    }
+  },
+);
+
+Alors(
+  'les candidatures invalides ne devraient pas être consultables',
+  async function (this: PotentielWorld) {
+    for (const expected of this.périodeWorld.importerPériodeFixture.candidatsInvalides) {
+      const actual = await mediator.send<Candidature.ConsulterCandidatureQuery>({
+        type: 'Candidature.Query.ConsulterCandidature',
+        data: { identifiantProjet: expected.identifiant },
+      });
+
+      assert(Option.isNone(actual), `Candidature consultable pour ${expected.identifiant}`);
     }
   },
 );
@@ -221,7 +246,7 @@ async function vérifierLauréats(
     );
 
     assert(Option.isSome(période));
-    assert(période.estNotifiée);
+    assert(période.statutPériode.estNotifiée());
 
     const candidats = await mediator.send<Candidature.ListerCandidaturesQuery>({
       type: 'Candidature.Query.ListerCandidatures',
@@ -267,7 +292,7 @@ async function vérifierÉliminés(
   );
 
   assert(Option.isSome(période));
-  assert(période.estNotifiée);
+  assert(période.statutPériode.estNotifiée());
 
   const candidats = await mediator.send<Candidature.ListerCandidaturesQuery>({
     type: 'Candidature.Query.ListerCandidatures',
