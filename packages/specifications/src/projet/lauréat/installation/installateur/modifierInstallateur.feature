@@ -11,7 +11,7 @@ Fonctionnalité: Modifier l'installateur d'un projet lauréat
         Et un cahier des charges permettant la modification du projet
 
     Scénario: Modifier l'installateur d'un projet lauréat en tant qu'admin
-        Quand le DGEC validateur modifie l'installateur du projet lauréat
+        Quand le DGEC validateur modifie l'installateur
         Alors l'installateur du projet lauréat devrait être mis à jour
         Et un email a été envoyé au porteur avec :
             | sujet | Potentiel - Du boulodrome de Marseille - Modification de l'installateur |
@@ -23,7 +23,7 @@ Fonctionnalité: Modifier l'installateur d'un projet lauréat
 
     Scénario: Modifier l'installateur d'un projet lauréat abandonné
         Etant donné une demande d'abandon accordée pour le projet lauréat
-        Quand le DGEC validateur modifie l'installateur du projet lauréat
+        Quand le DGEC validateur modifie l'installateur
         Alors l'installateur du projet lauréat devrait être mis à jour
         Et un email a été envoyé au porteur avec :
             | sujet | Potentiel - Du boulodrome de Marseille - Modification de l'installateur |
@@ -34,7 +34,7 @@ Fonctionnalité: Modifier l'installateur d'un projet lauréat
 
     Scénario: Modifier l'installateur d'un projet lauréat achevé
         Etant donné l'achèvement réel transmis pour le projet lauréat
-        Quand le DGEC validateur modifie l'installateur du projet lauréat
+        Quand le DGEC validateur modifie l'installateur
         Alors l'installateur du projet lauréat devrait être mis à jour
         Et un email a été envoyé au porteur avec :
             | sujet | Potentiel - Du boulodrome de Marseille - Modification de l'installateur |
@@ -44,12 +44,12 @@ Fonctionnalité: Modifier l'installateur d'un projet lauréat
             | url   | https://potentiel.beta.gouv.fr/laureats/.*                              |
 
     Scénario: Impossible de modifier l'installateur avec une valeur identique
-        Quand le DGEC validateur modifie l'installateur avec une valeur identique pour le projet lauréat
+        Quand le DGEC validateur modifie l'installateur avec une valeur identique
         Alors l'utilisateur devrait être informé que "Aucune modification n’a été apportée"
 
     Scénario: Impossible de modifier l'installateur si le champ n'est pas disponible dans l'appel d'offres du projet
         Etant donné le projet lauréat "Du boulodrome de Marseille" avec :
             | appel d'offres | PPE2 - Bâtiment |
             | période        | 11              |
-        Quand le DGEC validateur modifie l'installateur du projet lauréat
+        Quand le DGEC validateur modifie l'installateur
         Alors l'utilisateur devrait être informé que "Le champ installateur ne peut être renseigné pour cet appel d'offres"

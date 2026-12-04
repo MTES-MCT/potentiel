@@ -1,15 +1,15 @@
 import { faker } from '@faker-js/faker';
 
 import type { PièceJustificative } from '#helpers';
-import { AbstractFixture } from '../../../../fixture.js';
+import { AbstractFixture } from '../../../../../fixture.js';
 
-interface EnregistrerChangementInstallateur {
+export type EnregistrerChangementInstallateur = {
   readonly enregistréLe: string;
   readonly enregistréPar: string;
   readonly installateur: string;
   readonly pièceJustificative: PièceJustificative;
   readonly raison: string;
-}
+};
 
 export class EnregistrerChangementInstallateurFixture
   extends AbstractFixture<EnregistrerChangementInstallateur>
