@@ -5,14 +5,14 @@ import { ExpressionRegulière } from '@potentiel-domain/common';
 import { AbstractFixture } from '../../fixture.js';
 import type { GestionnaireRéseauWorld } from '../gestionnaireRéseau.world.js';
 
-interface AjouterGestionnaireRéseau {
+export type AjouterGestionnaireRéseau = {
   readonly codeEIC: string;
   readonly raisonSociale: string;
   readonly format: string;
   readonly légende: string;
   readonly expressionReguliere: string;
   readonly contactEmail: string;
-}
+};
 
 export class AjouterGestionnaireRéseauFixture
   extends AbstractFixture<AjouterGestionnaireRéseau>

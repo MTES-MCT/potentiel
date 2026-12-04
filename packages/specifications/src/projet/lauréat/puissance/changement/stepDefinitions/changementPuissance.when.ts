@@ -7,6 +7,7 @@ import { convertFixtureFileToReadableStream } from '#helpers';
 import { mapBoolean, mapToExemple } from '../../../../../helpers/mapToExemple.js';
 import type { PotentielWorld } from '../../../../../potentiel.world.js';
 import type { AccorderChangementPuissance } from '../fixture/accorderChangementPuissance.fixture.js';
+import type { EnregistrerChangementPuissance } from '../fixture/enregistrerChangementPuissance.fixture.js';
 import type { RejeterChangementPuissance } from '../fixture/rejeterChangementPuissance.fixture.js';
 
 Quand(
@@ -28,11 +29,12 @@ Quand(
   'le porteur enregistre un changement de puissance pour le projet lauréat avec :',
   async function (this: PotentielWorld, dataTable: DataTable) {
     const exemple = dataTable.rowsHash();
-    const { ratioPuissance, puissanceDeSite } =
-      this.lauréatWorld.puissanceWorld.mapExempleToFixtureValues(exemple);
 
     try {
-      await enregistrerChangementPuissance.call(this, ratioPuissance, puissanceDeSite);
+      await enregistrerChangementPuissance.call(
+        this,
+        this.lauréatWorld.puissanceWorld.mapExempleToFixtureValues(exemple),
+      );
     } catch (error) {
       this.error = error as Error;
     }
@@ -108,7 +110,7 @@ Quand(
 );
 export async function demanderChangementPuissance(
   this: PotentielWorld,
-  ratioPuissanceValue: number,
+  ratioPuissanceValue?: number,
   puissanceDeSiteValue?: number,
 ) {
   const { identifiantProjet } = this.lauréatWorld;
@@ -117,7 +119,9 @@ export async function demanderChangementPuissance(
     this.lauréatWorld.puissanceWorld.changementPuissanceWorld.demanderChangementPuissanceFixture.créer(
       {
         demandéPar: this.utilisateurWorld.porteurFixture.email,
-        ratioPuissance: ratioPuissanceValue,
+        ...(ratioPuissanceValue !== undefined && {
+          ratioPuissance: ratioPuissanceValue,
+        }),
         ...(puissanceDeSiteValue !== undefined && {
           puissanceDeSite: puissanceDeSiteValue,
         }),
@@ -141,8 +145,7 @@ export async function demanderChangementPuissance(
 
 export async function enregistrerChangementPuissance(
   this: PotentielWorld,
-  ratioPuissanceValue?: number,
-  puissanceDeSiteValue?: number,
+  partialFixture: Partial<EnregistrerChangementPuissance>,
 ) {
   const { identifiantProjet } = this.lauréatWorld;
 
@@ -150,10 +153,7 @@ export async function enregistrerChangementPuissance(
     this.lauréatWorld.puissanceWorld.changementPuissanceWorld.enregistrerChangementPuissanceFixture.créer(
       {
         demandéPar: this.utilisateurWorld.porteurFixture.email,
-        ...(ratioPuissanceValue !== undefined && { ratioPuissance: ratioPuissanceValue }),
-        ...(puissanceDeSiteValue !== undefined && {
-          puissanceDeSite: puissanceDeSiteValue,
-        }),
+        ...partialFixture,
       },
     );
 

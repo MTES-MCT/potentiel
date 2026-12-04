@@ -1,23 +1,31 @@
 import { type Message, type MessageHandler, mediator } from 'mediateur';
-import { match } from 'ts-pattern';
+import { match, P } from 'ts-pattern';
 
 import { DateTime, Email } from '@potentiel-domain/common';
 import { IdentifiantProjet, type Lauréat } from '@potentiel-domain/projet';
 import type { ListerUtilisateursQuery } from '@potentiel-domain/utilisateur';
+import type { Event } from '@potentiel-infrastructure/pg-event-sourcing';
 import { Option } from '@potentiel-libraries/monads';
 
 import type { AjouterNotificationCommand } from '../ajouter/ajouterNotification.command.js';
-import type { NotificationAjoutéeEvent } from '../notification.export.js';
 
 export type SubscriptionEvent =
-  Lauréat.ReprésentantLégal.ChangementReprésentantLégalEnregistréEvent;
+  | Lauréat.ReprésentantLégal.ChangementReprésentantLégalEnregistréEvent
+  | Lauréat.Actionnaire.ChangementActionnaireEnregistréEvent
+  | Lauréat.Puissance.ChangementPuissanceEnregistréEvent
+  | Lauréat.Fournisseur.ChangementFournisseurEnregistréEvent
+  | Lauréat.Producteur.ChangementProducteurEnregistréEvent
+  | Lauréat.NatureDeLExploitation.ChangementNatureDeLExploitationEnregistréEvent
+  | Lauréat.ChangementNomProjetEnregistréEvent
+  | Lauréat.Installation.ChangementDispositifDeStockageEnregistréEvent
+  | Lauréat.Installation.ChangementInstallateurEnregistréEvent;
 
 export type Execute = Message<'System.Notification.Saga.Execute', SubscriptionEvent>;
 
 const notificationAjoutéeHandler = async ({
-  type,
+  stream_id,
   payload: { identifiantProjet, enregistréLe },
-}: SubscriptionEvent) => {
+}: SubscriptionEvent & Event) => {
   const projet = await mediator.send<Lauréat.ConsulterLauréatQuery>({
     type: 'Lauréat.Query.ConsulterLauréat',
     data: {
@@ -42,7 +50,7 @@ const notificationAjoutéeHandler = async ({
     return;
   }
 
-  const domaine = mapEventToDomain[type];
+  const domaine = stream_id.split('|')[0];
 
   for (const dreal of dreals.items) {
     await mediator.send<AjouterNotificationCommand>({
@@ -60,15 +68,23 @@ const notificationAjoutéeHandler = async ({
 export const register = () => {
   const handler: MessageHandler<Execute> = async (event) => {
     await match(event)
-      .with({ type: 'ChangementReprésentantLégalEnregistré-V1' }, notificationAjoutéeHandler)
+      .with(
+        {
+          type: P.union(
+            'ChangementReprésentantLégalEnregistré-V1',
+            'ChangementActionnaireEnregistré-V1',
+            'ChangementPuissanceEnregistré-V1',
+            'ChangementFournisseurEnregistré-V1',
+            'ChangementProducteurEnregistré-V1',
+            'ChangementNatureDeLExploitationEnregistré-V1',
+            'ChangementNomProjetEnregistré-V1',
+            'ChangementDispositifDeStockageEnregistré-V1',
+            'ChangementInstallateurEnregistré-V1',
+          ),
+        },
+        notificationAjoutéeHandler,
+      )
       .exhaustive();
   };
   mediator.register('System.Notification.Saga.Execute', handler);
-};
-
-const mapEventToDomain: Record<
-  SubscriptionEvent['type'],
-  NotificationAjoutéeEvent['payload']['domaine']
-> = {
-  'ChangementReprésentantLégalEnregistré-V1': 'représentantLégal',
 };

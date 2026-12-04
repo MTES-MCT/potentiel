@@ -1,15 +1,20 @@
 import { faker } from '@faker-js/faker';
 
-import type { PièceJustificative } from '#helpers';
+import {
+  type FieldToExempleMapper,
+  mapDateTime,
+  mapToExemple,
+  type PièceJustificative,
+} from '#helpers';
 import { AbstractFixture } from '../../../../fixture.js';
 
-export interface EnregistrerChangementNomProjet {
+export type EnregistrerChangementNomProjet = {
   readonly nomProjet: string;
   readonly enregistréLe: string;
   readonly enregistréPar: string;
   readonly pièceJustificative: PièceJustificative;
   readonly raison: string;
-}
+};
 
 export class EnregistrerChangementNomProjetFixture
   extends AbstractFixture<EnregistrerChangementNomProjet>
@@ -64,6 +69,14 @@ export class EnregistrerChangementNomProjetFixture
     this.aÉtéCréé = true;
 
     return fixture;
+  }
+
+  mapExempleToFixtureValues(exemple: Record<string, string>) {
+    const nomProjetMap: FieldToExempleMapper<EnregistrerChangementNomProjet> = {
+      enregistréLe: [`date d'enregistrement`, mapDateTime],
+    };
+
+    return mapToExemple(exemple, nomProjetMap);
   }
 
   mapToExpected() {

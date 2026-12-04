@@ -17,8 +17,6 @@ export type ModifierGarantiesFinancières = {
   estUnNouveauDocument: boolean;
 };
 
-export type ModifierGarantiesFinancièresProps = Partial<ModifierGarantiesFinancières>;
-
 export class ModifierGarantiesFinancièresFixture extends AbstractFixture<ModifierGarantiesFinancières> {
   #type!: ModifierGarantiesFinancières['type'];
   get type() {
@@ -62,7 +60,9 @@ export class ModifierGarantiesFinancièresFixture extends AbstractFixture<Modifi
     super();
   }
 
-  créer(partialData?: ModifierGarantiesFinancièresProps): Readonly<ModifierGarantiesFinancières> {
+  créer(
+    partialData?: Partial<ModifierGarantiesFinancières>,
+  ): Readonly<ModifierGarantiesFinancières> {
     const type =
       partialData?.type ??
       faker.helpers.arrayElement([

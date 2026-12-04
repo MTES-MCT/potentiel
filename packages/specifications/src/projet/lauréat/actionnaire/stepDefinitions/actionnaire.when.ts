@@ -2,10 +2,12 @@ import { When as Quand } from '@cucumber/cucumber';
 import { mediator } from 'mediateur';
 import { match } from 'ts-pattern';
 
+import { DateTime } from '@potentiel-domain/common';
 import type { IdentifiantProjet, Lauréat } from '@potentiel-domain/projet';
 
 import { convertFixtureFileToReadableStream } from '#helpers';
 import type { PotentielWorld } from '../../../../potentiel.world.js';
+import type { EnregistrerChangementActionnaireFixture } from '../fixtures/enregistrerChangementActionnaire.fixture.js';
 
 Quand(
   /(la DGEC|la DREAL) modifie l'actionnaire pour le projet (lauréat|éliminé)/,
@@ -50,10 +52,24 @@ Quand(
   "le porteur enregistre un changement d'actionnaire pour le projet {lauréat-éliminé}",
   async function (this: PotentielWorld, statutProjet: 'lauréat' | 'éliminé') {
     try {
+      await enregistrerChangementActionnaire.call(this, {}, statutProjet);
+    } catch (error) {
+      this.error = error as Error;
+    }
+  },
+);
+
+Quand(
+  `le porteur enregistre un changement d'actionnaire le {string}`,
+  async function (this: PotentielWorld, date: string) {
+    try {
       await enregistrerChangementActionnaire.call(
         this,
-        this.utilisateurWorld.porteurFixture.email,
-        statutProjet,
+        {
+          demandéPar: this.utilisateurWorld.porteurFixture.email,
+          demandéLe: DateTime.convertirEnValueType(new Date(date)).formatter(),
+        },
+        'lauréat',
       );
     } catch (error) {
       this.error = error as Error;
@@ -67,9 +83,11 @@ Quand(
     try {
       await enregistrerChangementActionnaire.call(
         this,
-        this.utilisateurWorld.porteurFixture.email,
+        {
+          demandéPar: this.utilisateurWorld.porteurFixture.email,
+          actionnaire: this.candidatureWorld.importerCandidature.values.sociétéMèreValue,
+        },
         'lauréat',
-        this.candidatureWorld.importerCandidature.values.sociétéMèreValue,
       );
     } catch (error) {
       this.error = error as Error;
@@ -250,17 +268,15 @@ async function modifierActionnaire(
 
 async function enregistrerChangementActionnaire(
   this: PotentielWorld,
-  demandéPar: string,
+  partialFixture: Partial<EnregistrerChangementActionnaireFixture>,
   statutProjet?: 'lauréat' | 'éliminé',
-  nouvelActionnaire?: string,
 ) {
   const { identifiantProjet } = statutProjet === 'éliminé' ? this.éliminéWorld : this.lauréatWorld;
 
-  const { pièceJustificative, demandéLe, raison, actionnaire } =
-    this.lauréatWorld.actionnaireWorld.enregistrerChangementActionnaireFixture.créer({
-      demandéPar,
-      ...(nouvelActionnaire && { actionnaire: nouvelActionnaire }),
-    });
+  const { pièceJustificative, demandéLe, demandéPar, raison, actionnaire } =
+    this.lauréatWorld.actionnaireWorld.enregistrerChangementActionnaireFixture.créer(
+      partialFixture,
+    );
 
   await mediator.send<Lauréat.Actionnaire.ActionnaireUseCase>({
     type: 'Lauréat.Actionnaire.UseCase.EnregistrerChangement',

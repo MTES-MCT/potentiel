@@ -2,11 +2,11 @@ import { faker } from '@faker-js/faker';
 
 import { AbstractFixture } from '../../../../fixture.js';
 
-export interface ModifierÉvaluationCarbone {
+export type ModifierÉvaluationCarbone = {
   readonly évaluationCarbone: number;
   readonly modifiéeLe: string;
   readonly modifiéePar: string;
-}
+};
 
 export class ModifierÉvaluationCarboneFixture
   extends AbstractFixture<ModifierÉvaluationCarbone>

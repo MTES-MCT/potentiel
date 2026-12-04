@@ -3,19 +3,29 @@ import { DateTime, Email } from '@potentiel-domain/common';
 import { appelsOffreData } from '@potentiel-domain/inmemory-referential';
 import { type Candidature, type IdentifiantProjet, Lauréat } from '@potentiel-domain/projet';
 
-import { MettreÀJourFournisseurFixture } from './fixtures/mettreÀJourFournisseur.fixture.js';
-import { ModifierÉvaluationCarboneFixture } from './fixtures/modifierÉvaluationCarbone.fixture.js';
+import { type FieldToExempleMapper, mapDateTime, mapNumber, mapToExemple } from '#helpers';
+import {
+  type MettreÀJourFournisseur,
+  MettreÀJourFournisseurFixture,
+} from './fixtures/mettreÀJourFournisseur.fixture.js';
+import {
+  type ModifierÉvaluationCarbone,
+  ModifierÉvaluationCarboneFixture,
+} from './fixtures/modifierÉvaluationCarbone.fixture.js';
 
 export class FournisseurWorld {
   readonly modifierÉvaluationCarbone = new ModifierÉvaluationCarboneFixture();
   readonly mettreÀJourFournisseur = new MettreÀJourFournisseurFixture();
 
   mapExempleToFixtureValues(exemple: Record<string, string>) {
-    return {
-      évaluationCarbone: exemple['évaluation carbone']
-        ? Number(exemple['évaluation carbone'])
-        : undefined,
+    const évaluationCarboneMap: FieldToExempleMapper<
+      ModifierÉvaluationCarbone & MettreÀJourFournisseur
+    > = {
+      évaluationCarbone: ['évaluation carbone', mapNumber],
+      misAJourLe: [`date d'enregistrement`, mapDateTime],
     };
+
+    return mapToExemple(exemple, évaluationCarboneMap);
   }
 
   mapToExpected(

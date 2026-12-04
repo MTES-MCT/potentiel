@@ -1,5 +1,6 @@
 import { ProducteurNotificationEmail } from '@potentiel-applications/notifications-email';
 import { type HistoriqueProjector, ProducteurProjector } from '@potentiel-applications/projectors';
+import type { Notification } from '@potentiel-domain/notifications';
 
 import { createSubscriptionSetup } from '../../createSubscriptionSetup.js';
 
@@ -33,6 +34,12 @@ export const setupProducteur = () => {
     name: 'history',
     eventType: 'all',
     messageType: 'System.Projector.Historique',
+  });
+
+  producteur.addSubscription<Notification.Saga.SubscriptionEvent, Notification.Saga.Execute>({
+    name: 'notification-saga',
+    eventType: ['ChangementProducteurEnregistré-V1'],
+    messageType: 'System.Notification.Saga.Execute',
   });
 
   return producteur;

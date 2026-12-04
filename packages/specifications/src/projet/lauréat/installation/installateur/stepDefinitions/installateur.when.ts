@@ -1,10 +1,11 @@
-import { When as Quand } from '@cucumber/cucumber';
+import { type DataTable, When as Quand } from '@cucumber/cucumber';
 import { mediator } from 'mediateur';
 
 import type { IdentifiantProjet, Lauréat } from '@potentiel-domain/projet';
 
 import { convertFixtureFileToReadableStream } from '#helpers';
 import type { PotentielWorld } from '../../../../../potentiel.world.js';
+import type { EnregistrerChangementInstallateur } from '../fixture/enregistrerChangementInstallateur.fixture.js';
 
 Quand(
   /le porteur enregistre un changement d'installateur( avec une valeur identique)?$/,
@@ -14,8 +15,25 @@ Quand(
         this,
         this.lauréatWorld.identifiantProjet,
         avecValeurIdentique
-          ? this.candidatureWorld.importerCandidature.dépôtValue.installateur
-          : undefined,
+          ? { installateur: this.candidatureWorld.importerCandidature.dépôtValue.installateur }
+          : {},
+      );
+    } catch (error) {
+      this.error = error as Error;
+    }
+  },
+);
+
+Quand(
+  `le porteur enregistre un changement d'installateur avec :`,
+  async function (this: PotentielWorld, dataTable: DataTable) {
+    try {
+      await enregistrerChangementInstallateur.call(
+        this,
+        this.lauréatWorld.identifiantProjet,
+        this.lauréatWorld.installationWorld.installateurWorld.enregistrerChangementInstallateurFixture.mapExempleToFixtureValues(
+          dataTable.rowsHash(),
+        ),
       );
     } catch (error) {
       this.error = error as Error;
@@ -43,13 +61,13 @@ Quand(
 async function enregistrerChangementInstallateur(
   this: PotentielWorld,
   identifiantProjet: IdentifiantProjet.ValueType,
-  installateurValue?: string,
+  partialFixture: Partial<EnregistrerChangementInstallateur>,
 ) {
   const { enregistréLe, enregistréPar, installateur, pièceJustificative, raison } =
     this.lauréatWorld.installationWorld.installateurWorld.enregistrerChangementInstallateurFixture.créer(
       {
+        ...partialFixture,
         enregistréPar: this.utilisateurWorld.dgecFixture.email,
-        ...(installateurValue && { installateur: installateurValue }),
       },
     );
 
