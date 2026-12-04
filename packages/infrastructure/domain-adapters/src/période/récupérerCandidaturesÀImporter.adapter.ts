@@ -15,7 +15,7 @@ export const récupérerCandidaturesÀImporterAdapter: Période.RécupérerCandi
       appelOffre,
       période,
       numéroCRE: numéroDossierDN,
-    } = IdentifiantProjet.convertirEnValueType(instruction[0].identifiantProjet);
+    } = IdentifiantProjet.convertirEnValueType(instruction.identifiantProjet);
 
     const appelOffres = await loadAppelOffreAggregateAdapter(appelOffre);
 

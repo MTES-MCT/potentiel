@@ -1,6 +1,5 @@
 'use client';
 
-import Notice from '@codegouvfr/react-dsfr/Notice';
 import Table from '@codegouvfr/react-dsfr/Table';
 import { type FC, useState } from 'react';
 

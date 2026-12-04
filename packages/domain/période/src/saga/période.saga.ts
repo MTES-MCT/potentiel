@@ -1,7 +1,7 @@
 import { type Message, type MessageHandler, mediator } from 'mediateur';
 import { match } from 'ts-pattern';
 
-import type { RécupérerCandidaturesÀImporterPort } from '../port/récupérerProjetsPériode.port.js';
+import type { RécupérerCandidaturesÀImporterPort } from '../port/récupérerCandidaturesÀImporter.port.js';
 import type { ImportPériodeInitiéEvent } from '../période.js';
 import { handleImportPériodeInitié } from './handlers/index.js';
 

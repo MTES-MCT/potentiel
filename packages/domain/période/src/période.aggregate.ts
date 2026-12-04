@@ -9,10 +9,17 @@ import type { InitierImportPériodeOptions } from './importer/initierImportPéri
 import type { PériodeImportéeEvent } from './importer/périodeImportée.event.js';
 import type { PériodeNotifiéeEvent } from './notifier/notifierPériode.event.js';
 import type { NotifierPériodeOptions } from './notifier/notifierPériode.options.js';
+import { ImportDéjàInitiéError } from './période.error.js';
 import type { PériodeEvent } from './période.event.js';
 import type { ImportPériodeInitiéEvent } from './période.js';
 
 export class PériodeAggregate extends AbstractAggregate<PériodeEvent, 'période'> {
+  #importInitié = false;
+
+  get importInitié() {
+    return this.#importInitié;
+  }
+
   #identifiantLauréats: ReadonlyArray<IdentifiantProjet.ValueType> = [];
   #identifiantÉliminés: ReadonlyArray<IdentifiantProjet.ValueType> = [];
 
@@ -29,6 +36,10 @@ export class PériodeAggregate extends AbstractAggregate<PériodeEvent, 'périod
   }
 
   async initierImport({ initiéLe, initiéPar, instruction }: InitierImportPériodeOptions) {
+    if (this.#importInitié) {
+      throw new ImportDéjàInitiéError();
+    }
+
     const event: ImportPériodeInitiéEvent = {
       type: 'ImportPériodeInitié-V1',
       payload: {
@@ -45,7 +56,9 @@ export class PériodeAggregate extends AbstractAggregate<PériodeEvent, 'périod
     await this.publish(event);
   }
 
-  applyImportPériodeInitié(_: ImportPériodeInitiéEvent) {}
+  applyImportPériodeInitié(_: ImportPériodeInitiéEvent) {
+    this.#importInitié = true;
+  }
 
   async importer({ importéLe, importéPar, projetsEnErreur }: ImporterPériodeOptions) {
     const event: PériodeImportéeEvent = {
@@ -64,7 +77,9 @@ export class PériodeAggregate extends AbstractAggregate<PériodeEvent, 'périod
     await this.publish(event);
   }
 
-  applyPériodeImportée(_: PériodeImportéeEvent) {}
+  applyPériodeImportée(_: PériodeImportéeEvent) {
+    this.#importInitié = false;
+  }
 
   async notifier({
     identifiantLauréats,

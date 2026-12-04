@@ -29,7 +29,7 @@ export const numéroDAutorisationSchema = optionalStringSchema;
 
 const localitéSchema = z.object({
   adresse1: requiredStringSchema,
-  adresse2: optionalStringSchema,
+  adresse2: optionalStringSchema.transform((val) => val ?? ''),
   // On accepte de multiples code postaux séparés par /
   codePostal: requiredStringSchema
     .transform((val) => stringToArray(val, '/').map((val) => val.padStart(5, '0')))
@@ -237,6 +237,7 @@ export const dépôtBaseSchema = z.object({
   puissanceDeSite: optionalStrictlyPositiveNumberSchema,
   autorisation: autorisationSchema,
   installateur: optionalStringSchema,
+  territoireProjet: optionalStringSchema,
   localité: localitéSchema,
   coordonnées: coordonnéesSchema.optional(),
   typologieInstallation: z.array(

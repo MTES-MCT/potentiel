@@ -1,6 +1,7 @@
 import { DateTime, Email } from '@potentiel-domain/common';
 import { mapToPlainObject, type PlainType, type ReadonlyValueType } from '@potentiel-domain/core';
 
+import { TypeDeNatureDeLExploitation } from '#candidature';
 import { Lauréat } from '../index.js';
 import { Fournisseur } from '../lauréat/fournisseur/index.js';
 import { GarantiesFinancières, Producteur } from '../lauréat/index.js';
@@ -11,7 +12,6 @@ import {
   Localité,
   RaccordementDépôt,
   TypeActionnariat,
-  TypeDeNatureDeLExploitation,
   type TypeGarantiesFinancières,
   TypeTechnologie,
   TypologieInstallation,
@@ -39,7 +39,7 @@ export type RawType = {
   dateÉchéanceGf: DateTime.RawType | undefined;
   attestationConstitutionGf: { format: string } | undefined;
   dateConstitutionGf: DateTime.RawType | undefined;
-  territoireProjet: string;
+  territoireProjet?: string;
   fournisseurs: Array<Fournisseur.RawType>;
   typologieInstallation: Array<TypologieInstallation.RawType>;
   obligationDeSolarisation: boolean | undefined;
@@ -76,7 +76,7 @@ export type ValueType = ReadonlyValueType<{
   technologie: TypeTechnologie.ValueType;
   actionnariat: TypeActionnariat.ValueType | undefined;
   garantiesFinancières?: GarantiesFinancières.GarantiesFinancières.ValueType;
-  territoireProjet: string;
+  territoireProjet?: string;
   fournisseurs: Array<Fournisseur.ValueType>;
   typologieInstallation: Array<TypologieInstallation.ValueType>;
   obligationDeSolarisation: boolean | undefined;
@@ -249,69 +249,73 @@ export const bind = (plain: PlainType<ValueType>): ValueType => ({
 export type DeepPartial<T> = T extends object ? { [P in keyof T]?: DeepPartial<T[P]> } : T;
 
 export const validerEtConvertirEnValueType = (raw: DeepPartial<RawType>) => {
-  valider(raw);
+  const result = dépôtSchema.safeParse(raw);
+
+  if (!result.success) {
+    throw new AggregateError(
+      result.error.issues.map(
+        ({ path, message }) => new Error(`${path.join('.') || 'entrée'} : ${message}`),
+      ),
+      'Le dépôt est invalide',
+    );
+  }
+
   return bind({
-    nomCandidat: raw.nomCandidat,
-    nomProjet: raw.nomProjet,
-    nomReprésentantLégal: raw.nomReprésentantLégal,
-    prixReference: raw.prixReference,
-    evaluationCarboneSimplifiée: raw.evaluationCarboneSimplifiée,
-    puissanceALaPointe: raw.puissanceALaPointe,
-    puissance: raw.puissance,
-    puissanceDuProjetInitial: raw.puissanceDuProjetInitial,
-    sociétéMère: raw.sociétéMère,
-    territoireProjet: raw.territoireProjet,
-    coefficientKChoisi: raw.coefficientKChoisi,
-    obligationDeSolarisation: raw.obligationDeSolarisation,
-    emailContact: Email.convertirEnValueType(raw.emailContact),
-    localité: Localité.bind(raw.localité),
-    coordonnées: bindOptional(Coordonnées.bind, raw.coordonnées),
-    historiqueAbandon: HistoriqueAbandon.convertirEnValueType(raw.historiqueAbandon),
-    technologie: TypeTechnologie.convertirEnValueType(raw.technologie),
-    actionnariat: bindOptional(TypeActionnariat.convertirEnValueType, raw.actionnariat),
-    garantiesFinancières: raw.typeGarantiesFinancières
+    nomCandidat: result.data.nomCandidat,
+    nomProjet: result.data.nomProjet,
+    nomReprésentantLégal: result.data.nomReprésentantLégal,
+    prixReference: result.data.prixReference,
+    evaluationCarboneSimplifiée: result.data.evaluationCarboneSimplifiée,
+    puissanceALaPointe: result.data.puissanceALaPointe,
+    puissance: result.data.puissance,
+    puissanceDuProjetInitial: result.data.puissanceDuProjetInitial,
+    sociétéMère: result.data.sociétéMère,
+    territoireProjet: result.data.territoireProjet,
+    coefficientKChoisi: result.data.coefficientKChoisi,
+    obligationDeSolarisation: result.data.obligationDeSolarisation,
+    emailContact: Email.convertirEnValueType(result.data.emailContact),
+    localité: Localité.bind(result.data.localité),
+    coordonnées: bindOptional(Coordonnées.bind, result.data.coordonnées),
+    historiqueAbandon: HistoriqueAbandon.convertirEnValueType(result.data.historiqueAbandon),
+    technologie: TypeTechnologie.convertirEnValueType(result.data.technologie),
+    actionnariat: bindOptional(TypeActionnariat.convertirEnValueType, result.data.actionnariat),
+    garantiesFinancières: result.data.typeGarantiesFinancières
       ? mapToPlainObject(
           GarantiesFinancières.GarantiesFinancières.convertirEnValueType({
-            type: raw.typeGarantiesFinancières,
-            dateÉchéance: raw.dateÉchéanceGf,
-            constitution:
-              raw.attestationConstitutionGf && raw.dateConstitutionGf
-                ? {
-                    attestation: raw.attestationConstitutionGf,
-                    date: raw.dateConstitutionGf,
-                  }
-                : undefined,
+            type: result.data.typeGarantiesFinancières,
+            dateÉchéance: result.data.dateÉchéanceGf,
+            constitution: undefined,
           }),
         )
       : undefined,
-    fournisseurs: raw.fournisseurs.map(Fournisseur.convertirEnValueType),
-    typologieInstallation: raw.typologieInstallation.map(
+    fournisseurs: result.data.fournisseurs?.map(Fournisseur.convertirEnValueType) ?? [],
+    typologieInstallation: result.data.typologieInstallation.map(
       TypologieInstallation.convertirEnValueType,
     ),
-    puissanceDeSite: raw.puissanceDeSite,
+    puissanceDeSite: result.data.puissanceDeSite,
     autorisation:
-      raw.autorisation?.date && raw.autorisation.numéro
+      result.data.autorisation?.date && result.data.autorisation.numéro
         ? mapToPlainObject({
-            date: DateTime.convertirEnValueType(raw.autorisation.date),
-            numéro: raw.autorisation.numéro,
+            date: DateTime.convertirEnValueType(result.data.autorisation.date),
+            numéro: result.data.autorisation.numéro,
           })
         : undefined,
-    installateur: raw.installateur,
+    installateur: result.data.installateur,
 
     dispositifDeStockage: bindOptional(
       Lauréat.Installation.DispositifDeStockage.convertirEnValueType,
-      raw.dispositifDeStockage,
+      result.data.dispositifDeStockage,
     ),
-    natureDeLExploitation: raw.natureDeLExploitation
+    natureDeLExploitation: result.data.natureDeLExploitation
       ? mapToPlainObject({
           typeNatureDeLExploitation: TypeDeNatureDeLExploitation.convertirEnValueType(
-            raw.natureDeLExploitation.typeNatureDeLExploitation,
+            result.data.natureDeLExploitation.typeNatureDeLExploitation,
           ),
-          tauxPrévisionnelACI: raw.natureDeLExploitation.tauxPrévisionnelACI,
-          tauxPrévisionnelACC: raw.natureDeLExploitation.tauxPrévisionnelACC,
+          tauxPrévisionnelACI: result.data.natureDeLExploitation.tauxPrévisionnelACI,
+          tauxPrévisionnelACC: result.data.natureDeLExploitation.tauxPrévisionnelACC,
         })
       : undefined,
-    raccordements: raw.raccordements?.map((raccordement) =>
+    raccordements: result.data.raccordements?.map((raccordement) =>
       mapToPlainObject({
         référence: Lauréat.Raccordement.RéférenceDossierRaccordement.convertirEnValueType(
           raccordement.référence,
@@ -321,7 +325,7 @@ export const validerEtConvertirEnValueType = (raw: DeepPartial<RawType>) => {
     ),
     numéroIdentification: bindOptional(
       Producteur.NuméroIdentification.bind,
-      raw.numéroIdentification,
+      result.data.numéroIdentification,
     ),
   });
 };
@@ -406,19 +410,6 @@ export const convertirEnValueType = (raw: WithOptionalUndefined<RawType>) =>
       raw.numéroIdentification,
     ),
   });
-
-function valider(value: Record<string, unknown>): asserts value is RawType {
-  const result = dépôtSchema.safeParse(value);
-
-  if (!result.success) {
-    throw new AggregateError(
-      result.error.issues.map(
-        ({ path, message }) => new Error(`${path.join('.') || 'entrée'} : ${message}`),
-      ),
-      'Le dépôt est invalide',
-    );
-  }
-}
 
 const bindOptional = <TValue, TValueType>(
   bind: (plain: TValue) => TValueType,

@@ -2,6 +2,7 @@ import { Given as EtantDonné } from '@cucumber/cucumber';
 import { faker } from '@faker-js/faker';
 
 import type { Candidature } from '@potentiel-domain/projet';
+import { executeQuery } from '@potentiel-libraries/pg-helpers';
 
 import {
   créerDépôt,
@@ -12,7 +13,7 @@ import { waitForSagasNotificationsAndProjectionsToFinish } from '../../helpers/w
 import type { PotentielWorld } from '../../potentiel.world.js';
 import type { CandidatAvecInstruction } from '../fixtures/importerPériode.fixture.js';
 import type { Candidat } from '../fixtures/notifierPériode.fixture.js';
-import { notifierPériode } from './période.when.js';
+import { importerPériode, notifierPériode } from './période.when.js';
 
 const candidats = [
   {
@@ -135,6 +136,18 @@ EtantDonné(
     this.périodeWorld.importerPériodeFixture.ajouterCandidatsInvalides([candidatInvalide]);
   },
 );
+
+EtantDonné(`un import de période initié en erreur`, async function (this: PotentielWorld) {
+  // On désinscrit la saga pour que l'import reste en cours (aucun PériodeImportée émis)
+  await executeQuery(
+    `delete from event_store.subscriber where stream_category = 'période' and subscriber_name = 'periode-saga'`,
+  );
+  await importerPériode.call(this);
+});
+
+EtantDonné(`une période importée`, async function (this: PotentielWorld) {
+  await importerPériode.call(this);
+});
 
 EtantDonné(`une période avec des candidats importés`, async function (this: PotentielWorld) {
   await importerCandidatsPériode.call(this, candidats);
