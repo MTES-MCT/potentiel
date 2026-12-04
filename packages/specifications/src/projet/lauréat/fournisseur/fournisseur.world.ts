@@ -5,7 +5,7 @@ import { type Candidature, type IdentifiantProjet, Lauréat } from '@potentiel-d
 
 import { type FieldToExempleMapper, mapDateTime, mapNumber, mapToExemple } from '#helpers';
 import {
-  type EnregistrerChangementFournisseur,
+  type MettreÀJourFournisseur,
   MettreÀJourFournisseurFixture,
 } from './fixtures/mettreÀJourFournisseur.fixture.js';
 import {
@@ -19,7 +19,7 @@ export class FournisseurWorld {
 
   mapExempleToFixtureValues(exemple: Record<string, string>) {
     const évaluationCarboneMap: FieldToExempleMapper<
-      ModifierÉvaluationCarbone & EnregistrerChangementFournisseur
+      ModifierÉvaluationCarbone & MettreÀJourFournisseur
     > = {
       évaluationCarbone: ['évaluation carbone', mapNumber],
       misAJourLe: [`date d'enregistrement`, mapDateTime],
