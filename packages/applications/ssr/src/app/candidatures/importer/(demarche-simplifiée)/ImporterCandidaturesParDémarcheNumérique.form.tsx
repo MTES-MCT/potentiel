@@ -85,34 +85,25 @@ export const ImporterCandidaturesParDémarcheNumériqueForm: FC<
             ]}
           />
         </Form>
-        <Notice
-          severity="info"
-          className="flex-auto md:max-w-lg items-stretch mt-4"
-          title="Candidatures soumises sur Démarche Numérique"
-          description={
-            <span className="flex flex-col gap-2">
-              <span>
-                Seul le fichier CSV contenant le résultat de l'instruction de la CRE doit être
-                transmis ici, les colonnes attendues sont les suivantes :
-              </span>
-              <Table
-                className="lg:mx-4 my-4 border-spacing-0"
-                headers={['Colonne', 'Format', 'Règle appliquée']}
-                data={[
-                  ['numeroDossierDN', 'chaîne de caractères', 'requis'],
-                  ['statut', '"retenu" ou "éliminé"', 'requis'],
-                  ['note', 'nombre', 'optionnel'],
-                  ['motifElimination', 'chaîne de caractères', 'requis pour les projets éliminés'],
-                  [
-                    'volumeReserve',
-                    '"oui" ou "non"',
-                    'requis pour les candidats retenus des périodes avec volume réservé',
-                  ],
-                ]}
-              />
-            </span>
-          }
-        />
+        <div className="flex-auto md:max-w-xl items-stretch mt-4">
+          <div className="font-bold text-base">
+            Format des données du fichier csv d'instruction attendu :
+          </div>
+          <Table
+            headers={['Intitulé colonne', 'Format donnée', 'Règle']}
+            data={[
+              ['numeroDossierDN', 'chaîne de caractères', 'requis'],
+              ['statut', '"retenu" ou "éliminé"', 'requis'],
+              ['note', 'nombre', 'optionnel'],
+              ['motifElimination', 'chaîne de caractères', 'requis pour les projets éliminés'],
+              [
+                'volumeReserve',
+                '"oui" ou "non"',
+                'requis pour les candidats retenus des périodes avec volume réservé',
+              ],
+            ]}
+          />
+        </div>
       </div>
     </>
   );
