@@ -17,16 +17,14 @@ export const handleImportPériodeInitié = async (
   const erreurs: Array<{ identifiantProjet: IdentifiantProjet.RawType; error: string }> = [];
   const typeImport: AppelOffre.Periode['typeImport'] = 'démarche-numérique';
 
-  const dossiers = await récupérerCandidaturesÀImporter(instruction);
+  const { démarcheId, dossiers } = await récupérerCandidaturesÀImporter(instruction[0]);
 
   for (const instructionProjet of instruction) {
     const identifiantProjet = IdentifiantProjet.convertirEnValueType(
       instructionProjet.identifiantProjet,
     );
     try {
-      const dossier = dossiers.dossiers.find(
-        (d) => d.numéroDN.toString() === identifiantProjet.numéroCRE,
-      );
+      const dossier = dossiers.find((d) => d.numéroDN.toString() === identifiantProjet.numéroCRE);
       if (!dossier) {
         throw new InvalidOperationError(
           `Le dossier du projet ${instructionProjet.identifiantProjet} n'a pas pu être importé depuis Démarche Numérique`,
@@ -41,7 +39,7 @@ export const handleImportPériodeInitié = async (
           détailsValue: {
             ...cleanKeys(dossier.détails),
             typeImport,
-            demarcheId: dossiers.démarcheId.toString(),
+            demarcheId: démarcheId,
           },
           instructionValue:
             Candidature.Instruction.convertirEnValueType(instructionProjet).formatter(),

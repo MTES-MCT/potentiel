@@ -52,7 +52,20 @@ const action: FormAction<FormState, typeof schema> = async (
       };
     }
 
-    await vérifierInstructions({ appelOffres: appelOffre, période: periode, instructions });
+    const errors = await vérifierInstructions({
+      appelOffres: appelOffre,
+      période: periode,
+      instructions,
+    });
+
+    if (errors.length) {
+      return {
+        status: 'success',
+        result: {
+          errors,
+        },
+      };
+    }
 
     await mediator.send<Période.InitierImportPériodeUseCase>({
       type: 'Période.UseCase.InitierImportPériode',
@@ -97,13 +110,7 @@ const action: FormAction<FormState, typeof schema> = async (
 type VérifierInstructionsProps = {
   appelOffres: string;
   période: string;
-  instructions: ReadonlyArray<{
-    numeroDossierDN: number;
-    statut: 'éliminé' | 'classé';
-    note?: number | undefined;
-    motifElimination?: string | undefined;
-    volumeReserve?: boolean | undefined;
-  }>;
+  instructions: ReadonlyArray<zod.infer<typeof instructionCsvSchema>>;
 };
 
 const vérifierInstructions = async ({
@@ -163,17 +170,9 @@ const vérifierInstructions = async ({
         reason: `le motif d'élimination est requis pour un projet éliminé`,
       });
     }
-
-    if (errors.length) {
-      return {
-        status: 'success',
-        result: {
-          successMessage: ``,
-          errors,
-        },
-      };
-    }
   }
+
+  return errors;
 };
 
 export const importerCandidaturesParDémarcheNumériqueAction = formAction(action, schema);

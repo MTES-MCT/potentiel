@@ -1,9 +1,7 @@
 import type { Candidature, IdentifiantProjet } from '@potentiel-domain/projet';
 
 export type RécupérerCandidaturesÀImporterPort = (
-  instruction: Array<
-    { identifiantProjet: IdentifiantProjet.RawType } & Candidature.Instruction.RawType
-  >,
+  instruction: { identifiantProjet: IdentifiantProjet.RawType } & Candidature.Instruction.RawType,
 ) => Promise<{
   démarcheId: string;
   dossiers: Array<{

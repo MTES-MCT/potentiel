@@ -40,7 +40,7 @@ export * as StatutPériode from './statutPériode.valueType.js';
 export type * from './période.entity.js';
 
 // Events
-export { PériodeEvent } from './période.event.js';
+export type { PériodeEvent } from './période.event.js';
 export type { ImportPériodeInitiéEvent } from './importer/importPériodeInitié.event.js';
 export type { PériodeImportéeEvent } from './importer/périodeImportée.event.js';
 
@@ -48,7 +48,7 @@ export type { PériodeImportéeEvent } from './importer/périodeImportée.event.
 export { registerPériodeQueries, registerPériodeUseCases } from './register.js';
 
 // Port
-export * from './port/récupérerProjetsPériode.port.js';
+export * from './port/récupérerCandidaturesÀImporter.port.js';
 
 // Saga
 export * as PériodeSaga from './saga/période.saga.js';
