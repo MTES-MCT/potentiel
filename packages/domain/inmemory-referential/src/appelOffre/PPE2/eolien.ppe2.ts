@@ -654,5 +654,28 @@ Le Candidat peut également être délié de cette obligation selon l’appréci
       champsSupplémentaires: champsSupplémentairesAPartirDeP11,
       typeImport: 'démarche-numérique',
     },
+    {
+      id: '13',
+      title: 'treizième',
+      certificateTemplate: 'ppe2.v2',
+      logo: 'Gouvernement',
+      cahierDesCharges: {
+        référence: 'JO S 193/2026 686324-2026',
+      },
+      puissanceAppelée: 1000,
+      familles: [],
+      donnéesCourriersRéponse: {
+        texteEngagementRéalisationEtModalitésAbandon:
+          texteEngagementRéalisationEtModalitésAbandonAPartirDeP4,
+        texteDélaiPhaseEssai: {
+          référenceParagraphe: '7.1',
+          dispositions: `"Il est interdit pour l’Installation de vendre de l’électricité avant la prise d’effet du contrat, sauf durant d’éventuelles phases d’essais préalables à la prise d’effet du contrat de complément de rémunération dans les conditions de l’article 2.4, auquel cas le producteur devra conserver les justificatifs démontrant qu’il s’agit bien de tests et les tenir à disposition de l’administration et du cocontractant durant la durée du contrat. Lesdites phases ne peuvent excéder une durée de 3 mois à compter de la mise en service cette durée est prolongeable sur justificatif en cas de nécessité révélée durant les essais ou sur demande dument justifiée auprès du ministre chargé de l’énergie."`,
+        },
+      },
+      cahiersDesChargesModifiésDisponibles: [],
+      paragrapheEngagementIPFPGPFC: '3.3.8, 4.3 et 6.5.2',
+      champsSupplémentaires: champsSupplémentairesAPartirDeP11,
+      typeImport: 'démarche-numérique',
+    },
   ],
 };
