@@ -10,7 +10,7 @@ Fonctionnalité: Modifier la typologie d'un projet
         Et la dreal "Dreal du sud" associée à la région du projet
 
     Scénario: Modifier la typologie du projet lauréat
-        Quand le DGEC validateur modifie la typologie du projet lauréat
+        Quand le DGEC validateur modifie la typologie
         Alors l'installation du projet lauréat devrait être mise à jour
         Et la typologie du projet lauréat devrait être mise à jour
 
@@ -24,7 +24,7 @@ Fonctionnalité: Modifier la typologie d'un projet
             | url        | https://potentiel.beta.gouv.fr/laureats/.*                                      |
 
     Scénario: Impossible de modifier la typologie d'un projet sans modification
-        Quand le DGEC validateur modifie la typologie avec une valeur identique pour le projet lauréat
+        Quand le DGEC validateur modifie la typologie avec une valeur identique
         Alors l'utilisateur devrait être informé que "Aucune modification n’a été apportée"
 
     Scénario: Impossible de modifier la typologie d'un projet avec un jeu de typologies identiques

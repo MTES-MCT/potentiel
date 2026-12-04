@@ -1,15 +1,15 @@
 import { faker } from '@faker-js/faker';
 
 import type { PièceJustificative } from '#helpers';
-import { AbstractFixture } from '../../../../fixture.js';
+import { AbstractFixture } from '../../../../../fixture.js';
 
-interface ModifierInstallateur {
+export type ModifierInstallateur = {
   readonly modifiéLe: string;
   readonly modifiéPar: string;
   readonly installateur: string;
   readonly raison: string;
   readonly pièceJustificative: PièceJustificative;
-}
+};
 
 export class ModifierInstallateurFixture
   extends AbstractFixture<ModifierInstallateur>

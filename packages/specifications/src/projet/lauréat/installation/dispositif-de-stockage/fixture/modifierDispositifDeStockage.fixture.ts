@@ -3,19 +3,18 @@ import { faker } from '@faker-js/faker';
 import type { Lauréat } from '@potentiel-domain/projet';
 
 import type { PièceJustificative } from '#helpers';
-import { AbstractFixture } from '../../../../fixture.js';
+import { AbstractFixture } from '../../../../../fixture.js';
 
-export interface EnregistrerChangementDispositifDeStockage {
+export type ModifierDispositifDeStockage = {
   readonly dispositifDeStockage: Lauréat.Installation.DispositifDeStockage.RawType;
-  readonly enregistréLe: string;
-  readonly enregistréPar: string;
-  readonly pièceJustificative: PièceJustificative;
+  readonly dateModification: string;
   readonly raison: string;
-}
+  readonly pièceJustificative: PièceJustificative;
+};
 
-export class EnregistrerChangementDispositifDeStockageFixture
-  extends AbstractFixture<EnregistrerChangementDispositifDeStockage>
-  implements EnregistrerChangementDispositifDeStockage
+export class ModifierDispositifDeStockageFixture
+  extends AbstractFixture<ModifierDispositifDeStockage>
+  implements ModifierDispositifDeStockage
 {
   #dispositifDeStockage!: Lauréat.Installation.DispositifDeStockage.RawType;
 
@@ -23,21 +22,15 @@ export class EnregistrerChangementDispositifDeStockageFixture
     return this.#dispositifDeStockage;
   }
 
-  #enregistréLe!: string;
+  #dateModification!: string;
 
-  get enregistréLe(): string {
-    return this.#enregistréLe;
-  }
-
-  #enregistréPar!: string;
-
-  get enregistréPar(): string {
-    return this.#enregistréPar;
+  get dateModification(): string {
+    return this.#dateModification;
   }
 
   #pièceJustificative!: PièceJustificative;
 
-  get pièceJustificative(): EnregistrerChangementDispositifDeStockage['pièceJustificative'] {
+  get pièceJustificative(): ModifierDispositifDeStockage['pièceJustificative'] {
     return this.#pièceJustificative;
   }
 
@@ -47,10 +40,9 @@ export class EnregistrerChangementDispositifDeStockageFixture
   }
 
   créer(
-    partialFixture?: Partial<Readonly<EnregistrerChangementDispositifDeStockage>>,
-  ): Readonly<EnregistrerChangementDispositifDeStockage> {
+    partialFixture?: Partial<Readonly<ModifierDispositifDeStockage>>,
+  ): Readonly<ModifierDispositifDeStockage> {
     const installationAvecDispositifDeStockage = faker.datatype.boolean();
-
     const fixture = {
       dispositifDeStockage: installationAvecDispositifDeStockage
         ? {
@@ -65,18 +57,16 @@ export class EnregistrerChangementDispositifDeStockageFixture
             }),
           }
         : { installationAvecDispositifDeStockage },
-      enregistréLe: faker.date.recent().toISOString(),
-      enregistréPar: faker.internet.email(),
+      dateModification: faker.date.recent().toISOString(),
       pièceJustificative: faker.potentiel.document(),
       raison: faker.word.words(),
       ...partialFixture,
     };
 
     this.#dispositifDeStockage = fixture.dispositifDeStockage;
-    this.#enregistréLe = fixture.enregistréLe;
+    this.#dateModification = fixture.dateModification;
     this.#pièceJustificative = fixture.pièceJustificative;
     this.#raison = fixture.raison;
-    this.#enregistréPar = fixture.enregistréPar;
 
     this.aÉtéCréé = true;
 

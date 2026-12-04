@@ -3,16 +3,16 @@ import { faker } from '@faker-js/faker';
 import { Candidature } from '@potentiel-domain/projet';
 
 import type { PièceJustificative } from '#helpers';
-import { AbstractFixture } from '../../../../fixture.js';
-import type { LauréatWorld } from '../../lauréat.world.js';
+import { AbstractFixture } from '../../../../../fixture.js';
+import type { LauréatWorld } from '../../../lauréat.world.js';
 
-interface ModifierTypologieInstallation {
+export type ModifierTypologieInstallation = {
   readonly modifiéeLe: string;
   readonly modifiéePar: string;
   readonly typologieInstallation: { typologie: string; détails?: string }[];
   readonly raison: string;
   readonly pièceJustificative: PièceJustificative;
-}
+};
 
 export class ModifierTypologieInstallationFixture
   extends AbstractFixture<ModifierTypologieInstallation>
