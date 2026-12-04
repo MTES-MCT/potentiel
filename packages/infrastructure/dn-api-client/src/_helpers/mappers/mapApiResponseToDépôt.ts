@@ -27,7 +27,7 @@ const colonnes = {
   nomReprésentantLégal: `NOM et Prénom du représentant légal`,
   emailContact: 'Adresse électronique du contact',
   nomProjet: 'Nom du projet',
-  puissanceDuProjetInitial: 'Puissance initiale du parc',
+  puissanceDuProjetInitial: 'Puissance initiale du parc avant renouvellement',
   puissanceDeSite: 'Puissance P+Q',
   prixReference: 'Prix unitaire de référence',
   evaluationCarboneSimplifiée: 'Évaluation carbone simplifiée',
