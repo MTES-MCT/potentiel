@@ -51,7 +51,7 @@ export class PériodeWorld {
       ...(this.#importerPériodeFixture.aÉtéCréé && {
         importéePar: Email.convertirEnValueType(this.#importerPériodeFixture.importéePar),
       }),
-      projetsNonImportés: [],
+      projetsNonImportés: this.#importerPériodeFixture.candidatsInvalides.map((c) => c.identifiant),
     };
 
     return expected;
