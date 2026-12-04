@@ -301,7 +301,6 @@ export class CandidatureAggregate extends AbstractAggregate<
     if (!this.projet.appelOffre.puissanceInitialeCandidatureEnKWc) {
       return puissance;
     }
-
     return Number((puissance / 1000).toFixed(6));
   }
 

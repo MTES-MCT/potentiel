@@ -51,19 +51,25 @@ export async function importerCandidature(
     instruction,
   }: ImporterCandidatureProps,
 ) {
-  const { dépôtValue, détailsValue, identifiantProjet, importéLe, importéPar, instructionValue } =
-    this.candidatureWorld.importerCandidature.créer({
-      identifiantProjet: identifiantProjetValue,
-      dépôt: {
-        ...(nomProjet ? { nomProjet } : {}),
-        ...dépôt,
-      },
-      instruction: {
-        ...instruction,
-        statut,
-      },
-      importéPar: this.utilisateurWorld.validateurFixture.email,
-    });
+  const {
+    rawDépôtValue: dépôtValue,
+    détailsValue,
+    identifiantProjet,
+    importéLe,
+    importéPar,
+    instructionValue,
+  } = this.candidatureWorld.importerCandidature.créer({
+    identifiantProjet: identifiantProjetValue,
+    dépôt: {
+      ...(nomProjet ? { nomProjet } : {}),
+      ...dépôt,
+    },
+    instruction: {
+      ...instruction,
+      statut,
+    },
+    importéPar: this.utilisateurWorld.validateurFixture.email,
+  });
 
   await mediator.send<Candidature.ImporterCandidatureUseCase>({
     type: 'Candidature.UseCase.ImporterCandidature',

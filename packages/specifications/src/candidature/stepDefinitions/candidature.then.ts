@@ -44,9 +44,12 @@ Alors(`la candidature devrait être consultable`, async function (this: Potentie
     // on compare donc aussi les valeurs des champs du dépôt
     // cas particulier du coefficientKChoisi, dont la valeur est déterminé dans le projecteur
     const coefficientKChoisi = actual.dépôt.coefficientKChoisi;
+    // cas particulier pour les valeurs de puissance qui sont converties dans l'agrégat
+    const puissance = actual.dépôt.puissance;
+    const puissanceDeSite = actual.dépôt.puissanceDeSite;
 
     shallowCompareObject(
-      { ...expectedDépôtValue, coefficientKChoisi },
+      { ...expectedDépôtValue, coefficientKChoisi, puissance, puissanceDeSite },
       candidature.dépôt.formatter(),
     );
   });
