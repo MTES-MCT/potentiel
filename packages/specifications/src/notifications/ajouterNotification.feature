@@ -124,4 +124,14 @@ Fonctionnalité: Ajouter une notification suite à une information enregistrée
       | domaine | installation |
       | date    | 2026-01-18   |
 
-# type DomainesAvecInformationEnregistrée = "typologieInstallation"
+  Scénario: Ajouter une notification suite à un changement d'installateur enregistré
+    Etant donné le projet lauréat "Du boulodrome de Rieupeyroux" avec :
+      | appel d'offres | PPE2 - Petit PV Bâtiment |
+      | région         | Occitanie                |
+    Et la dreal "Dreal Occitanie" associée à la région du projet
+    Quand le porteur enregistre un changement d'installateur avec :
+      | date d'enregistrement | 2026-03-16 |
+    Alors une notification a été ajoutée pour la dreal avec :
+      | type    | changement   |
+      | domaine | installation |
+      | date    | 2026-03-16   |

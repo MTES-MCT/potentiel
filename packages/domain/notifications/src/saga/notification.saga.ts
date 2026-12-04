@@ -17,7 +17,8 @@ export type SubscriptionEvent =
   | Lauréat.Producteur.ChangementProducteurEnregistréEvent
   | Lauréat.NatureDeLExploitation.ChangementNatureDeLExploitationEnregistréEvent
   | Lauréat.ChangementNomProjetEnregistréEvent
-  | Lauréat.Installation.ChangementDispositifDeStockageEnregistréEvent;
+  | Lauréat.Installation.ChangementDispositifDeStockageEnregistréEvent
+  | Lauréat.Installation.ChangementInstallateurEnregistréEvent;
 
 export type Execute = Message<'System.Notification.Saga.Execute', SubscriptionEvent>;
 
@@ -78,6 +79,7 @@ export const register = () => {
             'ChangementNatureDeLExploitationEnregistré-V1',
             'ChangementNomProjetEnregistré-V1',
             'ChangementDispositifDeStockageEnregistré-V1',
+            'ChangementInstallateurEnregistré-V1',
           ),
         },
         notificationAjoutéeHandler,
