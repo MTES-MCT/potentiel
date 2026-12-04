@@ -112,4 +112,16 @@ Fonctionnalité: Ajouter une notification suite à une information enregistrée
       | domaine | lauréat    |
       | date    | 2026-01-18 |
 
-# type DomainesAvecInformationEnregistrée =  "nomProjet" | "siteDeProduction" | "dispositifDeStockage" | "typologieInstallation"
+  Scénario: Ajouter une notification suite à un changement de dispositif de stockage enregistré
+    Etant donné le projet lauréat "Du boulodrome de Morteau" avec :
+      | appel d'offres | PPE2 - Eolien           |
+      | région         | Bourgogne-Franche-Comté |
+    Et la dreal "Dreal Bourgogne-Franche-Comté" associée à la région du projet
+    Quand le porteur enregistre un changement de dispositif de stockage avec :
+      | date d'enregistrement | 2026-01-18 |
+    Alors une notification a été ajoutée pour la dreal avec :
+      | type    | changement   |
+      | domaine | installation |
+      | date    | 2026-01-18   |
+
+# type DomainesAvecInformationEnregistrée = "typologieInstallation"
