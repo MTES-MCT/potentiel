@@ -88,4 +88,28 @@ Fonctionnalité: Ajouter une notification suite à une information enregistrée
       | domaine | nature-de-l-exploitation |
       | date    | 2026-12-04               |
 
+  Scénario: Ajouter une notification suite à un changement d'installateur enregistré
+    Etant donné le projet lauréat "Du boulodrome de Verdun" avec :
+      | appel d'offres | PPE2 - Eolien |
+      | région         | Grand Est     |
+    Et la dreal "Dreal Grand Est" associée à la région du projet
+    Quand le porteur enregistre un changement de fournisseur avec :
+      | date d'enregistrement | 2026-12-05 |
+    Alors une notification a été ajoutée pour la dreal avec :
+      | type    | changement  |
+      | domaine | fournisseur |
+      | date    | 2026-12-05  |
 
+  Scénario: Ajouter une notification suite à un changement de nom de projet enregistré
+    Etant donné le projet lauréat "Du boulodrome de Merignac" avec :
+      | appel d'offres | PPE2 - Innovation  |
+      | région         | Nouvelle-Aquitaine |
+    Et la dreal "Dreal Nouvelle-Aquitaine" associée à la région du projet
+    Quand le porteur enregistre un changement de nom du projet avec :
+      | date d'enregistrement | 2026-01-18 |
+    Alors une notification a été ajoutée pour la dreal avec :
+      | type    | changement |
+      | domaine | lauréat    |
+      | date    | 2026-01-18 |
+
+# type DomainesAvecInformationEnregistrée =  "nomProjet" | "siteDeProduction" | "dispositifDeStockage" | "typologieInstallation"
