@@ -127,6 +127,7 @@ export default async function Page(props: PageProps) {
             label: getTechnologieTypeLabel(technologie),
             value: technologie,
           })),
+          multiple: true,
         },
       ];
 

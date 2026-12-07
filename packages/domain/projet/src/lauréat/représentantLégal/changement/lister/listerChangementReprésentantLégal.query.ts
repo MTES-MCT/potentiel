@@ -90,7 +90,7 @@ export const registerListerChangementReprésentantLégalQuery = ({
           entity: 'candidature',
           on: 'identifiantProjet',
           where: {
-            technologie: technologie?.length ? Where.matchAny(technologie) : undefined,
+            technologieCalculée: technologie?.length ? Where.matchAny(technologie) : undefined,
           },
         },
       ],

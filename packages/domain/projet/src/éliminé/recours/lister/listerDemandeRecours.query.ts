@@ -76,7 +76,7 @@ export const registerListerDemandeRecoursQuery = ({
             localité: {
               région: Where.matchAny(scope.régions),
             },
-            technologie: technologie?.length ? Where.matchAny(technologie) : undefined,
+            technologieCalculée: technologie?.length ? Where.matchAny(technologie) : undefined,
           },
         },
       },
