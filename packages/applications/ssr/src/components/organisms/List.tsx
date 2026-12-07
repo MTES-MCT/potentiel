@@ -22,7 +22,7 @@ export const List = <TItem,>({
     <ul>
       {items.map(({ key, ...item }) => (
         <li className="mb-6" key={key}>
-          <Tile className="flex flex-col md:flex-row md:justify-between" >
+          <Tile className="flex flex-col md:flex-row md:justify-between">
             <ItemComponent {...item} />
           </Tile>
         </li>
