@@ -11,7 +11,9 @@ import type { Notification } from '@potentiel-domain/notifications';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import type { IdentifiantParameter } from '@/utils/identifiantParameter';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
+import { mapToRangeOptions } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
+import { transformToOptionalEnumArray } from '../_helpers';
 import { getAppelOffresParCycle } from '../_helpers/getAppelOffresParCycle';
 import { optionalStringArray } from '../_helpers/optionalStringArray';
 import { NotificationsListPage } from './NotificationsList.page';
@@ -19,9 +21,9 @@ import { NotificationsListPage } from './NotificationsList.page';
 const searchParamsSchema = z.object({
   page: z.coerce.number().default(1),
   appelOffre: optionalStringArray,
+  domaine: transformToOptionalEnumArray(z.enum(AppelOffre.domainesAvecInformationEnregistrée)),
   cycle: z.enum(AppelOffre.cycles).optional(),
-  // array string
-  // ajouter domaines
+  nomProjet: z.string().optional(),
 });
 
 type SearchParams = keyof z.infer<typeof searchParamsSchema>;
@@ -38,7 +40,8 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
   const searchParams = await props.searchParams;
   return PageWithErrorHandling(async () =>
     withUtilisateur(async (utilisateur) => {
-      const { page, appelOffre, cycle } = searchParamsSchema.parse(searchParams);
+      const { page, appelOffre, cycle, domaine, nomProjet } =
+        searchParamsSchema.parse(searchParams);
 
       const appelOffresRegroupés = await getAppelOffresParCycle();
       const appelOffresFiltrésParCycle = cycle
@@ -47,10 +50,18 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
 
       const notifications = await mediator.send<Notification.ListerNotificationsQuery>({
         type: 'Notification.Query.ListerNotifications',
-        data: { identifiantUtilisateur: utilisateur.identifiantUtilisateur.email },
+        data: {
+          identifiantUtilisateur: utilisateur.identifiantUtilisateur.email,
+          appelOffre,
+          nomProjet,
+          domaine,
+          range: mapToRangeOptions({
+            currentPage: page,
+            itemsPerPage: 10,
+          }),
+        },
       });
 
-      // Ajouter filtres par domaine
       const filters: ListFilterItem<SearchParams>[] = [
         {
           label: "Cycle d'appels d'offres",
@@ -66,6 +77,15 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
           options: appelOffresFiltrésParCycle.map((appelOffre) => ({
             label: appelOffre,
             value: appelOffre,
+          })),
+          multiple: true,
+        },
+        {
+          label: `Domaine`,
+          searchParamKey: 'domaine',
+          options: AppelOffre.domainesAvecInformationEnregistrée.map((domaine) => ({
+            label: domaine,
+            value: domaine,
           })),
           multiple: true,
         },
