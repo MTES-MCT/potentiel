@@ -21,57 +21,55 @@ export const NotificationListItem: FC<NotificationListItemProps> = ({
   identifiantProjet,
   date,
   domaine,
-}) => {
-  return (
-    <LinkListItem
-      link={{
-        linkProps: {
+}) => (
+  <LinkListItem
+    link={{
+      linkProps: {
+        href: mapDomaineNotificationToLink(
+          domaine,
+          IdentifiantProjet.bind(identifiantProjet).formatter(),
+          date.date,
+        ),
+        'aria-label': 'Lien vers le changement',
+      },
+    }}
+    subtext={<span>Date du changement : {<FormattedDate date={date.date} />}</span>}
+    heading={
+      <ProjectListItemHeading
+        prefix="Changement du représentant légal du projet"
+        identifiantProjet={IdentifiantProjet.bind(identifiantProjet)}
+        nomProjet={'coucou'}
+      />
+    }
+    actions={
+      <Button
+        size="small"
+        iconId="ri-delete-bin-line"
+        priority="tertiary no outline"
+        linkProps={{
           href: mapDomaineNotificationToLink(
             domaine,
             IdentifiantProjet.bind(identifiantProjet).formatter(),
             date.date,
           ),
           'aria-label': 'Lien vers le changement',
-        },
-      }}
-      subtext={<span>Date du changement : {<FormattedDate date={date.date} />}</span>}
-      heading={
-        <ProjectListItemHeading
-          prefix="Changement du représentant légal du projet"
-          identifiantProjet={IdentifiantProjet.bind(identifiantProjet)}
-          nomProjet={'coucou'}
-        />
-      }
-      actions={
-        <Button
-          size="small"
-          iconId="ri-delete-bin-line"
-          priority="tertiary no outline"
-          linkProps={{
-            href: mapDomaineNotificationToLink(
-              domaine,
-              IdentifiantProjet.bind(identifiantProjet).formatter(),
-              date.date,
-            ),
-            'aria-label': 'Lien vers le changement',
-          }}
-          // biome-ignore lint/correctness/noChildrenProp: meilleur affichage du bouton avec cette astuce
-          children={undefined}
-        />
-      }
+        }}
+        // biome-ignore lint/correctness/noChildrenProp: meilleur affichage du bouton avec cette astuce
+        children={undefined}
+      />
+    }
+  >
+    <TertiaryLink
+      href={mapDomaineNotificationToLink(
+        domaine,
+        IdentifiantProjet.bind(identifiantProjet).formatter(),
+        date.date,
+      )}
     >
-      <TertiaryLink
-        href={mapDomaineNotificationToLink(
-          domaine,
-          IdentifiantProjet.bind(identifiantProjet).formatter(),
-          date.date,
-        )}
-      >
-        Consulter le changement
-      </TertiaryLink>
-    </LinkListItem>
-  );
-};
+      Consulter le changement
+    </TertiaryLink>
+  </LinkListItem>
+);
 
 const mapDomaineNotificationToLink = (
   domaine: AppelOffre.DomainesAvecInformationEnregistrée,
