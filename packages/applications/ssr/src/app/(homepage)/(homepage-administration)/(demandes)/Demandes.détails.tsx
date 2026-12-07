@@ -45,12 +45,12 @@ export const DemandesDétails = ({
         />
       ))}
       {garantiesFinancières &&
-        garantiesFinancièresTiles.map(({ key, titre, ariaLabel, nEstPasÀInstruire }) => (
+        garantiesFinancièresTiles.map(({ key, titre, ariaLabel, typeDemande }) => (
           <DemandeTile
             key={key}
             titre={titre}
             ariaLabel={ariaLabel}
-            nEstPasÀInstruire={nEstPasÀInstruire}
+            typeDemande={typeDemande}
             total={garantiesFinancières[key].total}
             new={garantiesFinancières[key].new}
             href={
@@ -86,6 +86,7 @@ const garantiesFinancièresTiles: GarantiesFinancièresTile[] = [
     key: 'dépôt',
     titre: 'Garanties financières à valider',
     ariaLabel: 'Voir les garanties financières à valider',
+    typeDemande: 'dépôt',
   },
   {
     key: 'demandeMainlevée',
@@ -96,6 +97,6 @@ const garantiesFinancièresTiles: GarantiesFinancièresTile[] = [
     key: 'projetEnAttente',
     titre: 'Projets sans garanties financières',
     ariaLabel: 'Voir les projets sans garanties financières',
-    nEstPasÀInstruire: true,
+    typeDemande: 'projet',
   },
 ];

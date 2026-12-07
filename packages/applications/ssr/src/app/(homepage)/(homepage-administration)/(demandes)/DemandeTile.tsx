@@ -2,13 +2,44 @@ import { fr } from '@codegouvfr/react-dsfr';
 import Tile from '@codegouvfr/react-dsfr/Tile';
 import clsx from 'clsx';
 
+export type DemandeTileType = 'demande' | 'dépôt' | 'projet';
+
+type DemandeTileLibellés = {
+  élément: {
+    singulier: string;
+    pluriel: string;
+  };
+  récent?: {
+    singulier: string;
+    pluriel: string;
+  };
+  aucun: string;
+};
+
+const libellésParType: Record<DemandeTileType, DemandeTileLibellés> = {
+  demande: {
+    élément: { singulier: 'demande à instruire', pluriel: 'demandes à instruire' },
+    récent: { singulier: 'demande récente', pluriel: 'demandes récentes' },
+    aucun: 'Aucune demande à instruire',
+  },
+  dépôt: {
+    élément: { singulier: 'dépôt à instruire', pluriel: 'dépôts à instruire' },
+    récent: { singulier: 'dépôt récent', pluriel: 'dépôts récents' },
+    aucun: 'Aucun dépôt à instruire',
+  },
+  projet: {
+    élément: { singulier: 'projet', pluriel: 'projets' },
+    aucun: 'Aucun projet',
+  },
+};
+
 export type DemandeTileProps = {
   titre: string;
   ariaLabel: string;
   href: string;
   total: number;
   new: number;
-  nEstPasÀInstruire?: true;
+  typeDemande?: DemandeTileType;
 };
 
 export const DemandeTile = ({
@@ -17,25 +48,13 @@ export const DemandeTile = ({
   href,
   total,
   new: newCount,
-  nEstPasÀInstruire,
+  typeDemande = 'demande',
 }: DemandeTileProps) => {
+  const { élément, récent, aucun } = libellésParType[typeDemande];
   const récents =
-    newCount === 1 ? 'dont une demande récente' : `dont ${newCount} demandes récentes`;
-  const commonDesc = total ? (
-    <>
-      <span className="font-semibold">
-        {total} {total > 1 ? 'demandes' : 'demande'} à instruire
-      </span>
-      {newCount > 0 && (
-        <>
-          <br />
-          <span className={clsx(fr.cx('fr-text--sm', 'fr-notice--info'), 'px-1')}>{récents}</span>
-        </>
-      )}
-    </>
-  ) : (
-    'Aucune demande à instruire'
-  );
+    récent && newCount > 0
+      ? `dont ${newCount} ${newCount > 1 ? récent.pluriel : récent.singulier}`
+      : undefined;
 
   return (
     <Tile
@@ -43,21 +62,25 @@ export const DemandeTile = ({
       enlargeLinkOrButton
       linkProps={{
         href,
-        'aria-label': `${ariaLabel}${newCount > 0 ? ` (${récents})` : ''}`,
+        'aria-label': `${ariaLabel}${récents ? ` (${récents})` : ''}`,
       }}
       orientation="horizontal"
       title={titre}
       desc={
-        nEstPasÀInstruire ? (
-          total ? (
-            <span className="font-semibold">
-              {total} {total > 1 ? 'projets' : 'projet'}
-            </span>
-          ) : (
-            <span>Aucun projet</span>
-          )
+        total ? (
+          <>
+            <span className="font-semibold">{`${total} ${total > 1 ? élément.pluriel : élément.singulier}`}</span>
+            {récents && (
+              <>
+                <br />
+                <span className={clsx(fr.cx('fr-text--sm', 'fr-notice--info'), 'px-1')}>
+                  {récents}
+                </span>
+              </>
+            )}
+          </>
         ) : (
-          commonDesc
+          aucun
         )
       }
       titleAs="h3"
