@@ -19,7 +19,9 @@ Quand(
     const exemple = datatable.rowsHash();
     await modifierÉvaluationCarbone.call(
       this,
-      this.lauréatWorld.fournisseurWorld.mapExempleToFixtureValues(exemple),
+      this.lauréatWorld.fournisseurWorld.modifierÉvaluationCarbone.mapExempleToFixtureValues(
+        exemple,
+      ),
     );
   },
 );
@@ -52,7 +54,7 @@ Quand(
     await mettreÀJourFournisseur.call(
       this,
       'information-enregistrée',
-      this.lauréatWorld.fournisseurWorld.mapExempleToFixtureValues(exemple),
+      this.lauréatWorld.fournisseurWorld.mettreÀJourFournisseur.mapExempleToFixtureValues(exemple),
     );
   },
 );
@@ -95,7 +97,7 @@ Quand(
     await mettreÀJourFournisseur.call(
       this,
       'modification-admin',
-      this.lauréatWorld.fournisseurWorld.mapExempleToFixtureValues(exemple),
+      this.lauréatWorld.fournisseurWorld.mettreÀJourFournisseur.mapExempleToFixtureValues(exemple),
     );
   },
 );

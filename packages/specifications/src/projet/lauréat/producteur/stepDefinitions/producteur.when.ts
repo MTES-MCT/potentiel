@@ -16,9 +16,10 @@ Quand(
   'le porteur enregistre un changement de producteur avec :',
   async function (this: PotentielWorld, datatable: DataTable) {
     try {
-      const partialFixture = this.lauréatWorld.producteurWorld.mapExempleToFixtureValues(
-        datatable.rowsHash(),
-      );
+      const partialFixture =
+        this.lauréatWorld.producteurWorld.enregistrerChangementProducteurFixture.mapExempleToFixtureValues(
+          datatable.rowsHash(),
+        );
 
       await enregistrerChangementProducteur.call(this, partialFixture);
     } catch (error) {
@@ -95,7 +96,9 @@ Quand(
       await modifierProducteur.call(this, identifiantProjet, {
         producteur: this.candidatureWorld.importerCandidature.dépôtValue.nomCandidat,
         siret: this.candidatureWorld.importerCandidature.dépôtValue.numéroIdentification?.siret,
-        ...this.lauréatWorld.producteurWorld.mapExempleToFixtureValues(exemple),
+        ...this.lauréatWorld.producteurWorld.modifierProducteurFixture.mapExempleToFixtureValues(
+          exemple,
+        ),
       });
     } catch (error) {
       this.error = error as Error;

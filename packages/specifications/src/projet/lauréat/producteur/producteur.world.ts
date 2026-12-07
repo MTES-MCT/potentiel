@@ -1,12 +1,8 @@
 import { DateTime, Email } from '@potentiel-domain/common';
 import { type IdentifiantProjet, Lauréat } from '@potentiel-domain/projet';
 
-import { type FieldToExempleMapper, mapDateTime, mapToExemple } from '#helpers';
 import { CorrigerNuméroIdentificationFixture } from './fixture/corrigerNuméroIdentification.fixture.js';
-import {
-  type EnregistrerChangementProducteur,
-  EnregistrerChangementProducteurFixture,
-} from './fixture/enregistrerChangementProducteur.fixture.js';
+import { EnregistrerChangementProducteurFixture } from './fixture/enregistrerChangementProducteur.fixture.js';
 import { ModifierProducteurFixture } from './fixture/modifierProducteur.fixture.js';
 
 export class ProducteurWorld {
@@ -29,16 +25,6 @@ export class ProducteurWorld {
     this.#enregistrerChangementProducteurFixture = new EnregistrerChangementProducteurFixture();
     this.#modifierProducteurFixture = new ModifierProducteurFixture();
     this.#corrigerNuméroIdentificationFixture = new CorrigerNuméroIdentificationFixture();
-  }
-
-  mapExempleToFixtureValues(exemple: Record<string, string>) {
-    const producteurMap: FieldToExempleMapper<EnregistrerChangementProducteur> = {
-      producteur: ['producteur'],
-      siret: ['siret'],
-      enregistréLe: [`date d'enregistrement`, mapDateTime],
-    };
-
-    return mapToExemple(exemple, producteurMap);
   }
 
   mapToExpected(

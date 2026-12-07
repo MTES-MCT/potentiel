@@ -7,6 +7,7 @@ import type { Iso8601DateTime } from '@potentiel-libraries/iso8601-datetime';
 import { convertFixtureFileToReadableStream } from '../../../../../helpers/convertFixtureFileToReadable.js';
 import type { PotentielWorld } from '../../../../../potentiel.world.js';
 import type { EnregistrerGarantiesFinancières } from '../fixtures/enregistrerGarantiesFinancières.fixture.js';
+import type { ModifierGarantiesFinancières } from '../fixtures/modifierGarantiesFinancières.fixture.js';
 
 EtantDonné(
   'des garanties financières actuelles pour le projet lauréat avec :',
@@ -15,7 +16,9 @@ EtantDonné(
     await enregistrerOuModifierSiExistantes.call(
       this,
       this.lauréatWorld.identifiantProjet,
-      this.lauréatWorld.garantiesFinancièresWorld.actuelles.mapExempleToFixtureValues(exemple),
+      this.lauréatWorld.garantiesFinancièresWorld.actuelles.enregistrer.mapExempleToFixtureValues(
+        exemple,
+      ),
     );
   },
 );
@@ -117,7 +120,7 @@ export async function enregistrerGarantiesFinancièresActuelles(
 export async function modifierGarantiesFinancièresActuelles(
   this: PotentielWorld,
   identifiantProjet: IdentifiantProjet.ValueType,
-  props: Partial<EnregistrerGarantiesFinancières>,
+  props: Partial<ModifierGarantiesFinancières>,
 ) {
   const {
     type,

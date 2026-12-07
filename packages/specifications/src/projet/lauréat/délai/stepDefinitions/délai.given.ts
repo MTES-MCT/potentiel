@@ -28,7 +28,7 @@ EtantDonné(
     await demanderDélai.call(this, {
       identifiantProjet: this.lauréatWorld.identifiantProjet.formatter(),
       motif: Lauréat.Délai.MotifDemandeDélai.prolongationDélaiAchèvement.formatter(),
-      ...this.lauréatWorld.délaiWorld.mapExempleToFixtureValues(exemple),
+      ...this.lauréatWorld.délaiWorld.demanderDélaiFixture.mapExempleToFixtureValues(exemple),
     });
   },
 );
@@ -62,7 +62,7 @@ EtantDonné(
     await demanderDélai.call(this, {
       identifiantProjet: this.lauréatWorld.identifiantProjet.formatter(),
       motif: Lauréat.Délai.MotifDemandeDélai.prolongationDélaiAchèvement.formatter(),
-      ...this.lauréatWorld.délaiWorld.mapExempleToFixtureValues(exemple),
+      ...this.lauréatWorld.délaiWorld.demanderDélaiFixture.mapExempleToFixtureValues(exemple),
     });
     await passerDemanderDélaiEnInstruction.call(this);
   },

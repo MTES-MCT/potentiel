@@ -1,13 +1,6 @@
-import { mapBoolean, mapDateTime, mapToExemple } from '#helpers';
 import { ImporterDemandeComplèteRaccordementFixture } from './fixtures/importerDemandeComplèteDeRaccordement.fixture.js';
-import {
-  type ModifierDemandeComplèteRaccordement,
-  ModifierDemandeComplèteRaccordementFixture,
-} from './fixtures/modifierDemandeComplèteDeRaccordement.fixture.js';
-import {
-  type TransmettreDemandeComplèteRaccordement,
-  TransmettreDemandeComplèteRaccordementFixture,
-} from './fixtures/transmettreDemandeComplèteDeRaccordement.fixture.js';
+import { ModifierDemandeComplèteRaccordementFixture } from './fixtures/modifierDemandeComplèteDeRaccordement.fixture.js';
+import { TransmettreDemandeComplèteRaccordementFixture } from './fixtures/transmettreDemandeComplèteDeRaccordement.fixture.js';
 
 export class DemandeComplèteRaccordementWorld {
   readonly transmettreFixture = new TransmettreDemandeComplèteRaccordementFixture();
@@ -20,15 +13,5 @@ export class DemandeComplèteRaccordementWorld {
       this.transmettreFixture.mapToExpected(nouvelleRéférenceDossier) ??
       this.importerFixture.mapToExpected(nouvelleRéférenceDossier)
     );
-  }
-
-  mapExempleToFixtureValues(exemple: Record<string, string>) {
-    return mapToExemple<
-      TransmettreDemandeComplèteRaccordement & ModifierDemandeComplèteRaccordement
-    >(exemple, {
-      dateQualification: ['La date de qualification', mapDateTime],
-      référenceDossier: ['La référence du dossier de raccordement'],
-      estUnNouveauDocument: ['Le document a été modifié ?', mapBoolean],
-    });
   }
 }

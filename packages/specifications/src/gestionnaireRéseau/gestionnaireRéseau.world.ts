@@ -1,15 +1,8 @@
 import { Email, ExpressionRegulière } from '@potentiel-domain/common';
 import { GestionnaireRéseau } from '@potentiel-domain/reseau';
 
-import { type FieldToExempleMapper, mapToExemple } from '#helpers';
-import {
-  type AjouterGestionnaireRéseau,
-  AjouterGestionnaireRéseauFixture,
-} from './fixture/ajouterGestionnaireRéseau.fixture.js';
-import {
-  type ModifierGestionnaireRéseau,
-  ModifierGestionnaireRéseauFixture,
-} from './fixture/modifierGestionnaireRéseau.fixture.js';
+import { AjouterGestionnaireRéseauFixture } from './fixture/ajouterGestionnaireRéseau.fixture.js';
+import { ModifierGestionnaireRéseauFixture } from './fixture/modifierGestionnaireRéseau.fixture.js';
 
 type GestionnaireRéseauItem = {
   codeEIC: string;
@@ -58,18 +51,6 @@ export class GestionnaireRéseauWorld {
   constructor() {
     this.#ajouterGestionnaireRéseauFixture = new AjouterGestionnaireRéseauFixture(this);
     this.#modifierGestionnaireRéseauFixture = new ModifierGestionnaireRéseauFixture();
-  }
-
-  mapExempleToFixtureValues(exemple: Record<string, string>) {
-    const gestionnaireRéseauMap: FieldToExempleMapper<
-      AjouterGestionnaireRéseau & ModifierGestionnaireRéseau
-    > = {
-      codeEIC: ['Code EIC'],
-      raisonSociale: ['Raison sociale'],
-      expressionReguliere: ['Expression régulière'],
-    };
-
-    return mapToExemple(exemple, gestionnaireRéseauMap);
   }
 
   mapToExpected() {
