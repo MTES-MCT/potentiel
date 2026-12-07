@@ -57,7 +57,7 @@ export const NotificationListItem: FC<NotificationListItemProps> = ({
               IdentifiantProjet.bind(identifiantProjet).formatter(),
               date.date,
             ),
-            'aria-label': 'Lien vers le changement',
+            'aria-label': 'Marquer comme lu',
           }}
         >
           {' '}
