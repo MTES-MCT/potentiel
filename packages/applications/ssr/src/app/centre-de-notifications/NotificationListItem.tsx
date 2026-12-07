@@ -78,17 +78,22 @@ const mapDomaineNotificationToLink = (
   date: string,
 ): string => {
   return match(domaine)
-    .with('représentantLégal', () =>
-      Routes.ReprésentantLégal.changement.détails(identifiantProjet, date),
-    )
     .with('actionnaire', () => Routes.Actionnaire.changement.détails(identifiantProjet, date))
-    .with('puissance', () => Routes.Puissance.changement.détails(identifiantProjet, date))
     .with('dispositifDeStockage', () =>
       Routes.Installation.changement.dispositifDeStockage.détails(identifiantProjet, date),
     )
+    .with('fournisseur', () => Routes.Fournisseur.changement.détails(identifiantProjet, date))
     .with('installateur', () =>
       Routes.Installation.changement.installateur.détails(identifiantProjet, date),
     )
+    .with('natureDeLExploitation', () =>
+      Routes.NatureDeLExploitation.changement.détails(identifiantProjet, date),
+    )
     .with('nomProjet', () => Routes.Lauréat.changement.nomProjet.détails(identifiantProjet, date))
-    .otherwise(() => '#');
+    .with('producteur', () => Routes.Producteur.changement.détails(identifiantProjet, date))
+    .with('puissance', () => Routes.Puissance.changement.détails(identifiantProjet, date))
+    .with('représentantLégal', () =>
+      Routes.ReprésentantLégal.changement.détails(identifiantProjet, date),
+    )
+    .exhaustive();
 };
