@@ -13,21 +13,18 @@ type DemandeTileLibellés = {
     singulier: string;
     pluriel: string;
   };
-  suffixe?: string;
   aucun: string;
 };
 
 const libellésParType: Record<DemandeTileType, DemandeTileLibellés> = {
   demande: {
-    élément: { singulier: 'demande', pluriel: 'demandes' },
-    récent: { singulier: 'une demande récente', pluriel: 'demandes récentes' },
-    suffixe: 'à instruire',
+    élément: { singulier: 'demande à instruire', pluriel: 'demandes à instruire' },
+    récent: { singulier: 'demande récente', pluriel: 'demandes récentes' },
     aucun: 'Aucune demande à instruire',
   },
   dépôt: {
-    élément: { singulier: 'dépôt', pluriel: 'dépôts' },
-    récent: { singulier: 'un dépôt récent', pluriel: 'dépôts récents' },
-    suffixe: 'à instruire',
+    élément: { singulier: 'dépôt à instruire', pluriel: 'dépôts à instruire' },
+    récent: { singulier: 'dépôt récent', pluriel: 'dépôts récents' },
     aucun: 'Aucun dépôt à instruire',
   },
   projet: {
@@ -53,12 +50,10 @@ export const DemandeTile = ({
   new: newCount,
   typeDemande = 'demande',
 }: DemandeTileProps) => {
-  const { élément, récent, suffixe, aucun } = libellésParType[typeDemande];
+  const { élément, récent, aucun } = libellésParType[typeDemande];
   const récents =
     récent && newCount > 0
-      ? newCount === 1
-        ? `dont ${récent.singulier}`
-        : `dont ${newCount} ${récent.pluriel}`
+      ? `dont ${newCount} ${newCount > 1 ? récent.pluriel : récent.singulier}`
       : undefined;
 
   return (
@@ -74,11 +69,7 @@ export const DemandeTile = ({
       desc={
         total ? (
           <>
-            <span className="font-semibold">
-              {[total, total > 1 ? élément.pluriel : élément.singulier, suffixe]
-                .filter(Boolean)
-                .join(' ')}
-            </span>
+            <span className="font-semibold">{`${total} ${total > 1 ? élément.pluriel : élément.singulier}`}</span>
             {récents && (
               <>
                 <br />
