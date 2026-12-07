@@ -15,6 +15,7 @@ import { mapToRangeOptions } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import { transformToOptionalEnumArray } from '../_helpers';
 import { getAppelOffresParCycle } from '../_helpers/getAppelOffresParCycle';
+import { getDomaineAvecInformationEnregistréeLabel } from '../_helpers/getDomaineAvecInformationEnregistréeLabel';
 import { optionalStringArray } from '../_helpers/optionalStringArray';
 import { NotificationsListPage } from './NotificationsList.page';
 
@@ -52,7 +53,7 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
         type: 'Notification.Query.ListerNotifications',
         data: {
           identifiantUtilisateur: utilisateur.identifiantUtilisateur.email,
-          appelOffre,
+          appelOffre: appelOffresFiltrésParCycle,
           nomProjet,
           domaine,
           range: mapToRangeOptions({
@@ -84,7 +85,7 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
           label: `Domaine`,
           searchParamKey: 'domaine',
           options: AppelOffre.domainesAvecInformationEnregistrée.map((domaine) => ({
-            label: domaine,
+            label: getDomaineAvecInformationEnregistréeLabel(domaine),
             value: domaine,
           })),
           multiple: true,
