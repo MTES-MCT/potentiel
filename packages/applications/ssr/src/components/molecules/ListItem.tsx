@@ -1,5 +1,3 @@
-import type { RegisteredLinkProps } from '@codegouvfr/react-dsfr/link';
-import Link from 'next/link';
 import type React from 'react';
 
 import type { Iso8601DateTime } from '@potentiel-libraries/iso8601-datetime';
@@ -38,23 +36,5 @@ export const ListItem: React.FC<ListItemProps> = ({
         {actions}
       </div>
     </div>
-  </div>
-);
-
-type LinkListItemProps = ListItemProps & {
-  link: { linkProps: RegisteredLinkProps };
-};
-//
-export const LinkListItem: React.FC<LinkListItemProps> = ({ link, ...listItemProps }) => (
-  <div className="relative w-full hover:bg-dsfr-background-default-grey-hover p-4">
-    <Link
-      {...link.linkProps}
-      className="absolute inset-0 z-10"
-      // la propriété du DSFR qui surligne les liens
-      style={{ '--underline-img': 'none' } as React.CSSProperties}
-    >
-      <span className="sr-only">{/* libeller le lien */}</span>
-    </Link>
-    <ListItem {...listItemProps} />
   </div>
 );
