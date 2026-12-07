@@ -9,8 +9,7 @@ import type { Notification } from '@potentiel-domain/notifications';
 import { IdentifiantProjet } from '@potentiel-domain/projet';
 
 import { FormattedDate } from '@/components/atoms/FormattedDate';
-import { TertiaryLink } from '@/components/atoms/form/TertiaryLink';
-import { LinkListItem } from '@/components/molecules/ListItem';
+import { ListItem } from '@/components/molecules/ListItem';
 import { ProjectListItemHeading } from '@/components/molecules/projet/liste/ProjectListItemHeading';
 
 export type NotificationListItemProps = PlainType<
@@ -22,18 +21,7 @@ export const NotificationListItem: FC<NotificationListItemProps> = ({
   date,
   domaine,
 }) => (
-  <LinkListItem
-    link={{
-      linkProps: {
-        href: mapDomaineNotificationToLink(
-          domaine,
-          IdentifiantProjet.bind(identifiantProjet).formatter(),
-          date.date,
-        ),
-        'aria-label': 'Lien vers le changement',
-      },
-    }}
-    subtext={<span>Date du changement : {<FormattedDate date={date.date} />}</span>}
+  <ListItem
     heading={
       <ProjectListItemHeading
         prefix="Changement du représentant légal du projet"
@@ -44,8 +32,7 @@ export const NotificationListItem: FC<NotificationListItemProps> = ({
     actions={
       <Button
         size="small"
-        iconId="ri-delete-bin-line"
-        priority="tertiary no outline"
+        priority="primary"
         linkProps={{
           href: mapDomaineNotificationToLink(
             domaine,
@@ -54,21 +41,30 @@ export const NotificationListItem: FC<NotificationListItemProps> = ({
           ),
           'aria-label': 'Lien vers le changement',
         }}
-        // biome-ignore lint/correctness/noChildrenProp: meilleur affichage du bouton avec cette astuce
-        children={undefined}
-      />
+      >
+        Consulter
+      </Button>
+    }
+    subtext={
+      <span className="text-sm">Changement en date du : {<FormattedDate date={date.date} />}</span>
     }
   >
-    <TertiaryLink
-      href={mapDomaineNotificationToLink(
-        domaine,
-        IdentifiantProjet.bind(identifiantProjet).formatter(),
-        date.date,
-      )}
+    <Button
+      size="small"
+      iconId="ri-delete-bin-line"
+      priority="tertiary no outline"
+      linkProps={{
+        href: mapDomaineNotificationToLink(
+          domaine,
+          IdentifiantProjet.bind(identifiantProjet).formatter(),
+          date.date,
+        ),
+        'aria-label': 'Lien vers le changement',
+      }}
     >
-      Consulter le changement
-    </TertiaryLink>
-  </LinkListItem>
+      Marquer comme lu
+    </Button>
+  </ListItem>
 );
 
 const mapDomaineNotificationToLink = (
