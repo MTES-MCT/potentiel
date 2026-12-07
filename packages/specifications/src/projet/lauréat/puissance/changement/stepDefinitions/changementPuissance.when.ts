@@ -112,17 +112,19 @@ Quand(
     }
   },
 );
+type DemanderChangementPuissanceProps = {
+  ratioPuissanceValue: number;
+  puissanceDeSiteValue?: number;
+  ratioPuissanceValueDeSite?: number;
+};
+
 export async function demanderChangementPuissance(
   this: PotentielWorld,
   {
     ratioPuissanceValue,
     ratioPuissanceValueDeSite,
     puissanceDeSiteValue,
-  }: {
-    ratioPuissanceValue: number;
-    puissanceDeSiteValue?: number;
-    ratioPuissanceValueDeSite?: number;
-  },
+  }: DemanderChangementPuissanceProps,
 ) {
   const { identifiantProjet } = this.lauréatWorld;
 

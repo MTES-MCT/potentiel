@@ -38,6 +38,14 @@ Quand(
   },
 );
 
+type ModifierPuissanceProps = {
+  modifiéPar: string;
+  statutProjet?: 'lauréat' | 'éliminé';
+  ratioPuissance?: string;
+  ratioPuissanceDeSite?: string;
+  puissanceDeSiteExemple?: string;
+};
+
 async function modifierPuissance(
   this: PotentielWorld,
   {
@@ -46,13 +54,7 @@ async function modifierPuissance(
     ratioPuissance,
     ratioPuissanceDeSite,
     puissanceDeSiteExemple,
-  }: {
-    modifiéPar: string;
-    statutProjet?: 'lauréat' | 'éliminé';
-    ratioPuissance?: string;
-    ratioPuissanceDeSite?: string;
-    puissanceDeSiteExemple?: string;
-  },
+  }: ModifierPuissanceProps,
 ) {
   const { identifiantProjet } = statutProjet === 'éliminé' ? this.éliminéWorld : this.lauréatWorld;
 
