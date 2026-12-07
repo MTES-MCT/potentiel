@@ -26,12 +26,3 @@ input:user-invalid {
 .first-letter-capitalize::first-letter {
   text-transform: capitalize;
 }
-
-.link-list-item-overlay,
-.link-list-item-overlay::before,
-.link-list-item-overlay::after {
-  text-decoration: none !important;
-  background-image: none !important;
-  box-shadow: none !important;
-}
-
