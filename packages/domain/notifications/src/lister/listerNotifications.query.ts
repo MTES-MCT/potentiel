@@ -1,8 +1,8 @@
 import { type Message, type MessageHandler, mediator } from 'mediateur';
 
 import { DateTime, Email } from '@potentiel-domain/common';
-import { type List, type RangeOptions, Where } from '@potentiel-domain/entity';
-import { IdentifiantProjet } from '@potentiel-domain/projet';
+import { type Joined, type List, type RangeOptions, Where } from '@potentiel-domain/entity';
+import { IdentifiantProjet, type Lauréat } from '@potentiel-domain/projet';
 
 import type { NotificationEntity } from '../notification.entity.js';
 
@@ -12,6 +12,7 @@ export type ListerNotificationsItemReadModel = {
   date: DateTime.ValueType;
   typeNotification: NotificationEntity['typeNotification'];
   domaine: NotificationEntity['domaine'];
+  nomProjet: string;
 };
 
 export type ListerNotificationsReadModel = {
@@ -24,6 +25,9 @@ export type ListerNotificationsQuery = Message<
   'Notification.Query.ListerNotifications',
   {
     identifiantUtilisateur: Email.RawType;
+    domaine?: Array<NotificationEntity['domaine']>;
+    appelOffre?: Array<string>;
+    nomProjet?: string;
     range?: RangeOptions;
   },
   ListerNotificationsReadModel
@@ -33,25 +37,35 @@ export type ListerNotificationsDependencies = {
   list: List;
 };
 
-// viovio join lauréat
-
 export const registerListerNotificationsQuery = ({ list }: ListerNotificationsDependencies) => {
   const handler: MessageHandler<ListerNotificationsQuery> = async ({
     identifiantUtilisateur,
+    domaine,
+    appelOffre,
+    nomProjet,
     range,
   }) => {
     const {
       items,
       range: listRange,
       total,
-    } = await list<NotificationEntity>('notification', {
+    } = await list<NotificationEntity, Lauréat.LauréatEntity>('notification', {
       where: {
         identifiantUtilisateur: Where.equal(identifiantUtilisateur),
+        domaine: domaine?.length ? Where.matchAny(domaine) : undefined,
       },
       orderBy: {
         date: 'descending',
       },
       range,
+      join: {
+        entity: 'lauréat',
+        on: 'identifiantProjet',
+        where: {
+          appelOffre: appelOffre?.length ? Where.matchAny(appelOffre) : undefined,
+          nomProjet: Where.like(nomProjet),
+        },
+      },
     });
 
     return {
@@ -70,10 +84,12 @@ const mapToReadModel = ({
   typeNotification,
   domaine,
   date,
-}: NotificationEntity): ListerNotificationsItemReadModel => ({
+  lauréat: { nomProjet },
+}: NotificationEntity & Joined<Lauréat.LauréatEntity>): ListerNotificationsItemReadModel => ({
   identifiantUtilisateur: Email.convertirEnValueType(identifiantUtilisateur),
   identifiantProjet: IdentifiantProjet.convertirEnValueType(identifiantProjet),
   typeNotification,
   domaine,
   date: DateTime.convertirEnValueType(date),
+  nomProjet,
 });
