@@ -73,7 +73,7 @@ export class EnregistrerChangementNomProjetFixture
 
   mapExempleToFixtureValues(exemple: Record<string, string>) {
     const nomProjetMap: FieldToExempleMapper<EnregistrerChangementNomProjet> = {
-      enregistréLe: [`date d'enregistrement`, mapDateTime],
+      enregistréLe: [`date`, mapDateTime],
     };
 
     return mapToExemple(exemple, nomProjetMap);

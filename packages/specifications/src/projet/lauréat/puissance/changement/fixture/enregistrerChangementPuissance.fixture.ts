@@ -94,7 +94,7 @@ export class EnregistrerChangementPuissanceFixture
       {
         ratioPuissance: ['ratio puissance', mapNumber],
         puissanceDeSite: ['puissance de site', mapNumber],
-        demandéLe: [`date d'enregistrement`, mapDateTime],
+        demandéLe: [`date`, mapDateTime],
       };
 
     return mapToExemple(exemple, enregistrerChangementPuissanceMap);

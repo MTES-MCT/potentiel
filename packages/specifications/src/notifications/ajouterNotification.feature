@@ -41,7 +41,7 @@ Fonctionnalité: Ajouter une notification suite à une information enregistrée
       | région         | Île-de-France                     |
     Et la dreal "Dreal d'Île-de-France" associée à la région du projet
     Quand le porteur enregistre un changement de puissance pour le projet lauréat avec :
-      | date d'enregistrement | 2026-04-02 |
+      | date | 2026-04-02 |
     Alors une notification a été ajoutée pour la dreal avec :
       | type    | changement |
       | domaine | puissance  |
@@ -53,7 +53,7 @@ Fonctionnalité: Ajouter une notification suite à une information enregistrée
       | région         | Occitanie     |
     Et la dreal "Dreal d'Occitanie" associée à la région du projet
     Quand le porteur enregistre un changement de fournisseur avec :
-      | date d'enregistrement | 2026-12-03 |
+      | date | 2026-12-03 |
     Alors une notification a été ajoutée pour la dreal avec :
       | type    | changement  |
       | domaine | fournisseur |
@@ -65,12 +65,13 @@ Fonctionnalité: Ajouter une notification suite à une information enregistrée
       | région         | Provence-Alpes-Côte d'Azur |
     Et la dreal "Dreal de Provence-Alpes-Côte d'Azur" associée à la région du projet
     Quand le porteur enregistre un changement de producteur avec :
-      | date d'enregistrement | 2026-01-01 |
+      | date | 2026-01-01 |
     Alors une notification a été ajoutée pour la dreal avec :
       | type    | changement |
       | domaine | producteur |
       | date    | 2026-01-01 |
 
+  @select
   Scénario: Ajouter une notification suite à un changement de nature de l'exploitation enregistré
     Etant donné le projet lauréat "Du boulodrome de Grenoble" avec :
       | appel d'offres                   | PPE2 - Eolien                 |
@@ -79,10 +80,7 @@ Fonctionnalité: Ajouter une notification suite à une information enregistrée
       | taux prévisionnel aci            | 99                            |
     Et la dreal "Dreal d'Auvergne-Rhône-Alpes" associée à la région du projet
     Quand le porteur enregistre un changement de nature de l'exploitation du projet lauréat avec :
-      | date d'enregistrement            | 2026-12-04                                  |
-      | type de nature de l'exploitation | autoconsommation-individuelle-et-collective |
-      | taux prévisionnel aci            | 40                                          |
-      | taux prévisionnel acc            | 50                                          |
+      | date | 2026-12-04 |
     Alors une notification a été ajoutée pour la dreal avec :
       | type    | changement               |
       | domaine | nature-de-l-exploitation |
@@ -94,7 +92,7 @@ Fonctionnalité: Ajouter une notification suite à une information enregistrée
       | région         | Grand Est     |
     Et la dreal "Dreal Grand Est" associée à la région du projet
     Quand le porteur enregistre un changement de fournisseur avec :
-      | date d'enregistrement | 2026-12-05 |
+      | date | 2026-12-05 |
     Alors une notification a été ajoutée pour la dreal avec :
       | type    | changement  |
       | domaine | fournisseur |
@@ -106,7 +104,7 @@ Fonctionnalité: Ajouter une notification suite à une information enregistrée
       | région         | Nouvelle-Aquitaine |
     Et la dreal "Dreal Nouvelle-Aquitaine" associée à la région du projet
     Quand le porteur enregistre un changement de nom du projet avec :
-      | date d'enregistrement | 2026-01-18 |
+      | date | 2026-01-18 |
     Alors une notification a été ajoutée pour la dreal avec :
       | type    | changement |
       | domaine | lauréat    |
@@ -118,7 +116,7 @@ Fonctionnalité: Ajouter une notification suite à une information enregistrée
       | région         | Bourgogne-Franche-Comté |
     Et la dreal "Dreal Bourgogne-Franche-Comté" associée à la région du projet
     Quand le porteur enregistre un changement de dispositif de stockage avec :
-      | date d'enregistrement | 2026-01-18 |
+      | date | 2026-01-18 |
     Alors une notification a été ajoutée pour la dreal avec :
       | type    | changement   |
       | domaine | installation |
@@ -130,7 +128,7 @@ Fonctionnalité: Ajouter une notification suite à une information enregistrée
       | région         | Occitanie                |
     Et la dreal "Dreal Occitanie" associée à la région du projet
     Quand le porteur enregistre un changement d'installateur avec :
-      | date d'enregistrement | 2026-03-16 |
+      | date | 2026-03-16 |
     Alors une notification a été ajoutée pour la dreal avec :
       | type    | changement   |
       | domaine | installation |

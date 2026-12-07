@@ -94,7 +94,7 @@ export class MettreÀJourFournisseurFixture
   mapExempleToFixtureValues(exemple: Record<string, string>) {
     const mettreÀJourFournisseurMap: FieldToExempleMapper<MettreÀJourFournisseur> = {
       évaluationCarbone: ['évaluation carbone', mapNumber],
-      misAJourLe: [`date d'enregistrement`, mapDateTime],
+      misAJourLe: [`date`, mapDateTime],
     };
 
     return mapToExemple(exemple, mettreÀJourFournisseurMap);

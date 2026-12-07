@@ -77,7 +77,7 @@ export class EnregistrerChangementProducteurFixture
       {
         producteur: ['producteur'],
         siret: ['siret'],
-        enregistréLe: [`date d'enregistrement`, mapDateTime],
+        enregistréLe: [`date`, mapDateTime],
       };
 
     return mapToExemple(exemple, enregistrerChangementProducteurMap);

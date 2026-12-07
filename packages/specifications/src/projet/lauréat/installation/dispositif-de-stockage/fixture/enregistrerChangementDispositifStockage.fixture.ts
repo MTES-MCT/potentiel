@@ -91,7 +91,7 @@ export class EnregistrerChangementDispositifDeStockageFixture
   mapExempleToFixtureValues(exemple: Record<string, string>) {
     const dispositifDeStockageMap: FieldToExempleMapper<EnregistrerChangementDispositifDeStockage> =
       {
-        enregistréLe: [`date d'enregistrement`, mapDateTime],
+        enregistréLe: [`date`, mapDateTime],
       };
 
     return mapToExemple(exemple, dispositifDeStockageMap);
