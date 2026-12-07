@@ -138,8 +138,6 @@ export async function demanderChangementPuissance(
         ? puissanceDeSiteActuelle * ratioPuissanceValueDeSite
         : undefined;
 
-  console.log('WHEN / nouvellePuissanceDeSite', nouvellePuissanceDeSite);
-
   const { pièceJustificative, demandéLe, demandéPar, raison, ratioPuissance, puissanceDeSite } =
     this.lauréatWorld.puissanceWorld.changementPuissanceWorld.demanderChangementPuissanceFixture.créer(
       {
