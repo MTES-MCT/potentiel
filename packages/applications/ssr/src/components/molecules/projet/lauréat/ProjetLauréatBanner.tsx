@@ -19,7 +19,7 @@ export type ProjetLauréatBannerProps = {
 export const ProjetLauréatBanner: FC<ProjetLauréatBannerProps> = ({
   identifiantProjet,
   noLink,
-  projet: { nomProjet, localité, notifiéLe, statut, estPartiEnPPA },
+  projet: { nomProjet, localité, notifiéLe, statut, estPartiEnPPA, technologie },
 }) =>
   withUtilisateur(async ({ rôle }) => (
     <ProjetBannerTemplate
@@ -43,5 +43,6 @@ export const ProjetLauréatBanner: FC<ProjetLauréatBannerProps> = ({
       }
       identifiantProjet={IdentifiantProjet.convertirEnValueType(identifiantProjet)}
       nom={nomProjet}
+      technologie={technologie.type}
     />
   ));

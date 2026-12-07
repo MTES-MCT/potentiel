@@ -28,6 +28,7 @@ export const CandidatureListItem: FC<CandidatureListItemProps> = ({
   attestation,
   estNotifiée,
   statut,
+  technologie,
 }) => (
   <ProjectListItem
     identifiantProjet={identifiantProjet}
@@ -60,5 +61,6 @@ export const CandidatureListItem: FC<CandidatureListItemProps> = ({
         {estNotifiée !== undefined && <NotificationBadge estNotifié={estNotifiée} />}
       </>
     }
+    technologie={technologie}
   />
 );

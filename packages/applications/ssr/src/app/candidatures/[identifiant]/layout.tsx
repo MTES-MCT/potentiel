@@ -43,7 +43,7 @@ export default async function CandidatureLayout({ params, children }: LayoutProp
   return PageWithErrorHandling(async () =>
     withUtilisateur(async () => {
       const identifiantProjetValue = decodeParameter(identifiant);
-      const { identifiantProjet, notification, dépôt, instruction } =
+      const { identifiantProjet, notification, dépôt, instruction, technologie } =
         await getCandidature(identifiantProjetValue);
 
       return (
@@ -61,6 +61,7 @@ export default async function CandidatureLayout({ params, children }: LayoutProp
                 </div>
               }
               dateDésignation={notification ? notification.notifiéeLe.formatter() : Option.none}
+              technologie={technologie.type}
             />
           }
         >

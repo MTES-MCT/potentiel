@@ -21,6 +21,7 @@ export const ÉliminéListItem: FC<ÉliminéListItemProps> = ({
   producteur,
   email,
   puissance: { valeur, unité },
+  technologie,
 }) => (
   <ProjectListItem
     identifiantProjet={identifiantProjet}
@@ -36,6 +37,7 @@ export const ÉliminéListItem: FC<ÉliminéListItemProps> = ({
     prixReference={prixReference}
     evaluationCarboneSimplifiée={evaluationCarboneSimplifiée}
     typeActionnariat={typeActionnariat}
+    technologie={technologie}
     statutBadge={<StatutÉliminéBadge />}
     actions={
       <Button

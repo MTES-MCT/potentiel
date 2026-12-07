@@ -5,7 +5,7 @@ import { Email } from '@potentiel-domain/common';
 import { type Joined, type List, type RangeOptions, Where } from '@potentiel-domain/entity';
 
 import { getFiltersFromSearch } from '#/getFiltersFromSearch.js';
-import { type CandidatureEntity, Localité } from '#candidature';
+import { type CandidatureEntity, Localité, TypeTechnologie } from '#candidature';
 import { Candidature, type GetScopeProjetUtilisateur, IdentifiantProjet } from '#projet';
 import type { ÉliminéEntity } from '../éliminé.entity.js';
 
@@ -23,6 +23,7 @@ type ÉliminéListItemReadModel = {
   prixReference: Candidature.ConsulterCandidatureReadModel['dépôt']['prixReference'];
   evaluationCarboneSimplifiée: Candidature.ConsulterCandidatureReadModel['dépôt']['evaluationCarboneSimplifiée'];
   typeActionnariat?: Candidature.TypeActionnariat.ValueType;
+  technologie: Candidature.TypeTechnologie.ValueType<AppelOffre.Technologie>;
 };
 
 export type ListerÉliminéReadModel = {
@@ -127,6 +128,7 @@ const mapToReadModel: MapToReadModelProps = ({
   prixReference,
   evaluationCarboneSimplifiée,
   actionnariat,
+  technologieCalculée,
 }) => {
   const identifiantProjetValueType = IdentifiantProjet.convertirEnValueType(identifiantProjet);
 
@@ -146,5 +148,6 @@ const mapToReadModel: MapToReadModelProps = ({
     typeActionnariat: actionnariat
       ? Candidature.TypeActionnariat.convertirEnValueType(actionnariat)
       : undefined,
+    technologie: TypeTechnologie.convertirEnValueType(technologieCalculée),
   };
 };

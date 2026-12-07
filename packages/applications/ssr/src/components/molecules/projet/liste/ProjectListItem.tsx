@@ -1,5 +1,6 @@
 import type { FC } from 'react';
 
+import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { Email } from '@potentiel-domain/common';
 import type { PlainType } from '@potentiel-domain/core';
 import { Candidature, type IdentifiantProjet } from '@potentiel-domain/projet';
@@ -25,6 +26,7 @@ export type ProjectListItemProps = {
   prixReference: number;
   evaluationCarboneSimplifiée: number;
   typeActionnariat?: PlainType<Candidature.TypeActionnariat.ValueType>;
+  technologie: PlainType<Candidature.TypeTechnologie.ValueType<AppelOffre.Technologie>>;
   statutBadge?: React.ReactNode;
   actions?: React.ReactNode;
 };
@@ -42,6 +44,7 @@ export const ProjectListItem: FC<ProjectListItemProps> = ({
   typeActionnariat,
   statutBadge,
   actions,
+  technologie,
 }) => (
   <ListItem
     heading={
@@ -49,6 +52,7 @@ export const ProjectListItem: FC<ProjectListItemProps> = ({
         nomProjet={nomProjet}
         badgeStatutProjet={statutBadge}
         identifiantProjet={identifiantProjet}
+        technologie={technologie.type}
         prefix="Projet"
       />
     }

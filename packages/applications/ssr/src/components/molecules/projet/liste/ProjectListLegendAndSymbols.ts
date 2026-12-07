@@ -1,3 +1,5 @@
+import type { AppelOffre } from '@potentiel-domain/appel-offre';
+
 import type { SymbolProps } from '@/components/molecules/ListLegend';
 
 const localité: SymbolProps = {
@@ -43,9 +45,29 @@ const typeActionnariat: SymbolProps = {
   description: "Type d'actionnariat",
 };
 
+const technologie: Record<AppelOffre.Technologie, SymbolProps | null> = {
+  eolien: {
+    iconId: 'ri-windy-line',
+    description: 'Technologie Éolien',
+  },
+  pv: {
+    iconId: 'ri-sun-line',
+    description: 'Technologie Photovoltaïque',
+  },
+  hydraulique: {
+    iconId: 'ri-drop-line',
+    description: 'Technologie Hydroélectrique',
+  },
+};
+const éolien: SymbolProps = {
+  iconId: 'ri-windy-line',
+  description: 'Technologie Éolien',
+};
+
 export const projectListLegendSymbols = [
   localité,
   nomProducteur,
+  éolien,
   représentantLégal,
   email,
   typeActionnariat,
@@ -61,6 +83,7 @@ export {
   prix,
   puissance,
   représentantLégal,
+  technologie,
   typeActionnariat,
   évaluationCarbone,
 };

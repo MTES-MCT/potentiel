@@ -1,14 +1,15 @@
-import Leaf from '@codegouvfr/react-dsfr/picto/Leaf';
 import Tooltip from '@codegouvfr/react-dsfr/Tooltip';
 import type React from 'react';
 import type { FC } from 'react';
 
+import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import type { IdentifiantProjet } from '@potentiel-domain/projet';
 import type { Iso8601DateTime } from '@potentiel-libraries/iso8601-datetime';
 import { Option } from '@potentiel-libraries/monads';
 
 import { FormattedDate } from '@/components/atoms/FormattedDate';
 import { Icon } from '@/components/atoms/Icon';
+import * as symbols from '@/components/molecules/projet/liste/ProjectListLegendAndSymbols';
 import { CopyButton } from '../CopyButton';
 
 export type ProjetBannerProps = {
@@ -18,6 +19,7 @@ export type ProjetBannerProps = {
   localité?: { commune: string; département: string; région: string };
   dateDésignation: Option.Type<Iso8601DateTime>;
   identifiantProjet: IdentifiantProjet.ValueType;
+  technologie: AppelOffre.Technologie;
 };
 
 export const ProjetBannerTemplate: FC<ProjetBannerProps> = ({
@@ -27,13 +29,20 @@ export const ProjetBannerTemplate: FC<ProjetBannerProps> = ({
   localité,
   dateDésignation,
   identifiantProjet,
+  technologie,
 }) => {
   return (
     <aside className="flex flex-col justify-between">
       <div className="flex flex-col mb-2">
         <div className="flex justify-start w-fit gap-4 flex-row items-center">
           <div className="flex gap-2 items-center">
-            <Leaf fontSize="large" color="blue-ecume" className="bg-theme-white rounded-lg mr-2" />
+            {symbols.technologie[technologie] && (
+              <Icon
+                id={symbols.technologie[technologie].iconId}
+                title={symbols.technologie[technologie].description}
+                size="md"
+              />
+            )}
             <div>
               {href ? (
                 <a

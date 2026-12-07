@@ -1,5 +1,6 @@
 import { type Message, type MessageHandler, mediator } from 'mediateur';
 
+import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { Email } from '@potentiel-domain/common';
 import {
   type Joined,
@@ -39,6 +40,7 @@ type LauréatListItemReadModel = {
   prixReference: Candidature.ConsulterCandidatureReadModel['dépôt']['prixReference'];
   evaluationCarboneSimplifiée: Candidature.ConsulterCandidatureReadModel['dépôt']['evaluationCarboneSimplifiée'];
   statut: StatutLauréat.ValueType;
+  technologie: Candidature.TypeTechnologie.ValueType<AppelOffre.Technologie>;
   typeActionnariat?: Candidature.TypeActionnariat.ValueType;
   estPartiEnPPA?: true;
 };
@@ -182,6 +184,7 @@ const mapToReadModel: MapToReadModelProps = ({
     actionnariat,
     unitéPuissance,
     nomCandidat,
+    technologieCalculée,
   },
 }) => {
   const identifiantProjetValueType = IdentifiantProjet.convertirEnValueType(identifiantProjet);
@@ -203,6 +206,7 @@ const mapToReadModel: MapToReadModelProps = ({
     typeActionnariat: actionnariat
       ? Candidature.TypeActionnariat.convertirEnValueType(actionnariat)
       : undefined,
+    technologie: Candidature.TypeTechnologie.convertirEnValueType(technologieCalculée),
     statut: StatutLauréat.convertirEnValueType(statut),
     estPartiEnPPA: powerPurchaseAgreement ? true : undefined,
   };

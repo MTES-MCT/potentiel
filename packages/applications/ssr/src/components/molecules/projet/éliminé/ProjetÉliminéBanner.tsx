@@ -40,6 +40,7 @@ export const ProjetÉliminéBanner: FC<ProjetÉliminéBannerProps> = ({
         }
         identifiantProjet={IdentifiantProjet.convertirEnValueType(identifiantProjet)}
         nom={nomProjet}
+        technologie={projet.technologie.type}
       />
     );
   });
