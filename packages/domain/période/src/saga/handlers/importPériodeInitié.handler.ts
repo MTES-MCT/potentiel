@@ -17,7 +17,11 @@ export const handleImportPériodeInitié = async (
   const erreurs: Array<{ identifiantProjet: IdentifiantProjet.RawType; error: string }> = [];
   const typeImport: AppelOffre.Periode['typeImport'] = 'démarche-numérique';
 
-  const { démarcheId, dossiers } = await récupérerCandidaturesÀImporter(instruction[0]);
+  const { démarcheId, dossiers } = await récupérerCandidaturesÀImporter({
+    référenceDUnDossierDeLaDémarche: Number(
+      IdentifiantProjet.convertirEnValueType(instruction[0].identifiantProjet).numéroCRE,
+    ),
+  });
 
   for (const instructionProjet of instruction) {
     const identifiantProjet = IdentifiantProjet.convertirEnValueType(
@@ -48,17 +52,19 @@ export const handleImportPériodeInitié = async (
         },
       });
     } catch (error) {
-      erreurs.push({
-        identifiantProjet: identifiantProjet.formatter(),
-        error:
-          error instanceof AggregateError
-            ? error.errors
-                .map((err) => (err instanceof Error ? err.message : String(err)))
-                .join('. ')
-            : error instanceof Error
-              ? error.message
-              : "Impossible d'importer la candidature",
-      });
+      if (!(error instanceof Candidature.CandidatureDéjàImportéeError)) {
+        erreurs.push({
+          identifiantProjet: identifiantProjet.formatter(),
+          error:
+            error instanceof AggregateError
+              ? error.errors
+                  .map((err) => (err instanceof Error ? err.message : String(err)))
+                  .join('. ')
+              : error instanceof Error
+                ? error.message
+                : "Impossible d'importer la candidature",
+        });
+      }
     }
   }
 

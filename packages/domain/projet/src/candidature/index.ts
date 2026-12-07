@@ -72,6 +72,8 @@ export type CandidatureUseCase =
 
 // Entities
 export type * from './candidature.entity.js';
+// Errors
+export { CandidatureDéjàImportéeError } from './candidature.error.js';
 // Events
 export type { CandidatureEvent } from './candidature.event.js';
 // Register
