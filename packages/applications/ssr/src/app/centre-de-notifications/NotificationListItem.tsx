@@ -1,4 +1,5 @@
 import Button from '@codegouvfr/react-dsfr/Button';
+import Tag from '@codegouvfr/react-dsfr/Tag';
 import type { FC } from 'react';
 import { match } from 'ts-pattern';
 
@@ -11,6 +12,7 @@ import { IdentifiantProjet } from '@potentiel-domain/projet';
 import { FormattedDate } from '@/components/atoms/FormattedDate';
 import { ListItem } from '@/components/molecules/ListItem';
 import { ProjectListItemHeading } from '@/components/molecules/projet/liste/ProjectListItemHeading';
+import { getDomaineAvecInformationEnregistréeLabel } from '../_helpers/getDomaineAvecInformationEnregistréeLabel';
 
 export type NotificationListItemProps = PlainType<
   Notification.ListerNotificationsReadModel['items'][number]
@@ -20,50 +22,53 @@ export const NotificationListItem: FC<NotificationListItemProps> = ({
   identifiantProjet,
   date,
   domaine,
+  nomProjet,
 }) => (
   <ListItem
     heading={
       <ProjectListItemHeading
-        prefix="Changement du représentant légal du projet"
+        prefix="Changement concernant le projet"
         identifiantProjet={IdentifiantProjet.bind(identifiantProjet)}
-        nomProjet={'coucou'}
+        nomProjet={nomProjet}
       />
     }
     actions={
-      <Button
-        size="small"
-        priority="primary"
-        linkProps={{
-          href: mapDomaineNotificationToLink(
-            domaine,
-            IdentifiantProjet.bind(identifiantProjet).formatter(),
-            date.date,
-          ),
-          'aria-label': 'Lien vers le changement',
-        }}
-      >
-        Consulter
-      </Button>
+      <div className="flex flex-row gap-4 w-fit">
+        <Button
+          priority="primary"
+          linkProps={{
+            href: mapDomaineNotificationToLink(
+              domaine,
+              IdentifiantProjet.bind(identifiantProjet).formatter(),
+              date.date,
+            ),
+            'aria-label': 'Lien vers le changement',
+          }}
+        >
+          Consulter
+        </Button>
+        <Button
+          size="small"
+          iconId="ri-delete-bin-line"
+          priority="tertiary no outline"
+          linkProps={{
+            href: mapDomaineNotificationToLink(
+              domaine,
+              IdentifiantProjet.bind(identifiantProjet).formatter(),
+              date.date,
+            ),
+            'aria-label': 'Lien vers le changement',
+          }}
+        >
+          {' '}
+        </Button>
+      </div>
     }
     subtext={
       <span className="text-sm">Changement en date du : {<FormattedDate date={date.date} />}</span>
     }
   >
-    <Button
-      size="small"
-      iconId="ri-delete-bin-line"
-      priority="tertiary no outline"
-      linkProps={{
-        href: mapDomaineNotificationToLink(
-          domaine,
-          IdentifiantProjet.bind(identifiantProjet).formatter(),
-          date.date,
-        ),
-        'aria-label': 'Lien vers le changement',
-      }}
-    >
-      Marquer comme lu
-    </Button>
+    <Tag>Domaine : {getDomaineAvecInformationEnregistréeLabel(domaine).toLocaleLowerCase()}</Tag>
   </ListItem>
 );
 
@@ -76,5 +81,14 @@ const mapDomaineNotificationToLink = (
     .with('représentantLégal', () =>
       Routes.ReprésentantLégal.changement.détails(identifiantProjet, date),
     )
+    .with('actionnaire', () => Routes.Actionnaire.changement.détails(identifiantProjet, date))
+    .with('puissance', () => Routes.Puissance.changement.détails(identifiantProjet, date))
+    .with('dispositifDeStockage', () =>
+      Routes.Installation.changement.dispositifDeStockage.détails(identifiantProjet, date),
+    )
+    .with('installateur', () =>
+      Routes.Installation.changement.installateur.détails(identifiantProjet, date),
+    )
+    .with('nomProjet', () => Routes.Lauréat.changement.nomProjet.détails(identifiantProjet, date))
     .otherwise(() => '#');
 };
