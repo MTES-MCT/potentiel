@@ -335,6 +335,12 @@ export type WithOptionalUndefined<T> = {
 } & {
   [K in keyof T as undefined extends T[K] ? never : K]: T[K];
 };
+
+/**
+ * TODO : validerEtConvertirEnValueType devra à terme remplacer ce convertirEnValueType
+ * afin de vérifier la validité des données avant de les convertir en ValueType.
+ * Cela implique quelques adaptations sans les specs
+ */
 export const convertirEnValueType = (raw: WithOptionalUndefined<RawType>) =>
   bind({
     nomCandidat: raw.nomCandidat,
