@@ -14,7 +14,5 @@ export const getDomaineAvecInformationEnregistréeLabel = (
     .with('natureDeLExploitation', () => 'nature de l’exploitation')
     .with('installateur', () => 'installateur')
     .with('nomProjet', () => 'nom du projet')
-    .with('siteDeProduction', () => 'site de production')
     .with('dispositifDeStockage', () => 'dispositif de stockage')
-    .with('typologieInstallation', () => 'typologie de l’installation')
     .exhaustive();
