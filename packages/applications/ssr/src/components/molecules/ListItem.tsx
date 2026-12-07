@@ -44,16 +44,17 @@ export const ListItem: React.FC<ListItemProps> = ({
 type LinkListItemProps = ListItemProps & {
   link: { linkProps: RegisteredLinkProps };
 };
-
+//
 export const LinkListItem: React.FC<LinkListItemProps> = ({ link, ...listItemProps }) => (
-  <div className="relative w-full border-2 !no-underline border-theme-white hover:border-dsfr-background-lifted-grey-default p-4">
-    <ListItem {...listItemProps} />
+  <div className="relative w-full hover:bg-dsfr-background-default-grey-hover p-4">
     <Link
-      className="absolute inset-0 z-10 !no-underline"
-      style="text-decoration: none !important;"
       {...link.linkProps}
+      className="absolute inset-0 z-10"
+      // la propriété du DSFR qui surligne les liens
+      style={{ '--underline-img': 'none' } as React.CSSProperties}
     >
-      <span className="sr-only">{/* libeller le lien, ex. titre de l'item */}</span>
+      <span className="sr-only">{/* libeller le lien */}</span>
     </Link>
+    <ListItem {...listItemProps} />
   </div>
 );
