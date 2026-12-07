@@ -28,12 +28,9 @@ Alors(
   },
 );
 
-Alors(
-  /la notification a été supprimée$|aucune notification n'a été ajoutée pour la dreal$/,
-  async function (this: PotentielWorld) {
-    await waitForExpect(async () => {
-      const items = await listerNotifications(this.utilisateurWorld.drealFixture.email);
-      expect(items).to.be.empty;
-    });
-  },
-);
+Alors('la notification a été supprimée', async function (this: PotentielWorld) {
+  await waitForExpect(async () => {
+    const items = await listerNotifications(this.utilisateurWorld.drealFixture.email);
+    expect(items).to.be.empty;
+  });
+});

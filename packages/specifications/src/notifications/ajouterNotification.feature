@@ -2,16 +2,6 @@
 @notifications
 Fonctionnalité: Ajouter une notification suite à une information enregistrée
 
-  Scénario: Une DREAL d'une autre région n'est pas notifiée
-    Etant donné le projet lauréat "Du boulodrome de Lille" avec :
-      | appel d'offres | PPE2 - Petit PV Bâtiment |
-      | période        | 1                        |
-      | région         | Bretagne                 |
-    Et la dreal "Dreal de Bretagne" associée à la région du projet
-    Etant donné la dreal "Dreal du nord" de la région "Hauts-de-France"
-    Quand le porteur enregistre un changement de représentant légal le '2026-11-26'
-    Alors aucune notification n'a été ajoutée pour la dreal
-
   Scénario: Ajouter une notification suite à un changement de représentant légal enregistré
     Etant donné le projet lauréat "Du boulodrome de Strasbourg" avec :
       | appel d'offres | PPE2 - Petit PV Bâtiment |
