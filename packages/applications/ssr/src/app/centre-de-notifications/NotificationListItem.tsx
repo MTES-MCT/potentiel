@@ -42,7 +42,7 @@ export const NotificationListItem: FC<NotificationListItemProps> = ({
               IdentifiantProjet.bind(identifiantProjet).formatter(),
               date.date,
             ),
-            'aria-label': 'Lien vers le changement',
+            'aria-label': `Voir le changement de ${getDomaineAvecInformationEnregistréeLabel(domaine)} du projet ${nomProjet}`,
           }}
         >
           Consulter
@@ -57,7 +57,7 @@ export const NotificationListItem: FC<NotificationListItemProps> = ({
               IdentifiantProjet.bind(identifiantProjet).formatter(),
               date.date,
             ),
-            'aria-label': 'Marquer comme lu',
+            'aria-label': `Supprimer la notification le changement du changement de ${getDomaineAvecInformationEnregistréeLabel(domaine)} du projet ${nomProjet}`,
           }}
         >
           {' '}
