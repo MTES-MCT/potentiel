@@ -61,6 +61,16 @@ export const registerMettreÀJourFournisseurUseCase = () => {
         })
       : undefined;
 
+    if (pièceJustificativeValue && pièceJustificative) {
+      await mediator.send<EnregistrerDocumentProjetCommand>({
+        type: 'Document.Command.EnregistrerDocumentProjet',
+        data: {
+          content: pièceJustificativeValue.content,
+          documentProjet: pièceJustificative,
+        },
+      });
+    }
+
     await mediator.send<MettreÀJourFournisseurCommand>({
       type: 'Lauréat.Fournisseur.Command.MettreÀJour',
       data: {
@@ -80,16 +90,6 @@ export const registerMettreÀJourFournisseurUseCase = () => {
             }),
       },
     });
-
-    if (pièceJustificativeValue && pièceJustificative) {
-      await mediator.send<EnregistrerDocumentProjetCommand>({
-        type: 'Document.Command.EnregistrerDocumentProjet',
-        data: {
-          content: pièceJustificativeValue.content,
-          documentProjet: pièceJustificative,
-        },
-      });
-    }
   };
 
   mediator.register('Lauréat.Fournisseur.UseCase.MettreÀJour', handler);

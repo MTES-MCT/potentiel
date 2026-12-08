@@ -46,6 +46,14 @@ export const registerCorrigerNuméroIdentificationUseCase = () => {
       pièceJustificative: pièceJustificativeValue,
     });
 
+    await mediator.send<EnregistrerDocumentProjetCommand>({
+      type: 'Document.Command.EnregistrerDocumentProjet',
+      data: {
+        content: pièceJustificativeValue.content,
+        documentProjet: pièceJustificative,
+      },
+    });
+
     await mediator.send<CorrigerNuméroIdentificationCommand>({
       type: 'Lauréat.Producteur.Command.CorrigerNuméroIdentification',
       data: {
@@ -56,14 +64,6 @@ export const registerCorrigerNuméroIdentificationUseCase = () => {
         pièceJustificative,
         raison: raisonValue,
         numéroIdentification,
-      },
-    });
-
-    await mediator.send<EnregistrerDocumentProjetCommand>({
-      type: 'Document.Command.EnregistrerDocumentProjet',
-      data: {
-        content: pièceJustificativeValue.content,
-        documentProjet: pièceJustificative,
       },
     });
   };

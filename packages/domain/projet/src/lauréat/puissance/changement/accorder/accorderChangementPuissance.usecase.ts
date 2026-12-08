@@ -50,6 +50,16 @@ export const registerAccorderChangementPuissanceUseCase = () => {
         })
       : undefined;
 
+    if (réponseSignée && réponseSignéeValue) {
+      await mediator.send<EnregistrerDocumentProjetCommand>({
+        type: 'Document.Command.EnregistrerDocumentProjet',
+        data: {
+          content: réponseSignéeValue.content,
+          documentProjet: réponseSignée,
+        },
+      });
+    }
+
     await mediator.send<AccorderChangementPuissanceCommand>({
       type: 'Lauréat.Puissance.Command.AccorderDemandeChangement',
       data: {
@@ -60,16 +70,6 @@ export const registerAccorderChangementPuissanceUseCase = () => {
         estUneDécisionDEtat: estUneDécisionDEtatValue,
       },
     });
-
-    if (réponseSignée && réponseSignéeValue) {
-      await mediator.send<EnregistrerDocumentProjetCommand>({
-        type: 'Document.Command.EnregistrerDocumentProjet',
-        data: {
-          content: réponseSignéeValue.content,
-          documentProjet: réponseSignée,
-        },
-      });
-    }
   };
   mediator.register('Lauréat.Puissance.UseCase.AccorderDemandeChangement', runner);
 };
