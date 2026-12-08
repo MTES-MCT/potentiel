@@ -3,6 +3,7 @@ import type { DateTime, Email } from '@potentiel-domain/common';
 import type { PlainType } from '@potentiel-domain/core';
 import type { Entity } from '@potentiel-domain/entity';
 
+import type { TypeDeNatureDeLExploitation } from '#candidature';
 import type { IdentifiantProjet } from '../index.js';
 import type { Fournisseur } from '../lauréat/fournisseur/index.js';
 import type { DispositifDeStockage } from '../lauréat/installation/index.js';
@@ -13,7 +14,6 @@ import type {
   RaccordementDépôt,
   StatutCandidature,
   TypeActionnariat,
-  TypeDeNatureDeLExploitation,
   TypeGarantiesFinancières,
   TypeTechnologie,
   TypologieInstallation,
@@ -67,7 +67,7 @@ export type CandidatureEntity = Entity<
     actionnariat?: TypeActionnariat.RawType;
     dateÉchéanceGf?: DateTime.RawType;
     dateConstitutionGf?: DateTime.RawType;
-    territoireProjet: string;
+    territoireProjet?: string;
     fournisseurs: Array<Fournisseur.RawType>;
     coefficientKChoisi?: boolean;
     typologieInstallation: Array<TypologieInstallation.RawType>;

@@ -29,7 +29,7 @@ export class ListerDossiersCandidatureCommand extends Command {
   async run() {
     const { args, flags } = await this.parse(ListerDossiersCandidatureCommand);
     try {
-      const dossiers = await getDémarcheAvecDossiers({ démarcheId: args.démarche });
+      const dossiers = await getDémarcheAvecDossiers(args.démarche);
       console.log(dossiers);
 
       if (Option.isNone(dossiers)) {
@@ -49,23 +49,26 @@ export class ListerDossiersCandidatureCommand extends Command {
         const data = dossiers.map((dossier) => {
           const statut = faker.helpers.arrayElement(['retenu', 'éliminé']);
           return {
-            numeroDossierDN: dossier.numeroDN,
+            numeroDossierDN: dossier.numéroDN,
             statut,
             motifElimination:
               statut === 'éliminé' ? faker.lorem.words({ min: 8, max: 16 }) : undefined,
             note: faker.number.int({ min: 10, max: 100 }).toString(),
             volumeReserve: hasVolumeRéservé
-              ? faker.helpers.arrayElement(['oui', 'non'])
+              ? statut === 'éliminé'
+                ? 'non'
+                : faker.helpers.arrayElement(['oui', 'non'])
               : undefined,
           };
         });
+
         const csv = await ExportCSV.toCSV({
           data,
           fields: ['numeroDossierDN', 'statut', 'motifElimination', 'note', 'volumeReserve'],
         });
 
         await writeFile('instruction-dn-cre.csv', csv);
-        console.log("Fichier d'instruction créé: instruction-ds-cre.csv");
+        console.log("Fichier d'instruction créé: instruction-dn-cre.csv");
       }
     } catch (e) {
       console.log(e);

@@ -167,10 +167,9 @@ Fonctionnalité: Enregistrer un changement de puissance d'un projet lauréat par
     Scénario: impossible de modifier la puissance sans modifier la puissance de site pour un projet qui a le champ "puissance de site" requis
         Etant donné le projet lauréat "Du bouchon lyonnais" avec :
             | appel d'offres    | PPE2 - Petit PV Bâtiment |
-            | puissance de site | 100                      |
         Quand le porteur enregistre un changement de puissance pour le projet lauréat avec :
-            | ratio puissance   | 1.2 |
-            | puissance de site | 100 |
+            | ratio puissance         | 1.2 |
+            | ratio puissance de site | 1   |
         Alors l'utilisateur devrait être informé que "La puissance de site doit être modifiée"
 
     Scénario: Impossible d'enregistrer un changement de puissance de site sans valeur pour un AO qui requiert ce champ

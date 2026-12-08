@@ -18,7 +18,7 @@ import { globalFormKeyError } from './zod/globalFormKeyError';
 setupLocale();
 
 export type ActionResult = {
-  successMessage: string;
+  successMessage?: string;
   link?: {
     url: string;
     label: string;

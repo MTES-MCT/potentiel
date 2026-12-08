@@ -61,6 +61,9 @@ export const bind = ({
       }
 
       if (vérificationRatioAO === 'avec-vérification-ratio-ao') {
+        console.log('\nratio VT');
+        console.log('ratio', ratio);
+        console.log('this.ratios.max', this.ratios.max);
         if (ratio > this.ratios.max) {
           throw new PuissanceDépassePuissanceMaxAO();
         }

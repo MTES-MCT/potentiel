@@ -1,16 +1,17 @@
 import { DateTime, Email } from '@potentiel-domain/common';
 import { mapToPlainObject, type PlainType, type ReadonlyValueType } from '@potentiel-domain/core';
 
+import { TypeDeNatureDeLExploitation } from '#candidature';
 import { Lauréat } from '../index.js';
 import { Fournisseur } from '../lauréat/fournisseur/index.js';
 import { GarantiesFinancières, Producteur } from '../lauréat/index.js';
+import { dépôtSchema } from './dépôt.schema.js';
 import {
   Coordonnées,
   HistoriqueAbandon,
   Localité,
   RaccordementDépôt,
   TypeActionnariat,
-  TypeDeNatureDeLExploitation,
   type TypeGarantiesFinancières,
   TypeTechnologie,
   TypologieInstallation,
@@ -38,7 +39,7 @@ export type RawType = {
   dateÉchéanceGf: DateTime.RawType | undefined;
   attestationConstitutionGf: { format: string } | undefined;
   dateConstitutionGf: DateTime.RawType | undefined;
-  territoireProjet: string;
+  territoireProjet?: string;
   fournisseurs: Array<Fournisseur.RawType>;
   typologieInstallation: Array<TypologieInstallation.RawType>;
   obligationDeSolarisation: boolean | undefined;
@@ -75,7 +76,7 @@ export type ValueType = ReadonlyValueType<{
   technologie: TypeTechnologie.ValueType;
   actionnariat: TypeActionnariat.ValueType | undefined;
   garantiesFinancières?: GarantiesFinancières.GarantiesFinancières.ValueType;
-  territoireProjet: string;
+  territoireProjet?: string;
   fournisseurs: Array<Fournisseur.ValueType>;
   typologieInstallation: Array<TypologieInstallation.ValueType>;
   obligationDeSolarisation: boolean | undefined;
@@ -245,12 +246,101 @@ export const bind = (plain: PlainType<ValueType>): ValueType => ({
   },
 });
 
+export type DeepPartial<T> = T extends object ? { [P in keyof T]?: DeepPartial<T[P]> } : T;
+
+export const validerEtConvertirEnValueType = (raw: DeepPartial<RawType>) => {
+  const result = dépôtSchema.safeParse(raw);
+
+  if (!result.success) {
+    throw new AggregateError(
+      result.error.issues.map(
+        ({ path, message }) => new Error(`${path.join('.') || 'entrée'} : ${message}`),
+      ),
+      'Le dépôt est invalide',
+    );
+  }
+
+  return bind({
+    nomCandidat: result.data.nomCandidat,
+    nomProjet: result.data.nomProjet,
+    nomReprésentantLégal: result.data.nomReprésentantLégal,
+    prixReference: result.data.prixReference,
+    evaluationCarboneSimplifiée: result.data.evaluationCarboneSimplifiée,
+    puissanceALaPointe: result.data.puissanceALaPointe,
+    puissance: result.data.puissance,
+    puissanceDuProjetInitial: result.data.puissanceDuProjetInitial,
+    sociétéMère: result.data.sociétéMère,
+    territoireProjet: result.data.territoireProjet,
+    coefficientKChoisi: result.data.coefficientKChoisi,
+    obligationDeSolarisation: result.data.obligationDeSolarisation,
+    emailContact: Email.convertirEnValueType(result.data.emailContact),
+    localité: Localité.bind(result.data.localité),
+    coordonnées: bindOptional(Coordonnées.bind, result.data.coordonnées),
+    historiqueAbandon: HistoriqueAbandon.convertirEnValueType(result.data.historiqueAbandon),
+    technologie: TypeTechnologie.convertirEnValueType(result.data.technologie),
+    actionnariat: bindOptional(TypeActionnariat.convertirEnValueType, result.data.actionnariat),
+    garantiesFinancières: result.data.typeGarantiesFinancières
+      ? mapToPlainObject(
+          GarantiesFinancières.GarantiesFinancières.convertirEnValueType({
+            type: result.data.typeGarantiesFinancières,
+            dateÉchéance: result.data.dateÉchéanceGf,
+            constitution: undefined,
+          }),
+        )
+      : undefined,
+    fournisseurs: result.data.fournisseurs?.map(Fournisseur.convertirEnValueType) ?? [],
+    typologieInstallation: result.data.typologieInstallation.map(
+      TypologieInstallation.convertirEnValueType,
+    ),
+    puissanceDeSite: result.data.puissanceDeSite,
+    autorisation:
+      result.data.autorisation?.date && result.data.autorisation.numéro
+        ? mapToPlainObject({
+            date: DateTime.convertirEnValueType(result.data.autorisation.date),
+            numéro: result.data.autorisation.numéro,
+          })
+        : undefined,
+    installateur: result.data.installateur,
+
+    dispositifDeStockage: bindOptional(
+      Lauréat.Installation.DispositifDeStockage.convertirEnValueType,
+      result.data.dispositifDeStockage,
+    ),
+    natureDeLExploitation: result.data.natureDeLExploitation
+      ? mapToPlainObject({
+          typeNatureDeLExploitation: TypeDeNatureDeLExploitation.convertirEnValueType(
+            result.data.natureDeLExploitation.typeNatureDeLExploitation,
+          ),
+          tauxPrévisionnelACI: result.data.natureDeLExploitation.tauxPrévisionnelACI,
+          tauxPrévisionnelACC: result.data.natureDeLExploitation.tauxPrévisionnelACC,
+        })
+      : undefined,
+    raccordements: result.data.raccordements?.map((raccordement) =>
+      mapToPlainObject({
+        référence: Lauréat.Raccordement.RéférenceDossierRaccordement.convertirEnValueType(
+          raccordement.référence,
+        ),
+        dateQualification: DateTime.convertirEnValueType(raccordement.dateQualification),
+      }),
+    ),
+    numéroIdentification: bindOptional(
+      Producteur.NuméroIdentification.bind,
+      result.data.numéroIdentification,
+    ),
+  });
+};
+
 export type WithOptionalUndefined<T> = {
   [K in keyof T as undefined extends T[K] ? K : never]?: T[K];
 } & {
   [K in keyof T as undefined extends T[K] ? never : K]: T[K];
 };
 
+/**
+ * TODO : validerEtConvertirEnValueType devra à terme remplacer ce convertirEnValueType
+ * afin de vérifier la validité des données avant de les convertir en ValueType.
+ * Cela implique quelques adaptations sans les specs
+ */
 export const convertirEnValueType = (raw: WithOptionalUndefined<RawType>) =>
   bind({
     nomCandidat: raw.nomCandidat,

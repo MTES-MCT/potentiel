@@ -9,11 +9,10 @@ Quand(
   `le DGEC validateur modifie la puissance pour le projet {lauréat-éliminé}`,
   async function (this: PotentielWorld, statutProjet: 'lauréat' | 'éliminé') {
     try {
-      await modifierPuissance.call(
-        this,
-        this.utilisateurWorld.validateurFixture.email,
+      await modifierPuissance.call(this, {
+        modifiéPar: this.utilisateurWorld.validateurFixture.email,
         statutProjet,
-      );
+      });
     } catch (error) {
       this.error = error as Error;
     }
@@ -26,44 +25,54 @@ Quand(
     const exemple = dataTable.rowsHash();
 
     try {
-      await modifierPuissance.call(
-        this,
-        this.utilisateurWorld.dgecFixture.email,
-        'lauréat',
-        exemple['ratio puissance'],
-        exemple['ratio puissance de site'],
-        exemple['puissance de site'],
-      );
+      await modifierPuissance.call(this, {
+        modifiéPar: this.utilisateurWorld.dgecFixture.email,
+        statutProjet: 'lauréat',
+        ratioPuissance: exemple['ratio puissance'],
+        ratioPuissanceDeSite: exemple['ratio puissance de site'],
+        puissanceDeSiteExemple: exemple['puissance de site'],
+      });
     } catch (error) {
       this.error = error as Error;
     }
   },
 );
 
+type ModifierPuissanceProps = {
+  modifiéPar: string;
+  statutProjet?: 'lauréat' | 'éliminé';
+  ratioPuissance?: string;
+  ratioPuissanceDeSite?: string;
+  puissanceDeSiteExemple?: string;
+};
+
 async function modifierPuissance(
   this: PotentielWorld,
-  modifiéPar: string,
-  statutProjet?: 'lauréat' | 'éliminé',
-  ratio?: string,
-  ratioPuissanceDeSite?: string,
-  puissanceDeSiteExemple?: string,
+  {
+    modifiéPar,
+    statutProjet,
+    ratioPuissance,
+    ratioPuissanceDeSite,
+    puissanceDeSiteExemple,
+  }: ModifierPuissanceProps,
 ) {
   const { identifiantProjet } = statutProjet === 'éliminé' ? this.éliminéWorld : this.lauréatWorld;
 
+  const puissanceDeSiteActuelle =
+    this.candidatureWorld.importerCandidature.dépôtValue.puissanceDeSite;
+
   const nouvellePuissanceDeSite =
     Number(puissanceDeSiteExemple) ||
-    (this.candidatureWorld.importerCandidature.dépôtValue?.puissanceDeSite
-      ? this.candidatureWorld.importerCandidature.dépôtValue?.puissanceDeSite *
-        Number(ratioPuissanceDeSite)
-      : undefined);
+    (puissanceDeSiteActuelle ? puissanceDeSiteActuelle * Number(ratioPuissanceDeSite) : undefined);
 
   const { puissance, puissanceDeSite, dateModification, raison } =
     this.lauréatWorld.puissanceWorld.modifierPuissanceFixture.créer({
       appelOffres: this.lauréatWorld.identifiantProjet.appelOffre,
-      ...(ratio !== undefined
+      ...(ratioPuissance !== undefined
         ? {
             puissance:
-              this.candidatureWorld.importerCandidature.dépôtValue.puissance * Number(ratio),
+              this.candidatureWorld.importerCandidature.dépôtValue.puissance *
+              Number(ratioPuissance),
           }
         : {}),
       puissanceDeSite: nouvellePuissanceDeSite,

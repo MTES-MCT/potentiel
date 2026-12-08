@@ -614,9 +614,12 @@ const référencielPermissions = {
     },
     usecase: {
       notifier: 'Période.UseCase.NotifierPériode',
+      initierImport: 'Période.UseCase.InitierImportPériode',
     },
     command: {
       notifier: 'Période.Command.NotifierPériode',
+      initierImport: 'Période.Command.InitierImportPériode',
+      importer: 'Période.Command.ImporterPériode',
     },
   },
   document: {
@@ -1084,6 +1087,11 @@ const policies = {
       référencielPermissions.éliminé.command.notifier,
       référencielPermissions.candidature.usecase.notifier,
       référencielPermissions.candidature.command.notifier,
+    ],
+    importer: [
+      référencielPermissions.période.usecase.initierImport,
+      référencielPermissions.période.command.initierImport,
+      référencielPermissions.période.command.importer,
     ],
   },
   représentantLégal: {
@@ -1884,6 +1892,9 @@ const adminPolicies: ReadonlyArray<Policy> = [
 
 const dgecPolicies: ReadonlyArray<Policy> = [
   ...adminPolicies,
+
+  // Période
+  'période.importer',
 
   // Abandon
   'abandon.accorder',

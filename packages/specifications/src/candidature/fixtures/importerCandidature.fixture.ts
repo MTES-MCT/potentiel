@@ -41,6 +41,11 @@ export class ImporterCandidatureFixture
     return this.#dépôtValue;
   }
 
+  #rawDépôtValue!: ImporterCandidature['dépôtValue'];
+  get rawDépôtValue() {
+    return this.#rawDépôtValue;
+  }
+
   #instructionValue!: ImporterCandidature['instructionValue'];
   get instructionValue() {
     return this.#instructionValue;
@@ -95,6 +100,21 @@ export class ImporterCandidatureFixture
 
     const dépôtValue = créerDépôt(identifiantProjet, dépôt);
 
+    const dépôtValueEnMWc = {
+      ...dépôtValue,
+      puissance: convertirPuissanceEnMWc({
+        puissance: dépôtValue.puissance,
+        appelOffresId: identifiantProjet.appelOffre,
+      }),
+      puissanceDeSite:
+        dépôtValue.puissanceDeSite !== undefined
+          ? convertirPuissanceEnMWc({
+              puissance: dépôtValue.puissanceDeSite,
+              appelOffresId: identifiantProjet.appelOffre,
+            })
+          : undefined,
+    };
+
     const périodeDetails = getPériodeData({
       appelOffresId: identifiantProjet.appelOffre,
       périodeId: identifiantProjet.période,
@@ -123,7 +143,8 @@ export class ImporterCandidatureFixture
     };
 
     this.#identifiantProjet = identifiantProjet.formatter();
-    this.#dépôtValue = dépôtValue;
+    this.#dépôtValue = dépôtValueEnMWc;
+    this.#rawDépôtValue = dépôtValue;
     this.#instructionValue = instructionValue;
     this.aÉtéCréé = true;
     this.#importéPar = importéPar;
@@ -135,7 +156,7 @@ export class ImporterCandidatureFixture
 }
 
 // Pour l'import, il est impératif que le projet soit sur une période non legacy
-function getValidFakeIdentifiantProjet(
+export function getValidFakeIdentifiantProjet(
   props: Partial<PlainType<IdentifiantProjet.ValueType>>,
 ): IdentifiantProjet.ValueType {
   const identifiantProjet = faker.potentiel.identifiantProjet(props);
@@ -155,7 +176,7 @@ function getValidFakeIdentifiantProjet(
   return IdentifiantProjet.convertirEnValueType(identifiantProjet);
 }
 
-const créerDépôt = (
+export const créerDépôt = (
   identifiantProjet: IdentifiantProjet.ValueType,
   dépôt: Omit<DeepPartial<ImporterCandidature['dépôtValue']>, 'fournisseurs'> = {},
 ) => {
@@ -331,4 +352,17 @@ const getAutorisationFixture = (
   }
 
   return autorisation;
+};
+
+const convertirPuissanceEnMWc = ({
+  puissance,
+  appelOffresId,
+}: {
+  puissance: number;
+  appelOffresId: string;
+}) => {
+  const appelOffresDétails = appelsOffreData.find((ao) => ao.id === appelOffresId);
+  return appelOffresDétails?.puissanceInitialeCandidatureEnKWc
+    ? Number((puissance / 1000).toFixed(6))
+    : puissance;
 };

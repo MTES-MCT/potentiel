@@ -1,6 +1,7 @@
 import type { DateTime, Email } from '@potentiel-domain/common';
 import type { DomainEvent } from '@potentiel-domain/core';
 
+import type { TypeDeNatureDeLExploitation } from '#candidature';
 import type { Raccordement } from '#lauréat';
 import type { Fournisseur } from '#lauréat/fournisseur';
 import type { DispositifDeStockage } from '#lauréat/installation';
@@ -9,7 +10,6 @@ import type * as HistoriqueAbandon from '../historiqueAbandon.valueType.js';
 import type {
   StatutCandidature,
   TypeActionnariat,
-  TypeDeNatureDeLExploitation,
   TypeGarantiesFinancières,
   TypeTechnologie,
   TypologieInstallation,
@@ -49,7 +49,7 @@ type CandidatureImportéeEventPayload = {
   actionnariat?: TypeActionnariat.RawType;
   dateÉchéanceGf?: DateTime.RawType;
   dateConstitutionGf?: DateTime.RawType;
-  territoireProjet: string;
+  territoireProjet?: string;
   fournisseurs: Array<Fournisseur.RawType>;
   coefficientKChoisi?: boolean;
   typologieInstallation: Array<TypologieInstallation.RawType>;
