@@ -1,18 +1,13 @@
 import type { FC } from 'react';
 
-import type { PlainType } from '@potentiel-domain/core';
-import type { Période } from '@potentiel-domain/periode';
-
 import { Heading1 } from '@/components/atoms/headings';
 import { PageTemplate } from '@/components/templates/Page.template';
-import { ImporterCandidaturesForm } from './ImporterCandidatures.form';
+import {
+  ImporterCandidaturesForm,
+  type ImporterCandidaturesFormProps,
+} from './ImporterCandidatures.form';
 
-type ImporterCandidaturesPageProps = {
-  périodes: PlainType<Période.ListerPériodeItemReadModel[]>;
-  importMultipleAOEtPeriodesPossible: boolean;
-  estUnReimport: boolean;
-  afficherAlerteLimiteImport?: true;
-};
+type ImporterCandidaturesPageProps = ImporterCandidaturesFormProps;
 
 export const ImporterCandidaturesPage: FC<ImporterCandidaturesPageProps> = ({
   périodes,

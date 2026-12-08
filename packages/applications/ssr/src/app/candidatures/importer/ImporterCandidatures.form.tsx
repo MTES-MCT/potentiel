@@ -13,7 +13,11 @@ import { ImporterCandidaturesParCSVForm } from './(csv)/ImporterCandidaturesParC
 import { ImporterCandidaturesParDémarcheNumériqueForm } from './(demarche-simplifiée)/ImporterCandidaturesParDémarcheNumérique.form';
 
 export type ImporterCandidaturesFormProps = {
-  périodes: PlainType<Période.ListerPériodeItemReadModel[]>;
+  périodes: Array<{
+    identifiantPériode: PlainType<Période.IdentifiantPériode.ValueType>;
+    typeImport: Période.ListerPériodeItemReadModel['typeImport'];
+    nombreDeCandidatsDéjàImportés: number;
+  }>;
   importMultipleAOEtPeriodesPossible: boolean;
   estUnReimport: boolean;
 };
@@ -49,6 +53,10 @@ export const ImporterCandidaturesForm: FC<ImporterCandidaturesFormProps> = ({
   const typeImport = périodes.find(({ identifiantPériode }) =>
     période?.estÉgaleÀ(Période.IdentifiantPériode.bind(identifiantPériode)),
   )?.typeImport;
+
+  const nombreDeCandidatsDéjàImportés = périodes.find(({ identifiantPériode }) =>
+    période?.estÉgaleÀ(Période.IdentifiantPériode.bind(identifiantPériode)),
+  )?.nombreDeCandidatsDéjàImportés;
 
   const setReimportUrlParams = useCallback(
     (estUnReimport: boolean) => {
@@ -162,6 +170,7 @@ export const ImporterCandidaturesForm: FC<ImporterCandidaturesFormProps> = ({
                 <ImporterCandidaturesParDémarcheNumériqueForm
                   appelOffre={période.appelOffre}
                   période={période.période}
+                  nombreDeCandidatsDéjàImportés={nombreDeCandidatsDéjàImportés ?? 0}
                 />
               ))
               .exhaustive()}
