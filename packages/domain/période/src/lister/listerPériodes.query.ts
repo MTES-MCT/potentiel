@@ -50,9 +50,13 @@ export const registerListerPériodesQuery = ({ list }: ListerPériodesDependenci
       where: {
         identifiantPériode: Where.matchAny(identifiantsPériodes),
         appelOffre: Where.equal(appelOffre),
-        ...(estNotifiée
-          ? { statut: Where.equal(StatutPériode.notifiée.formatter()) }
-          : { statut: Where.notEqual(StatutPériode.notifiée.formatter()) }),
+        ...(estNotifiée === undefined
+          ? {}
+          : {
+              statut: estNotifiée
+                ? Where.equal(StatutPériode.notifiée.formatter())
+                : Where.notEqual(StatutPériode.notifiée.formatter()),
+            }),
       },
       orderBy: {
         notifiéeLe: 'descending',
