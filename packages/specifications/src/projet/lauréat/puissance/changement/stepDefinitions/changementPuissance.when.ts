@@ -131,8 +131,6 @@ export async function demanderChangementPuissance(
   const puissanceDeSiteActuelle =
     this.candidatureWorld.importerCandidature.dépôtValue.puissanceDeSite;
 
-  console.log('WHEN / puissanceDeSiteActuelle', puissanceDeSiteActuelle);
-
   const nouvellePuissanceDeSite =
     puissanceDeSiteValue !== undefined
       ? puissanceDeSiteValue
