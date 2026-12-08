@@ -227,11 +227,15 @@ async function vérifierPériode(
 
   assert(Option.isSome(actual));
 
-  // le test ne connait pas la date d'import (définie dans la saga)
-  // on vérifie que la date existe mais on ne la compare pas à une date attendue
-  expect(actual.importéeLe).not.to.be.undefined;
+  if (this.périodeWorld.importerPériodeFixture.aÉtéCréé) {
+    // le test ne connait pas la date d'import (définie dans la saga)
+    // on vérifie donc seulement que la date existe
+    expect(actual.importéeLe).not.to.be.undefined;
 
-  delete actual.importéeLe;
+    // puis on vérifie le readmodel sans cette date
+    delete actual.importéeLe;
+  }
+
   actual.should.be.deep.equal(expected);
 }
 

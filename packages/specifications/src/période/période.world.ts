@@ -50,8 +50,9 @@ export class PériodeWorld {
       }),
       ...(this.#importerPériodeFixture.aÉtéCréé && {
         importéePar: Email.convertirEnValueType(this.#importerPériodeFixture.importéePar),
+        importInitiéPar: Email.convertirEnValueType(this.#importerPériodeFixture.importéePar),
       }),
-      projetsNonImportés: this.#importerPériodeFixture.candidatsInvalides.map((c) => c.identifiant),
+      projetsEnErreur: this.#importerPériodeFixture.candidatsInvalides.map((c) => c.identifiant),
     };
 
     return expected;
