@@ -52,7 +52,7 @@ export const setupActionnaire = () => {
   });
 
   actionnaire.addSubscription<Notification.Saga.SubscriptionEvent, Notification.Saga.Execute>({
-    name: 'notification-saga',
+    name: 'actionnaire-notif-saga',
     eventType: ['ChangementActionnaireEnregistré-V1'],
     messageType: 'System.Notification.Saga.Execute',
   });

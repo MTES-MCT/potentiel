@@ -49,7 +49,7 @@ export const setupPuissance = () => {
   });
 
   puissance.addSubscription<Notification.Saga.SubscriptionEvent, Notification.Saga.Execute>({
-    name: 'notification-saga',
+    name: 'puissance-notif-saga',
     eventType: ['ChangementPuissanceEnregistré-V1'],
     messageType: 'System.Notification.Saga.Execute',
   });

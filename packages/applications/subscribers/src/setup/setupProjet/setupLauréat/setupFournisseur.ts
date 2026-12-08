@@ -37,7 +37,7 @@ export const setupFournisseur = () => {
   });
 
   fournisseur.addSubscription<Notification.Saga.SubscriptionEvent, Notification.Saga.Execute>({
-    name: 'notification-saga',
+    name: 'fournisseur-notif-saga',
     eventType: ['ChangementFournisseurEnregistré-V1'],
     messageType: 'System.Notification.Saga.Execute',
   });

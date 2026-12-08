@@ -37,7 +37,7 @@ export const setupProducteur = () => {
   });
 
   producteur.addSubscription<Notification.Saga.SubscriptionEvent, Notification.Saga.Execute>({
-    name: 'notification-saga',
+    name: 'producteur-notif-saga',
     eventType: ['ChangementProducteurEnregistré-V1'],
     messageType: 'System.Notification.Saga.Execute',
   });

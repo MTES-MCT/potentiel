@@ -38,7 +38,7 @@ export const setupInstallation = () => {
   });
 
   installation.addSubscription<Notification.Saga.SubscriptionEvent, Notification.Saga.Execute>({
-    name: 'notification-saga',
+    name: 'installation-notif-saga',
     eventType: [
       'ChangementDispositifDeStockageEnregistré-V1',
       'ChangementInstallateurEnregistré-V1',
