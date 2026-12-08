@@ -46,6 +46,14 @@ export const registerEnregistrerChangementProducteurUseCase = () => {
       pièceJustificative: pièceJustificativeValue,
     });
 
+    await mediator.send<EnregistrerDocumentProjetCommand>({
+      type: 'Document.Command.EnregistrerDocumentProjet',
+      data: {
+        content: pièceJustificativeValue.content,
+        documentProjet: pièceJustificative,
+      },
+    });
+
     await mediator.send<EnregistrerChangementProducteurCommand>({
       type: 'Lauréat.Producteur.Command.EnregistrerChangement',
       data: {
@@ -56,14 +64,6 @@ export const registerEnregistrerChangementProducteurUseCase = () => {
         pièceJustificative,
         raison: raisonValue,
         numéroIdentification,
-      },
-    });
-
-    await mediator.send<EnregistrerDocumentProjetCommand>({
-      type: 'Document.Command.EnregistrerDocumentProjet',
-      data: {
-        content: pièceJustificativeValue.content,
-        documentProjet: pièceJustificative,
       },
     });
   };

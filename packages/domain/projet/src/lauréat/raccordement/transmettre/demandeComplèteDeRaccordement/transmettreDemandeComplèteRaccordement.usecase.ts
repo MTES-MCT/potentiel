@@ -33,20 +33,6 @@ export const registerTransmettreDemandeComplèteRaccordementUseCase = () => {
     const dateQualification = DateTime.convertirEnValueType(dateQualificationValue);
     const transmisePar = Email.convertirEnValueType(transmiseParValue);
 
-    /**
-     * Merci de laisser la commande transmettre en première puisqu'elle fait des vérifications (notamment sur l'abandon du projet)
-     */
-    await mediator.send<TransmettreDemandeComplèteRaccordementCommand>({
-      type: 'Lauréat.Raccordement.Command.TransmettreDemandeComplèteRaccordement',
-      data: {
-        identifiantProjet,
-        dateQualification,
-        référenceDossier: RéférenceDossierRaccordement.convertirEnValueType(référenceDossierValue),
-        formatAccuséRéception: accuséRéceptionValue?.format ?? undefined,
-        transmisePar,
-      },
-    });
-
     if (accuséRéceptionValue) {
       const accuséRéception = DocumentRaccordement.accuséRéception({
         identifiantProjet: identifiantProjetValue,
@@ -63,6 +49,17 @@ export const registerTransmettreDemandeComplèteRaccordementUseCase = () => {
         },
       });
     }
+
+    await mediator.send<TransmettreDemandeComplèteRaccordementCommand>({
+      type: 'Lauréat.Raccordement.Command.TransmettreDemandeComplèteRaccordement',
+      data: {
+        identifiantProjet,
+        dateQualification,
+        référenceDossier: RéférenceDossierRaccordement.convertirEnValueType(référenceDossierValue),
+        formatAccuséRéception: accuséRéceptionValue?.format ?? undefined,
+        transmisePar,
+      },
+    });
   };
 
   mediator.register('Lauréat.Raccordement.UseCase.TransmettreDemandeComplèteRaccordement', runner);

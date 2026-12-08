@@ -42,6 +42,14 @@ export const registerEnregistrerChangementDispositifDeStockageUseCase = () => {
       },
     });
 
+    await mediator.send<EnregistrerDocumentProjetCommand>({
+      type: 'Document.Command.EnregistrerDocumentProjet',
+      data: {
+        content: pièceJustificativeValue.content,
+        documentProjet: pièceJustificative,
+      },
+    });
+
     await mediator.send<EnregistrerChangementDispositifDeStockageCommand>({
       type: 'Lauréat.Installation.Command.EnregistrerChangementDispositifDeStockage',
       data: {
@@ -51,14 +59,6 @@ export const registerEnregistrerChangementDispositifDeStockageUseCase = () => {
         dispositifDeStockage: DispositifDeStockage.convertirEnValueType(dispositifDeStockageValue),
         raison: raisonValue,
         pièceJustificative,
-      },
-    });
-
-    await mediator.send<EnregistrerDocumentProjetCommand>({
-      type: 'Document.Command.EnregistrerDocumentProjet',
-      data: {
-        content: pièceJustificativeValue.content,
-        documentProjet: pièceJustificative,
       },
     });
   };
