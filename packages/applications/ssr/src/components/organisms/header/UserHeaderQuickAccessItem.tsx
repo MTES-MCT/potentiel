@@ -134,7 +134,7 @@ async function InboxHeaderQuickAccessItem({ utilisateur }: { utilisateur: Utilis
             href: Routes.Notification.lister,
             prefetch: false,
           },
-          text: <div className="mr-7">Centre de notifications</div>,
+          text: <div className="mr-7">Notifications</div>,
         }}
       />
     </Badge>

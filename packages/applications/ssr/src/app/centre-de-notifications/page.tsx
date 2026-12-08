@@ -82,7 +82,7 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
           multiple: true,
         },
         {
-          label: `Domaine`,
+          label: 'Catégorie',
           searchParamKey: 'domaine',
           options: AppelOffre.domainesAvecInformationEnregistrée.map((domaine) => ({
             label: getDomaineAvecInformationEnregistréeLabel(domaine),
