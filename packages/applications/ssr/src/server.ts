@@ -5,7 +5,12 @@ import * as Sentry from '@sentry/nextjs';
 import next from 'next';
 
 import { createApiServer } from '@potentiel-applications/api';
-import { bootstrap, logMiddleware, permissionMiddleware } from '@potentiel-applications/bootstrap';
+import {
+  bootstrap,
+  logMiddleware,
+  permissionMiddleware,
+  readonlyMiddleware,
+} from '@potentiel-applications/bootstrap';
 import { runWebWithContext } from '@potentiel-applications/request-context';
 
 import { getApiUser } from './auth/getApiUser';
@@ -22,7 +27,11 @@ async function main() {
   const nextHandler = app.getRequestHandler();
   await app.prepare();
 
-  await bootstrap({ middlewares: [logMiddleware, permissionMiddleware] });
+  const middlewares = [logMiddleware, permissionMiddleware];
+  if (process.env.READONLY_MODE === 'true') {
+    middlewares.push(readonlyMiddleware);
+  }
+  await bootstrap({ middlewares });
 
   // remove bootstrap messages from sentry's breadcrumbs
   Sentry.getCurrentScope().clearBreadcrumbs();
