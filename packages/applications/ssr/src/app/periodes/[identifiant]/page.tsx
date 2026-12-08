@@ -15,7 +15,6 @@ import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import { getCandidaturesStatsForPériode } from '../helpers/getCandidaturesStatsForPériode';
 import { type DétailPériodePageProps, DétailsPériodePage } from './DétailsPériode.page';
-import { ImportEnCours } from './ImportPériodeEnCours';
 
 export async function generateMetadata(
   props: IdentifiantParameter,
@@ -70,7 +69,6 @@ export default async function Page(props: PageProps) {
       return (
         <>
           <Refresh enabled={estImportEnCours} />
-          {estImportEnCours && <ImportEnCours />}
           <DétailsPériodePage {...props} />
         </>
       );
@@ -116,7 +114,7 @@ const mapToProps: MapToProps = async ({ période, utilisateur, appelOffres }) =>
         : !!compteCandidats.tous.total),
     compteCandidats: compteCandidats,
     typeImport: détailPériode.typeImport,
-    projetsNonImportés: période.projetsNonImportés.map(
+    projetsEnErreur: période.projetsEnErreur.map(
       (p) => IdentifiantProjet.convertirEnValueType(p).numéroCRE,
     ),
     estPartiellementNotifiée: !!compteCandidats.restantsÀNotifierAprèsNotification?.total,
@@ -125,5 +123,8 @@ const mapToProps: MapToProps = async ({ période, utilisateur, appelOffres }) =>
     puissanceAppelée: détailPériode.puissanceAppelée.toString(),
     unitéPuissance:
       typeof appelOffres.unitePuissance === 'string' ? appelOffres.unitePuissance : 'MW(c)',
+    utilisateurÀInitiélImport: !!période.importInitiéPar?.estÉgaleÀ(
+      utilisateur.identifiantUtilisateur,
+    ),
   };
 };

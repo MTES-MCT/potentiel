@@ -12,13 +12,15 @@ export type ConsulterPériodeReadModel = {
   identifiantPériode: IdentifiantPériode.ValueType;
   statutPériode: Période.StatutPériode.ValueType;
 
+  importInitiéPar?: Email.ValueType;
+
   importéeLe?: DateTime.ValueType;
   importéePar?: Email.ValueType;
 
   notifiéeLe?: DateTime.ValueType;
   notifiéePar?: Email.ValueType;
 
-  projetsNonImportés: Array<IdentifiantProjet.ValueType['numéroCRE']>;
+  projetsEnErreur: Array<IdentifiantProjet.ValueType['numéroCRE']>;
 };
 
 export type ConsulterPériodeQuery = Message<
@@ -50,5 +52,8 @@ export const mapToReadModel = (période: PériodeEntity): ConsulterPériodeReadM
   importéePar: période.importéePar ? Email.convertirEnValueType(période.importéePar) : undefined,
   notifiéeLe: période.notifiéeLe ? DateTime.convertirEnValueType(période.notifiéeLe) : undefined,
   notifiéePar: période.notifiéePar ? Email.convertirEnValueType(période.notifiéePar) : undefined,
-  projetsNonImportés: période.projetsEnErreur.map((p) => p.identifiantProjet),
+  projetsEnErreur: période.projetsEnErreur.map((p) => p.identifiantProjet),
+  importInitiéPar: période.importInitiéPar
+    ? Email.convertirEnValueType(période.importInitiéPar)
+    : undefined,
 });

@@ -13,6 +13,8 @@ export type PériodeEntity = Entity<
     période: string;
     statut: StatutPériode.RawType;
 
+    importInitiéPar?: Email.RawType;
+
     importéeLe?: DateTime.RawType;
     importéePar?: Email.RawType;
 

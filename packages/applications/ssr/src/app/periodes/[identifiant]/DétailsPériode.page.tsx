@@ -19,7 +19,7 @@ export const DétailsPériodePage: FC<DétailPériodePageProps> = (props) => {
   const {
     peutÊtreNotifiée,
     compteCandidats: stats,
-    projetsNonImportés,
+    projetsEnErreur,
     appelOffresId,
     périodeId,
   } = props;
@@ -39,7 +39,7 @@ export const DétailsPériodePage: FC<DétailPériodePageProps> = (props) => {
                 appelOffre={appelOffresId}
                 période={périodeId}
                 nouveauxCandidatsANotifier={stats.restantsÀNotifierAprèsNotification?.total}
-                projetsNonImportés={projetsNonImportés.length}
+                projetsNonImportés={projetsEnErreur.length}
               />
             </div>
           )

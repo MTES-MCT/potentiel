@@ -1,4 +1,3 @@
-import Notice from '@codegouvfr/react-dsfr/Notice';
 import type { FC } from 'react';
 
 import { Routes } from '@potentiel-applications/routes';
@@ -11,6 +10,8 @@ import { FormattedDate } from '@/components/atoms/FormattedDate';
 import { Heading3 } from '@/components/atoms/headings';
 import { Icon, type IconProps } from '@/components/atoms/Icon';
 import { Link } from '@/components/atoms/LinkNoPrefetch';
+import { InfoImportPériodeEnCours } from './InfoImportPériodeEnCours';
+import { InfoProjetsEnErreur } from './InfoProjetsEnErreur';
 
 export type DétailPériodeProps = {
   appelOffresId: string;
@@ -18,9 +19,10 @@ export type DétailPériodeProps = {
   typeImport: AppelOffre.Periode['typeImport'];
   statut: Période.StatutPériode.RawType;
   peutÊtreNotifiée: boolean;
+  utilisateurÀInitiélImport: boolean;
   importéLe?: Iso8601DateTime;
   importéPar?: string;
-  projetsNonImportés: Array<IdentifiantProjet.ValueType['numéroCRE']>;
+  projetsEnErreur: Array<IdentifiantProjet.ValueType['numéroCRE']>;
   notifiéLe?: Iso8601DateTime;
   notifiéPar?: string;
   compteCandidats: {
@@ -39,7 +41,7 @@ export type DétailPériodeProps = {
 
 export const DétailPériode = ({
   statut,
-  projetsNonImportés,
+  projetsEnErreur,
   compteCandidats,
   typeImport,
   importéLe,
@@ -48,32 +50,13 @@ export const DétailPériode = ({
   notifiéPar,
   appelOffresId,
   périodeId,
+  utilisateurÀInitiélImport,
 }: DétailPériodeProps) => (
   <div className="flex flex-col gap-6">
     {statut === 'import-initié' && (
-      <Notice
-        title="Un import est actuellement en cours."
-        severity="warning"
-        description="Veuillez patienter quelques minutes avant d'actualiser la page."
-      ></Notice>
+      <InfoImportPériodeEnCours utilisateurÀInitiélImport={utilisateurÀInitiélImport} />
     )}
-    {projetsNonImportés.length > 0 && (
-      <Notice
-        title={
-          projetsNonImportés.length === 1
-            ? "Une candidature n'a pas pu être importée."
-            : `${projetsNonImportés.length} candidatures n'ont pas pu être importées.`
-        }
-        severity="warning"
-        description={`${
-          projetsNonImportés.length === 1
-            ? 'Référence du dossier concerné'
-            : 'Références des dossiers concernés'
-        } : ${projetsNonImportés.slice(0, 10).join(', ')}${
-          projetsNonImportés.length > 10 ? ', ..' : ''
-        }. Veuillez contacter un administrateur.`}
-      ></Notice>
-    )}
+    {projetsEnErreur.length > 0 && <InfoProjetsEnErreur projetsEnErreur={projetsEnErreur} />}
     <div className="flex gap-2 flex-col">
       <Heading3 as="h2">Import</Heading3>
       <div>
