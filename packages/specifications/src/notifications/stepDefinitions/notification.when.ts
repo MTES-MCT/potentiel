@@ -20,7 +20,7 @@ Quand('la dreal supprime la notification', async function (this: PotentielWorld)
     await mediator.send<Notification.SupprimerNotificationUseCase>({
       type: 'Notification.UseCase.Supprimer',
       data: {
-        domaine,
+        domaineValue: domaine,
         identifiantProjetValue: identifiantProjet.formatter(),
         identifiantUtilisateurValue: identifiantUtilisateur.formatter(),
         dateValue: date.formatter(),
@@ -36,7 +36,7 @@ Quand('la dreal supprime une notification  inexistante', async function (this: P
     await mediator.send<Notification.SupprimerNotificationUseCase>({
       type: 'Notification.UseCase.Supprimer',
       data: {
-        domaine: 'représentantLégal',
+        domaineValue: 'représentantLégal',
         identifiantProjetValue: this.lauréatWorld.identifiantProjet.formatter(),
         identifiantUtilisateurValue: this.utilisateurWorld.drealFixture.email,
         dateValue: DateTime.now().formatter(),
