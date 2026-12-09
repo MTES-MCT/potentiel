@@ -96,17 +96,19 @@ const TagsList = ({
 }) => {
   return (
     <ul className="flex flex-row flex-wrap gap-1">
-      {Object.entries(userFilters).map(([key, values]) => (
-        <li key={`tagFilter-${key}`}>
-          <Tag
-            nativeButtonProps={{
-              onClick: () => setModalOpen(true),
-            }}
-          >
-            {key} : {values.map((v) => getFilterLabel(v)).join(', ')}
-          </Tag>
-        </li>
-      ))}
+      {Object.entries(userFilters).map(([key, values]) =>
+        values.length ? (
+          <li key={`tagFilter-${key}`}>
+            <Tag
+              nativeButtonProps={{
+                onClick: () => setModalOpen(true),
+              }}
+            >
+              {key} : {values.map((v) => getFilterLabel(v)).join(', ')}
+            </Tag>
+          </li>
+        ) : null,
+      )}
     </ul>
   );
 };
