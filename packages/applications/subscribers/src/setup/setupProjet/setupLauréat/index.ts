@@ -83,7 +83,7 @@ export const setupLauréat: SetupProjet = (dependencies) => {
   });
 
   lauréat.addSubscription<Notification.Saga.SubscriptionEvent, Notification.Saga.Execute>({
-    name: 'notification-saga',
+    name: 'nom-projet-notif-saga',
     eventType: ['ChangementNomProjetEnregistré-V1'],
     messageType: 'System.Notification.Saga.Execute',
   });
