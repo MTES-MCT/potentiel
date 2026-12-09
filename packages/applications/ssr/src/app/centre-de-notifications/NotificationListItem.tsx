@@ -10,9 +10,11 @@ import type { Notification } from '@potentiel-domain/notifications';
 import { IdentifiantProjet } from '@potentiel-domain/projet';
 
 import { FormattedDate } from '@/components/atoms/FormattedDate';
+import { Form } from '@/components/atoms/form/Form';
 import { ListItem } from '@/components/molecules/ListItem';
 import { ProjectListItemHeading } from '@/components/molecules/projet/liste/ProjectListItemHeading';
 import { getDomaineAvecInformationEnregistréeLabel } from '../_helpers/getDomaineAvecInformationEnregistréeLabel';
+import { supprimerNotificationAction } from './supprimerNotification.action';
 
 export type NotificationListItemProps = PlainType<
   Notification.ListerNotificationsReadModel['items'][number]
@@ -60,7 +62,11 @@ export const NotificationListItem: FC<NotificationListItemProps> = ({
             'aria-label': `Supprimer la notification le changement du changement de ${getDomaineAvecInformationEnregistréeLabel(domaine)} du projet ${nomProjet}`,
           }}
         >
-          {' '}
+          <Form action={supprimerNotificationAction} omitMandatoryFieldsLegend>
+            <input type="hidden" value={domaine} name="domaine" />
+            <input type="hidden" value={identifiantProjet} name="identifiantProjet" />
+            <input type="hidden" value={date.date} name="date" />
+          </Form>
         </Button>
       </div>
     }

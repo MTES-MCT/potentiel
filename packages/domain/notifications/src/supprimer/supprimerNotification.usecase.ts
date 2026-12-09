@@ -12,13 +12,13 @@ export type SupprimerNotificationUseCase = Message<
     identifiantUtilisateurValue: string;
     identifiantProjetValue: string;
     dateValue: string;
-    domaine: NotificationSuppriméeEvent['payload']['domaine'];
+    domaineValue: NotificationSuppriméeEvent['payload']['domaine'];
   }
 >;
 
 export const registerSupprimerNotificationUseCase = () => {
   const runner: MessageHandler<SupprimerNotificationUseCase> = async ({
-    domaine,
+    domaineValue,
     identifiantProjetValue,
     identifiantUtilisateurValue,
     dateValue,
@@ -30,7 +30,7 @@ export const registerSupprimerNotificationUseCase = () => {
     await mediator.send<SupprimerNotificationCommand>({
       type: 'Notification.Command.Supprimer',
       data: {
-        domaine,
+        domaine: domaineValue,
         identifiantProjet,
         identifiantUtilisateur,
         date,
