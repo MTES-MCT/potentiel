@@ -23,9 +23,9 @@ const libellésParType: Record<DemandeTileType, DemandeTileLibellés> = {
     aucun: 'Aucune demande à instruire',
   },
   dépôt: {
-    élément: { singulier: 'dépôt à instruire', pluriel: 'dépôts à instruire' },
+    élément: { singulier: 'dépôt à valider', pluriel: 'dépôts à valider' },
     récent: { singulier: 'dépôt récent', pluriel: 'dépôts récents' },
-    aucun: 'Aucun dépôt à instruire',
+    aucun: 'Aucun dépôt à valider',
   },
   projet: {
     élément: { singulier: 'projet', pluriel: 'projets' },
