@@ -12,14 +12,14 @@ import { withUtilisateur } from '@/utils/withUtilisateur';
 const schema = zod.object({
   domaine: zod.string().min(1),
   identifiantProjet: zod.string().min(1),
-  dateNotification: zod.string().min(1),
+  date: zod.string().min(1),
 });
 
 export type SupprimerNotificationFormKeys = keyof zod.infer<typeof schema>;
 
 const action: FormAction<FormState, typeof schema> = async (
   _,
-  { identifiantProjet, domaine, dateNotification },
+  { identifiantProjet, domaine, date },
 ) =>
   withUtilisateur(async (utilisateur) => {
     await mediator.send<Notification.SupprimerNotificationUseCase>({
@@ -28,7 +28,7 @@ const action: FormAction<FormState, typeof schema> = async (
         domaineValue: domaine as AppelOffre.DomainesAvecInformationEnregistrée,
         identifiantProjetValue: identifiantProjet,
         identifiantUtilisateurValue: utilisateur.identifiantUtilisateur.email,
-        dateValue: new Date(dateNotification).toISOString(),
+        dateValue: new Date(date).toISOString(),
       },
     });
 
