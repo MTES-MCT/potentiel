@@ -2,7 +2,7 @@ import { makeHeading } from './makeHeading';
 
 export const Heading1 = makeHeading({
   defaultAs: 'h1',
-  defaultClassName: 'my-5 text-3xl leading-8 font-bold',
+  defaultClassName: 'my-5 text-3xl leading-10 font-bold',
 });
 
 export const Heading2 = makeHeading({

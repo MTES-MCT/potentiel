@@ -135,6 +135,15 @@ export const DétailsMainlevéePage: FC<DétailsMainlevéePageProps> = ({
                     )}
                   />
                 )}
+                {Option.isSome(achèvement.rapportAssocié) && (
+                  <DownloadDocument
+                    format="pdf"
+                    label="Télécharger le rapport associé"
+                    url={Routes.Document.télécharger(
+                      DocumentProjet.bind(achèvement.rapportAssocié).formatter(),
+                    )}
+                  />
+                )}
                 {Option.isSome(achèvement.preuveTransmissionAuCocontractant) && (
                   <DownloadDocument
                     format="pdf"
