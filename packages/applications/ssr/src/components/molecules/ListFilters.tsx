@@ -51,11 +51,12 @@ export const ListFilters: FC<ListFiltersProps> = ({ filters }) => {
           return multiple ? (
             <MultipleSelect
               key={`filter-${searchParamKey}`}
-              noSearch
               label={label}
               options={options}
               selected={activeFilters}
               disabled={disabled}
+              search
+              selectAll
               onChange={(value) => handleOnChange({ value, searchParamKey, affects })}
             />
           ) : (

@@ -60,7 +60,6 @@ export const DéfinirFiltresForm: FC<DéfinirFiltresFormProps> = ({ userFilters 
               {filtersList.map(({ label, options, inputName }) => (
                 <MultipleSelect
                   key={`filter-${label}`}
-                  noSearch
                   label={label}
                   options={options}
                   disabled={false}
