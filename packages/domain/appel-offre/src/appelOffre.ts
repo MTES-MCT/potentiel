@@ -1,4 +1,3 @@
-import type { DomainesAvecInformationEnregistrée } from './appelOffre.entity.js';
 import type {
   ConsulterAppelOffreQuery,
   ConsulterAppelOffreReadModel,
@@ -20,7 +19,6 @@ export * from './register.js';
 export type {
   ConsulterAppelOffreQuery,
   ConsulterAppelOffreReadModel,
-  DomainesAvecInformationEnregistrée,
   ListerAppelOffreQuery,
   ListerAppelOffreReadModel,
 };

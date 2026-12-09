@@ -4,7 +4,6 @@ import type { FC } from 'react';
 import { match } from 'ts-pattern';
 
 import { Routes } from '@potentiel-applications/routes';
-import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import type { PlainType } from '@potentiel-domain/core';
 import type { Notification } from '@potentiel-domain/notifications';
 import { IdentifiantProjet } from '@potentiel-domain/projet';
@@ -79,7 +78,7 @@ export const NotificationListItem: FC<NotificationListItemProps> = ({
 };
 
 const mapDomaineNotificationToLink = (
-  domaine: AppelOffre.DomainesAvecInformationEnregistrée,
+  domaine: string,
   identifiantProjet: string,
   date: string,
 ): string => {
@@ -101,5 +100,5 @@ const mapDomaineNotificationToLink = (
     .with('représentantLégal', () =>
       Routes.ReprésentantLégal.changement.détails(identifiantProjet, date),
     )
-    .exhaustive();
+    .otherwise(() => '#');
 };

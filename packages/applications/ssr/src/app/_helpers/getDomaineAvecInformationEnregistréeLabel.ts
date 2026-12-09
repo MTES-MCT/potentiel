@@ -1,10 +1,6 @@
 import { match } from 'ts-pattern';
 
-import type { AppelOffre } from '@potentiel-domain/appel-offre';
-
-export const getDomaineAvecInformationEnregistréeLabel = (
-  domaine: AppelOffre.DomainesAvecInformationEnregistrée,
-) =>
+export const getDomaineAvecInformationEnregistréeLabel = (domaine: string) =>
   match(domaine)
     .with('actionnaire', () => 'actionnaire')
     .with('puissance', () => 'puissance')
@@ -15,4 +11,4 @@ export const getDomaineAvecInformationEnregistréeLabel = (
     .with('installateur', () => 'installateur')
     .with('nomProjet', () => 'nom du projet')
     .with('dispositifDeStockage', () => 'dispositif de stockage')
-    .exhaustive();
+    .otherwise(() => 'Domaine non défini');
