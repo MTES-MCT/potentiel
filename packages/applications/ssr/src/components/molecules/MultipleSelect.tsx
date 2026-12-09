@@ -23,7 +23,8 @@ export const MultipleSelect: React.FC<MultipleSelectProps> = ({
   label,
   options,
   selected,
-  noSearch,
+  search,
+  selectAll,
   onChange,
   disabled,
   formName,
@@ -114,7 +115,8 @@ export const MultipleSelect: React.FC<MultipleSelectProps> = ({
           options={options}
           selected={selected}
           onChange={onChange}
-          noSearch={noSearch}
+          search={search}
+          selectAll={selectAll}
         />
       )}
     </fieldset>
@@ -126,7 +128,8 @@ type MultipleSelectPopoverProps = {
   options: Array<Option>;
   selected: string[];
   onChange: (selected: Array<string>) => void;
-  noSearch?: true;
+  search?: true;
+  selectAll?: true;
 };
 
 const MultipleSelectPopover: React.FC<MultipleSelectPopoverProps> = ({
@@ -134,12 +137,15 @@ const MultipleSelectPopover: React.FC<MultipleSelectPopoverProps> = ({
   options,
   selected,
   onChange,
-  noSearch,
+  search,
+  selectAll,
 }) => {
   const [filterText, setFilterText] = useState<string>('');
   const visibleOptions = filterText
     ? options.filter((o) => o.label.toLowerCase().includes(filterText.toLowerCase()))
     : options;
+
+  const someVisibleSelected = visibleOptions.some((o) => selected.includes(o.value));
 
   const toggleOption = (value: string) => {
     if (selected.includes(value)) {
@@ -151,13 +157,24 @@ const MultipleSelectPopover: React.FC<MultipleSelectPopoverProps> = ({
     onChange([...selected, value]);
   };
 
+  const toggleSelectAllVisible = () => {
+    if (someVisibleSelected) {
+      const newSelected = selected.filter((v) => !visibleOptions.some((o) => o.value === v));
+      onChange(newSelected);
+      return;
+    }
+
+    const toAdd = visibleOptions.map((o) => o.value).filter((v) => !selected.includes(v));
+    onChange([...selected, ...toAdd]);
+  };
+
   return (
     <div
       id={id}
       className="flex flex-col align-center gap-4 fr-mt-1 p-4 shadow-lg rounded-b-sm absolute bg-theme-white z-10 w-full"
       role="presentation"
     >
-      {!noSearch && (
+      {search && (
         <div className="fr-p-1">
           <Input
             nativeInputProps={{
@@ -169,6 +186,23 @@ const MultipleSelectPopover: React.FC<MultipleSelectPopoverProps> = ({
             label=""
           />
         </div>
+      )}
+      {selectAll && (
+        <li className="flex gap-2 items-center justify-start fr-checkbox-group fr-checkbox-group--sm">
+          <input
+            id={`checkbox-fake`}
+            type="checkbox"
+            aria-describedby={`checkbox-messages`}
+            className='fr-chec'
+            checked={
+              visibleOptions.length > 0 && visibleOptions.every((o) => selected.includes(o.value))
+            }
+            onChange={toggleSelectAllVisible}
+          />
+          <label className="fr-label" htmlFor={`checkbox-fake`}>
+            {someVisibleSelected ? 'Tout désélectionner' : 'Tout sélectionner'}
+          </label>
+        </li>
       )}
       <ul className="flex flex-col gap-2 m-0 max-h-[430px] overflow-y-auto" tabIndex={-1}>
         {visibleOptions.length === 0 ? (
