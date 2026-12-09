@@ -10,17 +10,26 @@ Fonctionnalité: Enregistrer un changement de représentant légal
         Et la dreal "Dreal du sud" associée à la région du projet
 
     Scénario: Enregistrer un changement de représentant légal
+        Etant donné le projet lauréat "Du boulodrome de Strasbourg" avec :
+            | appel d'offres | PPE2 - Petit PV Bâtiment |
+            | période        | 1                        |
+            | région         | Grand Est                |
+        Et la dreal "Dreal du Grand Est" associée à la région du projet
         Quand le porteur enregistre un changement de représentant légal le "2024-10-24"
         Alors le changement enregistré du représentant légal du projet lauréat devrait être consultable
         Et le représentant légal du projet lauréat devrait être mis à jour
         Et un email a été envoyé à la dreal avec :
-            | sujet      | Potentiel - Du boulodrome de Marseille - Déclaration de changement de représentant légal |
-            | nom_projet | Du boulodrome de Marseille                                                               |
-            | url        | https://potentiel.beta.gouv.fr/laureats/.*                                               |
+            | sujet      | Potentiel - Du boulodrome de Strasbourg - Déclaration de changement de représentant légal |
+            | nom_projet | Du boulodrome de Strasbourg                                                               |
+            | url        | https://potentiel.beta.gouv.fr/laureats/.*                                                |
         Et un email a été envoyé au porteur avec :
-            | sujet      | Potentiel - Du boulodrome de Marseille - Déclaration de changement de représentant légal |
-            | nom_projet | Du boulodrome de Marseille                                                               |
-            | url        | https://potentiel.beta.gouv.fr/laureats/.*                                               |
+            | sujet      | Potentiel - Du boulodrome de Strasbourg - Déclaration de changement de représentant légal |
+            | nom_projet | Du boulodrome de Strasbourg                                                               |
+            | url        | https://potentiel.beta.gouv.fr/laureats/.*                                                |
+        Et une notification a été ajoutée pour la dreal avec :
+            | type    | changement         |
+            | domaine | représentant-légal |
+            | date    | 2024-10-24         |
         Et une tâche "supprimer automatiquement le document à trois mois" est planifiée à la date du "2025-01-24" pour le projet lauréat
 
     Scénario: Impossible d'enregistrer un changement de représentant légal si l'AO ne le permet pas

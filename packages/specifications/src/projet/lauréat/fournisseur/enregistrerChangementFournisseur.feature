@@ -8,17 +8,26 @@ Fonctionnalité: Enregistrer un changement de fournisseur
         Et la dreal "Dreal du sud" associée à la région du projet
 
     Scénario: Enregistrer un changement de fournisseur
-        Quand le porteur enregistre un changement de fournisseur
+        Etant donné le projet lauréat "Du boulodrome de Toulouse" avec :
+            | appel d'offres | PPE2 - Eolien |
+            | région         | Occitanie     |
+        Et la dreal "Dreal d'Occitanie" associée à la région du projet
+        Quand le porteur enregistre un changement de fournisseur avec :
+            | date | 2026-12-03 |
         Alors le fournisseur devrait être mis à jour
         Et le changement enregistré du fournisseur du projet lauréat devrait être consultable
         Et un email a été envoyé à la dreal avec :
-            | sujet      | Potentiel - Du boulodrome de Marseille - Déclaration de changement de fournisseur |
-            | nom_projet | Du boulodrome de Marseille                                                        |
-            | url        | https://potentiel.beta.gouv.fr/laureats/.*/fournisseur/changement/.*              |
+            | sujet      | Potentiel - Du boulodrome de Toulouse - Déclaration de changement de fournisseur |
+            | nom_projet | Du boulodrome de Toulouse                                                        |
+            | url        | https://potentiel.beta.gouv.fr/laureats/.*/fournisseur/changement/.*             |
         Et un email a été envoyé au porteur avec :
-            | sujet      | Potentiel - Du boulodrome de Marseille - Déclaration de changement de fournisseur |
-            | nom_projet | Du boulodrome de Marseille                                                        |
-            | url        | https://potentiel.beta.gouv.fr/laureats/.*/fournisseur/changement/.*              |
+            | sujet      | Potentiel - Du boulodrome de Toulouse - Déclaration de changement de fournisseur |
+            | nom_projet | Du boulodrome de Toulouse                                                        |
+            | url        | https://potentiel.beta.gouv.fr/laureats/.*/fournisseur/changement/.*             |
+        Alors une notification a été ajoutée pour la dreal avec :
+            | type    | changement  |
+            | domaine | fournisseur |
+            | date    | 2026-12-03  |
 
     Scénario: Impossible d'enregistrer un changement de fournisseur si l'AO ne le permet pas
         Etant donné le projet lauréat "Du boulodrome de Lyon" avec :

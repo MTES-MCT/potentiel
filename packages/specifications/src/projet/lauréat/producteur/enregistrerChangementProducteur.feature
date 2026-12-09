@@ -1,14 +1,14 @@
 # language: fr
 @producteur
 Fonctionnalité: Enregistrer un changement de producteur d'un projet lauréat
-
     Scénario: Enregistrer un changement de producteur d'un projet lauréat
-        Etant donné le projet lauréat "Du boulodrome de Marseille" avec :
+        Etant donné le projet lauréat "Du boulodrome de Nice" avec :
             | appel d'offres | PPE2 - Bâtiment |
-        Et la dreal "Dreal du sud" associée à la région du projet
+        Et la dreal "Dreal de Provence-Alpes-Côte d'Azur" associée à la région du projet
         Et un dépôt de garanties financières avec :
             | type GF | consignation |
-        Quand le porteur enregistre un changement de producteur pour le projet lauréat
+        Quand le porteur enregistre un changement de producteur avec :
+            | date | 2026-01-01 |
         Alors le producteur du projet lauréat devrait être mis à jour
         Et le changement enregistré du producteur du projet lauréat devrait être consultable
         Et le porteur ne doit plus avoir accès au projet lauréat
@@ -20,15 +20,19 @@ Fonctionnalité: Enregistrer un changement de producteur d'un projet lauréat
         Et un historique des garanties financières devrait être consultable avec :
             | raison | changement de producteur |
         Et un email a été envoyé au porteur avec :
-            | sujet      | Potentiel - Du boulodrome de Marseille - Révocation de la gestion du projet |
-            | nom_projet | Du boulodrome de Marseille                                                  |
-            | cause      | Cela fait suite à un changement de producteur déclaré sur Potentiel.        |
-            | url        | https://potentiel.beta.gouv.fr/laureats                                     |
+            | sujet      | Potentiel - Du boulodrome de Nice - Révocation de la gestion du projet |
+            | nom_projet | Du boulodrome de Nice                                                  |
+            | cause      | Cela fait suite à un changement de producteur déclaré sur Potentiel.   |
+            | url        | https://potentiel.beta.gouv.fr/laureats                                |
         Et un email a été envoyé à la dreal avec :
-            | sujet      | Potentiel - Du boulodrome de Marseille - Déclaration de changement de producteur |
-            | nom_projet | Du boulodrome de Marseille                                                       |
-            | url        | https://potentiel.beta.gouv.fr/laureats/.*/producteur/changement/.*              |
-        Et une tâche "rappel des garanties financières à transmettre" est planifiée pour le projet lauréat
+            | sujet      | Potentiel - Du boulodrome de Nice - Déclaration de changement de producteur |
+            | nom_projet | Du boulodrome de Nice                                                       |
+            | url        | https://potentiel.beta.gouv.fr/laureats/.*/producteur/changement/.*         |
+        Et une notification a été ajoutée pour la dreal avec :
+            | type    | changement |
+            | domaine | producteur |
+            | date    | 2026-01-01 |
+        Et une tâche "rappel des garanties financières à transmettre" est planifiée à la date du "2026-02-01" pour le projet lauréat
 
     Scénario: Enregistrer un changement de producteur d'un projet lauréat pour un projet avec GF avec date d'échéance
         Etant donné le projet lauréat "Du boulodrome de Marseille" avec :
