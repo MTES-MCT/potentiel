@@ -10,12 +10,18 @@ import {
   type RôleUtilisateur,
 } from '#helpers';
 import type { PotentielWorld } from '../../../../potentiel.world.js';
+import type { EnregistrerChangementProducteurFixture } from '../fixture/enregistrerChangementProducteur.fixture.js';
 
 Quand(
-  'le porteur enregistre un changement de producteur pour le projet lauréat',
-  async function (this: PotentielWorld) {
+  'le porteur enregistre un changement de producteur avec :',
+  async function (this: PotentielWorld, datatable: DataTable) {
     try {
-      await enregistrerChangementProducteur.call(this);
+      const partialFixture =
+        this.lauréatWorld.producteurWorld.enregistrerChangementProducteurFixture.mapExempleToFixtureValues(
+          datatable.rowsHash(),
+        );
+
+      await enregistrerChangementProducteur.call(this, partialFixture);
     } catch (error) {
       this.error = error as Error;
     }
@@ -23,13 +29,19 @@ Quand(
 );
 
 Quand(
-  'le porteur enregistre un changement de producteur avec une valeur identique pour le projet lauréat',
-  async function (this: PotentielWorld) {
+  /le porteur enregistre un changement de producteur (?:(avec une valeur identique) )?pour le projet lauréat$/,
+  async function (this: PotentielWorld, avecValeurIdentique?: 'avec une valeur identique') {
     try {
-      await enregistrerChangementProducteur.call(this, {
-        producteur: this.candidatureWorld.importerCandidature.dépôtValue.nomCandidat,
-        siret: this.candidatureWorld.importerCandidature.dépôtValue.numéroIdentification?.siret,
-      });
+      await enregistrerChangementProducteur.call(
+        this,
+        avecValeurIdentique
+          ? {
+              producteur: this.candidatureWorld.importerCandidature.dépôtValue.nomCandidat,
+              siret:
+                this.candidatureWorld.importerCandidature.dépôtValue.numéroIdentification?.siret,
+            }
+          : {},
+      );
     } catch (error) {
       this.error = error as Error;
     }
@@ -84,7 +96,9 @@ Quand(
       await modifierProducteur.call(this, identifiantProjet, {
         producteur: this.candidatureWorld.importerCandidature.dépôtValue.nomCandidat,
         siret: this.candidatureWorld.importerCandidature.dépôtValue.numéroIdentification?.siret,
-        ...this.lauréatWorld.producteurWorld.mapExempleToFixtureValues(exemple),
+        ...this.lauréatWorld.producteurWorld.modifierProducteurFixture.mapExempleToFixtureValues(
+          exemple,
+        ),
       });
     } catch (error) {
       this.error = error as Error;
@@ -110,14 +124,14 @@ type ModifierProducteurProps = { producteur: string; siret: string };
 
 async function enregistrerChangementProducteur(
   this: PotentielWorld,
-  data?: Partial<ModifierProducteurProps>,
+  partialFixture: Partial<EnregistrerChangementProducteurFixture>,
 ) {
   const identifiantProjet = this.lauréatWorld.identifiantProjet;
 
   const { pièceJustificative, enregistréLe, enregistréPar, producteur, siret } =
     this.lauréatWorld.producteurWorld.enregistrerChangementProducteurFixture.créer({
+      ...partialFixture,
       enregistréPar: this.utilisateurWorld.porteurFixture.email,
-      ...data,
     });
 
   await mediator.send<Lauréat.Producteur.EnregistrerChangementProducteurUseCase>({

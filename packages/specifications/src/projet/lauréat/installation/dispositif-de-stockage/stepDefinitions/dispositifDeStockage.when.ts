@@ -6,18 +6,32 @@ import type { IdentifiantProjet, Lauréat } from '@potentiel-domain/projet';
 import { convertFixtureFileToReadableStream, mapToExemple } from '#helpers';
 import { dispositifDeStockageExempleMap } from '../../../../../candidature/candidature.exempleMap.js';
 import type { PotentielWorld } from '../../../../../potentiel.world.js';
+import type { EnregistrerChangementDispositifDeStockage } from '../fixture/enregistrerChangementDispositifStockage.fixture.js';
 import type { ModifierDispositifDeStockage } from '../fixture/modifierDispositifDeStockage.fixture.js';
 
 Quand(
-  'le porteur enregistre un changement de dispositif de stockage du projet lauréat avec :',
+  'le porteur enregistre un changement de dispositif de stockage avec :',
   async function (this: PotentielWorld, dataTable: DataTable) {
     const exemple = dataTable.rowsHash();
     const dispositifDeStockage = mapToExemple(exemple, dispositifDeStockageExempleMap);
+
     try {
       await enregistrerChangementDispositifDeStockage.call(
         this,
         this.lauréatWorld.identifiantProjet,
-        dispositifDeStockage,
+        {
+          ...this.lauréatWorld.installationWorld.dispositifDeStockageWorld.enregistrerChangementDispositifDeStockageFixture.mapExempleToFixtureValues(
+            exemple,
+          ),
+          ...(dispositifDeStockage.installationAvecDispositifDeStockage !== undefined && {
+            dispositifDeStockage: {
+              // otherwise typescript does not understand that dispositifDeStockageExemple.dispositifDeStockage is not undefined...
+              installationAvecDispositifDeStockage:
+                dispositifDeStockage.installationAvecDispositifDeStockage,
+              ...dispositifDeStockage,
+            },
+          }),
+        },
       );
     } catch (error) {
       this.error = error as Error;
@@ -26,13 +40,15 @@ Quand(
 );
 
 Quand(
-  'le porteur enregistre un changement de dispositif de stockage du projet lauréat avec une valeur identique',
+  'le porteur enregistre un changement de dispositif de stockage avec une valeur identique',
   async function (this: PotentielWorld) {
+    const { dispositifDeStockage } = this.candidatureWorld.importerCandidature.dépôtValue;
+
     try {
       await enregistrerChangementDispositifDeStockage.call(
         this,
         this.lauréatWorld.identifiantProjet,
-        this.candidatureWorld.importerCandidature.dépôtValue.dispositifDeStockage,
+        dispositifDeStockage ? { dispositifDeStockage } : {},
       );
     } catch (error) {
       this.error = error as Error;
@@ -62,21 +78,11 @@ Quand(
 async function enregistrerChangementDispositifDeStockage(
   this: PotentielWorld,
   identifiantProjet: IdentifiantProjet.ValueType,
-  dispositifDeStockageValue?: Partial<ModifierDispositifDeStockage['dispositifDeStockage']>,
+  partialFixture: Partial<EnregistrerChangementDispositifDeStockage>,
 ) {
   const { enregistréLe, dispositifDeStockage, pièceJustificative, raison, enregistréPar } =
     this.lauréatWorld.installationWorld.dispositifDeStockageWorld.enregistrerChangementDispositifDeStockageFixture.créer(
-      {
-        dispositifDeStockage:
-          dispositifDeStockageValue?.installationAvecDispositifDeStockage !== undefined
-            ? {
-                // otherwise typescript does not understand that dispositifDeStockageExemple.dispositifDeStockage is not undefined...
-                installationAvecDispositifDeStockage:
-                  dispositifDeStockageValue.installationAvecDispositifDeStockage,
-                ...dispositifDeStockageValue,
-              }
-            : undefined,
-      },
+      partialFixture,
     );
 
   await mediator.send<Lauréat.Installation.EnregistrerChangementDispositifDeStockageUseCase>({
@@ -102,15 +108,14 @@ async function modifierDispositifDeStockage(
   const { dispositifDeStockage, dateModification, raison, pièceJustificative } =
     this.lauréatWorld.installationWorld.dispositifDeStockageWorld.modifierDispositifDeStockageFixture.créer(
       {
-        dispositifDeStockage:
-          dispositifDeStockageExemple.installationAvecDispositifDeStockage !== undefined
-            ? {
-                // otherwise typescript does not understand that dispositifDeStockageExemple.dispositifDeStockage is not undefined...
-                installationAvecDispositifDeStockage:
-                  dispositifDeStockageExemple.installationAvecDispositifDeStockage,
-                ...dispositifDeStockageExemple,
-              }
-            : undefined,
+        ...(dispositifDeStockageExemple.installationAvecDispositifDeStockage !== undefined && {
+          dispositifDeStockage: {
+            // otherwise typescript does not understand that dispositifDeStockageExemple.dispositifDeStockage is not undefined...
+            installationAvecDispositifDeStockage:
+              dispositifDeStockageExemple.installationAvecDispositifDeStockage,
+            ...dispositifDeStockageExemple,
+          },
+        }),
       },
     );
 

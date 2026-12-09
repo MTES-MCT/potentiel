@@ -10,14 +10,6 @@ export class FournisseurWorld {
   readonly modifierÉvaluationCarbone = new ModifierÉvaluationCarboneFixture();
   readonly mettreÀJourFournisseur = new MettreÀJourFournisseurFixture();
 
-  mapExempleToFixtureValues(exemple: Record<string, string>) {
-    return {
-      évaluationCarbone: exemple['évaluation carbone']
-        ? Number(exemple['évaluation carbone'])
-        : undefined,
-    };
-  }
-
   mapToExpected(
     identifiantProjet: IdentifiantProjet.ValueType,
     candidature: Candidature.ConsulterCandidatureReadModel,

@@ -1,8 +1,14 @@
 import { faker } from '@faker-js/faker';
 
-import type { Lauréat } from '@potentiel-domain/projet';
+import { Lauréat } from '@potentiel-domain/projet';
 
-import type { PièceJustificative } from '#helpers';
+import {
+  type FieldToExempleMapper,
+  mapDateTime,
+  mapToExemple,
+  mapValueType,
+  type PièceJustificative,
+} from '#helpers';
 import { AbstractFixture } from '../../../../../fixture.js';
 import type { DocumentRaccordementWorld } from '../documentRaccordement.world.js';
 
@@ -80,5 +86,18 @@ export class ModifierDocumentFixture
     this.#world.ajouterDocument(fixture);
 
     return fixture;
+  }
+
+  mapExempleToFixtureValues(exemple: Record<string, string>) {
+    const modifierDocumentMap: FieldToExempleMapper<ModifierDocument> = {
+      dateSignature: ['La date de signature', mapDateTime],
+      référenceDossier: ['La référence du dossier de raccordement'],
+      type: [
+        'type de document',
+        mapValueType(Lauréat.Raccordement.TypeDocumentsRaccordement.convertirEnValueType),
+      ],
+    };
+
+    return mapToExemple(exemple, modifierDocumentMap);
   }
 }

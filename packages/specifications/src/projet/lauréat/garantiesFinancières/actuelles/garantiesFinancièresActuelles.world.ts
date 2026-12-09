@@ -1,24 +1,12 @@
 import { DateTime } from '@potentiel-domain/common';
 import { Lauréat } from '@potentiel-domain/projet';
 
-import {
-  type FieldToExempleMapper,
-  mapBoolean,
-  mapDateTime,
-  mapToExemple,
-} from '../../../../helpers/mapToExemple.js';
 import type { GarantiesFinancièresWorld } from '../garantiesFinancières.world.js';
 import { DemanderGarantiesFinancièresFixture } from './fixtures/demanderGarantiesFinancières.fixture.js';
 import { EnregistrerAttestationGarantiesFinancièresFixture } from './fixtures/enregistrerAttestationGarantiesFinancières.fixture.js';
-import {
-  EnregistrerGarantiesFinancièresFixture,
-  type EnregistrerGarantiesFinancièresProps,
-} from './fixtures/enregistrerGarantiesFinancières.fixture.js';
+import { EnregistrerGarantiesFinancièresFixture } from './fixtures/enregistrerGarantiesFinancières.fixture.js';
 import { ImporterGarantiesFinancièresFixture } from './fixtures/importerGarantiesFinancières.fixture.js';
-import {
-  ModifierGarantiesFinancièresFixture,
-  type ModifierGarantiesFinancièresProps,
-} from './fixtures/modifierGarantiesFinancières.fixture.js';
+import { ModifierGarantiesFinancièresFixture } from './fixtures/modifierGarantiesFinancières.fixture.js';
 
 export class GarantiesFinancièresActuellesWorld {
   readonly modifier: ModifierGarantiesFinancièresFixture;
@@ -33,19 +21,6 @@ export class GarantiesFinancièresActuellesWorld {
     this.enregistrerAttestation = new EnregistrerAttestationGarantiesFinancièresFixture(this);
     this.demander = new DemanderGarantiesFinancièresFixture(this);
     this.importer = new ImporterGarantiesFinancièresFixture(this);
-  }
-
-  mapExempleToFixtureValues(exemple: Record<string, string>) {
-    const garantiesFinancièresMap: FieldToExempleMapper<
-      EnregistrerGarantiesFinancièresProps & ModifierGarantiesFinancièresProps
-    > = {
-      type: ['type GF'],
-      dateConstitution: ['date de constitution', mapDateTime],
-      dateÉchéance: ["date d'échéance", mapDateTime],
-      estUnNouveauDocument: ['Le document a été modifié ?', mapBoolean],
-    };
-
-    return mapToExemple(exemple, garantiesFinancièresMap);
   }
 
   mapToExpected(): Lauréat.GarantiesFinancières.ConsulterGarantiesFinancièresActuellesReadModel {

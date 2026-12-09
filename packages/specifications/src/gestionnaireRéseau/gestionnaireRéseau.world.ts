@@ -53,14 +53,6 @@ export class GestionnaireRéseauWorld {
     this.#modifierGestionnaireRéseauFixture = new ModifierGestionnaireRéseauFixture();
   }
 
-  mapExempleToFixtureValues(exemple: Record<string, string>) {
-    return {
-      ...(exemple['Code EIC'] ? { codeEIC: exemple['Code EIC'] } : {}),
-      raisonSociale: exemple['Raison sociale'],
-      expressionReguliere: exemple['Expression régulière'],
-    };
-  }
-
   mapToExpected() {
     const gestionnaireRéseauBaseFixture = this.modifierGestionnaireRéseauFixture.aÉtéCréé
       ? this.modifierGestionnaireRéseauFixture

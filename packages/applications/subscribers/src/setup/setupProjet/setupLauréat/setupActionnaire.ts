@@ -1,5 +1,6 @@
 import { ActionnaireNotificationEmail } from '@potentiel-applications/notifications-email';
 import { ActionnaireProjector, type HistoriqueProjector } from '@potentiel-applications/projectors';
+import type { Notification } from '@potentiel-domain/notifications';
 
 import { createSubscriptionSetup } from '../../createSubscriptionSetup.js';
 
@@ -48,6 +49,12 @@ export const setupActionnaire = () => {
     name: 'history',
     eventType: 'all',
     messageType: 'System.Projector.Historique',
+  });
+
+  actionnaire.addSubscription<Notification.Saga.SubscriptionEvent, Notification.Saga.Execute>({
+    name: 'actionnaire-notif-saga',
+    eventType: ['ChangementActionnaireEnregistré-V1'],
+    messageType: 'System.Notification.Saga.Execute',
   });
 
   return actionnaire;

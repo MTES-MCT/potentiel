@@ -7,6 +7,8 @@ import { convertFixtureFileToReadableStream } from '#helpers';
 import { mapBoolean, mapToExemple } from '../../../../../helpers/mapToExemple.js';
 import type { PotentielWorld } from '../../../../../potentiel.world.js';
 import type { AccorderChangementPuissance } from '../fixture/accorderChangementPuissance.fixture.js';
+import type { DemanderChangementPuissance } from '../fixture/demanderChangementPuissance.fixture.js';
+import type { EnregistrerChangementPuissance } from '../fixture/enregistrerChangementPuissance.fixture.js';
 import type { RejeterChangementPuissance } from '../fixture/rejeterChangementPuissance.fixture.js';
 
 Quand(
@@ -14,13 +16,12 @@ Quand(
   async function (this: PotentielWorld, dataTable: DataTable) {
     const exemple = dataTable.rowsHash();
     const { ratioPuissance, puissanceDeSite } =
-      this.lauréatWorld.puissanceWorld.mapExempleToFixtureValues(exemple);
+      this.lauréatWorld.puissanceWorld.changementPuissanceWorld.demanderChangementPuissanceFixture.mapExempleToFixtureValues(
+        exemple,
+      );
 
     try {
-      await demanderChangementPuissance.call(this, {
-        ratioPuissanceValue: ratioPuissance,
-        puissanceDeSiteValue: puissanceDeSite,
-      });
+      await demanderChangementPuissance.call(this, { ratioPuissance, puissanceDeSite });
     } catch (error) {
       this.error = error as Error;
     }
@@ -31,14 +32,14 @@ Quand(
   'le porteur enregistre un changement de puissance pour le projet lauréat avec :',
   async function (this: PotentielWorld, dataTable: DataTable) {
     const exemple = dataTable.rowsHash();
-    const { ratioPuissance, puissanceDeSite } =
-      this.lauréatWorld.puissanceWorld.mapExempleToFixtureValues(exemple);
 
     try {
-      await enregistrerChangementPuissance.call(this, {
-        ratioPuissanceValue: ratioPuissance,
-        puissanceDeSiteValue: puissanceDeSite,
-      });
+      await enregistrerChangementPuissance.call(
+        this,
+        this.lauréatWorld.puissanceWorld.changementPuissanceWorld.enregistrerChangementPuissanceFixture.mapExempleToFixtureValues(
+          exemple,
+        ),
+      );
     } catch (error) {
       this.error = error as Error;
     }
@@ -112,41 +113,16 @@ Quand(
     }
   },
 );
-type DemanderChangementPuissanceProps = {
-  ratioPuissanceValue: number;
-  puissanceDeSiteValue?: number;
-  ratioPuissanceValueDeSite?: number;
-};
 
 export async function demanderChangementPuissance(
   this: PotentielWorld,
-  {
-    ratioPuissanceValue,
-    ratioPuissanceValueDeSite,
-    puissanceDeSiteValue,
-  }: DemanderChangementPuissanceProps,
+  partialFixture: Partial<DemanderChangementPuissance>,
 ) {
   const { identifiantProjet } = this.lauréatWorld;
 
-  const puissanceDeSiteActuelle =
-    this.candidatureWorld.importerCandidature.dépôtValue.puissanceDeSite;
-
-  const nouvellePuissanceDeSite =
-    puissanceDeSiteValue !== undefined
-      ? puissanceDeSiteValue
-      : puissanceDeSiteActuelle && ratioPuissanceValueDeSite !== undefined
-        ? puissanceDeSiteActuelle * ratioPuissanceValueDeSite
-        : undefined;
-
   const { pièceJustificative, demandéLe, demandéPar, raison, ratioPuissance, puissanceDeSite } =
     this.lauréatWorld.puissanceWorld.changementPuissanceWorld.demanderChangementPuissanceFixture.créer(
-      {
-        demandéPar: this.utilisateurWorld.porteurFixture.email,
-        ratioPuissance: ratioPuissanceValue,
-        ...(nouvellePuissanceDeSite !== undefined && {
-          puissanceDeSite: nouvellePuissanceDeSite,
-        }),
-      },
+      { ...partialFixture, demandéPar: this.utilisateurWorld.porteurFixture.email },
     );
 
   await mediator.send<Lauréat.Puissance.DemanderChangementUseCase>({
@@ -166,36 +142,15 @@ export async function demanderChangementPuissance(
 
 export async function enregistrerChangementPuissance(
   this: PotentielWorld,
-  {
-    puissanceDeSiteValue,
-    ratioPuissanceDeSiteValue,
-    ratioPuissanceValue,
-  }: {
-    ratioPuissanceValue?: number;
-    ratioPuissanceDeSiteValue?: number;
-    puissanceDeSiteValue?: number;
-  },
+  partialFixture: Partial<EnregistrerChangementPuissance>,
 ) {
   const { identifiantProjet } = this.lauréatWorld;
-
-  const puissanceDeSiteActuelle =
-    this.candidatureWorld.importerCandidature.dépôtValue.puissanceDeSite;
-
-  const nouvellePuissanceDeSite =
-    puissanceDeSiteValue !== undefined
-      ? puissanceDeSiteValue
-      : puissanceDeSiteActuelle && ratioPuissanceDeSiteValue !== undefined
-        ? puissanceDeSiteActuelle * ratioPuissanceDeSiteValue
-        : undefined;
 
   const { pièceJustificative, demandéLe, demandéPar, raison, ratioPuissance, puissanceDeSite } =
     this.lauréatWorld.puissanceWorld.changementPuissanceWorld.enregistrerChangementPuissanceFixture.créer(
       {
         demandéPar: this.utilisateurWorld.porteurFixture.email,
-        ...(ratioPuissanceValue !== undefined && { ratioPuissance: ratioPuissanceValue }),
-        ...(nouvellePuissanceDeSite !== undefined && {
-          puissanceDeSite: nouvellePuissanceDeSite,
-        }),
+        ...partialFixture,
       },
     );
 

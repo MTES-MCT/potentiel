@@ -41,7 +41,7 @@ Quand(
     await demanderDélai.call(this, {
       identifiantProjet: this.lauréatWorld.identifiantProjet.formatter(),
       motif: Lauréat.Délai.MotifDemandeDélai.prolongationDélaiAchèvement.formatter(),
-      ...this.lauréatWorld.délaiWorld.mapExempleToFixtureValues(exemple),
+      ...this.lauréatWorld.délaiWorld.demanderDélaiFixture.mapExempleToFixtureValues(exemple),
     });
   },
 );
@@ -74,7 +74,8 @@ Quand(
   'la {dreal-dgec} accorde la demande de délai pour le projet lauréat avec :',
   async function (this: PotentielWorld, rôle: 'dreal' | 'dgec', table: DataTable) {
     const exemple = table.rowsHash();
-    const { motif } = this.lauréatWorld.délaiWorld.mapExempleToFixtureValues(exemple);
+    const { motif } =
+      this.lauréatWorld.délaiWorld.demanderDélaiFixture.mapExempleToFixtureValues(exemple);
     const motifDemande =
       motif ??
       this.lauréatWorld.délaiWorld.demanderDélaiFixture.demandes.values().next().value?.motif;

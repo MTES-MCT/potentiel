@@ -54,7 +54,7 @@ export const setupReprésentantLégal = () => {
 
   représentantLégal.addSubscription<Notification.Saga.SubscriptionEvent, Notification.Saga.Execute>(
     {
-      name: 'notification-saga',
+      name: 'representant-legal-notif-saga',
       eventType: ['ChangementReprésentantLégalEnregistré-V1'],
       messageType: 'System.Notification.Saga.Execute',
     },

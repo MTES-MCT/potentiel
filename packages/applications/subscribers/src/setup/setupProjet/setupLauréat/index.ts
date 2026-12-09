@@ -1,5 +1,6 @@
 import { LauréatNotificationEmail } from '@potentiel-applications/notifications-email';
 import { type HistoriqueProjector, LauréatProjector } from '@potentiel-applications/projectors';
+import type { Notification } from '@potentiel-domain/notifications';
 import type { Lauréat } from '@potentiel-domain/projet';
 
 import { createSubscriptionSetup, mergeSubscriptionSetup } from '../../createSubscriptionSetup.js';
@@ -79,6 +80,12 @@ export const setupLauréat: SetupProjet = (dependencies) => {
     name: 'garanties-financieres-laureat-saga',
     eventType: ['LauréatNotifié-V2'],
     messageType: 'System.Lauréat.GarantiesFinancières.Saga.Execute',
+  });
+
+  lauréat.addSubscription<Notification.Saga.SubscriptionEvent, Notification.Saga.Execute>({
+    name: 'nom-projet-notif-saga',
+    eventType: ['ChangementNomProjetEnregistré-V1'],
+    messageType: 'System.Notification.Saga.Execute',
   });
 
   const puissance = setupPuissance();

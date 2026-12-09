@@ -1,7 +1,6 @@
 import { DateTime } from '@potentiel-domain/common';
 import { Lauréat } from '@potentiel-domain/projet';
 
-import { mapDateTime, mapToExemple, mapValueType } from '#helpers';
 import {
   type ModifierDocument,
   ModifierDocumentFixture,
@@ -66,16 +65,5 @@ export class DocumentRaccordementWorld {
         document: document.document,
       }),
     };
-  }
-
-  mapExempleToFixtureValues(exemple: Record<string, string>) {
-    return mapToExemple<TransmettreDocument>(exemple, {
-      dateSignature: ['La date de signature', mapDateTime],
-      référenceDossier: ['La référence du dossier de raccordement'],
-      type: [
-        'type de document',
-        mapValueType(Lauréat.Raccordement.TypeDocumentsRaccordement.convertirEnValueType),
-      ],
-    });
   }
 }

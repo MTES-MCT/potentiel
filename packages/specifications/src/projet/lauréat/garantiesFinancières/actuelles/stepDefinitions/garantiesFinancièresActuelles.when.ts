@@ -1,7 +1,7 @@
 import { type DataTable, When as Quand } from '@cucumber/cucumber';
 
 import type { PotentielWorld } from '../../../../../potentiel.world.js';
-import type { ModifierGarantiesFinancièresProps } from '../fixtures/modifierGarantiesFinancières.fixture.js';
+import type { ModifierGarantiesFinancières } from '../fixtures/modifierGarantiesFinancières.fixture.js';
 import {
   enregistrerAttestation,
   enregistrerGarantiesFinancièresActuelles,
@@ -16,7 +16,9 @@ Quand(
       await modifierGarantiesFinancièresActuelles.call(
         this,
         this.lauréatWorld.identifiantProjet,
-        this.lauréatWorld.garantiesFinancièresWorld.actuelles.mapExempleToFixtureValues(exemple),
+        this.lauréatWorld.garantiesFinancièresWorld.actuelles.modifier.mapExempleToFixtureValues(
+          exemple,
+        ),
       );
     } catch (e) {
       this.error = e as Error;
@@ -54,7 +56,7 @@ Quand(
         dateConstitution,
         attestation,
         estUnNouveauDocument: false,
-      } satisfies ModifierGarantiesFinancièresProps);
+      } satisfies Partial<ModifierGarantiesFinancières>);
     } catch (e) {
       this.error = e as Error;
     }
@@ -81,7 +83,9 @@ Quand(
       await enregistrerAttestation.call(
         this,
         this.lauréatWorld.identifiantProjet,
-        this.lauréatWorld.garantiesFinancièresWorld.actuelles.mapExempleToFixtureValues(exemple),
+        this.lauréatWorld.garantiesFinancièresWorld.actuelles.enregistrerAttestation.mapExempleToFixtureValues(
+          exemple,
+        ),
       );
     } catch (error) {
       this.error = error as Error;
@@ -112,7 +116,9 @@ Quand(
       await enregistrerGarantiesFinancièresActuelles.call(
         this,
         this.lauréatWorld.identifiantProjet,
-        this.lauréatWorld.garantiesFinancièresWorld.actuelles.mapExempleToFixtureValues(exemple),
+        this.lauréatWorld.garantiesFinancièresWorld.actuelles.enregistrer.mapExempleToFixtureValues(
+          exemple,
+        ),
       );
     } catch (e) {
       this.error = e as Error;

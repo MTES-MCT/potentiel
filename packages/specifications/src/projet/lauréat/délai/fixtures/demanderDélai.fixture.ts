@@ -2,7 +2,12 @@ import { faker } from '@faker-js/faker';
 
 import { Lauréat } from '@potentiel-domain/projet';
 
-import type { PièceJustificative } from '#helpers';
+import {
+  type FieldToExempleMapper,
+  mapNumber,
+  mapToExemple,
+  type PièceJustificative,
+} from '#helpers';
 import { AbstractFixture } from '../../../../fixture.js';
 
 export type CréerDemandeDélaiFixture = Partial<Readonly<DemanderDélai>> & {
@@ -76,5 +81,14 @@ export class DemanderDélaiFixture extends AbstractFixture<DemanderDélai> imple
     this.aÉtéCréé = true;
 
     return this;
+  }
+
+  mapExempleToFixtureValues(exemple: Record<string, string>) {
+    const demanderDélaiMap: FieldToExempleMapper<CréerDemandeDélaiFixture> = {
+      motif: ['motif'],
+      nombreDeMois: ['durée du délai demandé', mapNumber],
+    };
+
+    return mapToExemple(exemple, demanderDélaiMap);
   }
 }

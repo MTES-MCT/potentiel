@@ -6,7 +6,8 @@ import type { Iso8601DateTime } from '@potentiel-libraries/iso8601-datetime';
 
 import { convertFixtureFileToReadableStream } from '../../../../../helpers/convertFixtureFileToReadable.js';
 import type { PotentielWorld } from '../../../../../potentiel.world.js';
-import type { EnregistrerGarantiesFinancièresProps } from '../fixtures/enregistrerGarantiesFinancières.fixture.js';
+import type { EnregistrerGarantiesFinancières } from '../fixtures/enregistrerGarantiesFinancières.fixture.js';
+import type { ModifierGarantiesFinancières } from '../fixtures/modifierGarantiesFinancières.fixture.js';
 
 EtantDonné(
   'des garanties financières actuelles pour le projet lauréat avec :',
@@ -15,7 +16,9 @@ EtantDonné(
     await enregistrerOuModifierSiExistantes.call(
       this,
       this.lauréatWorld.identifiantProjet,
-      this.lauréatWorld.garantiesFinancièresWorld.actuelles.mapExempleToFixtureValues(exemple),
+      this.lauréatWorld.garantiesFinancièresWorld.actuelles.enregistrer.mapExempleToFixtureValues(
+        exemple,
+      ),
     );
   },
 );
@@ -62,7 +65,7 @@ EtantDonné(
 export async function enregistrerAttestation(
   this: PotentielWorld,
   identifiantProjet: IdentifiantProjet.ValueType,
-  props: Partial<EnregistrerGarantiesFinancièresProps>,
+  props: Partial<EnregistrerGarantiesFinancières>,
 ) {
   const typeGFExistant = this.lauréatWorld.garantiesFinancièresWorld
     .mapToExpected()
@@ -92,7 +95,7 @@ export async function enregistrerAttestation(
 export async function enregistrerGarantiesFinancièresActuelles(
   this: PotentielWorld,
   identifiantProjet: IdentifiantProjet.ValueType,
-  props: Partial<EnregistrerGarantiesFinancièresProps>,
+  props: Partial<EnregistrerGarantiesFinancières>,
 ) {
   const { dateÉchéance, type, dateConstitution, attestation, enregistréLe, enregistréPar } =
     this.lauréatWorld.garantiesFinancièresWorld.actuelles.enregistrer.créer({
@@ -117,7 +120,7 @@ export async function enregistrerGarantiesFinancièresActuelles(
 export async function modifierGarantiesFinancièresActuelles(
   this: PotentielWorld,
   identifiantProjet: IdentifiantProjet.ValueType,
-  props: Partial<EnregistrerGarantiesFinancièresProps>,
+  props: Partial<ModifierGarantiesFinancières>,
 ) {
   const {
     type,
@@ -150,7 +153,7 @@ export async function modifierGarantiesFinancièresActuelles(
 async function enregistrerOuModifierSiExistantes(
   this: PotentielWorld,
   identifiantProjet: IdentifiantProjet.ValueType,
-  garantiesFinancières: Partial<EnregistrerGarantiesFinancièresProps>,
+  garantiesFinancières: Partial<EnregistrerGarantiesFinancières>,
 ) {
   try {
     await enregistrerGarantiesFinancièresActuelles.call(

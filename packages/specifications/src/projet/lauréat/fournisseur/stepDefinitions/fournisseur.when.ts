@@ -7,6 +7,7 @@ import { Option } from '@potentiel-libraries/monads';
 
 import { convertFixtureFileToReadableStream } from '#helpers';
 import type { PotentielWorld } from '../../../../potentiel.world.js';
+import type { MettreÀJourFournisseur } from '../fixtures/mettreÀJourFournisseur.fixture.js';
 
 Quand("la dgec modifie l'évaluation carbone du projet", async function (this: PotentielWorld) {
   await modifierÉvaluationCarbone.call(this);
@@ -18,7 +19,9 @@ Quand(
     const exemple = datatable.rowsHash();
     await modifierÉvaluationCarbone.call(
       this,
-      this.lauréatWorld.fournisseurWorld.mapExempleToFixtureValues(exemple),
+      this.lauréatWorld.fournisseurWorld.modifierÉvaluationCarbone.mapExempleToFixtureValues(
+        exemple,
+      ),
     );
   },
 );
@@ -41,7 +44,7 @@ Quand(
 );
 
 Quand('le porteur enregistre un changement de fournisseur', async function (this: PotentielWorld) {
-  await mettreÀJourFournisseur.call(this, 'information-enregistrée');
+  await mettreÀJourFournisseur.call(this, 'information-enregistrée', {});
 });
 
 Quand(
@@ -51,7 +54,7 @@ Quand(
     await mettreÀJourFournisseur.call(
       this,
       'information-enregistrée',
-      this.lauréatWorld.fournisseurWorld.mapExempleToFixtureValues(exemple),
+      this.lauréatWorld.fournisseurWorld.mettreÀJourFournisseur.mapExempleToFixtureValues(exemple),
     );
   },
 );
@@ -79,12 +82,12 @@ Quand(
 Quand(
   'le DGEC validateur modifie le fournisseur du projet lauréat',
   async function (this: PotentielWorld) {
-    await mettreÀJourFournisseur.call(this, 'modification-admin');
+    await mettreÀJourFournisseur.call(this, 'modification-admin', {});
   },
 );
 
 Quand('la DREAL modifie le fournisseur du projet lauréat', async function (this: PotentielWorld) {
-  await mettreÀJourFournisseur.call(this, 'modification-dreal');
+  await mettreÀJourFournisseur.call(this, 'modification-dreal', {});
 });
 
 Quand(
@@ -94,7 +97,7 @@ Quand(
     await mettreÀJourFournisseur.call(
       this,
       'modification-admin',
-      this.lauréatWorld.fournisseurWorld.mapExempleToFixtureValues(exemple),
+      this.lauréatWorld.fournisseurWorld.mettreÀJourFournisseur.mapExempleToFixtureValues(exemple),
     );
   },
 );
@@ -148,10 +151,7 @@ export async function modifierÉvaluationCarbone(
 export async function mettreÀJourFournisseur(
   this: PotentielWorld,
   typeDeChangement: 'modification-dreal' | 'modification-admin' | 'information-enregistrée',
-  values: {
-    évaluationCarbone?: number;
-    fournisseurs?: Array<Lauréat.Fournisseur.Fournisseur.RawType>;
-  } = {},
+  partialFixture: Partial<MettreÀJourFournisseur>,
 ) {
   const utilisateurFixture =
     typeDeChangement === 'information-enregistrée'
@@ -163,8 +163,8 @@ export async function mettreÀJourFournisseur(
   try {
     const { évaluationCarbone, fournisseurs, misAJourLe, misAJourPar, pièceJustificative, raison } =
       this.lauréatWorld.fournisseurWorld.mettreÀJourFournisseur.créer({
+        ...partialFixture,
         misAJourPar: utilisateurFixture.email,
-        ...values,
       });
 
     await mediator.send<Lauréat.Fournisseur.MettreÀJourFournisseurUseCase>({

@@ -2,16 +2,17 @@ import { faker } from '@faker-js/faker';
 
 import { ExpressionRegulière } from '@potentiel-domain/common';
 
+import { type FieldToExempleMapper, mapToExemple } from '#helpers';
 import { AbstractFixture } from '../../fixture.js';
 
-interface ModifierGestionnaireRéseau {
+export type ModifierGestionnaireRéseau = {
   readonly codeEIC: string;
   readonly raisonSociale: string;
   readonly format: string;
   readonly légende: string;
   readonly expressionReguliere: string;
   readonly contactEmail: string;
-}
+};
 
 export class ModifierGestionnaireRéseauFixture
   extends AbstractFixture<ModifierGestionnaireRéseau>
@@ -74,5 +75,15 @@ export class ModifierGestionnaireRéseauFixture
     this.aÉtéCréé = true;
 
     return fixture;
+  }
+
+  mapExempleToFixtureValues(exemple: Record<string, string>) {
+    const modifierGestionnaireRéseauMap: FieldToExempleMapper<ModifierGestionnaireRéseau> = {
+      codeEIC: ['Code EIC'],
+      raisonSociale: ['Raison sociale'],
+      expressionReguliere: ['Expression régulière'],
+    };
+
+    return mapToExemple(exemple, modifierGestionnaireRéseauMap);
   }
 }

@@ -20,15 +20,6 @@ export class PuissanceWorld {
     this.#changementPuissanceWorld = new ChangementPuissanceWorld();
   }
 
-  mapExempleToFixtureValues(exemple: Record<string, string>) {
-    return {
-      ratioPuissance: Number(exemple['ratio puissance']),
-      puissanceDeSite: exemple['puissance de site']
-        ? Number(exemple['puissance de site'])
-        : undefined,
-    };
-  }
-
   mapToExpected(
     identifiantProjet: IdentifiantProjet.ValueType,
     puissanceInitiale: number,
