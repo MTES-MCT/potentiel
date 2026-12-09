@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: 'Plan du site' };
 export default async function Page() {
   return PageWithErrorHandling(async () =>
     withUtilisateur(async (utilisateur) => {
-      const items = await getNavigationItemsBasedOnRole({ utilisateur, showNombreDemande: false });
+      const items = await getNavigationItemsBasedOnRole({ utilisateur });
 
       return <PlanDuSitePage mainNavigation={{ items }} />;
     }),

@@ -3,15 +3,11 @@ import type { MenuProps } from '@codegouvfr/react-dsfr/MainNavigation/Menu';
 import { headers } from 'next/headers';
 
 import { Routes } from '@potentiel-applications/routes';
-import type { Lauréat } from '@potentiel-domain/projet';
 import type { Role, Utilisateur } from '@potentiel-domain/utilisateur';
 
-import { getNombreDemandesÀInstruire } from '@/app/_helpers/getNombreDemandesÀInstruire';
-import { getNombreDeGarantiesFinancièresÀInstruire } from '@/app/(homepage)/(homepage-administration)/_helpers/getNombreDeGarantiesFinancièresÀInstruire';
 import { getSessionUser } from '@/auth/getSessionUser';
 import { NavLinks } from '../NavLinks';
 import { getDemandesLinks } from './getDemandesLinks';
-import { MenuItemLabelWithBadge } from './MenuItemLabelWithBadge';
 
 export async function UserBasedRoleNavigation() {
   const utilisateur = await getSessionUser({ headers: await headers() });
@@ -19,7 +15,6 @@ export async function UserBasedRoleNavigation() {
   const navigationItems = utilisateur
     ? await getNavigationItemsBasedOnRole({
         utilisateur,
-        showNombreDemande: true,
       })
     : [];
 
@@ -50,14 +45,12 @@ const mapToMenuProps = (items: MenuItem[], rôle: Role.ValueType): Array<MenuPro
 
 type GetNavigationItemsBasedOnRoleProps = {
   utilisateur: Utilisateur.ValueType;
-  showNombreDemande: boolean;
 };
 
 export const getNavigationItemsBasedOnRole = async ({
   utilisateur,
-  showNombreDemande,
 }: GetNavigationItemsBasedOnRoleProps) => {
-  const { rôle, identifiantUtilisateur } = utilisateur;
+  const { rôle } = utilisateur;
 
   const projetMenuLinks: Array<MenuItem> = [
     {
@@ -96,29 +89,6 @@ export const getNavigationItemsBasedOnRole = async ({
       'représentantLégal',
     ],
   });
-
-  const demandesÀInstruire =
-    showNombreDemande && autorité
-      ? await getNombreDemandesÀInstruire(identifiantUtilisateur.email, autorité)
-      : [];
-
-  const demandesGarantiesFinancièresÀInstruire:
-    | Lauréat.GarantiesFinancières.ConsulterNombreDeGarantiesFinancièresÀInstruireReadModel
-    | undefined =
-    showNombreDemande && autorité === 'dreal'
-      ? await getNombreDeGarantiesFinancièresÀInstruire(identifiantUtilisateur.email)
-      : undefined;
-
-  for (const menuItem of [...démarchesMenuLinks, ...modificationsMenuLinks]) {
-    const total =
-      menuItem.domaine === 'garanties-financières'
-        ? demandesGarantiesFinancièresÀInstruire?.[menuItem.type].total
-        : demandesÀInstruire.find((demande) => demande.domain === menuItem.domaine)?.total;
-
-    if (total) {
-      menuItem.label = <MenuItemLabelWithBadge title={menuItem.label} badgeContent={total} />;
-    }
-  }
 
   const candidatureMenuLinks: Array<MenuItem> = [
     {
