@@ -25,58 +25,58 @@ export const NotificationListItem: FC<NotificationListItemProps> = ({
   date,
   domaine,
   nomProjet,
-}) => (
-  <ListItem
-    heading={
-      <ProjectListItemHeading
-        prefix="Changement concernant le projet"
-        identifiantProjet={IdentifiantProjet.bind(identifiantProjet)}
-        nomProjet={nomProjet}
-      />
-    }
-    actions={
-      <div className="flex flex-row gap-4 w-fit">
-        <Button
-          priority="primary"
-          linkProps={{
-            href: mapDomaineNotificationToLink(
-              domaine,
-              IdentifiantProjet.bind(identifiantProjet).formatter(),
-              date.date,
-            ),
-            'aria-label': `Voir le changement de ${getDomaineAvecInformationEnregistréeLabel(domaine)} du projet ${nomProjet}`,
-          }}
-        >
-          Consulter
-        </Button>
-        <Button
-          size="small"
-          iconId="ri-delete-bin-line"
-          priority="tertiary no outline"
-          linkProps={{
-            href: mapDomaineNotificationToLink(
-              domaine,
-              IdentifiantProjet.bind(identifiantProjet).formatter(),
-              date.date,
-            ),
-            'aria-label': `Supprimer la notification le changement du changement de ${getDomaineAvecInformationEnregistréeLabel(domaine)} du projet ${nomProjet}`,
-          }}
-        >
+}) => {
+  const id = IdentifiantProjet.bind(identifiantProjet).formatter();
+
+  return (
+    <ListItem
+      heading={
+        <ProjectListItemHeading
+          prefix="Changement concernant le projet"
+          identifiantProjet={IdentifiantProjet.bind(identifiantProjet)}
+          nomProjet={nomProjet}
+        />
+      }
+      actions={
+        <div className="flex flex-row gap-4 w-fit">
+          <Button
+            priority="primary"
+            linkProps={{
+              href: mapDomaineNotificationToLink(domaine, id, date.date),
+              'aria-label': `Voir le changement de ${getDomaineAvecInformationEnregistréeLabel(domaine)} du projet ${nomProjet}`,
+            }}
+          >
+            Consulter
+          </Button>
           <Form action={supprimerNotificationAction} omitMandatoryFieldsLegend>
             <input type="hidden" value={domaine} name="domaine" />
-            <input type="hidden" value={identifiantProjet} name="identifiantProjet" />
+            <input type="hidden" value={id} name="identifiantProjet" />
             <input type="hidden" value={date.date} name="date" />
+            <Button
+              size="small"
+              iconId="ri-delete-bin-line"
+              priority="tertiary no outline"
+              nativeButtonProps={{
+                type: 'submit',
+              }}
+            >
+              {' '}
+            </Button>
           </Form>
-        </Button>
-      </div>
-    }
-    subtext={
-      <span className="text-sm">Changement en date du : {<FormattedDate date={date.date} />}</span>
-    }
-  >
-    <Tag>Domaine : {getDomaineAvecInformationEnregistréeLabel(domaine).toLocaleLowerCase()}</Tag>
-  </ListItem>
-);
+        </div>
+      }
+      subtext={
+        <span className="text-sm">
+          Changement en date du : {<FormattedDate date={date.date} />}
+        </span>
+      }
+    >
+      <Tag>
+        Catégorie : {getDomaineAvecInformationEnregistréeLabel(domaine).toLocaleLowerCase()}
+      </Tag>
+    </ListItem>
+  );
+};
 
 const mapDomaineNotificationToLink = (
   domaine: AppelOffre.DomainesAvecInformationEnregistrée,

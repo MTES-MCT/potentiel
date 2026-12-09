@@ -702,6 +702,12 @@ const référencielPermissions = {
       lister: 'Notification.Query.ListerNotifications',
       consulterNombre: 'Notification.Query.ConsulterNombreNotifications',
     },
+    command: {
+      supprimer: 'Notification.Command.Supprimer',
+    },
+    usecase: {
+      supprimer: 'Notification.UseCase.Supprimer',
+    },
   },
   historique: {
     query: {
@@ -879,6 +885,10 @@ const policies = {
     lister: [
       référencielPermissions.notifications.query.lister,
       référencielPermissions.notifications.query.consulterNombre,
+    ],
+    supprimer: [
+      référencielPermissions.notifications.command.supprimer,
+      référencielPermissions.notifications.usecase.supprimer,
     ],
   },
   garantiesFinancières: {
@@ -2194,6 +2204,7 @@ const drealPolicies: ReadonlyArray<Policy> = [
 
   // Notifications
   'notification.lister',
+  'notification.supprimer',
 
   // Statistiques
   'statistiquesDGEC.consulter',
