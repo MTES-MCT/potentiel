@@ -3,7 +3,6 @@ import { mediator } from 'mediateur';
 import * as zod from 'zod';
 
 import { Routes } from '@potentiel-applications/routes';
-import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import type { Notification } from '@potentiel-domain/notifications';
 
 import { type FormAction, type FormState, formAction } from '@/utils/formAction';
@@ -25,7 +24,7 @@ const action: FormAction<FormState, typeof schema> = async (
     await mediator.send<Notification.SupprimerNotificationUseCase>({
       type: 'Notification.UseCase.Supprimer',
       data: {
-        domaineValue: domaine as AppelOffre.DomainesAvecInformationEnregistrée,
+        domaineValue: domaine,
         identifiantProjetValue: identifiantProjet,
         identifiantUtilisateurValue: utilisateur.identifiantUtilisateur.email,
         dateValue: new Date(date).toISOString(),
