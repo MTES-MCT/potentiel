@@ -98,7 +98,7 @@ export default async function Page(props: PageProps) {
               label: statut.replace('-', ' ').toLocaleLowerCase(),
               value: statut,
             })),
-          multiple: {},
+          multiple: { selectAll: true },
         },
         {
           label: "Cycle d'appels d'offres",
