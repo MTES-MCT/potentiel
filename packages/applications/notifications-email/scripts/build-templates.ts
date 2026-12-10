@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Build script:
 // - wraps HTML in src/layouts/email.layout.html (must contain {{{body}}})
+// - inlines CSS (juice)
 // - precompiles the final HTML with Handlebars.precompile
 // - writes ESM modules to dist/emails/<name>.js that export the precompiled template
 // - creates dist/index.js with a render function that can render any template
@@ -13,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 import matter from 'gray-matter';
 import Handlebars from 'handlebars';
+import juice from 'juice';
 import MarkdownIt from 'markdown-it';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -203,13 +205,16 @@ const main = () => {
     console.error('Missing layout at', layoutPath);
     process.exit(1);
   }
-  const layout = fs.readFileSync(layoutPath, 'utf-8');
+  const layoutRaw = fs.readFileSync(layoutPath, 'utf-8');
 
   // Insert body HTML into layout. Layout should expose {{{body}}} where the HTML goes.
-  if (!layout.includes('{{{body}}}')) {
+  if (!layoutRaw.includes('{{{body}}}')) {
     console.error('Layout must include {{{body}}} placeholder:', layoutPath);
     process.exit(1);
   }
+
+  // Inline CSS so produced HTML is ready for email clients
+  const layout = juice(layoutRaw);
 
   extractTemplates('emails', layout);
   extractTemplates('helpers', undefined);
