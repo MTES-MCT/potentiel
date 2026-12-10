@@ -76,7 +76,7 @@ export default async function Page(props: PageProps) {
             label: appelOffre,
             value: appelOffre,
           })),
-          multiple: true,
+          multiple: {},
         },
         {
           label: 'Technologie',
@@ -85,7 +85,7 @@ export default async function Page(props: PageProps) {
             label: getTechnologieTypeLabel(technologie),
             value: technologie,
           })),
-          multiple: true,
+          multiple: {},
         },
       ];
 

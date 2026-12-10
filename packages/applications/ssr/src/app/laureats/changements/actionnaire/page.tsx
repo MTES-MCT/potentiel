@@ -80,7 +80,7 @@ export default async function Page(props: PageProps) {
         {
           label: 'Statut',
           searchParamKey: 'statut',
-          multiple: true,
+          multiple: {},
           options: Lauréat.Actionnaire.StatutChangementActionnaire.statuts
             .toSorted((a, b) => a.localeCompare(b))
             .map((statut) => ({
@@ -95,7 +95,7 @@ export default async function Page(props: PageProps) {
             { label: 'PPE2', value: 'PPE2' },
             { label: 'CRE4', value: 'CRE4' },
           ],
-          multiple: true,
+          multiple: {},
         },
         {
           label: `Appel d'offres`,
@@ -104,7 +104,7 @@ export default async function Page(props: PageProps) {
             label: appelOffre,
             value: appelOffre,
           })),
-          multiple: true,
+          multiple: {},
         },
         {
           label: 'Technologie',
@@ -113,7 +113,7 @@ export default async function Page(props: PageProps) {
             label: getTechnologieTypeLabel(technologie),
             value: technologie,
           })),
-          multiple: true,
+          multiple: {},
         },
       ];
 

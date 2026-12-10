@@ -74,7 +74,7 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
             label: appelOffre,
             value: appelOffre,
           })),
-          multiple: true,
+          multiple: {},
         },
         {
           label: `Catégorie`,
