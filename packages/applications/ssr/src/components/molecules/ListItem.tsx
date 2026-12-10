@@ -26,11 +26,8 @@ export const ListItem: React.FC<ListItemProps> = ({
   miseÀJourLe,
   subtext,
 }) => (
-  <div className="flex flex-1 flex-col w-full">
-    <div className="flex gap-4 items-start justify-between">
-      {heading}
-      <div className="max-md:hidden flex md:max-md:flex-col gap-2">{actions}</div>
-    </div>
+  <div className="flex flex-1 flex-col w-full relative">
+    <div className="flex gap-4 items-start justify-between">{heading}</div>
 
     <div className="flex flex-col justify-between gap-2 mt-4 md:flex-row md:gap-4 md:items-end">
       <div className="flex-1">{children}</div>
@@ -43,7 +40,7 @@ export const ListItem: React.FC<ListItemProps> = ({
       )}
     </div>
 
-    <div className="flex mt-6 justify-center items-center md:max-md:flex-col gap-2 md:hidden">
+    <div className="flex mt-6 justify-center items-center flex-col gap-2 md:absolute md:top-0 md:right-0 md:mt-0 md:justify-end">
       {actions}
     </div>
   </div>
