@@ -9,6 +9,7 @@ import {
   type DonnéesProjetPourAchèvementJoins,
   type DonnéesProjetPourAchèvementReadModel,
   getDonnéesProjetPourAchèvementJoin,
+  listerAppelsOffres,
   listerDonnéesRaccordement,
   mapToDonnéesProjetPourAchèvementReadModel,
 } from '../_helpers/donnéesProjetPourAchèvement.js';
@@ -84,10 +85,16 @@ export const registerListerProjetsEnAttenteDAchèvementQuery = ({
     }
 
     const { dossiers, gestionnaires } = await listerDonnéesRaccordement({ list, projets });
+    const appelsOffres = await listerAppelsOffres({ list, projets });
 
     return {
       items: projets.map((projet) =>
-        mapToDonnéesProjetPourAchèvementReadModel({ projet, dossiers, gestionnaires }),
+        mapToDonnéesProjetPourAchèvementReadModel({
+          projet,
+          dossiers,
+          gestionnaires,
+          appelsOffres,
+        }),
       ),
       range: { endPosition, startPosition },
       total: totalProjet,

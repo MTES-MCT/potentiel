@@ -7,9 +7,7 @@ export const mapToDonneesProjetPourAchevement = ({
   nomCandidat,
   emailContact,
   dateNotification,
-  sociétéMère,
-  siren,
-  siret,
+  producteur,
   dossiersRaccordement,
   puissance,
   puissanceInitiale,
@@ -37,14 +35,13 @@ export const mapToDonneesProjetPourAchevement = ({
   famille: identifiantProjet.famille,
   nomProjet,
   numeroCre: identifiantProjet.numéroCRE,
-  contact: {
+  candidat: {
     nom: nomCandidat,
     email: emailContact,
   },
 
   dateNotification: dateNotification.formatterDate(),
-  societeMere: sociétéMère,
-  identification: siren || siret ? { siren, siret } : undefined,
+  producteur,
   dossiersRaccordement: dossiersRaccordement.map(
     ({ référence, dateDemandeComplète, dateMiseEnService }) => ({
       reference: référence.formatter(),
@@ -63,9 +60,10 @@ export const mapToDonneesProjetPourAchevement = ({
     departement: localité.département,
     region: localité.région,
   },
-  representantLegal: représentantLégal
-    ? { nom: représentantLégal.nom, typeRepresentantLegal: représentantLégal.type.formatter() }
-    : undefined,
+  representantLegal: {
+    nom: représentantLégal.nom,
+    typeRepresentantLegal: représentantLégal.type.formatter(),
+  },
   emailPorteurs: emailPorteurs.map((email) => email.formatter()),
   typeActionnariat: typeActionnariat?.formatter(),
   prix,
@@ -80,7 +78,7 @@ export const mapToDonneesProjetPourAchevement = ({
   typologieInstallation: typologieInstallation.map(({ typologie }) => typologie),
   statut: statut.formatter(),
   achevementEnAttente: achèvementEnAttente,
-  technologie: technologie.type === 'N/A' ? undefined : technologie.type,
+  technologie: technologie.formatter(),
   coordonneesGeodesiques: coordonnéesGéodésiques,
   natureDeLExploitation: natureDeLExploitation
     ? {

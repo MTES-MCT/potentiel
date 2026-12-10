@@ -27,6 +27,14 @@ Alors(
       expect(projet.nomProjet).to.equal(this.lauréatWorld.notifierLauréatFixture.nomProjet);
       expect(projet.statut.formatter()).to.equal(exemple['statut']);
       expect(projet.achèvementEnAttente).to.equal(exemple['achèvement en attente'] === 'oui');
+
+      if (exemple['coefficient K']) {
+        expect(projet.coefficientKChoisi).to.equal(exemple['coefficient K'] === 'oui');
+      }
+
+      if (exemple['technologie']) {
+        expect(projet.technologie.formatter()).to.equal(exemple['technologie']);
+      }
     });
   },
 );

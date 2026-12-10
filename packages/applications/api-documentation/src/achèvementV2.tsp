@@ -50,7 +50,7 @@ namespace Achevement {
     numeroCre: string;
   
     /** Candidat */
-    contact: {
+    candidat: {
       nom: string;
       email: string;
     };
@@ -59,12 +59,14 @@ namespace Achevement {
     @format("date")
     dateNotification: string;
   
-    /** Société mère
-     * ⚠️ Correspond à l'actionnaire du lauréat (actionnaire.nom) - 🍀 Domaine actionnaire
-     */
-    societeMere: string;
   
-    identification?: {
+    producteur: {
+      /***
+       * Raison sociale - 🍀 Domaine producteur
+       */
+      raisonSociale: string;
+
+
       /**
        * Numéro SIREN - 🍀 Domaine producteur
       **/
@@ -101,7 +103,7 @@ namespace Achevement {
      **/
     siteDeProduction: Addresse;
   
-    representantLegal?: {
+    representantLegal: {
       /** 
        * Nom et prénom du représentant légal 🍀 Domaine lauréat
        **/
@@ -206,9 +208,9 @@ namespace Achevement {
      * 
      * Technologie (dispositif de production) 
      * 
-     * 🍀 Domaine Candidature
+     * 🍀 Domaine Candidature - champ technologieCalculée
      * */
-    technologie?: "pv" | "eolien" | "hydraulique";
+    technologie: "pv" | "eolien" | "hydraulique";
   
     /** 
      * Coordonnées géodésiques WGS84
