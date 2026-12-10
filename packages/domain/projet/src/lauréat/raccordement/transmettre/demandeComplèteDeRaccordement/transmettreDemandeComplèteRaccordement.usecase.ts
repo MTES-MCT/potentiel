@@ -4,7 +4,7 @@ import { DateTime, Email } from '@potentiel-domain/common';
 
 import type { EnregistrerDocumentProjetCommand } from '#document-projet';
 import { DocumentRaccordement, RéférenceDossierRaccordement } from '#lauréat/raccordement';
-import { IdentifiantProjet } from '#projet';
+import { type GetProjetAggregateRoot, IdentifiantProjet } from '#projet';
 import type { TransmettreDemandeComplèteRaccordementCommand } from './transmettreDemandeComplèteRaccordement.command.js';
 
 export type TransmettreDemandeComplèteRaccordementUseCase = Message<
@@ -21,7 +21,9 @@ export type TransmettreDemandeComplèteRaccordementUseCase = Message<
   }
 >;
 
-export const registerTransmettreDemandeComplèteRaccordementUseCase = () => {
+export const registerTransmettreDemandeComplèteRaccordementUseCase = (
+  getProjetAggregateRoot: GetProjetAggregateRoot,
+) => {
   const runner: MessageHandler<TransmettreDemandeComplèteRaccordementUseCase> = async ({
     dateQualificationValue,
     identifiantProjetValue,
@@ -31,20 +33,15 @@ export const registerTransmettreDemandeComplèteRaccordementUseCase = () => {
   }) => {
     const identifiantProjet = IdentifiantProjet.convertirEnValueType(identifiantProjetValue);
     const dateQualification = DateTime.convertirEnValueType(dateQualificationValue);
+    const référenceDossier =
+      RéférenceDossierRaccordement.convertirEnValueType(référenceDossierValue);
     const transmisePar = Email.convertirEnValueType(transmiseParValue);
 
-    /**
-     * Merci de laisser la commande transmettre en première puisqu'elle fait des vérifications (notamment sur l'abandon du projet)
-     */
-    await mediator.send<TransmettreDemandeComplèteRaccordementCommand>({
-      type: 'Lauréat.Raccordement.Command.TransmettreDemandeComplèteRaccordement',
-      data: {
-        identifiantProjet,
-        dateQualification,
-        référenceDossier: RéférenceDossierRaccordement.convertirEnValueType(référenceDossierValue),
-        formatAccuséRéception: accuséRéceptionValue?.format ?? undefined,
-        transmisePar,
-      },
+    const projet = await getProjetAggregateRoot(identifiantProjet);
+
+    projet.lauréat.raccordement.vérifierQueLaDemandeComplètePeutÊtreTransmise({
+      dateQualification,
+      référenceDossier,
     });
 
     if (accuséRéceptionValue) {
@@ -63,6 +60,17 @@ export const registerTransmettreDemandeComplèteRaccordementUseCase = () => {
         },
       });
     }
+
+    await mediator.send<TransmettreDemandeComplèteRaccordementCommand>({
+      type: 'Lauréat.Raccordement.Command.TransmettreDemandeComplèteRaccordement',
+      data: {
+        identifiantProjet,
+        dateQualification,
+        référenceDossier,
+        formatAccuséRéception: accuséRéceptionValue?.format ?? undefined,
+        transmisePar,
+      },
+    });
   };
 
   mediator.register('Lauréat.Raccordement.UseCase.TransmettreDemandeComplèteRaccordement', runner);
