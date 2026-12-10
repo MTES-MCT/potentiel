@@ -68,11 +68,7 @@ export const NotificationListItem: FC<NotificationListItemProps> = ({
           </Form>
         </div>
       }
-      subtext={
-        <span className="text-sm">
-          En date du {<FormattedDate date={date.date} />}
-        </span>
-      }
+      subtext={<span className="text-sm">En date du {<FormattedDate date={date.date} />}</span>}
     >
       <StatutDemandeBadge statut="information-enregistrée" />
     </ListItem>
