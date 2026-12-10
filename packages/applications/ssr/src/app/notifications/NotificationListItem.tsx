@@ -1,5 +1,4 @@
 import Button from '@codegouvfr/react-dsfr/Button';
-import Tag from '@codegouvfr/react-dsfr/Tag';
 import type { FC } from 'react';
 import { match } from 'ts-pattern';
 
@@ -12,7 +11,11 @@ import { FormattedDate } from '@/components/atoms/FormattedDate';
 import { Form } from '@/components/atoms/form/Form';
 import { ListItem } from '@/components/molecules/ListItem';
 import { ProjectListItemHeading } from '@/components/molecules/projet/liste/ProjectListItemHeading';
-import { getDomaineAvecInformationEnregistréeLabel } from '../_helpers/getDomaineAvecInformationEnregistréeLabel';
+import { StatutDemandeBadge } from '@/components/organisms/demande/StatutDemandeBadge';
+import {
+  getDomaineAvecInformationEnregistréeLabel,
+  getDomaineAvecInformationEnregistréeTitleLabel,
+} from '../_helpers/getDomaineAvecInformationEnregistréeLabel';
 import { supprimerNotificationAction } from './supprimerNotification.action';
 
 export type NotificationListItemProps = PlainType<
@@ -26,12 +29,11 @@ export const NotificationListItem: FC<NotificationListItemProps> = ({
   nomProjet,
 }) => {
   const id = IdentifiantProjet.bind(identifiantProjet).formatter();
-
   return (
     <ListItem
       heading={
         <ProjectListItemHeading
-          prefix="Changement concernant le projet"
+          prefix={getDomaineAvecInformationEnregistréeTitleLabel(domaine)}
           identifiantProjet={IdentifiantProjet.bind(identifiantProjet)}
           nomProjet={nomProjet}
         />
@@ -68,11 +70,11 @@ export const NotificationListItem: FC<NotificationListItemProps> = ({
       }
       subtext={
         <span className="text-sm">
-          Changement en date du : {<FormattedDate date={date.date} />}
+          En date du {<FormattedDate date={date.date} />}
         </span>
       }
     >
-      <Tag>Catégorie : {getDomaineAvecInformationEnregistréeLabel(domaine)}</Tag>
+      <StatutDemandeBadge statut="information-enregistrée" />
     </ListItem>
   );
 };
@@ -84,20 +86,20 @@ const mapDomaineNotificationToLink = (
 ): string => {
   return match(domaine)
     .with('actionnaire', () => Routes.Actionnaire.changement.détails(identifiantProjet, date))
-    .with('dispositifDeStockage', () =>
+    .with('dispositif-de-stockage', () =>
       Routes.Installation.changement.dispositifDeStockage.détails(identifiantProjet, date),
     )
     .with('fournisseur', () => Routes.Fournisseur.changement.détails(identifiantProjet, date))
     .with('installateur', () =>
       Routes.Installation.changement.installateur.détails(identifiantProjet, date),
     )
-    .with('natureDeLExploitation', () =>
+    .with('nature-de-l-exploitation', () =>
       Routes.NatureDeLExploitation.changement.détails(identifiantProjet, date),
     )
-    .with('nomProjet', () => Routes.Lauréat.changement.nomProjet.détails(identifiantProjet, date))
+    .with('lauréat', () => Routes.Lauréat.changement.nomProjet.détails(identifiantProjet, date))
     .with('producteur', () => Routes.Producteur.changement.détails(identifiantProjet, date))
     .with('puissance', () => Routes.Puissance.changement.détails(identifiantProjet, date))
-    .with('représentantLégal', () =>
+    .with('représentant-légal', () =>
       Routes.ReprésentantLégal.changement.détails(identifiantProjet, date),
     )
     .otherwise(() => '#');
