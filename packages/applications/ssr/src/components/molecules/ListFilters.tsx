@@ -8,7 +8,7 @@ import { MultipleSelect } from './MultipleSelect';
 export type ListFilterItem<TSearchParamKey = string> = {
   label: string;
   searchParamKey: TSearchParamKey;
-  multiple?: { selectAll?: true; search?: true };
+  multiple?: { selectAll?: true; search?: true } | true;
   title?: string;
   options: Array<{
     label: string;
@@ -55,8 +55,8 @@ export const ListFilters: FC<ListFiltersProps> = ({ filters }) => {
               options={options}
               selected={activeFilters}
               disabled={disabled}
-              search={multiple.search}
-              selectAll={multiple.selectAll}
+              search={typeof multiple === 'boolean' ? undefined : multiple.search}
+              selectAll={typeof multiple === 'boolean' ? undefined : multiple.selectAll}
               onChange={(value) => handleOnChange({ value, searchParamKey, affects })}
             />
           ) : (
