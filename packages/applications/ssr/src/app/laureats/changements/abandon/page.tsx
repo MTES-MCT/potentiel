@@ -98,7 +98,7 @@ export default async function Page(props: PageProps) {
               label: statut.replace('-', ' ').toLocaleLowerCase(),
               value: statut,
             })),
-          multiple: true,
+          multiple: { selectAll: true },
         },
         {
           label: "Cycle d'appels d'offres",
@@ -116,7 +116,7 @@ export default async function Page(props: PageProps) {
             label: appelOffre,
             value: appelOffre,
           })),
-          multiple: true,
+          multiple: { search: true, selectAll: true },
         },
         {
           label: 'Autorité compétente',

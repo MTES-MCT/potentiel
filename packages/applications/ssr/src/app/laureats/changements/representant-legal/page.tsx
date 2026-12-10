@@ -81,7 +81,7 @@ export default async function Page(props: PageProps) {
         {
           label: 'Statut',
           searchParamKey: 'statut',
-          multiple: true,
+          multiple: { selectAll: true },
           options: Lauréat.ReprésentantLégal.StatutChangementReprésentantLégal.statuts
             .toSorted((a, b) => a.localeCompare(b))
             .map((statut) => ({
@@ -105,7 +105,7 @@ export default async function Page(props: PageProps) {
             label: appelOffre,
             value: appelOffre,
           })),
-          multiple: true,
+          multiple: { search: true, selectAll: true },
         },
         {
           label: 'Technologie',

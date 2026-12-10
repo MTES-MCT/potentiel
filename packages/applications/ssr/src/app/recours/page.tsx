@@ -71,7 +71,7 @@ export default async function Page(props: PageProps) {
         {
           label: 'Statut',
           searchParamKey: 'statut',
-          multiple: true,
+          multiple: { selectAll: true },
           options: Éliminé.Recours.StatutRecours.statuts
             .filter((statut) => statut !== 'inconnu')
             .sort((a, b) => a.localeCompare(b))
@@ -96,7 +96,7 @@ export default async function Page(props: PageProps) {
             label: appelOffre,
             value: appelOffre,
           })),
-          multiple: true,
+          multiple: { search: true, selectAll: true },
         },
         {
           label: 'Technologie',

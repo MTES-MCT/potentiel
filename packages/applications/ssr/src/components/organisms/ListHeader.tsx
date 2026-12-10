@@ -10,8 +10,8 @@ export type ListHeaderProps = {
 };
 
 export const ListHeader: FC<ListHeaderProps> = ({ filters, totalCount, searchBarParams }) => (
-  <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+  <div className="flex flex-col min-h-9 md:flex-row md:items-end md:justify-between gap-3">
     <FiltersTagList filters={filters} searchBarParams={searchBarParams} />
-    <p className="mb-2 font-semibold text-nowrap ml-auto">Total : {totalCount}</p>
+    <p className="shrink-0 font-semibold text-nowrap ml-auto">Total : {totalCount}</p>
   </div>
 );

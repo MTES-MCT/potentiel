@@ -68,21 +68,13 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
 
       const filters: ListFilterItem<SearchParams>[] = [
         {
-          label: "Cycle d'appels d'offres",
-          searchParamKey: 'cycle',
-          options: [
-            { label: 'PPE2', value: 'PPE2' },
-            { label: 'CRE4', value: 'CRE4' },
-          ],
-        },
-        {
           label: `Appel d'offres`,
           searchParamKey: 'appelOffre',
           options: appelOffresFiltrésParCycle.map((appelOffre) => ({
             label: appelOffre,
             value: appelOffre,
           })),
-          multiple: true,
+          multiple: { search: true, selectAll: true },
         },
         {
           label: `Catégorie`,
