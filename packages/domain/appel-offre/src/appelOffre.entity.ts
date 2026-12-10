@@ -170,18 +170,6 @@ export type RèglesMiseÀJourPorteur = RèglesMiseÀJourPorteurAvecInstruction &
 
 export type DomainesConcernésParMiseÀJour = keyof RèglesMiseÀJourPorteur;
 
-export const domainesAvecInformationEnregistrée = [
-  'actionnaire',
-  'puissance',
-  'représentantLégal',
-  'fournisseur',
-  'producteur',
-  'natureDeLExploitation',
-  'installateur',
-  'nomProjet',
-  'dispositifDeStockage',
-] as const;
-
 export type DomainesConcernésParMiseÀJourAvecInstruction =
   keyof RèglesMiseÀJourPorteurAvecInstruction;
 

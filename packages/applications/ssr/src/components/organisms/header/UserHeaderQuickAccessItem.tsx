@@ -1,5 +1,6 @@
 import { HeaderQuickAccessItem } from '@codegouvfr/react-dsfr/Header';
 import Badge from '@mui/material/Badge';
+import clsx from 'clsx';
 import { mediator } from 'mediateur';
 import { headers } from 'next/headers';
 
@@ -134,7 +135,7 @@ async function InboxHeaderQuickAccessItem({ utilisateur }: { utilisateur: Utilis
             href: Routes.Notification.lister,
             prefetch: false,
           },
-          text: <div className="mr-7">Notifications</div>,
+          text: <div className={clsx({ 'mr-5': nombreNotifications > 0 })}>Notifications</div>,
         }}
       />
     </Badge>
