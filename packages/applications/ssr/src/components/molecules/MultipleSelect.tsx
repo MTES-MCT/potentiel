@@ -187,24 +187,26 @@ const MultipleSelectPopover: React.FC<MultipleSelectPopoverProps> = ({
           />
         </div>
       )}
-      {selectAll && (
-        <li className="flex gap-2 items-center justify-start fr-checkbox-group fr-checkbox-group--sm">
-          <input
-            id={`checkbox-fake`}
-            type="checkbox"
-            aria-describedby={`checkbox-messages`}
-            className='fr-chec'
-            checked={
-              visibleOptions.length > 0 && visibleOptions.every((o) => selected.includes(o.value))
-            }
-            onChange={toggleSelectAllVisible}
-          />
-          <label className="fr-label" htmlFor={`checkbox-fake`}>
-            {someVisibleSelected ? 'Tout désélectionner' : 'Tout sélectionner'}
-          </label>
-        </li>
-      )}
       <ul className="flex flex-col gap-2 m-0 max-h-[430px] overflow-y-auto" tabIndex={-1}>
+        {selectAll && (
+          <li
+            key="coucou"
+            className="flex gap-2 justify-start fr-checkbox-group fr-checkbox-group--sm"
+          >
+            <input
+              id={`checkbox-fake`}
+              type="checkbox"
+              aria-describedby={`checkbox-messages`}
+              checked={
+                visibleOptions.length > 0 && visibleOptions.every((o) => selected.includes(o.value))
+              }
+              onChange={toggleSelectAllVisible}
+            />
+            <label className="fr-label" htmlFor={`checkbox-fake`}>
+              {someVisibleSelected ? 'Tout désélectionner' : 'Tout sélectionner'}
+            </label>
+          </li>
+        )}
         {visibleOptions.length === 0 ? (
           <li className="">Aucun résultat</li>
         ) : (
