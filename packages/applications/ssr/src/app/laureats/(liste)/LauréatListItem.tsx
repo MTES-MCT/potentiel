@@ -24,6 +24,7 @@ export const LauréatListItem: FC<LauréatListItemProps> = ({
   email,
   puissance: { valeur, unité },
   estPartiEnPPA,
+  technologie,
 }) => (
   <ProjectListItem
     identifiantProjet={identifiantProjet}
@@ -39,6 +40,7 @@ export const LauréatListItem: FC<LauréatListItemProps> = ({
     prixReference={prixReference}
     evaluationCarboneSimplifiée={evaluationCarboneSimplifiée}
     typeActionnariat={typeActionnariat}
+    technologie={technologie}
     statutBadge={
       <div className="flex gap-1">
         <StatutLauréatBadge statut={Lauréat.StatutLauréat.bind(statut).formatter()} />

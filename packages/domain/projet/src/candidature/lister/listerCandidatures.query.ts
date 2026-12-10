@@ -1,5 +1,6 @@
 import { type Message, type MessageHandler, mediator } from 'mediateur';
 
+import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { Email } from '@potentiel-domain/common';
 import { type List, type RangeOptions, Where } from '@potentiel-domain/entity';
 
@@ -12,6 +13,7 @@ import {
   type Dépôt,
   Localité,
   TypeActionnariat,
+  TypeTechnologie,
   UnitéPuissance,
 } from '../index.js';
 import * as StatutCandidature from '../statutCandidature.valueType.js';
@@ -33,6 +35,7 @@ export type CandidaturesListItemReadModel = {
   typeActionnariat?: Dépôt.ValueType['actionnariat'];
   appelOffres: string;
   période: string;
+  technologie: TypeTechnologie.ValueType<AppelOffre.Technologie>;
 };
 
 export type ListerCandidaturesReadModel = Readonly<{
@@ -127,6 +130,7 @@ export const mapToReadModel = ({
   actionnariat,
   appelOffre,
   période,
+  technologieCalculée,
 }: CandidatureEntity): CandidaturesListItemReadModel => ({
   identifiantProjet: IdentifiantProjet.convertirEnValueType(identifiantProjet),
   statut: StatutCandidature.convertirEnValueType(statut),
@@ -151,4 +155,5 @@ export const mapToReadModel = ({
   typeActionnariat: actionnariat ? TypeActionnariat.convertirEnValueType(actionnariat) : undefined,
   appelOffres: appelOffre,
   période,
+  technologie: TypeTechnologie.convertirEnValueType(technologieCalculée),
 });

@@ -1,5 +1,6 @@
 import { type Message, type MessageHandler, mediator } from 'mediateur';
 
+import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { DateTime, Email } from '@potentiel-domain/common';
 import type { Find } from '@potentiel-domain/entity';
 import { Option } from '@potentiel-libraries/monads';
@@ -15,6 +16,7 @@ export type ConsulterÉliminéReadModel = {
   notifiéPar: Email.ValueType;
   attestationDésignation?: DocumentProjet.ValueType;
   unitéPuissance: UnitéPuissance.ValueType;
+  technologie: Candidature.TypeTechnologie.ValueType<AppelOffre.Technologie>;
 } & Pick<
   Candidature.Dépôt.ValueType,
   | 'emailContact'
@@ -91,4 +93,5 @@ const mapToReadModel: MapToReadModel = (
     : undefined,
   actionnariat: candidature.dépôt.actionnariat,
   evaluationCarboneSimplifiée: candidature.dépôt.evaluationCarboneSimplifiée,
+  technologie: candidature.technologie,
 });

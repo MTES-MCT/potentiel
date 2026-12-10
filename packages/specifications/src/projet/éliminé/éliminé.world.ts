@@ -63,6 +63,7 @@ export class ÉliminéWorld {
         puissanceDeSite,
       },
       unitéPuissance,
+      technologie,
     } = this.potentielWorld.candidatureWorld.mapToExpected();
 
     const expected: Éliminé.ConsulterÉliminéReadModel = {
@@ -89,6 +90,7 @@ export class ÉliminéWorld {
             this.notifierEliminéFixture.notifiéLe,
             'application/pdf',
           ),
+      technologie,
       ...this.notifierEliminéFixture.mapToExpected(),
     };
 
