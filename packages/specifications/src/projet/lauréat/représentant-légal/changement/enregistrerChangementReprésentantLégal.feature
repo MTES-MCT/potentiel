@@ -12,7 +12,6 @@ Fonctionnalité: Enregistrer un changement de représentant légal
     Scénario: Enregistrer un changement de représentant légal
         Etant donné le projet lauréat "Du boulodrome de Strasbourg" avec :
             | appel d'offres | PPE2 - Petit PV Bâtiment |
-            | période        | 1                        |
             | région         | Grand Est                |
         Et la dreal "Dreal du Grand Est" associée à la région du projet
         Quand le porteur enregistre un changement de représentant légal le "2024-10-24"
