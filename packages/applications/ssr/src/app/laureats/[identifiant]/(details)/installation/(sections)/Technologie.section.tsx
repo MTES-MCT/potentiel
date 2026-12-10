@@ -30,7 +30,7 @@ export const TechnologieSection = ({
               title={
                 cdc.appelOffre.multiplesTechnologies
                   ? 'Précisé à la candidature'
-                  : "Tous les projets de cet appel d'offre utilisent la même technologie"
+                  : "Tous les projets de cet appel d'offres utilisent la même technologie"
               }
             >
               <Icon id="ri-information-line" size="sm" />
