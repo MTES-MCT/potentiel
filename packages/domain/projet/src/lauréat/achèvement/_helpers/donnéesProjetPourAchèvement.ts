@@ -47,8 +47,11 @@ export type DonnéesProjetPourAchèvementReadModel = {
     siret?: string;
   };
   dossiersRaccordement: Array<DossierRaccordementPourAchèvement>;
-  puissance: number;
-  puissanceInitiale: number;
+  puissance: {
+    candidature: number;
+    actuelle: number;
+    unité: AppelOffre.UnitéPuissance;
+  };
   cahierDesCharges: AppelOffre.RéférenceCahierDesCharges.ValueType;
   localité: Localité.ValueType;
   représentantLégal: {
@@ -165,6 +168,7 @@ export const mapToDonnéesProjetPourAchèvementReadModel = ({
       prixReference,
       coefficientKChoisi,
       puissance: puissanceInitiale,
+      unitéPuissance,
       actionnariat,
       technologieCalculée,
     },
@@ -207,8 +211,11 @@ export const mapToDonnéesProjetPourAchèvementReadModel = ({
           ? DateTime.convertirEnValueType(miseEnService.dateMiseEnService)
           : undefined,
       })),
-    puissance,
-    puissanceInitiale,
+    puissance: {
+      candidature: puissanceInitiale,
+      actuelle: puissance,
+      unité: unitéPuissance,
+    },
     cahierDesCharges: AppelOffre.RéférenceCahierDesCharges.convertirEnValueType(cahierDesCharges),
     localité: Localité.bind(localité),
     représentantLégal: {

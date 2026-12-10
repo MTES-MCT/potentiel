@@ -10,7 +10,6 @@ export const mapToDonneesProjetPourAchevement = ({
   producteur,
   dossiersRaccordement,
   puissance,
-  puissanceInitiale,
   cahierDesCharges,
   localité,
   représentantLégal,
@@ -50,7 +49,6 @@ export const mapToDonneesProjetPourAchevement = ({
     }),
   ),
   puissance,
-  puissanceInitiale,
   cahierDesCharges: cahierDesCharges.formatter(),
   siteDeProduction: {
     adresse1: localité.adresse1,

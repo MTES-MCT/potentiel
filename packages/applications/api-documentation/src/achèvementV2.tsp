@@ -61,7 +61,7 @@ namespace Achevement {
   
   
     producteur: {
-      /***
+      /*
        * Raison sociale - 🍀 Domaine producteur
        */
       raisonSociale: string;
@@ -84,14 +84,16 @@ namespace Achevement {
     dossiersRaccordement: Array<DossierRaccordementPourAchevement>;
   
     /** 
-     * Puissance actuelle du projet (Puissance Lauréate (DGEC)), en MW - 🍀 Domaine puissance
+     * Puissance du projet à la candidature (Puissance installée) - 🍀 Domaine candidature,
+     * Puissance actuelle du projet (Puissance Lauréate (DGEC)) - 🍀 Domaine puissance
+     * Unité de puissance
      **/
-    puissance: float32;
+    puissance: {
+      candidature: float32;
+      actuelle: float32;
+      unité: "MW" | "MWc";
+    };
   
-    /** 
-     * Puissance du projet à la candidature (Puissance installée (MWc)), en MWc - 🍀 Domaine candidature
-     **/
-    puissanceInitiale: float32;
   
     /** 
      *  CDC actuel du projet - 🍀 Domaine lauréat
