@@ -23,6 +23,7 @@ export class NotificationWorld {
       typeNotification: 'information-enregistrée',
       domaine: exemple.domaine as Domaine,
       date: DateTime.convertirEnValueType(new Date(exemple.date)),
+      nomProjet: this.potentielWorld.candidatureWorld.importerCandidature.dépôtValue.nomProjet,
     };
   }
 }

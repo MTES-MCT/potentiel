@@ -223,7 +223,6 @@ export type CahierDesChargesModifié = {
   champsSupplémentaires?: ChampsSupplémentairesCandidature;
 };
 
-// Technologies
 export const technologies = ['pv', 'eolien', 'hydraulique'] as const;
 export type Technologie = (typeof technologies)[number];
 

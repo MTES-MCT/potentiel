@@ -1,0 +1,46 @@
+import type { FC } from 'react';
+
+import type { PlainType } from '@potentiel-domain/core';
+import type { Notification } from '@potentiel-domain/notifications';
+import { IdentifiantProjet } from '@potentiel-domain/projet';
+
+import {
+  ListPageTemplate,
+  type ListPageTemplateProps,
+} from '@/components/templates/ListPage.template';
+import { mapToPagination } from '@/utils/pagination';
+import type { SearchProps } from '../../components/molecules/Search';
+import { NotificationListItem } from './NotificationListItem';
+
+export type NotificationsListPageProps = {
+  list: PlainType<Notification.ListerNotificationsReadModel>;
+  filters: ListPageTemplateProps<typeof NotificationListItem>['filters'];
+  search?: SearchProps | undefined;
+};
+
+export const NotificationsListPage: FC<NotificationsListPageProps> = ({
+  list: { items: notifications, range, total },
+  filters,
+  search,
+}) => {
+  const { currentPage, itemsPerPage } = mapToPagination(range);
+
+  return (
+    <ListPageTemplate
+      heading="Notifications"
+      actions={[]}
+      items={notifications.map((notification) => ({
+        ...notification,
+        key:
+          IdentifiantProjet.bind(notification.identifiantProjet).formatter() +
+          notification.date.date,
+      }))}
+      currentPage={currentPage}
+      totalItems={total}
+      itemsPerPage={itemsPerPage}
+      ItemComponent={NotificationListItem}
+      filters={filters}
+      search={search}
+    />
+  );
+};

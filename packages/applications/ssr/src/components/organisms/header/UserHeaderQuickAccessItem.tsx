@@ -1,10 +1,12 @@
 import { HeaderQuickAccessItem } from '@codegouvfr/react-dsfr/Header';
 import Badge from '@mui/material/Badge';
+import clsx from 'clsx';
 import { mediator } from 'mediateur';
 import { headers } from 'next/headers';
 
 import { Routes } from '@potentiel-applications/routes';
 import { mapToPlainObject } from '@potentiel-domain/core';
+import type { Notification } from '@potentiel-domain/notifications';
 import type { Lauréat } from '@potentiel-domain/projet';
 import type { Utilisateur } from '@potentiel-domain/utilisateur';
 
@@ -17,7 +19,7 @@ export async function UserHeaderQuickAccessItem() {
   if (utilisateur) {
     return (
       <>
-        <TâcheHeaderQuickAccessItem utilisateur={utilisateur} />
+        <InboxHeaderQuickAccessItem utilisateur={utilisateur} />
         {(utilisateur.isImpersonated || utilisateur.rôle.estAdmin()) &&
         process.env.APPLICATION_STAGE !== 'production' &&
         process.env.APPLICATION_STAGE !== 'demo' ? (
@@ -84,43 +86,56 @@ export async function UserHeaderQuickAccessItem() {
   );
 }
 
-async function TâcheHeaderQuickAccessItem({ utilisateur }: { utilisateur: Utilisateur.ValueType }) {
-  if (!utilisateur.estPorteur()) {
+async function InboxHeaderQuickAccessItem({ utilisateur }: { utilisateur: Utilisateur.ValueType }) {
+  if (!utilisateur.estPorteur() && !utilisateur.rôle.aLaPermission('notification.lister')) {
     return null;
   }
 
-  const { nombreTâches } = await mediator.send<Lauréat.Tâche.ConsulterNombreTâchesQuery>({
-    type: 'Tâche.Query.ConsulterNombreTâches',
-    data: {
-      email: utilisateur.identifiantUtilisateur.email,
-    },
-  });
+  if (utilisateur.estPorteur()) {
+    const { nombreTâches } = await mediator.send<Lauréat.Tâche.ConsulterNombreTâchesQuery>({
+      type: 'Tâche.Query.ConsulterNombreTâches',
+      data: {
+        email: utilisateur.identifiantUtilisateur.email,
+      },
+    });
 
-  if (nombreTâches === 0) {
     return (
-      <HeaderQuickAccessItem
-        quickAccessItem={{
-          iconId: 'ri-mail-check-line',
-          buttonProps: {
-            disabled: true,
-            'aria-disabled': true,
-          },
-          text: 'Tâches',
-        }}
-      />
+      <Badge badgeContent={nombreTâches} max={99} color="primary" overlap="circular">
+        <HeaderQuickAccessItem
+          quickAccessItem={{
+            iconId: nombreTâches === 0 ? 'ri-mail-check-line' : 'fr-icon-list-ordered',
+            linkProps: {
+              href: Routes.Tache.lister,
+              prefetch: false,
+            },
+            text: <div className="mr-4">Tâches</div>,
+          }}
+        />
+      </Badge>
     );
   }
 
+  const nombreNotifications = await mediator.send<Notification.ConsulterNombreNotificationsQuery>({
+    type: 'Notification.Query.ConsulterNombreNotifications',
+    data: { identifiantUtilisateur: utilisateur.identifiantUtilisateur.email },
+  });
+
   return (
-    <Badge badgeContent={nombreTâches} max={99} color="primary" overlap="circular">
+    <Badge
+      badgeContent={nombreNotifications}
+      max={99}
+      showZero={false}
+      color="primary"
+      overlap="circular"
+    >
       <HeaderQuickAccessItem
         quickAccessItem={{
-          iconId: 'fr-icon-list-ordered',
+          iconId: nombreNotifications === 0 ? 'ri-mail-check-line' : 'ri-mail-unread-line',
           linkProps: {
-            href: Routes.Tache.lister,
+            href: Routes.Notification.lister,
             prefetch: false,
           },
-          text: <div className="mr-3">Tâches</div>,
+          text: <div className={clsx({ 'mr-5': nombreNotifications > 0 })}>Notifications</div>,
         }}
       />
     </Badge>

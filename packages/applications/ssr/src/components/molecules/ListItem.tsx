@@ -1,28 +1,22 @@
 import type React from 'react';
 
-import type { Iso8601DateTime } from '@potentiel-libraries/iso8601-datetime';
+import type { DateTime } from '@potentiel-domain/common';
 
 import { FormattedDate } from '../atoms/FormattedDate';
 
-export type ListItemProps = {
+type ListItemProps = {
   heading: React.ReactNode;
   children: React.ReactNode;
   actions: React.ReactNode;
 } & (
-  | {
-      miseÀJourLe: Iso8601DateTime;
-      subtext?: never;
-    }
-  | {
-      miseÀJourLe?: never;
-      subtext?: React.ReactNode;
-    }
+  | { miseÀJourLe: DateTime.RawType; subtext?: never }
+  | { miseÀJourLe?: never; subtext?: React.ReactNode }
 );
 
 export const ListItem: React.FC<ListItemProps> = ({
+  heading,
   actions,
   children,
-  heading,
   miseÀJourLe,
   subtext,
 }) => (
