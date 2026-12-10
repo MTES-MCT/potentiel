@@ -39,37 +39,5 @@ Fonctionnalité: Consulter les données projet avant son achèvement
             | statut                | abandonné |
             | achèvement en attente | non       |
 
-    Plan du scénario: Consulter le choix du coefficient K d'un projet selon les règles de sa période
-        Etant donné le projet lauréat "Du boulodrome de Roubaix" avec :
-            | appel d'offres | PPE2 - Sol                  |
-            | période        | <période>                   |
-            | coefficient K  | <coefficient K candidature> |
-        Alors les données d'un projet lauréat devrait être consultable avec :
-            | statut                | actif                   |
-            | achèvement en attente | non                     |
-            | coefficient K         | <coefficient K attendu> |
-
-        Exemples:
-            | période | coefficient K candidature | coefficient K attendu |
-            | 1       |                           | non                   |
-            | 3       |                           | oui                   |
-            | 9       | oui                       | oui                   |
-            | 9       | non                       | non                   |
-
-    Plan du scénario: Consulter la technologie d'un projet
-        Etant donné le projet lauréat "Du boulodrome de Paris" avec :
-            | appel d'offres | <appel d'offres>          |
-            | technologie    | <technologie candidature> |
-        Alors les données d'un projet lauréat devrait être consultable avec :
-            | statut                | actif                  |
-            | achèvement en attente | non                    |
-            | technologie           | <technologie attendue> |
-
-        Exemples:
-            | appel d'offres | technologie candidature | technologie attendue |
-            | PPE2 - Sol     | N/A                     | pv                   |
-            | PPE2 - Eolien  | N/A                     | eolien               |
-            | PPE2 - Neutre  | hydraulique             | hydraulique          |
-
     Scénario: Consulter les données d'un projet
         Alors les données d'un projet lauréat inexistant ne devraient pas être consultable

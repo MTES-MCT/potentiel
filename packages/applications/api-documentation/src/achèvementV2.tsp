@@ -169,7 +169,7 @@ namespace Achevement {
     /** 
      * PP a choisi d'appliquer le coefficient K, afin d'indexer le prix sur l'inflation - 🍀 Domaine Candidature 
      **/
-    coefficientKChoisi: boolean;
+    coefficientKChoisi?: boolean;
   
     /** 
      * Présence de trackers - 🍀 Domaine Détail candidature 

@@ -8,7 +8,6 @@ import {
   type DonnéesProjetPourAchèvementJoins,
   type DonnéesProjetPourAchèvementReadModel,
   getDonnéesProjetPourAchèvementJoin,
-  listerAppelsOffres,
   listerDonnéesRaccordement,
   mapToDonnéesProjetPourAchèvementReadModel,
 } from '../_helpers/donnéesProjetPourAchèvement.js';
@@ -49,13 +48,11 @@ export const registerConsulterDonnéesProjetPourAchèvementQuery = ({
       list,
       projets: [projet],
     });
-    const appelsOffres = await listerAppelsOffres({ list, projets: [projet] });
 
     return mapToDonnéesProjetPourAchèvementReadModel({
       projet,
       dossiers,
       gestionnaires,
-      appelsOffres,
     });
   };
 

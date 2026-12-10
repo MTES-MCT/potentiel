@@ -27,7 +27,6 @@ import type { PuissanceEntity } from '#lauréat/puissance';
 import type { DossierRaccordementEntity, RaccordementEntity } from '#lauréat/raccordement';
 import type { ReprésentantLégalEntity } from '#lauréat/représentantLégal';
 import { Candidature, IdentifiantProjet } from '#projet';
-import { getCoefficientKLauréat } from '../../_helpers/getCoefficientKLauréat.js';
 import type { AchèvementEntity } from '../achèvement.entity.js';
 
 type DossierRaccordementPourAchèvement = {
@@ -59,7 +58,7 @@ export type DonnéesProjetPourAchèvementReadModel = {
   emailPorteurs: Array<Email.ValueType>;
   typeActionnariat?: Candidature.TypeActionnariat.ValueType;
   prix: number;
-  coefficientKChoisi: boolean;
+  coefficientKChoisi?: boolean;
   presenceDeTrackers?: boolean;
   gestionnaireRéseau?: {
     raisonSociale: string;
@@ -148,26 +147,10 @@ export const listerDonnéesRaccordement = async ({
   return { dossiers, gestionnaires };
 };
 
-type ListerAppelsOffresProps = {
-  list: List;
-  projets: ReadonlyArray<AchèvementEntity & Joined<DonnéesProjetPourAchèvementJoins>>;
-};
-
-export const listerAppelsOffres = async ({ list, projets }: ListerAppelsOffresProps) => {
-  const { items } = await list<AppelOffre.AppelOffreEntity>('appel-offre', {
-    where: {
-      id: Where.matchAny([...new Set(projets.map(({ lauréat }) => lauréat.appelOffre))]),
-    },
-  });
-
-  return items;
-};
-
 type MapToDonnéesProjetPourAchèvementReadModelProps = {
   projet: AchèvementEntity & Joined<DonnéesProjetPourAchèvementJoins>;
   dossiers: ReadonlyArray<DossierRaccordementEntity>;
   gestionnaires: ReadonlyArray<GestionnaireRéseau.GestionnaireRéseauEntity>;
-  appelsOffres: ReadonlyArray<AppelOffre.AppelOffreEntity>;
 };
 
 export const mapToDonnéesProjetPourAchèvementReadModel = ({
@@ -175,17 +158,7 @@ export const mapToDonnéesProjetPourAchèvementReadModel = ({
     identifiantProjet,
     estAchevé,
     initiation,
-    lauréat: {
-      appelOffre,
-      période,
-      famille,
-      localité,
-      nomProjet,
-      notifiéLe,
-      statut,
-      cahierDesCharges,
-      coordonnées,
-    },
+    lauréat: { localité, nomProjet, notifiéLe, statut, cahierDesCharges, coordonnées },
     candidature: {
       nomCandidat,
       emailContact,
@@ -207,7 +180,6 @@ export const mapToDonnéesProjetPourAchèvementReadModel = ({
   },
   dossiers,
   gestionnaires,
-  appelsOffres,
 }: MapToDonnéesProjetPourAchèvementReadModelProps): DonnéesProjetPourAchèvementReadModel => {
   const gestionnaire = gestionnaires.find(
     ({ codeEIC }) => codeEIC === raccordement?.identifiantGestionnaireRéseau,
@@ -252,14 +224,7 @@ export const mapToDonnéesProjetPourAchèvementReadModel = ({
       ? Candidature.TypeActionnariat.convertirEnValueType(actionnariat)
       : undefined,
     prix: prixReference,
-    coefficientKChoisi: !!getCoefficientKLauréat({
-      identifiantPériode: période,
-      identifiantFamille: famille,
-      référenceCDC: cahierDesCharges,
-      appelOffre: appelsOffres.find(({ id }) => id === appelOffre) as AppelOffre.AppelOffreEntity,
-      coefficientKChoisi,
-      technologie: technologieCalculée,
-    }),
+    coefficientKChoisi,
     presenceDeTrackers: détail?.pv?.trackers,
     gestionnaireRéseau: gestionnaire
       ? {
