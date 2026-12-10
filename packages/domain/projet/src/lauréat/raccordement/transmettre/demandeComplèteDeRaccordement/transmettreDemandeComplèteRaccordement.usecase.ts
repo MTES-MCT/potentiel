@@ -4,7 +4,7 @@ import { DateTime, Email } from '@potentiel-domain/common';
 
 import type { EnregistrerDocumentProjetCommand } from '#document-projet';
 import { DocumentRaccordement, RéférenceDossierRaccordement } from '#lauréat/raccordement';
-import { IdentifiantProjet } from '#projet';
+import { type GetProjetAggregateRoot, IdentifiantProjet } from '#projet';
 import type { TransmettreDemandeComplèteRaccordementCommand } from './transmettreDemandeComplèteRaccordement.command.js';
 
 export type TransmettreDemandeComplèteRaccordementUseCase = Message<
@@ -21,7 +21,9 @@ export type TransmettreDemandeComplèteRaccordementUseCase = Message<
   }
 >;
 
-export const registerTransmettreDemandeComplèteRaccordementUseCase = () => {
+export const registerTransmettreDemandeComplèteRaccordementUseCase = (
+  getProjetAggregateRoot: GetProjetAggregateRoot,
+) => {
   const runner: MessageHandler<TransmettreDemandeComplèteRaccordementUseCase> = async ({
     dateQualificationValue,
     identifiantProjetValue,
@@ -31,7 +33,16 @@ export const registerTransmettreDemandeComplèteRaccordementUseCase = () => {
   }) => {
     const identifiantProjet = IdentifiantProjet.convertirEnValueType(identifiantProjetValue);
     const dateQualification = DateTime.convertirEnValueType(dateQualificationValue);
+    const référenceDossier =
+      RéférenceDossierRaccordement.convertirEnValueType(référenceDossierValue);
     const transmisePar = Email.convertirEnValueType(transmiseParValue);
+
+    const projet = await getProjetAggregateRoot(identifiantProjet);
+
+    projet.lauréat.raccordement.vérifierQueLaDemandeComplètePeutÊtreTransmise({
+      dateQualification,
+      référenceDossier,
+    });
 
     if (accuséRéceptionValue) {
       const accuséRéception = DocumentRaccordement.accuséRéception({
@@ -55,7 +66,7 @@ export const registerTransmettreDemandeComplèteRaccordementUseCase = () => {
       data: {
         identifiantProjet,
         dateQualification,
-        référenceDossier: RéférenceDossierRaccordement.convertirEnValueType(référenceDossierValue),
+        référenceDossier,
         formatAccuséRéception: accuséRéceptionValue?.format ?? undefined,
         transmisePar,
       },
