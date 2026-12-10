@@ -49,18 +49,17 @@ export const FiltersTagList: FC<FiltersTagListProps> = ({ filters, searchBarPara
       {tagFilters?.length > 0 && (
         <ul className="flex flex-row flex-wrap gap-1">
           {tagFilters.map((filter) => (
-            <li key={`tagFilter-${filter?.key}`}>
-              {/* Ne dépasse jamais une ligne */}
-              <Tag className="capitalize w-fit truncate">
-                {filter?.key} : {<TruncatedText text={filter?.values?.join(', ') ?? ''} />}
+            <li key={`tagFilter-${filter?.key}`} className="max-w-full">
+              <Tag className="capitalize max-w-full">
+                <span className="truncate block">
+                  {filter?.key} : <TruncatedText text={filter?.values?.join(', ') ?? ''} />
+                </span>
               </Tag>
             </li>
           ))}
-          {tagFilters?.length > 1 && (
-            <li key="tagFilter-delete">
-              <DeleteEveryFilterButton onDelete={onDelete} />
-            </li>
-          )}
+          <li key="tagFilter-delete">
+            <DeleteEveryFilterButton onDelete={onDelete} />
+          </li>
         </ul>
       )}
     </>
@@ -79,7 +78,7 @@ const DeleteEveryFilterButton = ({ onDelete }: { onDelete: () => void }) => (
 );
 
 type Props = { text: string };
-const TEXT_MAX_LENGTH = 100;
+const TEXT_MAX_LENGTH = 60;
 
 export const TruncatedText = ({ text }: Props) => {
   if (text.length <= TEXT_MAX_LENGTH) {
