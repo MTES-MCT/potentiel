@@ -37,8 +37,9 @@ export const NotificationListItem: FC<NotificationListItemProps> = ({
         />
       }
       actions={
-        <div className="flex flex-row gap-4 w-fit">
+        <div className="flex flex-row items-center gap-4 w-fit">
           <Button
+            size="small"
             priority="primary"
             linkProps={{
               href: mapDomaineNotificationToLink(domaine, id, date.date),
@@ -57,9 +58,10 @@ export const NotificationListItem: FC<NotificationListItemProps> = ({
               priority="tertiary no outline"
               nativeButtonProps={{
                 type: 'submit',
+                'aria-label': `Supprimer la notification du changement de ${getDomaineAvecInformationEnregistréeLabel(domaine)} du projet ${nomProjet}`,
               }}
             >
-              {' '}
+              Supprimer
             </Button>
           </Form>
         </div>
@@ -70,9 +72,7 @@ export const NotificationListItem: FC<NotificationListItemProps> = ({
         </span>
       }
     >
-      <Tag>
-        Catégorie : {getDomaineAvecInformationEnregistréeLabel(domaine).toLocaleLowerCase()}
-      </Tag>
+      <Tag>Catégorie : {getDomaineAvecInformationEnregistréeLabel(domaine)}</Tag>
     </ListItem>
   );
 };
