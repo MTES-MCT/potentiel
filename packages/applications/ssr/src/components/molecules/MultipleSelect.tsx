@@ -202,7 +202,7 @@ const MultipleSelectPopover: React.FC<MultipleSelectPopoverProps> = ({
               }
               onChange={toggleSelectAllVisible}
             />
-            <label className="fr-label" htmlFor={`checkbox-fake`}>
+            <label className="fr-label" htmlFor="checkbox-select-all">
               {someVisibleSelected ? 'Tout désélectionner' : 'Tout sélectionner'}
             </label>
           </li>
