@@ -38,10 +38,9 @@ export const ListItem: React.FC<ListItemProps> = ({
       ) : (
         subtext
       )}
-    </div>
-
-    <div className="flex mt-6 justify-center items-center flex-col gap-2 md:absolute md:top-0 md:right-0 md:mt-0 md:justify-end">
-      {actions}
+      <div className="flex flex-col gap-2 mt-6 md:mt-0 md:ml-auto lg:absolute lg:top-0 lg:right-0">
+        {actions}
+      </div>
     </div>
   </div>
 );
