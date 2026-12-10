@@ -85,7 +85,7 @@ export default async function Page(props: PageProps) {
             label: getStatutLauréatLabel(value),
             value,
           })),
-          multiple: {},
+          multiple: true,
         },
         {
           label: `Appel d'offres`,
@@ -94,7 +94,7 @@ export default async function Page(props: PageProps) {
             label: appelOffre.id,
             value: appelOffre.id,
           })),
-          multiple: {},
+          multiple: true,
           affects: ['periode', 'famille'],
         },
         {
@@ -112,7 +112,7 @@ export default async function Page(props: PageProps) {
           label: "Type d'actionnariat",
           searchParamKey: 'typeActionnariat',
           options: getTypeActionnariatFilterOptions(appelOffresFiltré?.cycleAppelOffre),
-          multiple: {},
+          multiple: true,
         },
         {
           label: 'PPA',
