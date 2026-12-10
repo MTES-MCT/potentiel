@@ -108,7 +108,7 @@ export const registerRaccordementUseCases = ({
   registerModifierRéférenceDossierRaccordementUseCase();
   registerModifierDateMiseEnServiceUseCase();
   registerSupprimerDateMiseEnServiceUseCase();
-  registerTransmettreDemandeComplèteRaccordementUseCase();
+  registerTransmettreDemandeComplèteRaccordementUseCase(getProjetAggregateRoot);
   registerSupprimerDossierDuRaccordementUseCase();
   registerTransmettreDocumentUseCase();
   registerModifierDocumentUseCase();

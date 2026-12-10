@@ -9,3 +9,8 @@ export type TransmettreDemandeOptions = {
   transmiseLe: DateTime.ValueType;
   formatAccuséRéception?: string;
 };
+
+export type VérifierQueLaDemandeComplètePeutÊtreTransmiseProps = Pick<
+  TransmettreDemandeOptions,
+  'dateQualification' | 'référenceDossier'
+>;
