@@ -118,7 +118,7 @@ export default async function Page(props: PageProps) {
             label: appelOffre,
             value: appelOffre,
           })),
-          multiple: { search: true, selectAll: true },
+          multiple: {},
         },
         {
           label: 'Technologie',
