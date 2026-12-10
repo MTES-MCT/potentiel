@@ -11,18 +11,27 @@ Fonctionnalité: Enregistrer un changement d'installateur d'un projet lauréat
         Et un cahier des charges permettant la modification du projet
 
     Scénario: Enregistrer un changement d'installateur pour un projet lauréat en tant que porteur
-        Quand le porteur enregistre un changement d'installateur
+        Etant donné le projet lauréat "Du boulodrome de Rieupeyroux" avec :
+            | appel d'offres | PPE2 - Petit PV Bâtiment |
+            | région         | Occitanie                |
+            | installateur   | Installateur.Inc         |
+        Et la dreal "Dreal Occitanie" associée à la région du projet
+        Quand le porteur enregistre un changement d'installateur avec :
+            | date | 2026-03-16 |
         Alors l'installateur du projet lauréat devrait être mis à jour
         Et le changement d'installateur devrait être consultable
         Et un email a été envoyé au porteur avec :
-            | sujet      | Potentiel - Du boulodrome de la Villette - Déclaration de changement de l'installateur |
-            | nom_projet | Du boulodrome de la Villette                                                           |
+            | sujet      | Potentiel - Du boulodrome de Rieupeyroux - Déclaration de changement de l'installateur |
+            | nom_projet | Du boulodrome de Rieupeyroux                                                           |
             | url        | https://potentiel.beta.gouv.fr/laureats/.*/installation/installateur/changement/.*     |
-
         Et un email a été envoyé à la dreal avec :
-            | sujet      | Potentiel - Du boulodrome de la Villette - Déclaration de changement de l'installateur |
-            | nom_projet | Du boulodrome de la Villette                                                           |
+            | sujet      | Potentiel - Du boulodrome de Rieupeyroux - Déclaration de changement de l'installateur |
+            | nom_projet | Du boulodrome de Rieupeyroux                                                           |
             | url        | https://potentiel.beta.gouv.fr/laureats/.*/installation/installateur/changement/.*     |
+        Et une notification a été ajoutée pour la dreal avec :
+            | type    | changement   |
+            | domaine | installation |
+            | date    | 2026-03-16   |
 
     Scénario: Impossible d'enregistrer un changement d'installateur pour un projet lauréat abandonné
         Etant donné une demande d'abandon accordée pour le projet lauréat

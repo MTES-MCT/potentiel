@@ -22,7 +22,9 @@ Alors(
     await waitForExpect(async () => {
       const items = await listerNotifications(identifiantUtilisateur);
 
+      expect(items).not.to.be.empty;
       expect(items.length).to.be.equal(1);
+
       expect(mapToPlainObject(items)).to.deep.include(expected);
     });
   },
