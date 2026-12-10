@@ -5,7 +5,6 @@ import { useEffect } from 'react';
 const CrispChat = ({ websiteId }: { websiteId: string }) => {
   useEffect(() => {
     Crisp.configure(websiteId);
-    Crisp.load();
   });
 
   return null;
