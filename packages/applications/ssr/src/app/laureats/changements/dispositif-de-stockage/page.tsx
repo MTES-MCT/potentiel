@@ -63,7 +63,7 @@ export default async function Page(props: PageProps) {
             label: appelOffre.id,
             value: appelOffre.id,
           })),
-          multiple: true,
+          multiple: {},
         },
       ];
 

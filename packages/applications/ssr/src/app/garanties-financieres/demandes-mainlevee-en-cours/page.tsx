@@ -87,7 +87,7 @@ export default async function Page(props: PageProps) {
         {
           label: 'Statut de mainlevée',
           searchParamKey: 'statut',
-          multiple: true,
+          multiple: {},
           options: Lauréat.GarantiesFinancières.StatutMainlevéeGarantiesFinancières.statuts
             .toSorted((a, b) => a.localeCompare(b))
             .map((statut) => ({
@@ -118,7 +118,7 @@ export default async function Page(props: PageProps) {
             label: appelOffre,
             value: appelOffre,
           })),
-          multiple: true,
+          multiple: { search: true, selectAll: true },
         },
         {
           label: 'Technologie',
@@ -127,7 +127,7 @@ export default async function Page(props: PageProps) {
             label: getTechnologieTypeLabel(technologie),
             value: technologie,
           })),
-          multiple: true,
+          multiple: {},
         },
       ];
 

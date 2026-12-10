@@ -190,11 +190,11 @@ const MultipleSelectPopover: React.FC<MultipleSelectPopoverProps> = ({
       <ul className="flex flex-col gap-2 m-0 max-h-[430px] overflow-y-auto" tabIndex={-1}>
         {selectAll && (
           <li
-            key="coucou"
+            key="select-all"
             className="flex gap-2 justify-start fr-checkbox-group fr-checkbox-group--sm"
           >
             <input
-              id={`checkbox-fake`}
+              id="checkbox-select-all"
               type="checkbox"
               aria-describedby={`checkbox-messages`}
               checked={

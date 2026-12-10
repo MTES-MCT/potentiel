@@ -79,7 +79,7 @@ export default async function Page(props: PageProps) {
             label: appelOffre.id,
             value: appelOffre.id,
           })),
-          multiple: true,
+          multiple: {},
           affects: ['periode', 'famille'],
         },
         {
@@ -97,7 +97,7 @@ export default async function Page(props: PageProps) {
           label: "Type d'actionnariat",
           searchParamKey: 'typeActionnariat',
           options: getTypeActionnariatFilterOptions(appelOffresFiltré?.cycleAppelOffre),
-          multiple: true,
+          multiple: {},
         },
       ];
 
