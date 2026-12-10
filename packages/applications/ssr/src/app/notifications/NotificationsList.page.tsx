@@ -31,7 +31,9 @@ export const NotificationsListPage: FC<NotificationsListPageProps> = ({
       actions={[]}
       items={notifications.map((notification) => ({
         ...notification,
-        key: IdentifiantProjet.bind(notification.identifiantProjet).formatter() + notification.date,
+        key:
+          IdentifiantProjet.bind(notification.identifiantProjet).formatter() +
+          notification.date.date,
       }))}
       currentPage={currentPage}
       totalItems={total}

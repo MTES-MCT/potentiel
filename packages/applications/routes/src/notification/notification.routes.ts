@@ -1,1 +1,1 @@
-export const lister = '/centre-de-notifications';
+export const lister = '/notifications';

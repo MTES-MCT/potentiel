@@ -15,14 +15,17 @@ import { mapToRangeOptions } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import { transformToOptionalEnumArray } from '../_helpers';
 import { getAppelOffresParCycle } from '../_helpers/getAppelOffresParCycle';
-import { getDomaineAvecInformationEnregistréeLabel } from '../_helpers/getDomaineAvecInformationEnregistréeLabel';
+import {
+  domainesAvecInformationEnregistrée,
+  getDomaineAvecInformationEnregistréeLabel,
+} from '../_helpers/getDomaineAvecInformationEnregistréeLabel';
 import { optionalStringArray } from '../_helpers/optionalStringArray';
 import { NotificationsListPage } from './NotificationsList.page';
 
 const searchParamsSchema = z.object({
   page: z.coerce.number().default(1),
   appelOffre: optionalStringArray,
-  domaine: transformToOptionalEnumArray(z.enum(AppelOffre.domainesAvecInformationEnregistrée)),
+  domaine: transformToOptionalEnumArray(z.enum(domainesAvecInformationEnregistrée)),
   cycle: z.enum(AppelOffre.cycles).optional(),
   nomProjet: z.string().optional(),
 });
@@ -84,7 +87,7 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
         {
           label: 'Catégorie',
           searchParamKey: 'domaine',
-          options: AppelOffre.domainesAvecInformationEnregistrée.map((domaine) => ({
+          options: domainesAvecInformationEnregistrée.map((domaine) => ({
             label: getDomaineAvecInformationEnregistréeLabel(domaine),
             value: domaine,
           })),
