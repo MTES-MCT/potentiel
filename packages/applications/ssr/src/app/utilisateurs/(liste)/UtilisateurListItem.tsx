@@ -99,7 +99,14 @@ export const UtilisateurListItem: FC<UtilisateurListItemProps> = ({
   return (
     <>
       <ListItem
-        actions={<ButtonsGroup buttonsSize="small" inlineLayoutWhen="always" buttons={buttons} />}
+        actions={
+          <ButtonsGroup
+            className="justify-center md:justify-end"
+            buttonsSize="small"
+            inlineLayoutWhen="always"
+            buttons={buttons}
+          />
+        }
         heading={
           <div className="flex flex-col gap-2 md:max-w-[45%] max-w-full">
             <span className="font-bold">{identifiantUtilisateur.email}</span>
