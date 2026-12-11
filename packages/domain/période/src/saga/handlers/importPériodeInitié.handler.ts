@@ -72,7 +72,7 @@ export const handleImportPériodeInitié = async (
     type: 'Période.Command.ImporterPériode',
     data: {
       identifiantPériode: IdentifiantPériode.convertirEnValueType(identifiantPériode),
-      importéLe: DateTime.now(),
+      importéLe: DateTime.convertirEnValueType(initiéLe),
       importéPar: Email.convertirEnValueType(initiéPar),
       projetsEnErreur: erreurs.map((p) => ({
         identifiantProjet: IdentifiantProjet.convertirEnValueType(p.identifiantProjet),

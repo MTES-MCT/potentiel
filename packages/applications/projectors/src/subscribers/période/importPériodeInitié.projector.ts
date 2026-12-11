@@ -15,5 +15,6 @@ export const importPériodeInitiéProjector = async (event: Période.ImportPéri
 
   await updateOneProjection<Période.PériodeEntity>(`période|${event.payload.identifiantPériode}`, {
     statut: Période.StatutPériode.importInitié.formatter(),
+    importInitiéPar: event.payload.initiéPar,
   });
 };

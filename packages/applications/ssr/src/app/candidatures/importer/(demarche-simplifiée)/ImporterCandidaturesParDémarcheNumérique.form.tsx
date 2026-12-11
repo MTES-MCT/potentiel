@@ -1,10 +1,15 @@
 'use client';
 
+import Notice from '@codegouvfr/react-dsfr/Notice';
 import Table from '@codegouvfr/react-dsfr/Table';
 import { type FC, useState } from 'react';
 
+import { Routes } from '@potentiel-applications/routes';
+import { Période } from '@potentiel-domain/periode';
+
 import { UploadNewOrModifyExistingDocument } from '@/components/atoms/form/document/UploadNewOrModifyExistingDocument';
 import { Form } from '@/components/atoms/form/Form';
+import { Link } from '@/components/atoms/LinkNoPrefetch';
 import type { ValidationErrors } from '@/utils/formAction';
 import {
   type ImporterCandidaturesParDémarcheNumériqueFormKeys,
@@ -14,17 +19,40 @@ import {
 export type ImporterCandidaturesParDémarcheNumériqueFormProps = {
   appelOffre: string;
   période: string;
+  nombreDeCandidatsDéjàImportés: number;
 };
 
 export const ImporterCandidaturesParDémarcheNumériqueForm: FC<
   ImporterCandidaturesParDémarcheNumériqueFormProps
-> = ({ appelOffre, période }) => {
+> = ({ appelOffre, période, nombreDeCandidatsDéjàImportés }) => {
   const [validationErrors, setValidationErrors] = useState<
     ValidationErrors<ImporterCandidaturesParDémarcheNumériqueFormKeys>
   >({});
 
   return (
     <>
+      {nombreDeCandidatsDéjàImportés > 0 && (
+        <Notice
+          title={`${nombreDeCandidatsDéjàImportés} candidatures ont déjà été importées pour cette période.`}
+          description={
+            <span>
+              <Link
+                href={Routes.Période.consulter(
+                  Période.IdentifiantPériode.convertirEnValueType(
+                    `${appelOffre}#${période}`,
+                  ).formatter(),
+                )}
+              >
+                Voir le détail de la période.
+              </Link>
+              <br />
+              Il n'est pas possible d'importer deux fois le même projet. Vous pouvez modifier les
+              données d'une candidature depuis sa page de détail.
+            </span>
+          }
+          className="mb-7"
+        />
+      )}
       <div className="mb-4 text-lg">
         Importer des candidats de la <span className="font-semibold">période {période}</span> de
         l'appel d'offres <span className="font-semibold">{appelOffre}</span> depuis{' '}

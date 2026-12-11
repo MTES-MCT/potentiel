@@ -1,30 +1,17 @@
 import { type Message, type MessageHandler, mediator } from 'mediateur';
 
 import type { AppelOffre } from '@potentiel-domain/appel-offre';
-import { DateTime, Email } from '@potentiel-domain/common';
 import { type Joined, type List, type RangeOptions, Where } from '@potentiel-domain/entity';
 
 import { Période } from '../index.js';
 import type { PériodeEntity } from '../période.entity.js';
-import { type IdentifiantPériode, StatutPériode } from '../période.js';
+import type { IdentifiantPériode } from '../période.js';
 
-type CommonPériode = {
+export type ListerPériodeItemReadModel = {
   identifiantPériode: IdentifiantPériode.ValueType;
   typeImport: AppelOffre.Periode['typeImport'];
+  statutPériode: Période.StatutPériode.ValueType;
 };
-
-type PériodeNonNotifiée = {
-  estNotifiée: false;
-};
-
-type PériodeNotifiée = {
-  estNotifiée: true;
-
-  notifiéeLe?: DateTime.ValueType;
-  notifiéePar?: Email.ValueType;
-};
-
-export type ListerPériodeItemReadModel = CommonPériode & (PériodeNotifiée | PériodeNonNotifiée);
 
 export type ListerPériodesReadModel = {
   items: ReadonlyArray<ListerPériodeItemReadModel>;
@@ -36,7 +23,7 @@ export type ListerPériodesQuery = Message<
   'Période.Query.ListerPériodes',
   {
     appelOffre?: string;
-    estNotifiée?: boolean;
+    statut?: Array<Période.StatutPériode.RawType>;
     range?: RangeOptions;
     identifiantsPériodes?: Array<IdentifiantPériode.RawType>;
   },
@@ -50,7 +37,7 @@ export type ListerPériodesDependencies = {
 export const registerListerPériodesQuery = ({ list }: ListerPériodesDependencies) => {
   const handler: MessageHandler<ListerPériodesQuery> = async ({
     range,
-    estNotifiée,
+    statut,
     appelOffre,
     identifiantsPériodes,
   }) => {
@@ -63,7 +50,7 @@ export const registerListerPériodesQuery = ({ list }: ListerPériodesDependenci
       where: {
         identifiantPériode: Where.matchAny(identifiantsPériodes),
         appelOffre: Where.equal(appelOffre),
-        ...(estNotifiée && { statut: Where.equal(StatutPériode.notifiée.formatter()) }),
+        statut: statut?.length ? Where.matchAny(statut) : undefined,
       },
       orderBy: {
         notifiéeLe: 'descending',
@@ -91,23 +78,9 @@ const mapToReadModel = (
     période['appel-offre'].periodes.find((p) => p.id === identifiantPériode.période)?.typeImport ??
     'csv';
 
-  if (
-    StatutPériode.convertirEnValueType(période.statut).estNotifiée() &&
-    période.notifiéeLe &&
-    période.notifiéePar
-  ) {
-    return {
-      identifiantPériode,
-      estNotifiée: true,
-      typeImport,
-      notifiéeLe: DateTime.convertirEnValueType(période.notifiéeLe),
-      notifiéePar: Email.convertirEnValueType(période.notifiéePar),
-    };
-  }
-
   return {
     identifiantPériode,
-    estNotifiée: false,
+    statutPériode: Période.StatutPériode.convertirEnValueType(période.statut),
     typeImport,
   };
 };
