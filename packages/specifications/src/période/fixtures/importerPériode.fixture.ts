@@ -12,7 +12,7 @@ export type CandidatAvecInstruction = {
 
 interface ImporterPériode {
   readonly estImportée: boolean;
-  readonly importInitiéLe: string;
+  readonly importéeLe: string;
   readonly importéePar: string;
   readonly candidats: Array<CandidatAvecInstruction>;
   readonly candidatsValides: Array<CandidatAvecInstruction>;
@@ -47,10 +47,10 @@ export class ImporterPériodeFixture
     return this.#candidatsInvalides;
   }
 
-  #importInitiéLe!: string;
+  #importéeLe!: string;
 
-  get importInitiéLe(): string {
-    return this.#importInitiéLe;
+  get importéeLe(): string {
+    return this.#importéeLe;
   }
 
   #importéePar!: string;
@@ -70,7 +70,7 @@ export class ImporterPériodeFixture
   créer(partialFixture?: Partial<ImporterPériode>): ImporterPériode {
     const fixture: ImporterPériode = {
       estImportée: true,
-      importInitiéLe: this.#importInitiéLe ?? faker.date.soon().toISOString(),
+      importéeLe: this.#importéeLe ?? faker.date.soon().toISOString(),
       importéePar: this.#importéePar ?? faker.internet.email(),
       candidatsValides: this.#candidatsValides ?? [],
       candidatsInvalides: this.#candidatsInvalides ?? [],
@@ -78,7 +78,7 @@ export class ImporterPériodeFixture
       ...partialFixture,
     };
 
-    this.#importInitiéLe = fixture.importInitiéLe;
+    this.#importéeLe = fixture.importéeLe;
     this.#importéePar = fixture.importéePar;
     this.aÉtéCréé = true;
 

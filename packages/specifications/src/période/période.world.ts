@@ -51,6 +51,7 @@ export class PériodeWorld {
       ...(this.#importerPériodeFixture.aÉtéCréé && {
         importéePar: Email.convertirEnValueType(this.#importerPériodeFixture.importéePar),
         importInitiéPar: Email.convertirEnValueType(this.#importerPériodeFixture.importéePar),
+        importéeLe: DateTime.convertirEnValueType(this.#importerPériodeFixture.importéeLe),
       }),
       projetsEnErreur: this.#importerPériodeFixture.candidatsInvalides.map((c) => c.identifiant),
     };
