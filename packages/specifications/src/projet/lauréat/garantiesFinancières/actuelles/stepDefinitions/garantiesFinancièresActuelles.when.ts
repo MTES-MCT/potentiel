@@ -16,9 +16,7 @@ Quand(
       await modifierGarantiesFinancièresActuelles.call(
         this,
         this.lauréatWorld.identifiantProjet,
-        this.lauréatWorld.garantiesFinancièresWorld.actuelles.modifier.mapExempleToFixtureValues(
-          exemple,
-        ),
+        this.lauréatWorld.garantiesFinancièresWorld.actuelles.mapExempleToFixtureValues(exemple),
       );
     } catch (e) {
       this.error = e as Error;
@@ -83,9 +81,7 @@ Quand(
       await enregistrerAttestation.call(
         this,
         this.lauréatWorld.identifiantProjet,
-        this.lauréatWorld.garantiesFinancièresWorld.actuelles.enregistrerAttestation.mapExempleToFixtureValues(
-          exemple,
-        ),
+        this.lauréatWorld.garantiesFinancièresWorld.actuelles.mapExempleToFixtureValues(exemple),
       );
     } catch (error) {
       this.error = error as Error;
@@ -116,9 +112,7 @@ Quand(
       await enregistrerGarantiesFinancièresActuelles.call(
         this,
         this.lauréatWorld.identifiantProjet,
-        this.lauréatWorld.garantiesFinancièresWorld.actuelles.enregistrer.mapExempleToFixtureValues(
-          exemple,
-        ),
+        this.lauréatWorld.garantiesFinancièresWorld.actuelles.mapExempleToFixtureValues(exemple),
       );
     } catch (e) {
       this.error = e as Error;

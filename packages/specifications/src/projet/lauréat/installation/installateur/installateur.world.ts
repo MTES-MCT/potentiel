@@ -1,9 +1,17 @@
 import { DateTime, Email } from '@potentiel-domain/common';
 import { type IdentifiantProjet, Lauréat } from '@potentiel-domain/projet';
 
-import type { PièceJustificative } from '#helpers';
+import {
+  type FieldToExempleMapper,
+  mapDateTime,
+  mapToExemple,
+  type PièceJustificative,
+} from '#helpers';
 import type { InstallationWorld } from '../installation.world.js';
-import { EnregistrerChangementInstallateurFixture } from './fixture/enregistrerChangementInstallateur.fixture.js';
+import {
+  type EnregistrerChangementInstallateur,
+  EnregistrerChangementInstallateurFixture,
+} from './fixture/enregistrerChangementInstallateur.fixture.js';
 import { ModifierInstallateurFixture } from './fixture/modifierInstallateur.fixture.js';
 
 export class InstallateurWorld {
@@ -70,5 +78,13 @@ export class InstallateurWorld {
 
   mapJustificatifChangementInstallateurToExpected(): PièceJustificative | undefined {
     return this.#enregistrerChangementInstallateurFixture.pièceJustificative;
+  }
+
+  mapExempleToFixtureValues(exemple: Record<string, string>) {
+    const installateurMap: FieldToExempleMapper<EnregistrerChangementInstallateur> = {
+      enregistréLe: [`date`, mapDateTime],
+    };
+
+    return mapToExemple(exemple, installateurMap);
   }
 }

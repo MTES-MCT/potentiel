@@ -1,9 +1,17 @@
 import { DateTime, Email } from '@potentiel-domain/common';
 import { type IdentifiantProjet, Lauréat } from '@potentiel-domain/projet';
 
-import type { PièceJustificative } from '#helpers';
+import {
+  type FieldToExempleMapper,
+  mapDateTime,
+  mapToExemple,
+  type PièceJustificative,
+} from '#helpers';
 import type { InstallationWorld } from '../installation.world.js';
-import { EnregistrerChangementDispositifDeStockageFixture } from './fixture/enregistrerChangementDispositifStockage.fixture.js';
+import {
+  type EnregistrerChangementDispositifDeStockage,
+  EnregistrerChangementDispositifDeStockageFixture,
+} from './fixture/enregistrerChangementDispositifStockage.fixture.js';
 import { ModifierDispositifDeStockageFixture } from './fixture/modifierDispositifDeStockage.fixture.js';
 
 export class DispositifDeStockageWorld {
@@ -84,5 +92,14 @@ export class DispositifDeStockageWorld {
 
   mapJustificatifChangementDispositifDeStockageToExpected(): PièceJustificative | undefined {
     return this.#enregistrerChangementDispositifDeStockageFixture.pièceJustificative;
+  }
+
+  mapExempleToFixtureValues(exemple: Record<string, string>) {
+    const dispositifDeStockageMap: FieldToExempleMapper<EnregistrerChangementDispositifDeStockage> =
+      {
+        enregistréLe: [`date`, mapDateTime],
+      };
+
+    return mapToExemple(exemple, dispositifDeStockageMap);
   }
 }

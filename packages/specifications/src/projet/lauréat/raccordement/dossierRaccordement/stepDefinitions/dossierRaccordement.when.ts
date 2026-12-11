@@ -57,7 +57,7 @@ Quand(
       .exhaustive();
 
     const { référenceDossier } =
-      this.lauréatWorld.raccordementWorld.dateMiseEnService.transmettreFixture.mapExempleToFixtureValues(
+      this.lauréatWorld.raccordementWorld.dateMiseEnService.mapExempleToFixtureValues(
         datatable.rowsHash(),
       );
 

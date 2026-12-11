@@ -2,12 +2,7 @@ import { faker } from '@faker-js/faker';
 
 import { appelsOffreData } from '@potentiel-domain/inmemory-referential';
 
-import {
-  type FieldToExempleMapper,
-  mapNumber,
-  mapToExemple,
-  type PièceJustificative,
-} from '#helpers';
+import type { PièceJustificative } from '#helpers';
 import { AbstractFixture } from '../../../../../fixture.js';
 
 export type DemanderChangementPuissance = {
@@ -89,14 +84,5 @@ export class DemanderChangementPuissanceFixture
     this.aÉtéCréé = true;
 
     return fixture;
-  }
-
-  mapExempleToFixtureValues(exemple: Record<string, string>) {
-    const demanderChangementPuissanceMap: FieldToExempleMapper<DemanderChangementPuissance> = {
-      ratioPuissance: ['ratio puissance', mapNumber],
-      puissanceDeSite: ['puissance de site', mapNumber],
-    };
-
-    return mapToExemple(exemple, demanderChangementPuissanceMap);
   }
 }

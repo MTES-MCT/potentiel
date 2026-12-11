@@ -1,6 +1,5 @@
 import { faker } from '@faker-js/faker';
 
-import { mapToExemple } from '#helpers';
 import { AbstractFixture } from '../../../../../fixture.js';
 
 export type ModifierRéférenceDossierRaccordement = {
@@ -42,12 +41,5 @@ export class ModifierRéférenceDossierRaccordementFixture
     this.#identifiantProjet = fixture.identifiantProjet;
     this.aÉtéCréé = true;
     return fixture;
-  }
-
-  mapExempleToFixtureValues(exemple: Record<string, string>) {
-    return mapToExemple<ModifierRéférenceDossierRaccordement>(exemple, {
-      nouvelleRéférenceDossier: ['La nouvelle référence du dossier de raccordement'],
-      référenceDossier: ['La référence du dossier de raccordement'],
-    });
   }
 }

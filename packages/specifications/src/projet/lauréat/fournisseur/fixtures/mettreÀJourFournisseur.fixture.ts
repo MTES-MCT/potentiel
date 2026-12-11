@@ -2,13 +2,7 @@ import { faker } from '@faker-js/faker';
 
 import { Candidature, type Lauréat } from '@potentiel-domain/projet';
 
-import {
-  type FieldToExempleMapper,
-  mapDateTime,
-  mapNumber,
-  mapToExemple,
-  type PièceJustificative,
-} from '#helpers';
+import type { PièceJustificative } from '#helpers';
 import { AbstractFixture } from '../../../../fixture.js';
 
 export type MettreÀJourFournisseur = {
@@ -89,14 +83,5 @@ export class MettreÀJourFournisseurFixture
     this.aÉtéCréé = true;
 
     return fixture;
-  }
-
-  mapExempleToFixtureValues(exemple: Record<string, string>) {
-    const mettreÀJourFournisseurMap: FieldToExempleMapper<MettreÀJourFournisseur> = {
-      évaluationCarbone: ['évaluation carbone', mapNumber],
-      misAJourLe: [`date`, mapDateTime],
-    };
-
-    return mapToExemple(exemple, mettreÀJourFournisseurMap);
   }
 }
