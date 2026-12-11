@@ -244,5 +244,36 @@ du paragraphe 2.6.`,
       cahiersDesChargesModifiésDisponibles: [],
       typeImport: 'csv',
     },
+    {
+      id: '5',
+      title: 'cinquième',
+      certificateTemplate: 'ppe2.v2',
+      logo: 'Gouvernement',
+      cahierDesCharges: {
+        référence: 'JO S 209/2026 746171-2026',
+      },
+      puissanceAppelée: 148.6,
+      familles: [
+        {
+          id: '1',
+          title: `Installations sur bâtiments, ombrières, ombrières agrivoltaïques et serres agrivoltaïques au sens du paragraphe 1.4, de puissance strictement supérieure à 500 kWc.`,
+          garantiesFinancières: { soumisAuxGarantiesFinancieres: 'à la candidature' },
+        },
+        {
+          id: '2',
+          title: `Installations au sol : de puissance strictement supérieure à 500 kWc et inférieure ou égale à 12 MWc pour les projets sur terrains correspondant aux cas 1 et 2 du paragraphe 2.5, de puissance strictement supérieure à 500 kWc et inférieure ou égale à 12 MWc pour les projets sur terrains correspondant au cas 2 bis du paragraphe 2.5 en Guadeloupe, en Guyane et à La Réunion uniquement ; et de puissance strictement supérieure à 500 kWc pour les projets sur terrains correspondant en totalité au cas 3 du paragraphe 2.5.`,
+          garantiesFinancières: { soumisAuxGarantiesFinancieres: 'à la candidature' },
+        },
+      ],
+      cahiersDesChargesModifiésDisponibles: [],
+      typeImport: 'démarche-numérique',
+      champsSupplémentaires: {
+        autorisation: { type: 'requis' },
+        dispositifDeStockage: { type: 'requis' },
+        natureDeLExploitation: { type: 'requis' },
+        coefficientKChoisi: { type: 'requis' },
+        typologieInstallation: { type: 'requis' },
+      },
+    },
   ],
 };
