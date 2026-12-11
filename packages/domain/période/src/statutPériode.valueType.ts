@@ -4,7 +4,13 @@ import {
   type ReadonlyValueType,
 } from '@potentiel-domain/core';
 
-export const statuts = ['en-attente-d-import', 'import-initié', 'importée', 'notifiée'] as const;
+export const statuts = [
+  'en-attente-d-import',
+  'import-initié',
+  'importée',
+  'notifiée',
+  'partiellement-notifiée',
+] as const;
 
 export type RawType = (typeof statuts)[number];
 
@@ -15,6 +21,7 @@ export type ValueType<Type extends RawType = RawType> = ReadonlyValueType<{
   estImportInitié(): boolean;
   estImportée(): boolean;
   estNotifiée(): boolean;
+  estPartiellementNotifiée(): boolean;
 }>;
 
 export const bind = <Type extends RawType = RawType>({
@@ -43,6 +50,9 @@ export const bind = <Type extends RawType = RawType>({
     estNotifiée() {
       return this.statut === 'notifiée';
     },
+    estPartiellementNotifiée() {
+      return this.statut === 'notifiée';
+    },
   };
 };
 
@@ -63,6 +73,8 @@ export const enAttenteDImport = convertirEnValueType<'en-attente-d-import'>('en-
 export const importInitié = convertirEnValueType<'import-initié'>('import-initié');
 export const importée = convertirEnValueType<'importée'>('importée');
 export const notifiée = convertirEnValueType<'notifiée'>('notifiée');
+export const partiellementNotifiée =
+  convertirEnValueType<'partiellement-notifiée'>('partiellement-notifiée');
 
 class StatutPériodeInvalideError extends InvalidOperationError {
   constructor(value: string) {

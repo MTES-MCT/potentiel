@@ -8,4 +8,5 @@ export const getStatutPériodeLabel = (statut: Période.StatutPériode.RawType) 
     .with('import-initié', () => 'Import en cours')
     .with('importée', () => 'Importée')
     .with('notifiée', () => 'Notifiée')
+    .with('partiellement-notifiée', () => 'Partiellement notifiée')
     .exhaustive();

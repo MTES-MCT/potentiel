@@ -14,10 +14,9 @@ export const périodeImportéeProjector = async (event: Période.PériodeImport�
   }
 
   await updateOneProjection<Période.PériodeEntity>(`période|${event.payload.identifiantPériode}`, {
-    // si la période est déjà notifiée un garde son statut actuel
     statut:
       périodeToUpsert.statut === 'notifiée'
-        ? périodeToUpsert.statut
+        ? Période.StatutPériode.partiellementNotifiée.formatter()
         : Période.StatutPériode.importée.formatter(),
     importéeLe: event.payload.importéLe,
     importéePar: event.payload.importéPar,
