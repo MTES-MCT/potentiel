@@ -50,7 +50,7 @@ export type DonnéesProjetPourAchèvementReadModel = {
   puissance: {
     candidature: number;
     actuelle: number;
-    unité: AppelOffre.UnitéPuissance;
+    unite: AppelOffre.UnitéPuissance;
   };
   cahierDesCharges: AppelOffre.RéférenceCahierDesCharges.ValueType;
   localité: Localité.ValueType;
@@ -214,7 +214,7 @@ export const mapToDonnéesProjetPourAchèvementReadModel = ({
     puissance: {
       candidature: puissanceInitiale,
       actuelle: puissance,
-      unité: unitéPuissance,
+      unite: unitéPuissance,
     },
     cahierDesCharges: AppelOffre.RéférenceCahierDesCharges.convertirEnValueType(cahierDesCharges),
     localité: Localité.bind(localité),
