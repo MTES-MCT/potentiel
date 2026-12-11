@@ -5,7 +5,7 @@ import { type Joined, type List, type RangeOptions, Where } from '@potentiel-dom
 
 import { Période } from '../index.js';
 import type { PériodeEntity } from '../période.entity.js';
-import { type IdentifiantPériode, StatutPériode } from '../période.js';
+import type { IdentifiantPériode } from '../période.js';
 
 export type ListerPériodeItemReadModel = {
   identifiantPériode: IdentifiantPériode.ValueType;
@@ -23,7 +23,7 @@ export type ListerPériodesQuery = Message<
   'Période.Query.ListerPériodes',
   {
     appelOffre?: string;
-    estNotifiée?: boolean;
+    statut?: Array<Période.StatutPériode.RawType>;
     range?: RangeOptions;
     identifiantsPériodes?: Array<IdentifiantPériode.RawType>;
   },
@@ -37,7 +37,7 @@ export type ListerPériodesDependencies = {
 export const registerListerPériodesQuery = ({ list }: ListerPériodesDependencies) => {
   const handler: MessageHandler<ListerPériodesQuery> = async ({
     range,
-    estNotifiée,
+    statut,
     appelOffre,
     identifiantsPériodes,
   }) => {
@@ -50,13 +50,7 @@ export const registerListerPériodesQuery = ({ list }: ListerPériodesDependenci
       where: {
         identifiantPériode: Where.matchAny(identifiantsPériodes),
         appelOffre: Where.equal(appelOffre),
-        ...(estNotifiée === undefined
-          ? {}
-          : {
-              statut: estNotifiée
-                ? Where.equal(StatutPériode.notifiée.formatter())
-                : Where.notEqual(StatutPériode.notifiée.formatter()),
-            }),
+        statut: statut?.length ? Where.matchAny(statut) : undefined,
       },
       orderBy: {
         notifiéeLe: 'descending',

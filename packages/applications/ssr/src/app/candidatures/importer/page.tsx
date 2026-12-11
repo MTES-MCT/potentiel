@@ -35,7 +35,7 @@ export default async function Page(props: PageProps) {
       const périodes = await mediator.send<Période.ListerPériodesQuery>({
         type: 'Période.Query.ListerPériodes',
         data: {
-          estNotifiée: !!estUnReimport,
+          ...(!estUnReimport && { statut: ['en-attente-d-import', 'import-initié', 'importée'] }),
         },
       });
 

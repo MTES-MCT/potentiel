@@ -3,6 +3,7 @@ import type { MenuProps } from '@codegouvfr/react-dsfr/MainNavigation/Menu';
 import { headers } from 'next/headers';
 
 import { Routes } from '@potentiel-applications/routes';
+import { Période } from '@potentiel-domain/periode';
 import type { Role, Utilisateur } from '@potentiel-domain/utilisateur';
 
 import { getSessionUser } from '@/auth/getSessionUser';
@@ -99,7 +100,7 @@ export const getNavigationItemsBasedOnRole = async ({
     {
       label: 'Périodes à notifier',
       url: Routes.Période.lister({
-        statut: 'a-notifier',
+        statut: Période.StatutPériode.statuts.filter((s) => s !== 'notifiée'),
       }),
       permission: 'période.lister',
     },

@@ -3,7 +3,7 @@ import { encodeParameter } from '../encodeParameter.js';
 
 export const lister = withFilters<{
   appelOffre?: string;
-  statut?: 'notifiee' | 'a-notifier';
+  statut?: Array<string>;
 }>(`/periodes`);
 
 export const exporterSynthèsePériode = withFilters<{
