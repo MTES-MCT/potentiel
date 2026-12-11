@@ -106,7 +106,7 @@ Quand(
         identifiantProjet.formatter(),
         référenceDossier,
         getRôle.call(this, rôleUtilisateur),
-        this.lauréatWorld.raccordementWorld.demandeComplèteDeRaccordement.modifierFixture.mapExempleToFixtureValues(
+        this.lauréatWorld.raccordementWorld.demandeComplèteDeRaccordement.mapExempleToFixtureValues(
           datatable.rowsHash(),
         ),
       );
@@ -170,9 +170,7 @@ Quand(
         identifiantProjet.formatter(),
         référenceDossier,
         getRôle.call(this, rôleUtilisateur),
-        this.lauréatWorld.raccordementWorld.modifierRéférenceDossierRaccordementFixture.mapExempleToFixtureValues(
-          datatable.rowsHash(),
-        ),
+        this.lauréatWorld.raccordementWorld.mapExempleToFixtureValues(datatable.rowsHash()),
       );
     } catch (e) {
       this.error = e as Error;
@@ -189,7 +187,7 @@ export async function transmettreDemandeComplèteRaccordement(
   const { accuséRéception, dateQualification, référenceDossier } =
     this.lauréatWorld.raccordementWorld.demandeComplèteDeRaccordement.transmettreFixture.créer({
       identifiantProjet: identifiantProjet.formatter(),
-      ...this.lauréatWorld.raccordementWorld.demandeComplèteDeRaccordement.transmettreFixture.mapExempleToFixtureValues(
+      ...this.lauréatWorld.raccordementWorld.demandeComplèteDeRaccordement.mapExempleToFixtureValues(
         data,
       ),
     });

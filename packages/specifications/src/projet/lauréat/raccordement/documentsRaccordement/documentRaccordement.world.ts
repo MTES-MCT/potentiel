@@ -1,11 +1,15 @@
 import { DateTime } from '@potentiel-domain/common';
 import { Lauréat } from '@potentiel-domain/projet';
 
+import { type FieldToExempleMapper, mapDateTime, mapToExemple, mapValueType } from '#helpers';
 import {
   type ModifierDocument,
   ModifierDocumentFixture,
 } from './fixtures/modifierDocumentRaccordement.fixture.js';
-import { ModifierTypeDocumentFixture } from './fixtures/modifierTypeDocumentRaccordement.fixture.js';
+import {
+  type ModifierTypeDocument,
+  ModifierTypeDocumentFixture,
+} from './fixtures/modifierTypeDocumentRaccordement.fixture.js';
 import {
   type SupprimerDocument,
   SupprimerDocumentFixture,
@@ -65,5 +69,24 @@ export class DocumentRaccordementWorld {
         document: document.document,
       }),
     };
+  }
+
+  mapExempleToFixtureValues(exemple: Record<string, string>) {
+    const documentRaccordementMap: FieldToExempleMapper<
+      TransmettreDocument & ModifierDocument & Pick<ModifierTypeDocument, 'ancienType' | 'type'>
+    > = {
+      dateSignature: ['La date de signature', mapDateTime],
+      référenceDossier: ['La référence du dossier de raccordement'],
+      type: [
+        'type de document',
+        mapValueType(Lauréat.Raccordement.TypeDocumentsRaccordement.convertirEnValueType),
+      ],
+      ancienType: [
+        'document modifié',
+        mapValueType(Lauréat.Raccordement.TypeDocumentsRaccordement.convertirEnValueType),
+      ],
+    };
+
+    return mapToExemple(exemple, documentRaccordementMap);
   }
 }

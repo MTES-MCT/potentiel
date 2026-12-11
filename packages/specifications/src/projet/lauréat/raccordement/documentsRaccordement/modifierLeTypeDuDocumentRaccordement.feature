@@ -15,7 +15,7 @@ Fonctionnalité: Modifier le type d'un document de raccordement par le système
         Et un document proposition technique et financière pour le projet lauréat
         Quand le système modifie le type du document avec :
             | document modifié         | proposition-technique-et-financière |
-            | nouveau type de document | convention-de-raccordement          |
+            | type de document         | convention-de-raccordement          |
         Alors le document devrait être consultable dans le dossier de raccordement du projet lauréat
         Et une tâche indiquant de "transmettre une convention de raccordement" n'est plus consultable dans la liste des tâches du porteur pour le projet
         Et une tâche indiquant de "transmettre une proposition technique et financière" est consultable dans la liste des tâches du porteur pour le projet
@@ -26,7 +26,7 @@ Fonctionnalité: Modifier le type d'un document de raccordement par le système
         Et un document proposition technique et financière pour le projet lauréat
         Quand le système modifie le type du document avec :
             | document modifié         | convention-de-raccordement          |
-            | nouveau type de document | proposition-technique-et-financière |
+            | type de document         | proposition-technique-et-financière |
         Alors le porteur devrait être informé que "Un document de type proposition-technique-et-financière a déjà été transmis pour ce dossier de raccordement"
 
     Scénario: Impossible de modifier un type de document avec un type incompatible
@@ -35,7 +35,7 @@ Fonctionnalité: Modifier le type d'un document de raccordement par le système
         Et un document proposition technique et financière pour le projet lauréat
         Quand le système modifie le type du document avec :
             | document modifié         | <ancien type>  |
-            | nouveau type de document | <nouveau type> |
+            | type de document         | <nouveau type> |
         Alors le porteur devrait être informé que "Un document de type <nouveau type> a déjà été transmis pour ce dossier de raccordement"
 
         Exemples:
@@ -47,7 +47,7 @@ Fonctionnalité: Modifier le type d'un document de raccordement par le système
         Etant donné une demande complète de raccordement pour le projet lauréat
         Quand le système modifie le type du document avec :
             | document modifié         | convention-de-raccordement |
-            | nouveau type de document | convention-de-raccordement |
+            | type de document         | convention-de-raccordement |
         Alors le système devrait être informé que "Il n'existe pas de document de ce type dans ce dossier de raccordement"
 
     Scénario: Impossible de modifier un document sans modification

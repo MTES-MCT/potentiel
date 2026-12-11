@@ -1,11 +1,6 @@
 import { faker } from '@faker-js/faker';
 
-import {
-  type FieldToExempleMapper,
-  mapDateTime,
-  mapToExemple,
-  type PièceJustificative,
-} from '#helpers';
+import type { PièceJustificative } from '#helpers';
 import { AbstractFixture } from '../../../../../fixture.js';
 
 export type EnregistrerChangementInstallateur = {
@@ -69,13 +64,5 @@ export class EnregistrerChangementInstallateurFixture
 
     this.aÉtéCréé = true;
     return fixture;
-  }
-
-  mapExempleToFixtureValues(exemple: Record<string, string>) {
-    const dispositifDeStockageMap: FieldToExempleMapper<EnregistrerChangementInstallateur> = {
-      enregistréLe: [`date`, mapDateTime],
-    };
-
-    return mapToExemple(exemple, dispositifDeStockageMap);
   }
 }

@@ -16,9 +16,7 @@ Quand(
   async function (this: PotentielWorld, dataTable: DataTable) {
     const exemple = dataTable.rowsHash();
     const { ratioPuissance, puissanceDeSite } =
-      this.lauréatWorld.puissanceWorld.changementPuissanceWorld.demanderChangementPuissanceFixture.mapExempleToFixtureValues(
-        exemple,
-      );
+      this.lauréatWorld.puissanceWorld.changementPuissanceWorld.mapExempleToFixtureValues(exemple);
 
     try {
       await demanderChangementPuissance.call(this, { ratioPuissance, puissanceDeSite });
@@ -36,7 +34,7 @@ Quand(
     try {
       await enregistrerChangementPuissance.call(
         this,
-        this.lauréatWorld.puissanceWorld.changementPuissanceWorld.enregistrerChangementPuissanceFixture.mapExempleToFixtureValues(
+        this.lauréatWorld.puissanceWorld.changementPuissanceWorld.mapExempleToFixtureValues(
           exemple,
         ),
       );

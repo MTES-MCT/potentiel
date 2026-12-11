@@ -3,13 +3,7 @@ import { faker } from '@faker-js/faker';
 import { DateTime } from '@potentiel-domain/common';
 import { Lauréat } from '@potentiel-domain/projet';
 
-import {
-  type FieldToExempleMapper,
-  mapBoolean,
-  mapDateTime,
-  mapToExemple,
-  type PièceJustificative,
-} from '#helpers';
+import type { PièceJustificative } from '#helpers';
 import { AbstractFixture } from '../../../../../fixture.js';
 
 export type ModifierDemandeComplèteRaccordement = {
@@ -70,17 +64,6 @@ export class ModifierDemandeComplèteRaccordementFixture
     this.#identifiantProjet = fixture.identifiantProjet;
     this.aÉtéCréé = true;
     return fixture;
-  }
-
-  mapExempleToFixtureValues(exemple: Record<string, string>) {
-    const modifierDemandeComplèteRaccordementMap: FieldToExempleMapper<ModifierDemandeComplèteRaccordement> =
-      {
-        dateQualification: ['La date de qualification', mapDateTime],
-        référenceDossier: ['La référence du dossier de raccordement'],
-        estUnNouveauDocument: ['Le document a été modifié ?', mapBoolean],
-      };
-
-    return mapToExemple(exemple, modifierDemandeComplèteRaccordementMap);
   }
 
   mapToExpected(référenceDossier?: string) {

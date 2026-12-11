@@ -8,6 +8,7 @@ import {
   Lauréat,
 } from '@potentiel-domain/projet';
 
+import { type FieldToExempleMapper, mapDateTime, mapToExemple } from '#helpers';
 import type { PotentielWorld } from '../../potentiel.world.js';
 import { AbandonWord } from './abandon/abandon.world.js';
 import { AchèvementWorld } from './achèvement/achèvement.world.js';
@@ -24,7 +25,10 @@ import { FournisseurWorld } from './fournisseur/fournisseur.world.js';
 import { GarantiesFinancièresWorld } from './garantiesFinancières/garantiesFinancières.world.js';
 import { InstallationWorld } from './installation/installation.world.js';
 import { NatureDeLExploitationWorld } from './nature-de-l-exploitation/natureDeLExploitation.world.js';
-import { EnregistrerChangementNomProjetFixture } from './nom-projet/fixture/enregistrerChangementNomProjet.fixture.js';
+import {
+  type EnregistrerChangementNomProjet,
+  EnregistrerChangementNomProjetFixture,
+} from './nom-projet/fixture/enregistrerChangementNomProjet.fixture.js';
 import { ModifierNomProjetFixture } from './nom-projet/fixture/modifierNomProjet.fixture.js';
 import { ProducteurWorld } from './producteur/producteur.world.js';
 import { PuissanceWorld } from './puissance/puissance.world.js';
@@ -261,5 +265,13 @@ export class LauréatWorld {
     this.#identifiantProjet = IdentifiantProjet.convertirEnValueType(fixture.identifiantProjet);
     this.#lauréatFixtures.set(fixture.nomProjet, this.identifiantProjet);
     return fixture;
+  }
+
+  mapExempleToFixtureValues(exemple: Record<string, string>) {
+    const lauréatMap: FieldToExempleMapper<EnregistrerChangementNomProjet> = {
+      enregistréLe: [`date`, mapDateTime],
+    };
+
+    return mapToExemple(exemple, lauréatMap);
   }
 }

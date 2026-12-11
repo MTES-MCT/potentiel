@@ -5,7 +5,7 @@ import { DateTime } from '@potentiel-domain/common';
 import { AbstractFixture } from '../../../../../fixture.js';
 import type { RaccordementWorld } from '../../raccordement.world.js';
 
-interface ModifierDateDeMiseEnService {
+export interface ModifierDateDeMiseEnService {
   dateMiseEnService: string;
   référenceDossier: string;
 }
@@ -60,18 +60,5 @@ export class ModifierDateMiseEnServiceFixture
       return undefined;
     }
     return DateTime.convertirEnValueType(this.dateMiseEnService);
-  }
-
-  mapExempleToFixtureValues(exemple: Record<string, string>) {
-    const values: Partial<ModifierDateDeMiseEnService> = {};
-    const référenceDossier = exemple['La référence du dossier de raccordement'];
-    const dateMiseEnService = exemple['La date de mise en service'];
-    if (référenceDossier) {
-      values.référenceDossier = référenceDossier;
-    }
-    if (dateMiseEnService) {
-      values.dateMiseEnService = new Date(dateMiseEnService).toISOString();
-    }
-    return values;
   }
 }

@@ -20,7 +20,7 @@ Quand(
         this,
         this.lauréatWorld.identifiantProjet,
         {
-          ...this.lauréatWorld.installationWorld.dispositifDeStockageWorld.enregistrerChangementDispositifDeStockageFixture.mapExempleToFixtureValues(
+          ...this.lauréatWorld.installationWorld.dispositifDeStockageWorld.mapExempleToFixtureValues(
             exemple,
           ),
           ...(dispositifDeStockage.installationAvecDispositifDeStockage !== undefined && {
