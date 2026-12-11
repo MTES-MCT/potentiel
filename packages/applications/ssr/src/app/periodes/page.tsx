@@ -9,8 +9,8 @@ import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { mapToRangeOptions } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
-import { getCandidaturesStatsForPériode } from './helpers/getCandidaturesStatsForPériode';
-import { getPériodesPartiellementNotifiées } from './helpers/getPériodesPartiellementNotifiées';
+import { getCandidaturesStatsForPériode } from './_helpers/getCandidaturesStatsForPériode';
+import { getPériodesPartiellementNotifiées } from './_helpers/getPériodesPartiellementNotifiées';
 import { PériodeListPage } from './PériodeList.page';
 import type { PériodeListItemProps } from './PériodeListItem';
 

@@ -6,7 +6,7 @@ import { mapToPlainObject } from '@potentiel-domain/core';
 import type { Période } from '@potentiel-domain/periode';
 import type { Candidature } from '@potentiel-domain/projet';
 
-import { getCandidaturesStatsForPériode } from '@/app/periodes/helpers/getCandidaturesStatsForPériode';
+import { getCandidaturesStatsForPériode } from '@/app/periodes/_helpers/getCandidaturesStatsForPériode';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import type { ImporterCandidaturesFormProps } from './ImporterCandidatures.form';

@@ -13,7 +13,7 @@ import { decodeParameter } from '@/utils/decodeParameter';
 import type { IdentifiantParameter } from '@/utils/identifiantParameter';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { withUtilisateur } from '@/utils/withUtilisateur';
-import { getCandidaturesStatsForPériode } from '../helpers/getCandidaturesStatsForPériode';
+import { getCandidaturesStatsForPériode } from '../_helpers/getCandidaturesStatsForPériode';
 import { type DétailPériodePageProps, DétailsPériodePage } from './DétailsPériode.page';
 
 export async function generateMetadata(
@@ -64,11 +64,10 @@ export default async function Page(props: PageProps) {
       }
 
       const props = await mapToProps({ période, utilisateur, appelOffres });
-      const estImportEnCours = période.statutPériode.estImportInitié();
 
       return (
         <>
-          <Refresh enabled={estImportEnCours} />
+          {période.statutPériode.estImportInitié() && <Refresh frequency={5000} />}
           <DétailsPériodePage {...props} />
         </>
       );

@@ -4,21 +4,21 @@ import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 
 type Props = {
-  enabled: boolean;
+  frequency: number;
 };
 
-export const Refresh = ({ enabled }: Props) => {
+export const Refresh = ({ frequency }: Props) => {
   const router = useRouter();
 
   useEffect(() => {
-    if (!enabled) return;
+    if (frequency <= 0) return;
 
     const interval = setInterval(() => {
       router.refresh();
-    }, 5000);
+    }, frequency);
 
     return () => clearInterval(interval);
-  }, [enabled, router]);
+  }, [frequency, router]);
 
   return null;
 };

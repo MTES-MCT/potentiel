@@ -2,7 +2,7 @@ import Badge from '@codegouvfr/react-dsfr/Badge';
 
 import type { Période } from '@potentiel-domain/periode';
 
-import { getStatutPériodeLabel } from '../helpers/getStatutPériodeLabel';
+import { getStatutPériodeLabel } from '../_helpers/getStatutPériodeLabel';
 
 type BadgeStatutPériodeProps = {
   statut: Période.StatutPériode.RawType;
