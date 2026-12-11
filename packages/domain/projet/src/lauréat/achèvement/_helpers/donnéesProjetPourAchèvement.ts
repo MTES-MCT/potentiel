@@ -19,7 +19,6 @@ import {
   type TypeDeTerrainDImplantation,
 } from '#candidature';
 import { type LauréatEntity, Raccordement, ReprésentantLégal, StatutLauréat } from '#lauréat';
-import type { ActionnaireEntity } from '#lauréat/actionnaire';
 import type { FournisseurEntity } from '#lauréat/fournisseur';
 import type { InstallationEntity } from '#lauréat/installation';
 import type { NatureDeLExploitationEntity } from '#lauréat/nature-de-l-exploitation';
@@ -42,22 +41,27 @@ export type DonnéesProjetPourAchèvementReadModel = {
   nomCandidat: string;
   emailContact: string;
   dateNotification: DateTime.ValueType;
-  sociétéMère: string;
-  siren?: string;
-  siret?: string;
+  producteur: {
+    raisonSociale: string;
+    siren?: string;
+    siret?: string;
+  };
   dossiersRaccordement: Array<DossierRaccordementPourAchèvement>;
-  puissance: number;
-  puissanceInitiale: number;
+  puissance: {
+    candidature: number;
+    actuelle: number;
+    unite: AppelOffre.UnitéPuissance;
+  };
   cahierDesCharges: AppelOffre.RéférenceCahierDesCharges.ValueType;
   localité: Localité.ValueType;
-  représentantLégal?: {
+  représentantLégal: {
     nom: string;
     type: ReprésentantLégal.TypeReprésentantLégal.ValueType;
   };
   emailPorteurs: Array<Email.ValueType>;
   typeActionnariat?: Candidature.TypeActionnariat.ValueType;
   prix: number;
-  coefficientKChoisi: boolean;
+  coefficientKChoisi?: boolean;
   presenceDeTrackers?: boolean;
   gestionnaireRéseau?: {
     raisonSociale: string;
@@ -66,7 +70,7 @@ export type DonnéesProjetPourAchèvementReadModel = {
   typologieInstallation: Array<Candidature.TypologieInstallation.ValueType>;
   statut: StatutLauréat.ValueType;
   achèvementEnAttente: boolean;
-  technologie: Candidature.TypeTechnologie.ValueType;
+  technologie: Candidature.TypeTechnologie.ValueType<AppelOffre.Technologie>;
   coordonnéesGéodésiques?: { latitude: number; longitude: number };
   natureDeLExploitation?: {
     type: TypeDeNatureDeLExploitation.ValueType;
@@ -82,10 +86,9 @@ export type DonnéesProjetPourAchèvementJoins = [
   CandidatureEntity,
   PuissanceEntity,
   FournisseurEntity,
+  ReprésentantLégalEntity,
+  ProducteurEntity,
   LeftJoin<DétailCandidatureEntity>,
-  LeftJoin<ActionnaireEntity>,
-  LeftJoin<ProducteurEntity>,
-  LeftJoin<ReprésentantLégalEntity>,
   LeftJoin<AccèsEntity>,
   LeftJoin<InstallationEntity>,
   LeftJoin<NatureDeLExploitationEntity>,
@@ -106,10 +109,9 @@ export const getDonnéesProjetPourAchèvementJoin = ({
   { entity: 'candidature', on: 'identifiantProjet' },
   { entity: 'puissance', on: 'identifiantProjet' },
   { entity: 'fournisseur', on: 'identifiantProjet' },
+  { entity: 'représentant-légal', on: 'identifiantProjet' },
+  { entity: 'producteur', on: 'identifiantProjet' },
   { entity: 'détail-candidature', on: 'identifiantProjet', type: 'left' },
-  { entity: 'actionnaire', on: 'identifiantProjet', type: 'left' },
-  { entity: 'producteur', on: 'identifiantProjet', type: 'left' },
-  { entity: 'représentant-légal', on: 'identifiantProjet', type: 'left' },
   { entity: 'accès', on: 'identifiantProjet', type: 'left' },
   { entity: 'installation', on: 'identifiantProjet', type: 'left' },
   { entity: 'nature-de-l-exploitation', on: 'identifiantProjet', type: 'left' },
@@ -163,16 +165,15 @@ export const mapToDonnéesProjetPourAchèvementReadModel = ({
     candidature: {
       nomCandidat,
       emailContact,
-      sociétéMère,
       prixReference,
       coefficientKChoisi,
       puissance: puissanceInitiale,
+      unitéPuissance,
       actionnariat,
-      technologie,
+      technologieCalculée,
     },
     puissance: { puissance },
     'détail-candidature': détail,
-    actionnaire,
     producteur,
     'représentant-légal': représentantLégal,
     accès,
@@ -194,9 +195,11 @@ export const mapToDonnéesProjetPourAchèvementReadModel = ({
     nomCandidat,
     emailContact,
     dateNotification: DateTime.convertirEnValueType(notifiéLe),
-    sociétéMère: actionnaire?.actionnaire.nom ?? sociétéMère,
-    siren: producteur?.numéroIdentification?.siren,
-    siret: producteur?.numéroIdentification?.siret,
+    producteur: {
+      raisonSociale: producteur.nom,
+      siren: producteur.numéroIdentification?.siren,
+      siret: producteur.numéroIdentification?.siret,
+    },
     dossiersRaccordement: dossiers
       .filter((dossier) => dossier.identifiantProjet === identifiantProjet)
       .map(({ référence, demandeComplèteRaccordement, miseEnService }) => ({
@@ -208,18 +211,19 @@ export const mapToDonnéesProjetPourAchèvementReadModel = ({
           ? DateTime.convertirEnValueType(miseEnService.dateMiseEnService)
           : undefined,
       })),
-    puissance,
-    puissanceInitiale,
+    puissance: {
+      candidature: puissanceInitiale,
+      actuelle: puissance,
+      unite: unitéPuissance,
+    },
     cahierDesCharges: AppelOffre.RéférenceCahierDesCharges.convertirEnValueType(cahierDesCharges),
     localité: Localité.bind(localité),
-    représentantLégal: représentantLégal
-      ? {
-          nom: représentantLégal.nomReprésentantLégal,
-          type: ReprésentantLégal.TypeReprésentantLégal.convertirEnValueType(
-            représentantLégal.typeReprésentantLégal,
-          ),
-        }
-      : undefined,
+    représentantLégal: {
+      nom: représentantLégal.nomReprésentantLégal,
+      type: ReprésentantLégal.TypeReprésentantLégal.convertirEnValueType(
+        représentantLégal.typeReprésentantLégal,
+      ),
+    },
     emailPorteurs:
       accès?.utilisateursAyantAccès.map((utilisateur) => Email.convertirEnValueType(utilisateur)) ??
       [],
@@ -227,7 +231,7 @@ export const mapToDonnéesProjetPourAchèvementReadModel = ({
       ? Candidature.TypeActionnariat.convertirEnValueType(actionnariat)
       : undefined,
     prix: prixReference,
-    coefficientKChoisi: !!coefficientKChoisi,
+    coefficientKChoisi,
     presenceDeTrackers: détail?.pv?.trackers,
     gestionnaireRéseau: gestionnaire
       ? {
@@ -244,7 +248,7 @@ export const mapToDonnéesProjetPourAchèvementReadModel = ({
       ) ?? [],
     statut: StatutLauréat.convertirEnValueType(statut),
     achèvementEnAttente: !!initiation && !estAchevé,
-    technologie: Candidature.TypeTechnologie.convertirEnValueType(technologie),
+    technologie: Candidature.TypeTechnologie.convertirEnValueType(technologieCalculée),
     coordonnéesGéodésiques: coordonnées,
     natureDeLExploitation: natureDeLExploitation
       ? {
