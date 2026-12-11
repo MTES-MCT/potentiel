@@ -100,7 +100,6 @@ const mapToProps: MapToProps = async ({ période, utilisateur, appelOffres }) =>
     appelOffresId: période.identifiantPériode.appelOffre,
     périodeId: période.identifiantPériode.période,
     statut: période.statutPériode.formatter(),
-    afficherLienSynthèse: compteCandidats.tous.total > 0,
     importéLe: période.importéeLe?.formatter(),
     importéPar: période.importéePar?.formatter(),
     notifiéLe: estNotifiée ? période.notifiéeLe?.formatter() : undefined,

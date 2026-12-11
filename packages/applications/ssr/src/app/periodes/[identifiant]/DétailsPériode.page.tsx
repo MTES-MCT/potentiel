@@ -1,48 +1,69 @@
 'use client';
+import type { FC } from 'react';
 
-import Button from '@codegouvfr/react-dsfr/Button';
-import Notice from '@codegouvfr/react-dsfr/Notice';
-import { type FC, useState } from 'react';
-
+import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { Période } from '@potentiel-domain/periode';
+import type { IdentifiantProjet } from '@potentiel-domain/projet';
+import type { Iso8601DateTime } from '@potentiel-libraries/iso8601-datetime';
 
-import { ModalWithForm } from '@/components/molecules/ModalWithForm';
 import { ColumnPageTemplate } from '@/components/templates/ColumnPage.template';
 import { PageTemplate } from '@/components/templates/Page.template';
-import { notifierPériodeAction } from '../notifierPériode.action';
-import { DétailPériode, type DétailPériodeProps } from './DétailPériode';
-import { DétailPériodeBanner, type DétailPériodeBannerProps } from './DétailPériodeBanner';
+import { DétailPériode } from './DétailPériode';
+import { DétailPériodeActions } from './DétailPériodeActions';
+import { DétailPériodeBanner } from './DétailPériodeBanner';
 
-export type DétailPériodePageProps = DétailPériodeProps & DétailPériodeBannerProps;
+export type DétailPériodePageProps = {
+  périodeId: string;
+  appelOffresId: string;
+  typeImport: AppelOffre.Periode['typeImport'];
+  référenceJoue: string;
+  puissanceAppelée: string;
+  unitéPuissance: string;
+  lienCahierDesCharges: string;
+
+  utilisateurÀInitiélImport: boolean;
+
+  statut: Période.StatutPériode.RawType;
+  peutÊtreNotifiée: boolean;
+  estPartiellementNotifiée: boolean;
+  importéLe?: Iso8601DateTime;
+  importéPar?: string;
+  projetsEnErreur: Array<IdentifiantProjet.ValueType['numéroCRE']>;
+  notifiéLe?: Iso8601DateTime;
+  notifiéPar?: string;
+  compteCandidats: {
+    tous: {
+      éliminés: number;
+      lauréats: number;
+      total: number;
+    };
+    restantsÀNotifierAprèsNotification?: {
+      éliminés: number;
+      lauréats: number;
+      total: number;
+    };
+  };
+};
 
 export const DétailsPériodePage: FC<DétailPériodePageProps> = (props) => {
-  const {
-    peutÊtreNotifiée,
-    compteCandidats: stats,
-    projetsEnErreur,
-    appelOffresId,
-    périodeId,
-  } = props;
-  const identifiantPériode = Période.IdentifiantPériode.bind({
-    appelOffre: appelOffresId,
-    période: périodeId,
-  }).formatter();
   return (
     <PageTemplate banner={<DétailPériodeBanner {...props} />}>
       <ColumnPageTemplate
         leftColumn={<DétailPériode {...props} />}
         rightColumn={
-          peutÊtreNotifiée && (
-            <div className="absolute bottom-0 md:relative md:flex items-center ml-auto gap-4">
-              <NotifyButton
-                identifiantPériode={identifiantPériode}
-                appelOffre={appelOffresId}
-                période={périodeId}
-                nouveauxCandidatsANotifier={stats.restantsÀNotifierAprèsNotification?.total}
-                projetsNonImportés={projetsEnErreur.length}
-              />
-            </div>
-          )
+          <DétailPériodeActions
+            afficherLienSynthèse={props.compteCandidats.tous.total > 0}
+            identifiantPériode={Période.IdentifiantPériode.bind({
+              appelOffre: props.appelOffresId,
+              période: props.périodeId,
+            }).formatter()}
+            lienCahierDesCharges={props.lienCahierDesCharges}
+            peutÊtreNotifiée={props.peutÊtreNotifiée}
+            nombreDeCandidatsRestantÀNotifier={
+              props.compteCandidats.restantsÀNotifierAprèsNotification?.total
+            }
+            nombreDeProjetsEnErreur={props.projetsEnErreur.length}
+          />
         }
         classes={{
           left: 'flex flex-col gap-8',
@@ -50,69 +71,5 @@ export const DétailsPériodePage: FC<DétailPériodePageProps> = (props) => {
         }}
       />
     </PageTemplate>
-  );
-};
-
-type NotifyButtonProps = {
-  identifiantPériode: string;
-  appelOffre: string;
-  période: string;
-  nouveauxCandidatsANotifier?: number;
-  projetsNonImportés?: number;
-};
-
-const NotifyButton: FC<NotifyButtonProps> = ({
-  identifiantPériode,
-  appelOffre,
-  période,
-  nouveauxCandidatsANotifier,
-  projetsNonImportés,
-}) => {
-  const [isOpen, setIsOpen] = useState(false);
-
-  return (
-    <>
-      <Button priority="primary" onClick={() => setIsOpen(true)}>
-        {nouveauxCandidatsANotifier
-          ? nouveauxCandidatsANotifier === 1
-            ? `Notifier le candidat restant`
-            : `Notifier les ${nouveauxCandidatsANotifier} candidats restants`
-          : projetsNonImportés
-            ? 'Notifier les candidats importés'
-            : 'Notifier tous les candidats'}
-      </Button>
-
-      <ModalWithForm
-        id={`notifier-période-${identifiantPériode}`}
-        title="Notifier la période"
-        isOpen={isOpen}
-        onClose={() => setIsOpen(false)}
-        form={{
-          id: 'notifier-periode-form',
-          action: notifierPériodeAction,
-          omitMandatoryFieldsLegend: true,
-          children: (
-            <>
-              {!!projetsNonImportés && (
-                <Notice
-                  title={
-                    projetsNonImportés === 1
-                      ? "Une candidature n'a pas pu être importée."
-                      : `${projetsNonImportés} candidatures n'ont pas pu être importées.`
-                  }
-                  severity="warning"
-                ></Notice>
-              )}
-              <p className="mt-3">
-                Êtes-vous sûr de vouloir notifier la période {période} de l'appel d'offres{' '}
-                {appelOffre} ?
-              </p>
-              <input type={'hidden'} value={appelOffre} name="appelOffre" />
-              <input type={'hidden'} value={période} name="periode" />
-            </>
-          ),
-        }}
-      />
-    </>
   );
 };

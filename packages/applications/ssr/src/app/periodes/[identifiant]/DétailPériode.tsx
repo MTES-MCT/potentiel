@@ -18,7 +18,6 @@ export type DétailPériodeProps = {
   périodeId: string;
   typeImport: AppelOffre.Periode['typeImport'];
   statut: Période.StatutPériode.RawType;
-  peutÊtreNotifiée: boolean;
   utilisateurÀInitiélImport: boolean;
   importéLe?: Iso8601DateTime;
   importéPar?: string;
@@ -40,17 +39,17 @@ export type DétailPériodeProps = {
 };
 
 export const DétailPériode = ({
+  appelOffresId,
+  périodeId,
+  typeImport,
   statut,
+  utilisateurÀInitiélImport,
   projetsEnErreur,
   compteCandidats,
-  typeImport,
   importéLe,
   importéPar,
   notifiéLe,
   notifiéPar,
-  appelOffresId,
-  périodeId,
-  utilisateurÀInitiélImport,
 }: DétailPériodeProps) => (
   <div className="flex flex-col gap-6">
     {statut === 'import-initié' && (
