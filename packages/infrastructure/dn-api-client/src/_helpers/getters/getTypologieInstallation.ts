@@ -32,6 +32,13 @@ export const getTypologieInstallation = (champs: Champs) => {
         `l'installation est-elle agrivoltaïque au sens de l’article l. 314-36 du code de l’énergie ?`,
   );
 
+  const champAgrivoltaïqueZNI = champs.find(
+    (champ) =>
+      champ.__typename === 'CheckboxChamp' &&
+      champ.label.trim().toLowerCase() ===
+        `l'installation est-elle agrivoltaïque au sens du cahier des charges?`,
+  );
+
   const champActivitéSousLInstallationAgrivoltaïque = champs.find(
     (champ) =>
       champ.__typename === 'TextChamp' &&
@@ -56,6 +63,12 @@ export const getTypologieInstallation = (champs: Champs) => {
       champ.label.trim().toLowerCase() === 'typologie secondaire du projet (ombrière)',
   );
 
+  const champTypologieSerreAgrivoltaïque = champs.find(
+    (champ) =>
+      champ.__typename === 'TextChamp' &&
+      champ.label.trim().toLowerCase() === 'typologie secondaire du projet (serre agrivoltaïque)',
+  );
+
   const champÉlémentsSousOmbrière = champs.find(
     (champ) =>
       champ.__typename === 'TextChamp' &&
@@ -67,6 +80,19 @@ export const getTypologieInstallation = (champs: Champs) => {
       champ.__typename === 'TextChamp' &&
       champ.label.trim().toLowerCase() === 'préciser les éléments sous la serre',
   );
+
+  // Pas de champ de typologie pour ZNI, pour sol on la déduit selon la présence du champ type de terrain
+  // A voir avec les périodes d'autres AOs suivantes si on ne peut pas se baser sur ce champ dans tous les cas sol
+  const champTypeTerrainImplantation = champs.find(
+    (champ) =>
+      champ.__typename === 'TextChamp' &&
+      champ.label.trim().toLowerCase() === "type de cas du terrain d'implantation",
+  );
+
+  if (champTypeTerrainImplantation?.stringValue) {
+    const typologie: Candidature.TypologieInstallation.RawType = { typologie: 'sol.non-précisé' };
+    typologieInstallation.push(typologie);
+  }
 
   const typologiesPrincipales = champTypologie?.stringValue
     ?.toLowerCase()
@@ -140,6 +166,9 @@ export const getTypologieInstallation = (champs: Champs) => {
       .with('ombrière sur parking', () => ({
         typologie: 'ombrière.parking',
       }))
+      .with('ombrière de parking', () => ({
+        typologie: 'ombrière.parking',
+      }))
       .with('ombrière agrivoltaïque', () => ({
         typologie: 'ombrière.agrivoltaïque',
       }))
@@ -169,7 +198,22 @@ export const getTypologieInstallation = (champs: Champs) => {
     }
   }
 
-  if (champAgrivoltaïque?.stringValue === 'true') {
+  if (champTypologieSerreAgrivoltaïque?.stringValue) {
+    const typologie = match(champTypologieSerreAgrivoltaïque.stringValue.trim().toLowerCase())
+      .returnType<Candidature.TypologieInstallation.RawType | undefined>()
+      .with('serre agrivoltaïque "pré-aper"', () => ({
+        typologie: 'bâtiment.serre-agrivoltaïque-pré-aper',
+      }))
+      .with('serre agrivoltaïque "post-aper"', () => ({
+        typologie: 'bâtiment.serre-agrivoltaïque-post-aper',
+      }))
+      .otherwise(() => undefined);
+    if (typologie) {
+      typologieInstallation.push(typologie);
+    }
+  }
+
+  if (champAgrivoltaïque?.stringValue === 'true' || champAgrivoltaïqueZNI?.stringValue === 'true') {
     if (champActivitéSousLInstallationAgrivoltaïque?.stringValue) {
       const typologie = match(
         champActivitéSousLInstallationAgrivoltaïque.stringValue.trim().toLowerCase(),
@@ -181,6 +225,10 @@ export const getTypologieInstallation = (champs: Champs) => {
         }))
         .with('élevage', () => ({
           typologie: 'agrivoltaïque.élevage',
+          détails: typologieCultureOuÉlevage?.stringValue?.trim(),
+        }))
+        .with('jachère', () => ({
+          typologie: 'agrivoltaïque.jachère-plus-de-5-ans',
           détails: typologieCultureOuÉlevage?.stringValue?.trim(),
         }))
         .otherwise(() => ({
