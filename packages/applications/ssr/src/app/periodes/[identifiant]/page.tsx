@@ -110,6 +110,7 @@ const mapToProps: MapToProps = async ({ période, utilisateur, appelOffres }) =>
       (estNotifiée
         ? !!compteCandidats.restantsÀNotifierAprèsNotification?.total
         : !!compteCandidats.tous.total),
+    peutÊtreImportée: utilisateur.rôle.aLaPermission('période.importer'),
     compteCandidats: compteCandidats,
     typeImport: détailPériode.typeImport,
     projetsEnErreur: période.projetsEnErreur.map(

@@ -9,21 +9,28 @@ import { ModalWithForm } from '@/components/molecules/ModalWithForm';
 import { notifierPériodeAction } from '../notifierPériode.action';
 
 export type DétailPériodeActionsProps = {
-  peutÊtreNotifiée: boolean;
   identifiantPériode: Période.IdentifiantPériode.RawType;
+  lienCahierDesCharges: string;
+  afficherLienSynthèse: boolean;
+
+  peutÊtreImportée: boolean;
+  estNotifiée: boolean;
+
+  peutÊtreNotifiée: boolean;
+
   nombreDeCandidatsRestantÀNotifier?: number;
   nombreDeProjetsEnErreur?: number;
-  afficherLienSynthèse: boolean;
-  lienCahierDesCharges: string;
 };
 
 export const DétailPériodeActions = ({
   peutÊtreNotifiée,
+  peutÊtreImportée,
   nombreDeCandidatsRestantÀNotifier,
   nombreDeProjetsEnErreur,
   afficherLienSynthèse,
   lienCahierDesCharges,
   identifiantPériode,
+  estNotifiée,
 }: DétailPériodeActionsProps) => {
   const { appelOffre, période } =
     Période.IdentifiantPériode.convertirEnValueType(identifiantPériode);
@@ -37,6 +44,21 @@ export const DétailPériodeActions = ({
           nombreDeCandidatsRestantÀNotifier={nombreDeCandidatsRestantÀNotifier}
           nombreDeProjetsEnErreur={nombreDeProjetsEnErreur}
         />
+      )}
+      {peutÊtreImportée && (
+        <Button
+          className="whitespace-nowrap"
+          linkProps={{
+            href: Routes.Candidature.importer({
+              appelOffre,
+              periode: période,
+              estUnReimport: estNotifiée,
+            }),
+          }}
+          priority="secondary"
+        >
+          Importer des candidats
+        </Button>
       )}
       {afficherLienSynthèse && (
         <Button

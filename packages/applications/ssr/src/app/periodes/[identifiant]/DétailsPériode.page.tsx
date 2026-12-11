@@ -25,6 +25,7 @@ export type DétailPériodePageProps = {
 
   statut: Période.StatutPériode.RawType;
   peutÊtreNotifiée: boolean;
+  peutÊtreImportée: boolean;
   estPartiellementNotifiée: boolean;
   importéLe?: Iso8601DateTime;
   importéPar?: string;
@@ -63,6 +64,8 @@ export const DétailsPériodePage: FC<DétailPériodePageProps> = (props) => {
               props.compteCandidats.restantsÀNotifierAprèsNotification?.total
             }
             nombreDeProjetsEnErreur={props.projetsEnErreur.length}
+            estNotifiée={!!props.notifiéLe}
+            peutÊtreImportée={props.peutÊtreImportée}
           />
         }
         classes={{
