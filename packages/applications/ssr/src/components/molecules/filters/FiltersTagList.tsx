@@ -27,7 +27,7 @@ export const FiltersTagList: FC<FiltersTagListProps> = ({ filters, searchBarPara
       }
 
       return {
-        key: filter.searchParamKey,
+        key: filter.label,
         values: currentValues.map(
           (v) => filter.options.find((option) => option.value === v)?.label,
         ),
@@ -55,7 +55,7 @@ export const FiltersTagList: FC<FiltersTagListProps> = ({ filters, searchBarPara
         <ul className="flex flex-row flex-wrap gap-1">
           {tagFilters.map((filter) => (
             <li key={`tagFilter-${filter?.key}`} className="max-w-full">
-              <Tag className="capitalize max-w-full">
+              <Tag className="max-w-full">
                 <span className="truncate block">
                   {filter?.key} : <TruncatedText text={filter?.values?.join(', ') ?? ''} />
                 </span>
