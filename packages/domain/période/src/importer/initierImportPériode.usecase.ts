@@ -1,7 +1,7 @@
 import { type Message, type MessageHandler, mediator } from 'mediateur';
 
 import { DateTime, Email } from '@potentiel-domain/common';
-import { Candidature, IdentifiantProjet } from '@potentiel-domain/projet';
+import { Candidature } from '@potentiel-domain/projet';
 
 import * as IdentifiantPériode from '../identifiantPériode.valueType.js';
 import type { InitierImportPériodeCommand } from './initierImportPériode.command.js';
@@ -12,9 +12,7 @@ export type InitierImportPériodeUseCase = Message<
     identifiantPériodeValue: IdentifiantPériode.RawType;
     initiéLeValue: DateTime.RawType;
     initiéParValue: Email.RawType;
-    instructionValue: Array<
-      { identifiantProjet: IdentifiantProjet.RawType } & Candidature.Instruction.RawType
-    >;
+    instructionValue: Array<{ numéroCRE: string } & Candidature.Instruction.RawType>;
   }
 >;
 
@@ -28,7 +26,7 @@ export const registerInitierImportPériodeUseCase = () => {
     const identifiantPériode = IdentifiantPériode.convertirEnValueType(identifiantPériodeValue);
 
     const instruction = instructionValue.map((projet) => ({
-      identifiantProjet: IdentifiantProjet.convertirEnValueType(projet.identifiantProjet),
+      numéroCRE: projet.numéroCRE,
       ...Candidature.Instruction.convertirEnValueType(projet),
     }));
 
