@@ -1,9 +1,7 @@
 import { mediator } from 'mediateur';
 import type { Metadata } from 'next';
-import { RedirectType, redirect } from 'next/navigation';
 import { z } from 'zod';
 
-import { Routes } from '@potentiel-applications/routes';
 import { AppelOffre } from '@potentiel-domain/appel-offre';
 import { mapToPlainObject } from '@potentiel-domain/core';
 import { Lauréat } from '@potentiel-domain/projet';
@@ -14,6 +12,7 @@ import {
   optionalStringArray,
   transformToOptionalEnumArray,
 } from '@/app/_helpers';
+import { filtrerAppelsOffres } from '@/app/_helpers/getAppelOffresFiltrés';
 import { getAppelOffresParCycle } from '@/app/_helpers/getAppelOffresParCycle';
 import {
   DemandeDélaiListPage,
@@ -38,7 +37,6 @@ const paramsSchema = z.object({
   statut: transformToOptionalEnumArray(z.enum(Lauréat.Délai.StatutDemandeDélai.statuts)),
   autorite: z.enum(Lauréat.Délai.AutoritéCompétente.autoritésCompétentes).optional(),
   motif: z.enum(Lauréat.Délai.MotifDemandeDélai.motifs).optional(),
-  cycle: transformToOptionalEnumArray(z.enum(AppelOffre.cycles)),
   technologie: transformToOptionalEnumArray(z.enum(AppelOffre.technologies)),
 });
 
@@ -48,13 +46,14 @@ export default async function Page(props: PageProps) {
   const searchParams = await props.searchParams;
   return PageWithErrorHandling(async () =>
     withUtilisateur(async (utilisateur) => {
-      const { page, nomProjet, appelOffre, statut, autorite, motif, cycle, technologie } =
+      const { page, nomProjet, appelOffre, statut, autorite, motif, technologie } =
         paramsSchema.parse(searchParams);
 
       const appelOffresRegroupés = await getAppelOffresParCycle();
-      const appelOffresFiltrésParCycle = cycle
-        ? cycle.flatMap((c) => appelOffresRegroupés[c])
-        : appelOffresRegroupés.total;
+
+      const appelOffresFiltrés = filtrerAppelsOffres(appelOffresRegroupés, appelOffre);
+
+      const appelOffresOptions = [...AppelOffre.cycles, ...appelOffresRegroupés.total];
 
       const changements = await mediator.send<Lauréat.Délai.ListerDemandeDélaiQuery>({
         type: 'Lauréat.Délai.Query.ListerDemandeDélai',
@@ -67,7 +66,7 @@ export default async function Page(props: PageProps) {
           statuts: statut?.length
             ? statut.map((s) => Lauréat.Délai.StatutDemandeDélai.convertirEnValueType(s).statut)
             : undefined,
-          appelOffre: appelOffre ? appelOffre : appelOffresFiltrésParCycle,
+          appelOffre: appelOffresFiltrés,
           nomProjet,
           autoritéCompétente: autorite,
           motif,
@@ -79,7 +78,6 @@ export default async function Page(props: PageProps) {
         {
           label: 'Statut',
           searchParamKey: 'statut',
-          multiple: { selectAll: true },
           options: Lauréat.Délai.StatutDemandeDélai.statuts
             .toSorted((a, b) => a.localeCompare(b))
             .map((statut) => ({
@@ -88,18 +86,9 @@ export default async function Page(props: PageProps) {
             })),
         },
         {
-          label: "Cycle d'appels d'offres",
-          searchParamKey: 'cycle',
-          options: [
-            { label: 'PPE2', value: 'PPE2' },
-            { label: 'CRE4', value: 'CRE4' },
-          ],
-          multiple: true,
-        },
-        {
           label: `Appel d'offres`,
           searchParamKey: 'appelOffre',
-          options: appelOffresFiltrésParCycle.map((appelOffre) => ({
+          options: appelOffresOptions.map((appelOffre) => ({
             label: appelOffre,
             value: appelOffre,
           })),
@@ -131,17 +120,6 @@ export default async function Page(props: PageProps) {
           multiple: true,
         },
       ];
-
-      // on retire le searchParam "appelOffre" si l'AO ne fait pas partie du cycle passé en searchParam
-      if (
-        appelOffre?.length &&
-        cycle &&
-        !appelOffresFiltrésParCycle.find((ao) => appelOffre.includes(ao))
-      ) {
-        const newSearchParams = new URLSearchParams(searchParams);
-        newSearchParams.delete('appelOffre');
-        redirect(`${Routes.Délai.lister()}?${newSearchParams}`, RedirectType.replace);
-      }
 
       return <DemandeDélaiListPage list={mapToListProps(changements)} filters={filters} />;
     }),

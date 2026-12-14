@@ -2,11 +2,13 @@ import { mediator } from 'mediateur';
 import type { Metadata } from 'next';
 import { z } from 'zod';
 
-import type { AppelOffre } from '@potentiel-domain/appel-offre';
+import { AppelOffre } from '@potentiel-domain/appel-offre';
 import { mapToPlainObject } from '@potentiel-domain/core';
 import type { Lauréat } from '@potentiel-domain/projet';
 
 import { optionalStringArray } from '@/app/_helpers';
+import { filtrerAppelsOffres } from '@/app/_helpers/getAppelOffresFiltrés';
+import { getAppelOffresParCycle } from '@/app/_helpers/getAppelOffresParCycle';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
@@ -36,6 +38,12 @@ export default async function Page(props: PageProps) {
     withUtilisateur(async (utilisateur) => {
       const { page, nomProjet, appelOffre } = paramsSchema.parse(searchParams);
 
+      const appelOffresRegroupés = await getAppelOffresParCycle();
+
+      const appelOffresFiltrés = filtrerAppelsOffres(appelOffresRegroupés, appelOffre);
+
+      const appelOffresOptions = [...AppelOffre.cycles, ...appelOffresRegroupés.total];
+
       const changements = await mediator.send<Lauréat.Producteur.ListerChangementProducteurQuery>({
         type: 'Lauréat.Producteur.Query.ListerChangementProducteur',
         data: {
@@ -44,23 +52,18 @@ export default async function Page(props: PageProps) {
             currentPage: page,
             itemsPerPage: 10,
           }),
-          appelOffre,
+          appelOffre: appelOffresFiltrés,
           nomProjet,
         },
-      });
-
-      const appelOffres = await mediator.send<AppelOffre.ListerAppelOffreQuery>({
-        type: 'AppelOffre.Query.ListerAppelOffre',
-        data: {},
       });
 
       const filters: ListFilterItem<SearchParams>[] = [
         {
           label: `Appel d'offres`,
           searchParamKey: 'appelOffre',
-          options: appelOffres.items.map((appelOffre) => ({
-            label: appelOffre.id,
-            value: appelOffre.id,
+          options: appelOffresOptions.map((appelOffre) => ({
+            label: appelOffre,
+            value: appelOffre,
           })),
           multiple: { search: true, selectAll: true },
         },
