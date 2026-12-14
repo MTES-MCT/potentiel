@@ -1,9 +1,7 @@
 import { mediator } from 'mediateur';
 import type { Metadata } from 'next';
-import { RedirectType, redirect } from 'next/navigation';
 import { z } from 'zod';
 
-import { Routes } from '@potentiel-applications/routes';
 import { AppelOffre } from '@potentiel-domain/appel-offre';
 import { mapToPlainObject } from '@potentiel-domain/core';
 import { Lauréat } from '@potentiel-domain/projet';
@@ -14,6 +12,7 @@ import {
   optionalStringArray,
   transformToOptionalEnumArray,
 } from '@/app/_helpers';
+import { getAppelOffresFiltrés } from '@/app/_helpers/getAppelOffresFiltrés';
 import { getAppelOffresParCycle } from '@/app/_helpers/getAppelOffresParCycle';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
@@ -36,7 +35,6 @@ const paramsSchema = z.object({
   appelOffre: optionalStringArray,
   statut: transformToOptionalEnumArray(z.enum(Lauréat.Puissance.StatutChangementPuissance.statuts)),
   autorite: z.enum(Lauréat.Puissance.AutoritéCompétente.autoritésCompétentes).optional(),
-  cycle: transformToOptionalEnumArray(z.enum(AppelOffre.cycles)),
   technologie: transformToOptionalEnumArray(z.enum(AppelOffre.technologies)),
 });
 
@@ -47,13 +45,14 @@ export default async function Page(props: PageProps) {
 
   return PageWithErrorHandling(async () =>
     withUtilisateur(async (utilisateur) => {
-      const { page, nomProjet, appelOffre, statut, autorite, cycle, technologie } =
+      const { page, nomProjet, appelOffre, statut, autorite, technologie } =
         paramsSchema.parse(searchParams);
 
       const appelOffresRegroupés = await getAppelOffresParCycle();
-      const appelOffresFiltrésParCycle = cycle
-        ? cycle.flatMap((c) => appelOffresRegroupés[c])
-        : appelOffresRegroupés.total;
+
+      const appelOffresFiltrés = getAppelOffresFiltrés(appelOffresRegroupés, appelOffre);
+
+      const appelOffresOptions = [...AppelOffre.cycles, ...appelOffresRegroupés.total];
 
       const changements = await mediator.send<Lauréat.Puissance.ListerChangementPuissanceQuery>({
         type: 'Lauréat.Puissance.Query.ListerChangementPuissance',
@@ -69,7 +68,7 @@ export default async function Page(props: PageProps) {
               )
             : undefined,
           autoritéCompétente: autorite,
-          appelOffre: appelOffre ? appelOffre : appelOffresFiltrésParCycle,
+          appelOffre: appelOffresFiltrés,
           nomProjet,
           technologie,
         },
@@ -79,7 +78,6 @@ export default async function Page(props: PageProps) {
         {
           label: 'Statut',
           searchParamKey: 'statut',
-          multiple: true,
           options: Lauréat.Puissance.StatutChangementPuissance.statuts
             .toSorted((a, b) => a.localeCompare(b))
             .map((statut) => ({
@@ -88,22 +86,13 @@ export default async function Page(props: PageProps) {
             })),
         },
         {
-          label: "Cycle d'appels d'offres",
-          searchParamKey: 'cycle',
-          options: [
-            { label: 'PPE2', value: 'PPE2' },
-            { label: 'CRE4', value: 'CRE4' },
-          ],
-          multiple: true,
-        },
-        {
           label: `Appel d'offres`,
           searchParamKey: 'appelOffre',
-          options: appelOffresFiltrésParCycle.map((appelOffre) => ({
+          options: appelOffresOptions.map((appelOffre) => ({
             label: appelOffre,
             value: appelOffre,
           })),
-          multiple: true,
+          multiple: { search: true, selectAll: true },
         },
         {
           label: 'Autorité compétente',
@@ -123,20 +112,6 @@ export default async function Page(props: PageProps) {
           multiple: true,
         },
       ];
-
-      // on retire le searchParam "appelOffre" si l'AO ne fait pas partie du cycle passé en searchParam
-      if (
-        appelOffre?.length &&
-        cycle &&
-        !appelOffresFiltrésParCycle.find((ao) => appelOffre.includes(ao))
-      ) {
-        const newSearchParams = new URLSearchParams(searchParams);
-        newSearchParams.delete('appelOffre');
-        redirect(
-          `${Routes.Puissance.changement.lister()}?${newSearchParams}`,
-          RedirectType.replace,
-        );
-      }
 
       return <ChangementPuissanceListPage list={mapToListProps(changements)} filters={filters} />;
     }),

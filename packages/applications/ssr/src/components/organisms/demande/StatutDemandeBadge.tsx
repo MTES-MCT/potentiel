@@ -19,15 +19,15 @@ const convertStatutDemandeToBadgeSeverityAndLabel: Record<
   StatutDemandeBadgeProps['statut'],
   { badgeSeverity: BadgeProps['severity'] | undefined; label: string }
 > = {
-  demandé: { badgeSeverity: 'new', label: 'demandé' },
-  confirmé: { badgeSeverity: 'new', label: 'confirmé' },
-  accordé: { badgeSeverity: 'success', label: 'accordé' },
-  rejeté: { badgeSeverity: 'warning', label: 'rejeté' },
-  annulé: { badgeSeverity: 'warning', label: 'annulé' },
-  'confirmation-demandée': { badgeSeverity: 'info', label: 'confirmation demandée' },
-  'en-instruction': { badgeSeverity: 'info', label: 'en instruction' },
-  'information-enregistrée': { badgeSeverity: 'success', label: 'information enregistrée' },
-  inconnu: { badgeSeverity: undefined, label: 'inconnu' },
+  demandé: { badgeSeverity: 'new', label: 'Demandé' },
+  confirmé: { badgeSeverity: 'new', label: 'Confirmé' },
+  accordé: { badgeSeverity: 'success', label: 'Accordé' },
+  rejeté: { badgeSeverity: 'warning', label: 'Rejeté' },
+  annulé: { badgeSeverity: 'warning', label: 'Annulé' },
+  'confirmation-demandée': { badgeSeverity: 'info', label: 'Confirmation demandée' },
+  'en-instruction': { badgeSeverity: 'info', label: 'En instruction' },
+  'information-enregistrée': { badgeSeverity: 'success', label: 'Information enregistrée' },
+  inconnu: { badgeSeverity: undefined, label: 'Inconnu' },
 };
 
 export const StatutDemandeBadge: FC<StatutDemandeBadgeProps> = ({ statut, small }) => (

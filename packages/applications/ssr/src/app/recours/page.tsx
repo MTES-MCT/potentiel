@@ -1,9 +1,7 @@
 import { mediator } from 'mediateur';
 import type { Metadata } from 'next';
-import { RedirectType, redirect } from 'next/navigation';
 import { z } from 'zod';
 
-import { Routes } from '@potentiel-applications/routes';
 import { AppelOffre } from '@potentiel-domain/appel-offre';
 import { mapToPlainObject } from '@potentiel-domain/core';
 import { Éliminé } from '@potentiel-domain/projet';
@@ -17,6 +15,7 @@ import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
+import { getAppelOffresFiltrés } from '../_helpers/getAppelOffresFiltrés';
 import { getAppelOffresParCycle } from '../_helpers/getAppelOffresParCycle';
 import { RecoursListPage } from './RecoursList.page';
 
@@ -31,7 +30,6 @@ const paramsSchema = z.object({
   nomProjet: z.string().optional(),
   appelOffre: optionalStringArray,
   statut: transformToOptionalEnumArray(z.enum(Éliminé.Recours.StatutRecours.statuts)),
-  cycle: transformToOptionalEnumArray(z.enum(AppelOffre.cycles)),
   technologie: transformToOptionalEnumArray(z.enum(AppelOffre.technologies)),
 });
 
@@ -41,13 +39,13 @@ export default async function Page(props: PageProps) {
   const searchParams = await props.searchParams;
   return PageWithErrorHandling(async () =>
     withUtilisateur(async (utilisateur) => {
-      const { page, nomProjet, appelOffre, statut, cycle, technologie } =
-        paramsSchema.parse(searchParams);
+      const { page, nomProjet, appelOffre, statut, technologie } = paramsSchema.parse(searchParams);
 
       const appelOffresRegroupés = await getAppelOffresParCycle();
-      const appelOffresFiltrésParCycle = cycle
-        ? cycle.flatMap((c) => appelOffresRegroupés[c])
-        : appelOffresRegroupés.total;
+
+      const appelOffresFiltrés = getAppelOffresFiltrés(appelOffresRegroupés, appelOffre);
+
+      const appelOffresOptions = [...AppelOffre.cycles, ...appelOffresRegroupés.total];
 
       const { items, range, total } =
         await mediator.send<Éliminé.Recours.ListerDemandeRecoursQuery>({
@@ -61,7 +59,7 @@ export default async function Page(props: PageProps) {
             statut: statut?.length
               ? statut.map((s) => Éliminé.Recours.StatutRecours.convertirEnValueType(s).statut)
               : undefined,
-            appelOffre: appelOffre ? appelOffre : appelOffresFiltrésParCycle,
+            appelOffre: appelOffresFiltrés,
             nomProjet,
             technologie,
           },
@@ -71,7 +69,6 @@ export default async function Page(props: PageProps) {
         {
           label: 'Statut',
           searchParamKey: 'statut',
-          multiple: true,
           options: Éliminé.Recours.StatutRecours.statuts
             .filter((statut) => statut !== 'inconnu')
             .sort((a, b) => a.localeCompare(b))
@@ -81,22 +78,13 @@ export default async function Page(props: PageProps) {
             })),
         },
         {
-          label: "Cycle d'appels d'offres",
-          searchParamKey: 'cycle',
-          options: [
-            { label: 'PPE2', value: 'PPE2' },
-            { label: 'CRE4', value: 'CRE4' },
-          ],
-          multiple: true,
-        },
-        {
           label: `Appel d'offres`,
           searchParamKey: 'appelOffre',
-          options: appelOffresFiltrésParCycle.map((appelOffre) => ({
+          options: appelOffresOptions.map((appelOffre) => ({
             label: appelOffre,
             value: appelOffre,
           })),
-          multiple: true,
+          multiple: { search: true, selectAll: true },
         },
         {
           label: 'Technologie',
@@ -108,17 +96,6 @@ export default async function Page(props: PageProps) {
           multiple: true,
         },
       ];
-
-      // on retire le searchParam "appelOffre" si l'AO ne fait pas partie du cycle passé en searchParam
-      if (
-        appelOffre?.length &&
-        cycle &&
-        !appelOffresFiltrésParCycle.find((ao) => appelOffre.includes(ao))
-      ) {
-        const newSearchParams = new URLSearchParams(searchParams);
-        newSearchParams.delete('appelOffre');
-        redirect(`${Routes.Recours.lister()}?${newSearchParams}`, RedirectType.replace);
-      }
 
       return (
         <RecoursListPage

@@ -13,46 +13,29 @@ export type FiltersTagListProps = {
   searchBarParams?: string;
 };
 
-type TagFilter = { searchParamKey: string; label: string; value: string; affects?: string[] };
-
 export const FiltersTagList: FC<FiltersTagListProps> = ({ filters, searchBarParams }) => {
   const searchParams = new FiltersSearchParams(useSearchParams());
   const pathname = usePathname();
   const router = useRouter();
 
-  const tagFilters = filters.reduce((tagFilters, { searchParamKey, label, options, affects }) => {
-    const currentValues = searchParams.getAll(searchParamKey);
+  const tagFilters = filters
+    .map((filter) => {
+      const currentValues = searchParams.getAll(filter.searchParamKey);
 
-    if (currentValues.length === 0) {
-      return tagFilters;
-    }
-
-    for (const value of currentValues) {
-      tagFilters.push({
-        searchParamKey,
-        label: `${label} : ${options.find((x) => x.value === value)?.label}`,
-        value,
-        affects,
-      });
-    }
-
-    return tagFilters;
-  }, [] as TagFilter[]);
-
-  const onClick = (tagName: string, value: string, affects: string[]) => {
-    const newSearchParams = new FiltersSearchParams(searchParams.toString());
-    newSearchParams.deleteOne(tagName, value);
-    newSearchParams.delete('page');
-
-    if (newSearchParams.getAll(tagName).length === 0) {
-      for (const affected of affects) {
-        newSearchParams.delete(affected);
+      if (currentValues.length === 0) {
+        return null;
       }
-    }
 
-    const url = `${pathname}?${newSearchParams.toString()}`;
-    return router.push(url);
-  };
+      return {
+        label: filter.label,
+        key: filter.searchParamKey,
+        affects: filter.affects,
+        values: currentValues.map(
+          (v) => filter.options.find((option) => option.value === v)?.label,
+        ),
+      };
+    })
+    .filter(Boolean);
 
   const onDelete = () => {
     const newSearchParams = new URLSearchParams();
@@ -68,27 +51,46 @@ export const FiltersTagList: FC<FiltersTagListProps> = ({ filters, searchBarPara
     router.push(url);
   };
 
+  const onSingleDelete = (tagName: string, affects?: string[]) => {
+    const newSearchParams = new FiltersSearchParams(searchParams.toString());
+    newSearchParams.delete(tagName);
+    newSearchParams.delete('page');
+
+    if (affects) {
+      for (const affected of affects) {
+        newSearchParams.delete(affected);
+      }
+    }
+
+    const url = `${pathname}?${newSearchParams.toString()}`;
+    router.push(url);
+  };
+
   return (
     <>
       {tagFilters?.length > 0 && (
         <ul className="flex flex-row flex-wrap gap-1">
-          {tagFilters.map(({ searchParamKey, label, value, affects }) => (
-            <li key={`tagFilter-${searchParamKey}-${value}`}>
-              <Tag
-                dismissible
-                nativeButtonProps={{
-                  onClick: () => onClick(searchParamKey, value, affects ?? []),
-                }}
-              >
-                {label}
-              </Tag>
-            </li>
-          ))}
-          {tagFilters?.length > 1 && (
-            <li key="tagFilter-delete">
-              <DeleteEveryFilterButton onDelete={onDelete} />
-            </li>
+          {tagFilters.map(
+            (filter) =>
+              filter && (
+                <li key={`tagFilter-${filter.label}`} className="max-w-full">
+                  <Tag
+                    className="max-w-full !bg-dsfr-background-actionLow-blueFrance-default !text-dsfr-text-actionHigh-blueFrance-default"
+                    dismissible
+                    nativeButtonProps={{
+                      onClick: () => onSingleDelete(filter.key, filter.affects),
+                    }}
+                  >
+                    <span className="truncate block">
+                      {filter.label} : <TruncatedText text={filter.values?.join(', ') ?? ''} />
+                    </span>
+                  </Tag>
+                </li>
+              ),
           )}
+          <li key="tagFilter-delete">
+            <DeleteEveryFilterButton onDelete={onDelete} />
+          </li>
         </ul>
       )}
     </>
@@ -105,3 +107,14 @@ const DeleteEveryFilterButton = ({ onDelete }: { onDelete: () => void }) => (
     Effacer les filtres
   </Tag>
 );
+
+type Props = { text: string };
+const TEXT_MAX_LENGTH = 60;
+
+export const TruncatedText = ({ text }: Props) => {
+  if (text.length <= TEXT_MAX_LENGTH) {
+    return text;
+  }
+
+  return `${text.substring(0, TEXT_MAX_LENGTH)}...`;
+};
