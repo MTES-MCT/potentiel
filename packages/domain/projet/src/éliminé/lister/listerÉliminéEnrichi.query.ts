@@ -247,7 +247,7 @@ const mapToReadModel: MapToReadModelProps = ({
     technologieÉolien: détail?.éolien?.technologie,
     diamètreRotorEnMètres: détail?.éolien?.diamètreRotorEnMètres?.toString(),
     hauteurBoutDePâleEnMètres: détail?.éolien?.hauteurBoutDePâleEnMètres?.toString(),
-    installationRenouvelée: détail?.éolien?.installationRenouvelée,
+    installationRenouvelée: détail?.installationRenouvelée,
     nombreDAérogénérateurs: détail?.éolien?.nombreDAérogénérateurs?.toString(),
     puissanceUnitaireDesAérogénérateurs:
       détail?.éolien?.puissanceUnitaireDesAérogénérateurs?.toString(),
