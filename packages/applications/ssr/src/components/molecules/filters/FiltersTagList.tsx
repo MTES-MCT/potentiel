@@ -26,7 +26,12 @@ export const FiltersTagList: FC<FiltersTagListProps> = ({ filters, searchBarPara
         return null;
       }
 
-      return { key: filter.searchParamKey, values: currentValues };
+      return {
+        key: filter.searchParamKey,
+        values: currentValues.map(
+          (v) => filter.options.find((option) => option.value === v)?.label,
+        ),
+      };
     })
     .filter(Boolean);
 
