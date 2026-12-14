@@ -7,7 +7,7 @@ import type { Notification } from '@potentiel-domain/notifications';
 import type { PotentielWorld } from '../../potentiel.world.js';
 import { listerNotifications } from '../helpers/listerNotifications.js';
 
-Quand('la dreal supprime la notification', async function (this: PotentielWorld) {
+Quand('la dreal marque la notification comme lue', async function (this: PotentielWorld) {
   try {
     const notifications = await listerNotifications(this.utilisateurWorld.drealFixture.email);
 
@@ -17,8 +17,8 @@ Quand('la dreal supprime la notification', async function (this: PotentielWorld)
 
     const { domaine, identifiantProjet, date, identifiantUtilisateur } = notifications[0];
 
-    await mediator.send<Notification.SupprimerNotificationUseCase>({
-      type: 'Notification.UseCase.Supprimer',
+    await mediator.send<Notification.MarquerLuUseCase>({
+      type: 'Notification.UseCase.MarquerLu',
       data: {
         domaineValue: domaine,
         identifiantProjetValue: identifiantProjet.formatter(),
@@ -31,10 +31,10 @@ Quand('la dreal supprime la notification', async function (this: PotentielWorld)
   }
 });
 
-Quand('la dreal supprime une notification  inexistante', async function (this: PotentielWorld) {
+Quand('la dreal marque une notification inexistante comme lue', async function (this: PotentielWorld) {
   try {
-    await mediator.send<Notification.SupprimerNotificationUseCase>({
-      type: 'Notification.UseCase.Supprimer',
+    await mediator.send<Notification.MarquerLuUseCase>({
+      type: 'Notification.UseCase.MarquerLu',
       data: {
         domaineValue: 'représentantLégal',
         identifiantProjetValue: this.lauréatWorld.identifiantProjet.formatter(),

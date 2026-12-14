@@ -9,8 +9,8 @@ import {
   type ListerNotificationsDependencies,
   registerListerNotificationsQuery,
 } from './lister/listerNotifications.query.js';
-import { registerSupprimerNotificationCommand } from './supprimer/supprimerNotification.command.js';
-import { registerSupprimerNotificationUseCase } from './supprimer/supprimerNotification.usecase.js';
+import { registerMarquerLuCommand } from './marquer-lu/marquerLu.command.js';
+import { registerMarquerLuUseCase } from './marquer-lu/marquerLu.usecase.js';
 
 type NotificationCommandDependencies = { loadAggregate: LoadAggregate };
 
@@ -20,8 +20,8 @@ type NotificationQueriesDependencies = ListerNotificationsDependencies &
 export const registerNotificationUseCases = ({
   loadAggregate,
 }: NotificationCommandDependencies) => {
-  registerSupprimerNotificationUseCase();
-  registerSupprimerNotificationCommand(loadAggregate);
+  registerMarquerLuUseCase();
+  registerMarquerLuCommand(loadAggregate);
 
   registerAjouterNotificationCommand(loadAggregate);
 };

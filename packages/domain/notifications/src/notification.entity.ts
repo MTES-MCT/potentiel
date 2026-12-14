@@ -10,5 +10,6 @@ export type NotificationEntity = Entity<
     identifiantUtilisateur: Email.RawType;
     identifiantProjet: IdentifiantProjet.RawType;
     date: DateTime.RawType;
+    estLue?: true;
   }
 >;
