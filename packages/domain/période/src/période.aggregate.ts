@@ -46,9 +46,9 @@ export class PériodeAggregate extends AbstractAggregate<PériodeEvent, 'périod
         identifiantPériode: this.identifiantPériode.formatter(),
         initiéLe: initiéLe.formatter(),
         initiéPar: initiéPar.formatter(),
-        instruction: instruction.map(({ identifiantProjet, ...instruction }) => ({
-          identifiantProjet: identifiantProjet.formatter(),
+        instruction: instruction.map(({ numéroCRE, ...instruction }) => ({
           ...instruction.formatter(),
+          numéroCRE,
         })),
       },
     };
@@ -67,10 +67,7 @@ export class PériodeAggregate extends AbstractAggregate<PériodeEvent, 'périod
         identifiantPériode: this.identifiantPériode.formatter(),
         importéLe: importéLe.formatter(),
         importéPar: importéPar.formatter(),
-        projetsEnErreur: projetsEnErreur.map(({ identifiantProjet, motif }) => ({
-          identifiantProjet: identifiantProjet.formatter(),
-          motif,
-        })),
+        projetsEnErreur,
       },
     };
 

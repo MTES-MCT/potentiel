@@ -8,7 +8,6 @@ import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { DateTime } from '@potentiel-domain/common';
 import { InvalidOperationError } from '@potentiel-domain/core';
 import type { Période } from '@potentiel-domain/periode';
-import { IdentifiantProjet } from '@potentiel-domain/projet';
 import { ImportCSV } from '@potentiel-libraries/csv';
 import { Option } from '@potentiel-libraries/monads';
 
@@ -21,7 +20,6 @@ import { singleDocument } from '@/utils/zod/document/singleDocument';
 const schema = zod.object({
   appelOffre: zod.string(),
   periode: zod.string(),
-  famille: zod.string().optional(),
   fichierInstruction: singleDocument({ acceptedFileTypes: ['text/csv'] }),
 });
 
@@ -75,12 +73,7 @@ const action: FormAction<FormState, typeof schema> = async (
         initiéParValue: utilisateur.identifiantUtilisateur.formatter(),
         instructionValue: instructions.map(
           ({ numeroDossierDN, statut, motifElimination, note, volumeReserve }) => ({
-            identifiantProjet: IdentifiantProjet.bind({
-              appelOffre,
-              période: String(periode),
-              famille: '',
-              numéroCRE: String(numeroDossierDN),
-            }).formatter(),
+            numéroCRE: numeroDossierDN.toString(),
             statut,
             motifÉlimination: motifElimination,
             noteTotale: note,

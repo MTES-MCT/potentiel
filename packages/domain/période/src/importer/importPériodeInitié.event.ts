@@ -1,6 +1,6 @@
 import type { DateTime, Email } from '@potentiel-domain/common';
 import type { DomainEvent } from '@potentiel-domain/core';
-import type { Candidature, IdentifiantProjet } from '@potentiel-domain/projet';
+import type { Candidature } from '@potentiel-domain/projet';
 
 import type * as IdentifiantPériode from '../identifiantPériode.valueType.js';
 
@@ -14,7 +14,7 @@ export type ImportPériodeInitiéEvent = DomainEvent<
 
     instruction: Array<
       {
-        identifiantProjet: IdentifiantProjet.RawType;
+        numéroCRE: string;
       } & Candidature.Instruction.RawType
     >;
   }

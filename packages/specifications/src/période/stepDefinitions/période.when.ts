@@ -69,7 +69,7 @@ export async function importerPériode(this: PotentielWorld) {
         initiéLeValue: DateTime.convertirEnValueType(importéeLe).formatter(),
         initiéParValue: importéePar,
         instructionValue: candidats.map((candidat) => ({
-          identifiantProjet: candidat.identifiant,
+          numéroCRE: IdentifiantProjet.convertirEnValueType(candidat.identifiant).numéroCRE,
           ...candidat.instruction,
         })),
       },
