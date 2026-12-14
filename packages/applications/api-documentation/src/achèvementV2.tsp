@@ -7,6 +7,7 @@ namespace PotentielApi;
 
 namespace Achevement {
 
+  // 🍀 - Domaine raccordement
   model DossierRaccordementPourAchevement {
     /**
      * La référence du dossier de raccordement.
@@ -50,7 +51,7 @@ namespace Achevement {
     numeroCre: string;
   
     /** Candidat */
-    contact: {
+    candidat: {
       nom: string;
       email: string;
     };
@@ -59,124 +60,107 @@ namespace Achevement {
     @format("date")
     dateNotification: string;
   
-    /** Société mère
-     * ⚠️ Correspond à l'actionnaire du lauréat (actionnaire.nom) - 🍀 Domaine actionnaire
-     */
-    societeMere: string;
   
-    identification?: {
-      /**
-       * Numéro SIREN - 🍀 Domaine producteur
-      **/
+    producteur: {
+      // Raison sociale - 🍀 Domaine producteur
+      raisonSociale: string;
+
+
+      // Numéro SIREN - 🍀 Domaine producteur
       siren?: Siren;
   
-      /** 
-      * Numéro SIRET - 🍀 Domaine producteur
-      **/
+      // Numéro SIRET - 🍀 Domaine producteur
       siret?: Siret;
     };
   
-    /** 
-     * Le(s) dossier(s) de raccordement rattaché(s) au projet - 🍀 Domaine raccordement
-     **/
+    // Le(s) dossier(s) de raccordement rattaché(s) au projet - 🍀 Domaine raccordement
     dossiersRaccordement: Array<DossierRaccordementPourAchevement>;
   
-    /** 
-     * Puissance actuelle du projet (Puissance Lauréate (DGEC)), en MW - 🍀 Domaine puissance
-     **/
-    puissance: float32;
+    // Puissance du projet à la candidature (Puissance installée) - 🍀 Domaine candidature,
+    // Puissance actuelle du projet (Puissance Lauréate (DGEC)) - 🍀 Domaine puissance
+    // Unité de puissance - 🍀 Domaine candidature
+    puissance: {
+      candidature: float32;
+      actuelle: float32;
+      unite: "MW" | "MWc";
+    };
   
-    /** 
-     * Puissance du projet à la candidature (Puissance installée (MWc)), en MWc - 🍀 Domaine candidature
-     **/
-    puissanceInitiale: float32;
   
-    /** 
-     *  CDC actuel du projet - 🍀 Domaine lauréat
-     **/
+    // CDC actuel du projet - 🍀 Domaine lauréat
     cahierDesCharges: "initial" | "30/07/2021" | "30/08/2022" | "07/02/2023" | "30/07/2021-alternatif" | "30/08/2022-alternatif" | "07/02/2023-alternatif";
   
-    /** 
-     * Adresse - 🍀 Domaine lauréat
-     **/
+    // Adresse - 🍀 Domaine lauréat
     siteDeProduction: Addresse;
   
-    representantLegal?: {
-      /** 
-       * Nom et prénom du représentant légal 🍀 Domaine lauréat
-       **/
+    representantLegal: {
+      // Nom et prénom du représentant légal 🍀 Domaine Représentant légal
       nom: string;
-      /** 
-       * Type de représentant légal 🍀 Domaine lauréat
-       **/
+      
+      // Type de représentant légal 🍀 Domaine Représentant légal
       @encodedName("application/json", "type")
       typeRepresentantLegal: "personne-physique" | "personne-morale" | "collectivité" | "autre" | "inconnu"
     };
   
     /** 
-     * Contact(s) : email - 🍀 Domaine Accès
+     * Emails de contacts porteurs 
+     //  🍀 Domaine Accès
      **/
     emailPorteurs: Array<string>;
   
     /** 
-     * Type d'engagement - 🍀 Domaine Candidature
+     * Type d'engagement
+     // 🍀 Domaine Candidature
      */
     typeActionnariat?: "financement-collectif" | "gouvernance-partagée"| "financement-collectif-et-gouvernance-partagée" | "financement-participatif" | "investissement-participatif";
   
   /** 
    *  Prix de référence (€/MWh) 
-   * 
-   * 🍀 Domaine Candidature
+   // 🍀 Domaine Candidature
    * */
   prix: float32;
   
   
-    /** 
-     * Délai accordé par les Autorités (mois) 
-     * 
-     * ⚠️ Demander pourquoi avoir besoin de cette donnée ? On peut proposer en alternatif : Array<{
-     *  motif: string;
-     *  nombreDeMois: uint8;
-     * }>
-     * 
-     * 🍀 Domaine Délai
-     * */
-    // delaiAccordeEnMois?: uint8;
+    // 
+    // Délai accordé par les Autorités (mois) 
+    // 
+    // ⚠️ Demander pourquoi avoir besoin de cette donnée ? On peut proposer en alternatif : Array<{
+    //  motif: string;
+    //  nombreDeMois: uint8;
+    // }>
+    // 
+    // 🍀 Domaine Délai
+    //
+    //  delaiAccordeEnMois?: uint8;
   
-    /** 
-     * 
-     * ⚠️ Demander pourquoi avoir besoin de cette donnée ? 
-     * Pour un éliminé devenu lauréat suite à une demande de recous accordé, la date en question est la date de notification. 
-     * 
-     * Dates de recours - 🍀 Domaine Recours 
-     **/
+    //
+    // 
+    // ⚠️ Demander pourquoi avoir besoin de cette donnée ? 
+    // Pour un éliminé devenu lauréat suite à une demande de recous accordé, la date en question est la date de notification. 
+    // 
+    // Dates de recours - 🍀 Domaine Recours 
+    //
     // recours?: {
-    //   /** 
-    //    * Date du recours initial  
-    //    **/
+    //   Date du recours initial
+    //  
     //   @format("date")
     //   dateDemande: string;
   
-    //   /** 
-    //    * Date de décision du recours 
-    //    **/
+    //   Date de décision du recours 
+    //   
     //   @format("date")
     //   dateAccord: string;
     // };
   
     /** 
-     * PP a choisi d'appliquer le coefficient K, afin d'indexer le prix sur l'inflation - 🍀 Domaine Candidature 
+     * PP a choisi d'appliquer le coefficient K, afin d'indexer le prix sur l'inflation 
+     // 🍀 Domaine Candidature 
      **/
-    coefficientKChoisi: boolean;
+    coefficientKChoisi?: boolean;
   
-    /** 
-     * Présence de trackers - 🍀 Domaine Détail candidature 
-     **/
+    // Présence de trackers - 🍀 Domaine Détail candidature 
     presenceDeTrackers?: boolean;
   
-    /** 
-     * Gestionnaire réseau - 🍀 Domaine Réseau 
-    **/
+    // Gestionnaire réseau - 🍀 Domaine Réseau 
     gestionnaireReseau?: {
       raisonSociale: string;
       /**
@@ -187,46 +171,27 @@ namespace Achevement {
       codeEic: string;
     };
   
-    /** 
-     * Typologies d'installation - 🍀 Domaine installation
-     */
+    // Typologies d'installation - 🍀 Domaine installation
     typologieInstallation: Array<TypologieInstallation>;
   
-    /** 
-     * 
-     * ⚠️ Demander pourquoi avoir besoin de cette donnée ? On peut proposer en alternatif : 
-     *   statut: "actif" | "abandonné" | "achevé";
-     *   achevementEnAttente: boolean;
-     *  
-     */
     statut: "actif" | "abandonné" | "achevé";
     achevementEnAttente: boolean;
   
     /** 
-     * 
-     * Technologie (dispositif de production) 
-     * 
-     * 🍀 Domaine Candidature
-     * */
-    technologie?: "pv" | "eolien" | "hydraulique";
+      Technologie (dispositif de production) 
+    **/
+    // 🍀 Domaine Candidature - champ technologieCalculée
+    technologie: "pv" | "eolien" | "hydraulique";
   
-    /** 
-     * Coordonnées géodésiques WGS84
-     * 
-     * 🍀 Domaine Lauréat 
-     * 
-     */
-    coordonneesGeodesiques?: {
+   /* Coordonnées géodésiques WGS84 */ 
+   // 🍀 Domaine Lauréat 
+   coordonneesGeodesiques?: {
       latitude: float32;
       longitude: float32;
     };
   
   
-    /** 
-    * Taux d'autoconsommation (AO autoconsommation)
-    *
-    * 🍀 Domaine Nature de l'exploitation 
-    **/
+    // Taux d'autoconsommation (AO autoconsommation) - 🍀 Domaine Nature de l'exploitation 
     natureDeLExploitation?: {
       @encodedName("application/json", "type")
       typeNatureDeLExploitation: "vente-avec-injection-en-totalité" | "autoconsommation-individuelle" | "autoconsommation-collective" | "autoconsommation-individuelle-et-collective";
@@ -239,17 +204,11 @@ namespace Achevement {
     /** 
      * Evaluation carbone simplifiée indiquée au C. du formulaire 
      * de candidature et arrondie (kg eq CO2/kWc)  
-     * 
-     * 🍀 Domaine Fournisseur 
     */
+    // 🍀 Domaine Fournisseur 
     evaluationCarboneSimplifiee: float32;
   
-    /** 
-     * Type de terrain 
-     * 
-     * 🍀 Domaine Détail candidature 
-     * 
-    */
+    // 🍀 Domaine Détail candidature 
     typeDeTerrain?: "cas 1" | "cas 2" | "cas 2 bis" | "cas 3" | "cas 4" | "cas mixte";
   }
   

@@ -87,7 +87,11 @@ export const registerListerProjetsEnAttenteDAchèvementQuery = ({
 
     return {
       items: projets.map((projet) =>
-        mapToDonnéesProjetPourAchèvementReadModel({ projet, dossiers, gestionnaires }),
+        mapToDonnéesProjetPourAchèvementReadModel({
+          projet,
+          dossiers,
+          gestionnaires,
+        }),
       ),
       range: { endPosition, startPosition },
       total: totalProjet,

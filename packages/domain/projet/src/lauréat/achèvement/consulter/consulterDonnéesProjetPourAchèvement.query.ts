@@ -49,7 +49,11 @@ export const registerConsulterDonnéesProjetPourAchèvementQuery = ({
       projets: [projet],
     });
 
-    return mapToDonnéesProjetPourAchèvementReadModel({ projet, dossiers, gestionnaires });
+    return mapToDonnéesProjetPourAchèvementReadModel({
+      projet,
+      dossiers,
+      gestionnaires,
+    });
   };
 
   mediator.register('Lauréat.Achèvement.Query.ConsulterDonnéesProjetPourAchèvement', handler);
