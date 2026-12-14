@@ -27,7 +27,9 @@ export const FiltersTagList: FC<FiltersTagListProps> = ({ filters, searchBarPara
       }
 
       return {
-        key: filter.label,
+        label: filter.label,
+        key: filter.searchParamKey,
+        affects: filter.affects,
         values: currentValues.map(
           (v) => filter.options.find((option) => option.value === v)?.label,
         ),
@@ -49,19 +51,43 @@ export const FiltersTagList: FC<FiltersTagListProps> = ({ filters, searchBarPara
     router.push(url);
   };
 
+  const onSingleDelete = (tagName: string, affects?: string[]) => {
+    const newSearchParams = new FiltersSearchParams(searchParams.toString());
+    newSearchParams.delete(tagName);
+    newSearchParams.delete('page');
+
+    if (affects) {
+      for (const affected of affects) {
+        newSearchParams.delete(affected);
+      }
+    }
+
+    const url = `${pathname}?${newSearchParams.toString()}`;
+    router.push(url);
+  };
+
   return (
     <>
       {tagFilters?.length > 0 && (
         <ul className="flex flex-row flex-wrap gap-1">
-          {tagFilters.map((filter) => (
-            <li key={`tagFilter-${filter?.key}`} className="max-w-full">
-              <Tag className="max-w-full">
-                <span className="truncate block">
-                  {filter?.key} : <TruncatedText text={filter?.values?.join(', ') ?? ''} />
-                </span>
-              </Tag>
-            </li>
-          ))}
+          {tagFilters.map(
+            (filter) =>
+              filter && (
+                <li key={`tagFilter-${filter.label}`} className="max-w-full">
+                  <Tag
+                    className="max-w-full !bg-dsfr-background-actionLow-blueFrance-default !text-dsfr-text-actionHigh-blueFrance-default"
+                    dismissible
+                    nativeButtonProps={{
+                      onClick: () => onSingleDelete(filter.key, filter.affects),
+                    }}
+                  >
+                    <span className="truncate block">
+                      {filter.label} : <TruncatedText text={filter.values?.join(', ') ?? ''} />
+                    </span>
+                  </Tag>
+                </li>
+              ),
+          )}
           <li key="tagFilter-delete">
             <DeleteEveryFilterButton onDelete={onDelete} />
           </li>
