@@ -6,7 +6,7 @@ import { encodeParameter } from '../encodeParameter.js';
 
 type ListerFilters = {
   statut?: Array<Lauréat.ReprésentantLégal.StatutChangementReprésentantLégal.RawType>;
-  cycle?: Array<AppelOffre.Cycle>;
+  appelOffre?: Array<string>;
   technologie?: Array<AppelOffre.Technologie>;
 };
 

@@ -7,7 +7,7 @@ import { encodeParameter } from '../encodeParameter.js';
 type ListerFilters = {
   statut?: Array<Lauréat.Puissance.StatutChangementPuissance.RawType>;
   autorite?: Lauréat.Puissance.AutoritéCompétente.RawType;
-  cycle?: Array<AppelOffre.Cycle>;
+  appelOffre?: Array<string>;
   technologie?: Array<AppelOffre.Technologie>;
 };
 
