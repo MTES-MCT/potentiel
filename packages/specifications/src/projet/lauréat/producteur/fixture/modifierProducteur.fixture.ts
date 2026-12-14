@@ -1,9 +1,8 @@
 import { faker } from '@faker-js/faker';
 
-import { type FieldToExempleMapper, mapToExemple } from '#helpers';
 import { AbstractFixture } from '../../../../fixture.js';
 
-type ModifierProducteur = {
+export type ModifierProducteur = {
   readonly modifiéLe: string;
   readonly modifiéPar: string;
   readonly siret: string;
@@ -63,14 +62,5 @@ export class ModifierProducteurFixture
 
     this.aÉtéCréé = true;
     return fixture;
-  }
-
-  mapExempleToFixtureValues(exemple: Record<string, string>) {
-    const modifierProducteurMap: FieldToExempleMapper<ModifierProducteur> = {
-      producteur: ['producteur'],
-      siret: ['siret'],
-    };
-
-    return mapToExemple(exemple, modifierProducteurMap);
   }
 }

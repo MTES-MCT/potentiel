@@ -1,12 +1,19 @@
 import { DateTime } from '@potentiel-domain/common';
 import { Lauréat } from '@potentiel-domain/projet';
 
+import { type FieldToExempleMapper, mapBoolean, mapDateTime, mapToExemple } from '#helpers';
 import type { GarantiesFinancièresWorld } from '../garantiesFinancières.world.js';
 import { DemanderGarantiesFinancièresFixture } from './fixtures/demanderGarantiesFinancières.fixture.js';
 import { EnregistrerAttestationGarantiesFinancièresFixture } from './fixtures/enregistrerAttestationGarantiesFinancières.fixture.js';
-import { EnregistrerGarantiesFinancièresFixture } from './fixtures/enregistrerGarantiesFinancières.fixture.js';
+import {
+  type EnregistrerGarantiesFinancières,
+  EnregistrerGarantiesFinancièresFixture,
+} from './fixtures/enregistrerGarantiesFinancières.fixture.js';
 import { ImporterGarantiesFinancièresFixture } from './fixtures/importerGarantiesFinancières.fixture.js';
-import { ModifierGarantiesFinancièresFixture } from './fixtures/modifierGarantiesFinancières.fixture.js';
+import {
+  type ModifierGarantiesFinancières,
+  ModifierGarantiesFinancièresFixture,
+} from './fixtures/modifierGarantiesFinancières.fixture.js';
 
 export class GarantiesFinancièresActuellesWorld {
   readonly modifier: ModifierGarantiesFinancièresFixture;
@@ -101,5 +108,18 @@ export class GarantiesFinancièresActuellesWorld {
     }
 
     return this.importer.attestation;
+  }
+
+  mapExempleToFixtureValues(exemple: Record<string, string>) {
+    const garantiesFinancièresMap: FieldToExempleMapper<
+      EnregistrerGarantiesFinancières & ModifierGarantiesFinancières
+    > = {
+      type: ['type GF'],
+      dateConstitution: ['date de constitution', mapDateTime],
+      dateÉchéance: ["date d'échéance", mapDateTime],
+      estUnNouveauDocument: ['Le document a été modifié ?', mapBoolean],
+    };
+
+    return mapToExemple(exemple, garantiesFinancièresMap);
   }
 }

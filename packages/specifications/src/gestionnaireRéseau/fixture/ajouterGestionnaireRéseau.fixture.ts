@@ -2,7 +2,6 @@ import { faker } from '@faker-js/faker';
 
 import { ExpressionRegulière } from '@potentiel-domain/common';
 
-import { type FieldToExempleMapper, mapToExemple } from '#helpers';
 import { AbstractFixture } from '../../fixture.js';
 import type { GestionnaireRéseauWorld } from '../gestionnaireRéseau.world.js';
 
@@ -98,15 +97,5 @@ export class AjouterGestionnaireRéseauFixture
     });
 
     return fixture;
-  }
-
-  mapExempleToFixtureValues(exemple: Record<string, string>) {
-    const ajouterGestionnaireRéseauMap: FieldToExempleMapper<AjouterGestionnaireRéseau> = {
-      codeEIC: ['Code EIC'],
-      raisonSociale: ['Raison sociale'],
-      expressionReguliere: ['Expression régulière'],
-    };
-
-    return mapToExemple(exemple, ajouterGestionnaireRéseauMap);
   }
 }

@@ -1,10 +1,17 @@
 import { DateTime, Email } from '@potentiel-domain/common';
 import { type IdentifiantProjet, Lauréat } from '@potentiel-domain/projet';
 
+import { type FieldToExempleMapper, mapDateTime, mapNumber, mapToExemple } from '#helpers';
 import { AccorderChangementPuissanceFixture } from './fixture/accorderChangementPuissance.fixture.js';
 import { AnnulerChangementPuissanceFixture } from './fixture/annulerChangementPuissance.fixture.js';
-import { DemanderChangementPuissanceFixture } from './fixture/demanderChangementPuissance.fixture.js';
-import { EnregistrerChangementPuissanceFixture } from './fixture/enregistrerChangementPuissance.fixture.js';
+import {
+  type DemanderChangementPuissance,
+  DemanderChangementPuissanceFixture,
+} from './fixture/demanderChangementPuissance.fixture.js';
+import {
+  type EnregistrerChangementPuissance,
+  EnregistrerChangementPuissanceFixture,
+} from './fixture/enregistrerChangementPuissance.fixture.js';
 import { RejeterChangementPuissanceFixture } from './fixture/rejeterChangementPuissance.fixture.js';
 
 type MapToDemandeExpectedProps = {
@@ -125,11 +132,14 @@ export class ChangementPuissanceWorld {
   }
 
   mapExempleToFixtureValues(exemple: Record<string, string>) {
-    return {
-      ratioPuissance: Number(exemple['ratio puissance']),
-      puissanceDeSite: exemple['puissance de site']
-        ? Number(exemple['puissance de site'])
-        : undefined,
+    const changementPuissanceMap: FieldToExempleMapper<
+      DemanderChangementPuissance & EnregistrerChangementPuissance
+    > = {
+      ratioPuissance: ['ratio puissance', mapNumber],
+      puissanceDeSite: ['puissance de site', mapNumber],
+      demandéLe: [`date`, mapDateTime],
     };
+
+    return mapToExemple(exemple, changementPuissanceMap);
   }
 }

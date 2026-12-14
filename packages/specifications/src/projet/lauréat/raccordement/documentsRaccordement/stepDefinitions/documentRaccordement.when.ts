@@ -46,7 +46,7 @@ Quand(
         this,
         identifiantProjet.formatter(),
         référenceDossier,
-        this.lauréatWorld.raccordementWorld.documentRaccordement.transmettreFixture.mapExempleToFixtureValues(
+        this.lauréatWorld.raccordementWorld.documentRaccordement.mapExempleToFixtureValues(
           datatable.rowsHash(),
         ),
       );
@@ -84,7 +84,7 @@ Quand(
         this,
         identifiantProjet,
         this.utilisateurWorld.porteurFixture.role,
-        this.lauréatWorld.raccordementWorld.documentRaccordement.modifierFixture.mapExempleToFixtureValues(
+        this.lauréatWorld.raccordementWorld.documentRaccordement.mapExempleToFixtureValues(
           data.rowsHash(),
         ),
       );
@@ -125,7 +125,7 @@ Quand(
       await modifierTypeDocumentRaccordement.call(
         this,
         identifiantProjet,
-        this.lauréatWorld.raccordementWorld.documentRaccordement.modifierTypeFixture.mapExempleToFixtureValues(
+        this.lauréatWorld.raccordementWorld.documentRaccordement.mapExempleToFixtureValues(
           data.rowsHash(),
         ),
       );

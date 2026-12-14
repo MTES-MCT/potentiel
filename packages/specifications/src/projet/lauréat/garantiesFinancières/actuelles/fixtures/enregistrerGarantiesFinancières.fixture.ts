@@ -3,12 +3,7 @@ import { faker } from '@faker-js/faker';
 import { DateTime, Email } from '@potentiel-domain/common';
 import { Lauréat } from '@potentiel-domain/projet';
 
-import {
-  type FieldToExempleMapper,
-  mapDateTime,
-  mapToExemple,
-  type PièceJustificative,
-} from '#helpers';
+import type { PièceJustificative } from '#helpers';
 import { AbstractFixture } from '../../../../../fixture.js';
 import type { GarantiesFinancièresActuellesWorld } from '../garantiesFinancièresActuelles.world.js';
 
@@ -117,16 +112,5 @@ export class EnregistrerGarantiesFinancièresFixture extends AbstractFixture<Enr
       },
       validéLe: DateTime.convertirEnValueType(this.#enregistréLe),
     };
-  }
-
-  mapExempleToFixtureValues(exemple: Record<string, string>) {
-    const enregistrerGarantiesFinancièresMap: FieldToExempleMapper<EnregistrerGarantiesFinancières> =
-      {
-        type: ['type GF'],
-        dateConstitution: ['date de constitution', mapDateTime],
-        dateÉchéance: ["date d'échéance", mapDateTime],
-      };
-
-    return mapToExemple(exemple, enregistrerGarantiesFinancièresMap);
   }
 }

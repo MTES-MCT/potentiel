@@ -21,8 +21,7 @@ Alors(
   'la demande de délai en cours devrait être consultable avec :',
   async function (this: PotentielWorld, dataTable: DataTable) {
     const exemple = dataTable.rowsHash();
-    const { motif } =
-      this.lauréatWorld.délaiWorld.demanderDélaiFixture.mapExempleToFixtureValues(exemple);
+    const { motif } = this.lauréatWorld.délaiWorld.mapExempleToFixtureValues(exemple);
 
     await vérifierDemandeDélai.call(
       this,
@@ -105,8 +104,7 @@ Alors(
   'la demande de délai devrait être accordée avec :',
   async function (this: PotentielWorld, table: DataTable) {
     const exemple = table.rowsHash();
-    const { motif } =
-      this.lauréatWorld.délaiWorld.demanderDélaiFixture.mapExempleToFixtureValues(exemple);
+    const { motif } = this.lauréatWorld.délaiWorld.mapExempleToFixtureValues(exemple);
     return waitForExpect(async () => {
       await vérifierDemandeDélai.call(
         this,

@@ -1,6 +1,5 @@
 import { Lauréat } from '@potentiel-domain/projet';
 
-import { mapToExemple, mapValueType } from '#helpers';
 import { AbstractFixture } from '../../../../../fixture.js';
 import type { DocumentRaccordementWorld } from '../documentRaccordement.world.js';
 
@@ -62,18 +61,5 @@ export class ModifierTypeDocumentFixture
     this.#world.modifierTypeDocument(fixture.ancienType, fixture.type);
 
     return fixture;
-  }
-
-  mapExempleToFixtureValues(exemple: Record<string, string>) {
-    return mapToExemple<Pick<ModifierTypeDocument, 'ancienType' | 'type'>>(exemple, {
-      ancienType: [
-        'document modifié',
-        mapValueType(Lauréat.Raccordement.TypeDocumentsRaccordement.convertirEnValueType),
-      ],
-      type: [
-        'nouveau type de document',
-        mapValueType(Lauréat.Raccordement.TypeDocumentsRaccordement.convertirEnValueType),
-      ],
-    });
   }
 }

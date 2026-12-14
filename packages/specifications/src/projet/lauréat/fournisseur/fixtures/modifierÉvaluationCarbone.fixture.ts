@@ -1,6 +1,5 @@
 import { faker } from '@faker-js/faker';
 
-import { type FieldToExempleMapper, mapNumber, mapToExemple } from '#helpers';
 import { AbstractFixture } from '../../../../fixture.js';
 
 export type ModifierÉvaluationCarbone = {
@@ -47,13 +46,5 @@ export class ModifierÉvaluationCarboneFixture
     this.aÉtéCréé = true;
 
     return fixture;
-  }
-
-  mapExempleToFixtureValues(exemple: Record<string, string>) {
-    const modifierÉvaluationCarboneMap: FieldToExempleMapper<ModifierÉvaluationCarbone> = {
-      évaluationCarbone: ['évaluation carbone', mapNumber],
-    };
-
-    return mapToExemple(exemple, modifierÉvaluationCarboneMap);
   }
 }

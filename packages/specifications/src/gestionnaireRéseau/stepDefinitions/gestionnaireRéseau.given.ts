@@ -11,10 +11,7 @@ EtantDonné(
   'le gestionnaire de réseau avec :',
   async function (this: PotentielWorld, table: DataTable) {
     const exemple = table.rowsHash();
-    const partialFixture =
-      this.gestionnaireRéseauWorld.ajouterGestionnaireRéseauFixture.mapExempleToFixtureValues(
-        exemple,
-      );
+    const partialFixture = this.gestionnaireRéseauWorld.mapExempleToFixtureValues(exemple);
 
     const { codeEIC, raisonSociale, expressionReguliere, format, légende, contactEmail } =
       this.gestionnaireRéseauWorld.ajouterGestionnaireRéseauFixture.créer(partialFixture);

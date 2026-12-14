@@ -44,7 +44,7 @@ Quand(
       this.lauréatWorld.raccordementWorld.dateMiseEnService.transmettreFixture.créer({
         identifiantProjet: identifiantProjet.formatter(),
         référenceDossier: this.lauréatWorld.raccordementWorld.référenceDossier,
-        ...this.lauréatWorld.raccordementWorld.dateMiseEnService.transmettreFixture.mapExempleToFixtureValues(
+        ...this.lauréatWorld.raccordementWorld.dateMiseEnService.mapExempleToFixtureValues(
           datatable.rowsHash(),
         ),
       });
@@ -90,7 +90,7 @@ Quand(
       this.lauréatWorld.raccordementWorld.dateMiseEnService.modifierFixture.créer({
         identifiantProjet: identifiantProjet.formatter(),
         référenceDossier: this.lauréatWorld.raccordementWorld.référenceDossier,
-        ...this.lauréatWorld.raccordementWorld.dateMiseEnService.modifierFixture.mapExempleToFixtureValues(
+        ...this.lauréatWorld.raccordementWorld.dateMiseEnService.mapExempleToFixtureValues(
           datatable.rowsHash(),
         ),
       });
@@ -120,7 +120,7 @@ Quand(
     const { identifiantProjet } = this.lauréatWorld;
 
     const { référenceDossier } =
-      this.lauréatWorld.raccordementWorld.dateMiseEnService.transmettreFixture.mapExempleToFixtureValues(
+      this.lauréatWorld.raccordementWorld.dateMiseEnService.mapExempleToFixtureValues(
         datatable.rowsHash(),
       );
 

@@ -33,7 +33,7 @@ Alors(
     const { identifiantProjet } = this.lauréatWorld;
 
     const { dateMiseEnService, référenceDossier } =
-      this.lauréatWorld.raccordementWorld.dateMiseEnService.transmettreFixture.mapExempleToFixtureValues(
+      this.lauréatWorld.raccordementWorld.dateMiseEnService.mapExempleToFixtureValues(
         dataTable.rowsHash(),
       );
 

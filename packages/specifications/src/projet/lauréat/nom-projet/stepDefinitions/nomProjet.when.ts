@@ -70,10 +70,7 @@ Quand(
   `le porteur enregistre un changement de nom du projet avec :`,
   async function (this: PotentielWorld, dataTable: DataTable) {
     try {
-      const partialFixture =
-        this.lauréatWorld.enregistrerChangementNomProjetFixture.mapExempleToFixtureValues(
-          dataTable.rowsHash(),
-        );
+      const partialFixture = this.lauréatWorld.mapExempleToFixtureValues(dataTable.rowsHash());
 
       const { enregistréPar, enregistréLe, nomProjet, raison, pièceJustificative } =
         this.lauréatWorld.enregistrerChangementNomProjetFixture.créer({

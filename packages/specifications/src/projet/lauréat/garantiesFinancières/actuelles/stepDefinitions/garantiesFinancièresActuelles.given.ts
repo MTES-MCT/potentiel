@@ -16,9 +16,7 @@ EtantDonné(
     await enregistrerOuModifierSiExistantes.call(
       this,
       this.lauréatWorld.identifiantProjet,
-      this.lauréatWorld.garantiesFinancièresWorld.actuelles.enregistrer.mapExempleToFixtureValues(
-        exemple,
-      ),
+      this.lauréatWorld.garantiesFinancièresWorld.actuelles.mapExempleToFixtureValues(exemple),
     );
   },
 );

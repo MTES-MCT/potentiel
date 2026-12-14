@@ -2,11 +2,15 @@ import { Email } from '@potentiel-domain/common';
 import { Lauréat } from '@potentiel-domain/projet';
 import { GestionnaireRéseau } from '@potentiel-domain/reseau';
 
+import { mapToExemple } from '#helpers';
 import type { LauréatWorld } from '../lauréat.world.js';
 import { DateMiseEnServiceWorld } from './dateDeMiseEnService/dateMiseEnService.world.js';
 import { DemandeComplèteRaccordementWorld } from './demandeComplèteDeRaccordement/demandeComplèteRaccordement.world.js';
 import { DocumentRaccordementWorld } from './documentsRaccordement/documentRaccordement.world.js';
-import { ModifierRéférenceDossierRaccordementFixture } from './dossierRaccordement/fixtures/modifierRéférenceDossierRaccordement.fixture.js';
+import {
+  type ModifierRéférenceDossierRaccordement,
+  ModifierRéférenceDossierRaccordementFixture,
+} from './dossierRaccordement/fixtures/modifierRéférenceDossierRaccordement.fixture.js';
 
 export class RaccordementWorld {
   readonly modifierRéférenceDossierRaccordementFixture =
@@ -124,5 +128,12 @@ export class RaccordementWorld {
       },
       dossier,
     };
+  }
+
+  mapExempleToFixtureValues(exemple: Record<string, string>) {
+    return mapToExemple<ModifierRéférenceDossierRaccordement>(exemple, {
+      nouvelleRéférenceDossier: ['La nouvelle référence du dossier de raccordement'],
+      référenceDossier: ['La référence du dossier de raccordement'],
+    });
   }
 }

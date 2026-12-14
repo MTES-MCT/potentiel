@@ -31,7 +31,7 @@ Quand(
       await enregistrerChangementInstallateur.call(
         this,
         this.lauréatWorld.identifiantProjet,
-        this.lauréatWorld.installationWorld.installateurWorld.enregistrerChangementInstallateurFixture.mapExempleToFixtureValues(
+        this.lauréatWorld.installationWorld.installateurWorld.mapExempleToFixtureValues(
           dataTable.rowsHash(),
         ),
       );
