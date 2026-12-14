@@ -2,7 +2,6 @@
 import { mediator } from 'mediateur';
 import * as zod from 'zod';
 
-import { Routes } from '@potentiel-applications/routes';
 import type { Notification } from '@potentiel-domain/notifications';
 
 import { type FormAction, type FormState, formAction } from '@/utils/formAction';
@@ -12,13 +11,14 @@ const schema = zod.object({
   domaine: zod.string().min(1),
   identifiantProjet: zod.string().min(1),
   date: zod.string().min(1),
+  redirectUrl: zod.string().min(1).optional(),
 });
 
 export type MarquerLuFormKeys = keyof zod.infer<typeof schema>;
 
 const action: FormAction<FormState, typeof schema> = async (
   _,
-  { identifiantProjet, domaine, date },
+  { identifiantProjet, domaine, date, redirectUrl },
 ) =>
   withUtilisateur(async (utilisateur) => {
     await mediator.send<Notification.MarquerLuUseCase>({
@@ -33,10 +33,12 @@ const action: FormAction<FormState, typeof schema> = async (
 
     return {
       status: 'success',
-      redirection: {
-        url: Routes.Notification.lister,
-      },
+      ...(redirectUrl && {
+        redirection: {
+          url: redirectUrl,
+        },
+      }),
     };
   });
 
-export const supprimerNotificationAction = formAction(action, schema);
+export const marquerNotificationLueAction = formAction(action, schema);

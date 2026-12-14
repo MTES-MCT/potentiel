@@ -26,6 +26,7 @@ const searchParamsSchema = z.object({
   appelOffre: optionalStringArray,
   domaine: transformToOptionalEnumArray(z.enum(domainesAvecInformationEnregistrée)),
   nomProjet: z.string().optional(),
+  estLue: z.stringbool(),
 });
 
 type SearchParams = keyof z.infer<typeof searchParamsSchema>;
@@ -42,7 +43,8 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
   const searchParams = await props.searchParams;
   return PageWithErrorHandling(async () =>
     withUtilisateur(async (utilisateur) => {
-      const { page, appelOffre, domaine, nomProjet } = searchParamsSchema.parse(searchParams);
+      const { page, appelOffre, domaine, nomProjet, estLue } =
+        searchParamsSchema.parse(searchParams);
 
       const appelOffresRegroupés = await getAppelOffresParCycle();
 
@@ -57,6 +59,7 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
           appelOffre: appelOffresFiltrés,
           nomProjet,
           domaine,
+          estLue,
           range: mapToRangeOptions({
             currentPage: page,
             itemsPerPage: 10,
@@ -82,6 +85,14 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
             value: domaine,
           })),
           multiple: true,
+        },
+        {
+          label: 'Statut',
+          searchParamKey: 'estLue',
+          options: [
+            { label: 'Lues', value: 'true' },
+            { label: 'Non lues', value: 'false' },
+          ],
         },
       ];
 
