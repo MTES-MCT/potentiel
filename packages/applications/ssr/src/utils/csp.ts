@@ -41,8 +41,8 @@ export const setCspHeader = (request: IncomingMessage, response: ServerResponse)
       'https://metabase.potentiel.beta.gouv.fr',
       'https://*.crisp.chat',
       // whitelist scalar
-      "'sha256-RG6G8sfmsknwGzYCV+Cc56LE1j6++Gv3RE1sevFccm8='",
-      'https://cdn.jsdelivr.net/npm/@scalar/api-reference',
+      "'sha256-zXBQ7QSb8XDUizL7kJKUuq5/FCjKz83VVhR7dK5CANQ='",
+      'https://cdn.jsdelivr.net/npm/@scalar/',
       // https://nextjs.org/docs/app/guides/content-security-policy#development-environment
       ...(isDev ? ["'unsafe-eval'"] : []),
     ],
