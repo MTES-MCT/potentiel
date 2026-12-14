@@ -1,4 +1,4 @@
-export type NotificationCommand = AjouterNotificationCommand | SupprimerNotificationCommand;
+export type NotificationCommand = AjouterNotificationCommand | MarquerLuCommand;
 
 import type { AjouterNotificationCommand } from './ajouter/ajouterNotification.command.js';
 import type { NotificationAjoutéeEvent } from './ajouter/ajouterNotification.event.js';
@@ -8,9 +8,9 @@ import type {
   ListerNotificationsQuery,
   ListerNotificationsReadModel,
 } from './lister/listerNotifications.query.js';
-import type { SupprimerNotificationCommand } from './supprimer/supprimerNotification.command.js';
-import type { NotificationSuppriméeEvent } from './supprimer/supprimerNotification.event.js';
-import type { SupprimerNotificationUseCase } from './supprimer/supprimerNotification.usecase.js';
+import type { MarquerLuCommand } from './marquer-lu/marquerLu.command.js';
+import type { NotificationMarquéeLueEvent } from './marquer-lu/marquerLu.event.js';
+import type { MarquerLuUseCase } from './marquer-lu/marquerLu.usecase.js';
 
 export type NotificationQuery = ListerNotificationsQuery | ConsulterNombreNotificationsQuery;
 
@@ -24,8 +24,8 @@ export type {
   ListerNotificationsItemReadModel,
   ListerNotificationsQuery,
   ListerNotificationsReadModel,
+  MarquerLuCommand,
+  MarquerLuUseCase,
   NotificationAjoutéeEvent,
-  NotificationSuppriméeEvent,
-  SupprimerNotificationCommand,
-  SupprimerNotificationUseCase,
+  NotificationMarquéeLueEvent,
 };

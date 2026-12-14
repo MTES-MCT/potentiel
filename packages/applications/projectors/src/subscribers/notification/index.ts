@@ -5,8 +5,8 @@ import type { Notification } from '@potentiel-domain/notifications';
 import type { RebuildTriggered } from '@potentiel-infrastructure/pg-event-sourcing';
 
 import { notificationAjoutéeProjector } from './notificationAjoutée.projector.js';
+import { notificationMarquéeLueProjector } from './notificationMarquéeLue.projector.js';
 import { notificationRebuildTriggeredProjector } from './notificationRebuildTriggered.projector.js';
-import { notificationSuppriméeProjector } from './notificationSupprimée.projector.js';
 
 export type SubscriptionEvent = Notification.NotificationEvent | RebuildTriggered;
 
@@ -17,7 +17,7 @@ export const register = () => {
     match(event)
       .with({ type: 'RebuildTriggered' }, notificationRebuildTriggeredProjector)
       .with({ type: 'NotificationAjoutée-V1' }, notificationAjoutéeProjector)
-      .with({ type: 'NotificationSupprimée-V1' }, notificationSuppriméeProjector)
+      .with({ type: 'NotificationMarquéeLue-V1' }, notificationMarquéeLueProjector)
       .exhaustive();
 
   mediator.register('System.Projector.Notification', handler);

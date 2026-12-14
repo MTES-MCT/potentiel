@@ -703,10 +703,10 @@ const référencielPermissions = {
       consulterNombre: 'Notification.Query.ConsulterNombreNotifications',
     },
     command: {
-      supprimer: 'Notification.Command.Supprimer',
+      supprimer: 'Notification.Command.MarquerLu',
     },
     usecase: {
-      supprimer: 'Notification.UseCase.Supprimer',
+      supprimer: 'Notification.UseCase.MarquerLu',
     },
   },
   historique: {

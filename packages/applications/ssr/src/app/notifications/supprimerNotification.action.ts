@@ -14,15 +14,15 @@ const schema = zod.object({
   date: zod.string().min(1),
 });
 
-export type SupprimerNotificationFormKeys = keyof zod.infer<typeof schema>;
+export type MarquerLuFormKeys = keyof zod.infer<typeof schema>;
 
 const action: FormAction<FormState, typeof schema> = async (
   _,
   { identifiantProjet, domaine, date },
 ) =>
   withUtilisateur(async (utilisateur) => {
-    await mediator.send<Notification.SupprimerNotificationUseCase>({
-      type: 'Notification.UseCase.Supprimer',
+    await mediator.send<Notification.MarquerLuUseCase>({
+      type: 'Notification.UseCase.MarquerLu',
       data: {
         domaineValue: domaine,
         identifiantProjetValue: identifiantProjet,

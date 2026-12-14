@@ -5,20 +5,20 @@ import type { LoadAggregate } from '@potentiel-domain/core';
 import type { IdentifiantProjet } from '@potentiel-domain/projet';
 
 import { NotificationAggregate } from '../notification.aggregate.js';
-import type { NotificationSuppriméeEvent } from './supprimerNotification.event.js';
+import type { NotificationMarquéeLueEvent } from './marquerLu.event.js';
 
-export type SupprimerNotificationCommand = Message<
-  'Notification.Command.Supprimer',
+export type MarquerLuCommand = Message<
+  'Notification.Command.MarquerLu',
   {
     identifiantUtilisateur: Email.ValueType;
-    domaine: NotificationSuppriméeEvent['payload']['domaine'];
+    domaine: NotificationMarquéeLueEvent['payload']['domaine'];
     identifiantProjet: IdentifiantProjet.ValueType;
     date: DateTime.ValueType;
   }
 >;
 
-export const registerSupprimerNotificationCommand = (loadAggregate: LoadAggregate) => {
-  const handler: MessageHandler<SupprimerNotificationCommand> = async ({
+export const registerMarquerLuCommand = (loadAggregate: LoadAggregate) => {
+  const handler: MessageHandler<MarquerLuCommand> = async ({
     identifiantUtilisateur,
     domaine,
     identifiantProjet,
@@ -37,5 +37,5 @@ export const registerSupprimerNotificationCommand = (loadAggregate: LoadAggregat
     });
   };
 
-  mediator.register('Notification.Command.Supprimer', handler);
+  mediator.register('Notification.Command.MarquerLu', handler);
 };
