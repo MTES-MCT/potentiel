@@ -14,6 +14,7 @@ export type TechnologieEolien = 'asynchrone' | 'synchrone';
 
 export type DétailsCandidature = {
   notePrix: number | undefined;
+  installationRenouvelée: boolean | undefined;
   pv?: {
     typeTerrainImplantation: TypeDeTerrainDImplantation | undefined;
     surfaceProjetéeAuSol: string | undefined;
@@ -38,7 +39,6 @@ export type DétailsCandidature = {
     technologie: TechnologieEolien | undefined;
     diamètreRotorEnMètres: number | undefined;
     hauteurBoutDePâleEnMètres: number | undefined;
-    installationRenouvelée: boolean | undefined;
     nombreDAérogénérateurs: number | undefined;
     puissanceUnitaireDesAérogénérateurs: number | undefined;
   };

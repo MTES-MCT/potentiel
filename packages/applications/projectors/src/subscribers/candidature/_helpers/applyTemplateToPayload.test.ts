@@ -9,6 +9,7 @@ import { templateVérificationDétailCandidature } from './templatesVérificatio
 
 const commonExpected: Candidature.DétailsCandidature = {
   notePrix: undefined,
+  installationRenouvelée: undefined,
   pv: {
     typeTerrainImplantation: undefined,
     dateObtentionCETI: undefined,
@@ -33,7 +34,6 @@ const commonExpected: Candidature.DétailsCandidature = {
     technologie: undefined,
     diamètreRotorEnMètres: undefined,
     hauteurBoutDePâleEnMètres: undefined,
-    installationRenouvelée: undefined,
     nombreDAérogénérateurs: undefined,
     puissanceUnitaireDesAérogénérateurs: undefined,
   },
@@ -55,10 +55,10 @@ test('Doit récupérer les données du payload correspondant au template', () =>
       technologie: 'asynchrone',
       diamètreRotorEnMètres: 30.9,
       hauteurBoutDePâleEnMètres: 120.22,
-      installationRenouvelée: false,
       nombreDAérogénérateurs: 2,
       puissanceUnitaireDesAérogénérateurs: 1,
     },
+    installationRenouvelée: false,
   };
 
   const actual = applyTemplateToPayload(payload, templateVérificationDétailCandidature, {
