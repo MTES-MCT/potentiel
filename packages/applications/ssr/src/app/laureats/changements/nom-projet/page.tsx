@@ -7,7 +7,7 @@ import { mapToPlainObject } from '@potentiel-domain/core';
 import type { Lauréat } from '@potentiel-domain/projet';
 
 import { optionalStringArray } from '@/app/_helpers';
-import { filtrerAppelsOffres } from '@/app/_helpers/getAppelOffresFiltrés';
+import { getAppelOffresFiltrés } from '@/app/_helpers/getAppelOffresFiltrés';
 import { getAppelOffresParCycle } from '@/app/_helpers/getAppelOffresParCycle';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
@@ -40,7 +40,7 @@ export default async function Page(props: PageProps) {
 
       const appelOffresRegroupés = await getAppelOffresParCycle();
 
-      const appelOffresFiltrés = filtrerAppelsOffres(appelOffresRegroupés, appelOffre);
+      const appelOffresFiltrés = getAppelOffresFiltrés(appelOffresRegroupés, appelOffre);
 
       const appelOffresOptions = [...AppelOffre.cycles, ...appelOffresRegroupés.total];
 

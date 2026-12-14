@@ -15,7 +15,7 @@ import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
-import { filtrerAppelsOffres } from '../_helpers/getAppelOffresFiltrés';
+import { getAppelOffresFiltrés } from '../_helpers/getAppelOffresFiltrés';
 import { getAppelOffresParCycle } from '../_helpers/getAppelOffresParCycle';
 import { RecoursListPage } from './RecoursList.page';
 
@@ -43,7 +43,7 @@ export default async function Page(props: PageProps) {
 
       const appelOffresRegroupés = await getAppelOffresParCycle();
 
-      const appelOffresFiltrés = filtrerAppelsOffres(appelOffresRegroupés, appelOffre);
+      const appelOffresFiltrés = getAppelOffresFiltrés(appelOffresRegroupés, appelOffre);
 
       const appelOffresOptions = [...AppelOffre.cycles, ...appelOffresRegroupés.total];
 

@@ -6,7 +6,7 @@ import { AppelOffre } from '@potentiel-domain/appel-offre';
 import { Lauréat } from '@potentiel-domain/projet';
 
 import { getTechnologieTypeLabel, transformToOptionalEnumArray } from '@/app/_helpers';
-import { filtrerAppelsOffres } from '@/app/_helpers/getAppelOffresFiltrés';
+import { getAppelOffresFiltrés } from '@/app/_helpers/getAppelOffresFiltrés';
 import { getAppelOffresParCycle } from '@/app/_helpers/getAppelOffresParCycle';
 import { optionalStringArray } from '@/app/_helpers/optionalStringArray';
 import { getMotifMainlevéeLabel } from '@/app/laureats/[identifiant]/(details)/garanties-financieres/_helpers/getMotifMainlevéeLabel';
@@ -48,7 +48,7 @@ export default async function Page(props: PageProps) {
 
       const appelOffresRegroupés = await getAppelOffresParCycle();
 
-      const appelOffresFiltrés = filtrerAppelsOffres(appelOffresRegroupés, appelOffre);
+      const appelOffresFiltrés = getAppelOffresFiltrés(appelOffresRegroupés, appelOffre);
 
       const appelOffresOptions = [...AppelOffre.cycles, ...appelOffresRegroupés.total];
 
