@@ -9,18 +9,28 @@ Fonctionnalité: Enregistrer un changement de puissance d'un projet lauréat par
         Et la dreal "Dreal du sud" associée à la région du projet
 
     Scénario: Enregistrer un changement de puissance d'un projet lauréat
+        Etant donné le projet lauréat "Du boulodrome de Paris" avec :
+            | appel d'offres | PPE2 - Autoconsommation métropole |
+            | région         | Île-de-France                     |
+        Et la dreal "Dreal d'Île-de-France" associée à la région du projet
         Quand le porteur enregistre un changement de puissance pour le projet lauréat avec :
-            | ratio puissance | 0.95 |
+            | ratio puissance | 0.95       |
+            | date            | 2026-04-02 |
         Alors la puissance du projet lauréat devrait être mise à jour
         Et le changement enregistré de puissance devrait être consultable
         Et un email a été envoyé à la dreal avec :
-            | sujet      | Potentiel - Du boulodrome de Marseille - Déclaration de changement de puissance |
-            | nom_projet | Du boulodrome de Marseille                                                      |
-            | url        | https://potentiel.beta.gouv.fr/laureats/.*/puissance/changement/.*              |
+            | sujet      | Potentiel - Du boulodrome de Paris - Déclaration de changement de puissance |
+            | nom_projet | Du boulodrome de Paris                                                      |
+            | url        | https://potentiel.beta.gouv.fr/laureats/.*/puissance/changement/.*          |
         Et un email a été envoyé au porteur avec :
-            | sujet      | Potentiel - Du boulodrome de Marseille - Déclaration de changement de puissance |
-            | nom_projet | Du boulodrome de Marseille                                                      |
-            | url        | https://potentiel.beta.gouv.fr/laureats/.*/puissance/changement/.*              |
+            | sujet      | Potentiel - Du boulodrome de Paris - Déclaration de changement de puissance |
+            | nom_projet | Du boulodrome de Paris                                                      |
+            | url        | https://potentiel.beta.gouv.fr/laureats/.*/puissance/changement/.*          |
+        Alors une notification a été ajoutée pour la dreal avec :
+            | type    | changement |
+            | domaine | puissance  |
+            | date    | 2026-04-02 |
+
 
     Scénario: Enregistrer un changement de puissance et de puissance de site, en modifiant ou non la puissance, d'un projet lauréat pour un projet dont l'AO requiert la puissance de site
         Etant donné le projet lauréat "Du bouchon lyonnais" avec :
@@ -166,7 +176,7 @@ Fonctionnalité: Enregistrer un changement de puissance d'un projet lauréat par
 
     Scénario: impossible de modifier la puissance sans modifier la puissance de site pour un projet qui a le champ "puissance de site" requis
         Etant donné le projet lauréat "Du bouchon lyonnais" avec :
-            | appel d'offres    | PPE2 - Petit PV Bâtiment |
+            | appel d'offres | PPE2 - Petit PV Bâtiment |
         Quand le porteur enregistre un changement de puissance pour le projet lauréat avec :
             | ratio puissance         | 1.2 |
             | ratio puissance de site | 1   |

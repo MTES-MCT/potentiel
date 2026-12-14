@@ -9,14 +9,23 @@ Fonctionnalité: Enregistrer un changement de nom d'un projet lauréat en tant q
         Et la dreal "Dreal du sud" associée à la région du projet
 
     Scénario: Enregistrer un changement de nom d'un projet lauréat en tant que porteur
-        Quand un porteur enregistre un changement de nom du projet
+        Etant donné le projet lauréat "Du boulodrome de Merignac" avec :
+            | appel d'offres | PPE2 - Innovation  |
+            | région         | Nouvelle-Aquitaine |
+        Et la dreal "Dreal Nouvelle-Aquitaine" associée à la région du projet
+        Quand le porteur enregistre un changement de nom du projet avec :
+            | date | 2026-01-18 |
         Alors le projet lauréat devrait être consultable
         Et un email a été envoyé à la dreal avec :
-            | sujet | Potentiel - Du boulodrome de Marseille - Déclaration de changement de nom du projet |
-            | url   | https://potentiel.beta.gouv.fr/laureats/.*                                          |
+            | sujet | Potentiel - Du boulodrome de Merignac - Déclaration de changement de nom du projet |
+            | url   | https://potentiel.beta.gouv.fr/laureats/.*                                         |
         Et un email a été envoyé au porteur avec :
-            | sujet | Potentiel - Du boulodrome de Marseille - Déclaration de changement de nom du projet |
-            | url   | https://potentiel.beta.gouv.fr/laureats/.*                                          |
+            | sujet | Potentiel - Du boulodrome de Merignac - Déclaration de changement de nom du projet |
+            | url   | https://potentiel.beta.gouv.fr/laureats/.*                                         |
+        Et une notification a été ajoutée pour la dreal avec :
+            | type    | changement |
+            | domaine | lauréat    |
+            | date    | 2026-01-18 |
 
     Scénario: Impossible d'enregistrer un changement de nom d'un projet abandonné
         Etant donné une demande d'abandon accordée pour le projet lauréat "Du boulodrome de Marseille"
