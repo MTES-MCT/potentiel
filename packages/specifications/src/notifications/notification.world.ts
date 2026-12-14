@@ -7,7 +7,7 @@ type Domaine = Notification.NotificationEntity['domaine'];
 
 type MapToExpectedProps = {
   identifiantUtilisateur: string;
-  exemple: Record<string, string>;
+  data: { domaine: string; date: string; estLue?: true };
 };
 
 export class NotificationWorld {
@@ -15,15 +15,28 @@ export class NotificationWorld {
 
   mapToExpected({
     identifiantUtilisateur,
-    exemple,
+    data,
   }: MapToExpectedProps): Notification.ListerNotificationsItemReadModel {
     return {
       identifiantUtilisateur: Email.convertirEnValueType(identifiantUtilisateur),
       identifiantProjet: this.potentielWorld.lauréatWorld.identifiantProjet,
       typeNotification: 'information-enregistrée',
-      domaine: exemple.domaine as Domaine,
-      date: DateTime.convertirEnValueType(new Date(exemple.date)),
+      domaine: mapDomaineLabelToDomaine[data.domaine] || '',
+      date: DateTime.convertirEnValueType(new Date(data.date)),
       nomProjet: this.potentielWorld.candidatureWorld.importerCandidature.dépôtValue.nomProjet,
+      estLue: data.estLue,
     };
   }
 }
+
+const mapDomaineLabelToDomaine: Record<string, Domaine> = {
+  'changement de puissance': 'puissance',
+  'changement de nom de projet': 'lauréat',
+  "changement d'actionnaire": 'actionnaire',
+  "changement de nature de l'exploitation": 'nature-de-l-exploitation',
+  'changement de producteur': 'producteur',
+  'changement de dispositif de stockage': 'installateur',
+  "changement d'installation": 'installateur',
+  'changement de représentant légal': 'représentant-légal',
+  'changement de fournisseur': 'fournisseur',
+};

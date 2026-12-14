@@ -24,10 +24,7 @@ Fonctionnalité: Enregistrer un changement d'actionnaire d'un projet lauréat
             | sujet      | Potentiel - Du boulodrome de Nantes - Déclaration de changement d'actionnaire |
             | nom_projet | Du boulodrome de Nantes                                                       |
             | url        | https://potentiel.beta.gouv.fr/laureats/.*/actionnaire/changement/.*          |
-        Et une notification a été ajoutée pour la dreal avec :
-            | type    | changement  |
-            | domaine | actionnaire |
-            | date    | 2026-02-12  |
+        Et une notification "changement d'actionnaire" en date du "2026-02-12" est consultable par la dreal
 
     Scénario: Enregistrer un changement d'actionnaire avec une valeur identique
         Quand le porteur enregistre un changement d'actionnaire avec la même valeur pour le projet lauréat

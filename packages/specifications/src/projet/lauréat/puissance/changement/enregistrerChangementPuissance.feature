@@ -26,10 +26,8 @@ Fonctionnalité: Enregistrer un changement de puissance d'un projet lauréat par
             | sujet      | Potentiel - Du boulodrome de Paris - Déclaration de changement de puissance |
             | nom_projet | Du boulodrome de Paris                                                      |
             | url        | https://potentiel.beta.gouv.fr/laureats/.*/puissance/changement/.*          |
-        Alors une notification a été ajoutée pour la dreal avec :
-            | type    | changement |
-            | domaine | puissance  |
-            | date    | 2026-04-02 |
+        Et une notification "changement de puissance" en date du "2026-04-02" est consultable par la dreal
+
 
     Scénario: Enregistrer un changement de puissance et de puissance de site, en modifiant ou non la puissance, d'un projet lauréat pour un projet dont l'AO requiert la puissance de site
         Etant donné le projet lauréat "Du bouchon lyonnais" avec :

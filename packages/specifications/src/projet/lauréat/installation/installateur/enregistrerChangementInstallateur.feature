@@ -28,10 +28,7 @@ Fonctionnalité: Enregistrer un changement d'installateur d'un projet lauréat
             | sujet      | Potentiel - Du boulodrome de Rieupeyroux - Déclaration de changement de l'installateur |
             | nom_projet | Du boulodrome de Rieupeyroux                                                           |
             | url        | https://potentiel.beta.gouv.fr/laureats/.*/installation/installateur/changement/.*     |
-        Et une notification a été ajoutée pour la dreal avec :
-            | type    | changement   |
-            | domaine | installation |
-            | date    | 2026-03-16   |
+        Et une notification "changement d'installateur" en date du "2026-03-16" est consultable par la dreal
 
     Scénario: Impossible d'enregistrer un changement d'installateur pour un projet lauréat abandonné
         Etant donné une demande d'abandon accordée pour le projet lauréat
