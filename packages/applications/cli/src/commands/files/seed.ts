@@ -1,5 +1,4 @@
 import { Command, Flags } from '@oclif/core';
-import { PDFDocument, type PDFFont, StandardFonts } from 'pdf-lib';
 import z from 'zod';
 
 import { Candidature, type DocumentProjet, Lauréat, Éliminé } from '@potentiel-domain/projet';
@@ -8,6 +7,7 @@ import { fileExists, upload } from '@potentiel-libraries/file-storage';
 import { executeSelect } from '@potentiel-libraries/pg-helpers';
 
 import { dbSchema, s3Schema, throwIfStageProduction } from '#helpers';
+import { générerFauxDocumentPdf } from '#helpers/files';
 
 // Pour ces évènements, soit le document n'est pas pertinent, soit il s'agit d'un faux positif (ex: Raccordement)
 const eventsToIgnore = [
@@ -390,62 +390,12 @@ const mapToDocumentProjet = <T extends EventWithDocument>(event: T) =>
     ) => DocumentProjet.ValueType | DocumentProjet.ValueType[] | undefined
   )(event.payload);
 
-export const générerDocumentPdf = async (event: Event, typeDocument: string) => {
-  const pdfDoc = await PDFDocument.create();
-  const page = pdfDoc.addPage();
+const formatterLibellé = (libellé: string) =>
+  libellé.replace(/-V\d$/, '').replace(/([a-z])([A-Z])/g, '$1 $2');
 
-  const textSize = 14;
-  const titleTextSize = 20;
-  const marginX = 50;
-  const marginTop = 160;
-
-  const helveticaFont = await pdfDoc.embedFont(StandardFonts.Helvetica);
-  const helveticaObliqueFont = await pdfDoc.embedFont(StandardFonts.HelveticaOblique);
-
-  // Start drawing from the top with margin
-  let startY = page.getHeight() - marginTop;
-
-  type DrawProps = {
-    font?: PDFFont;
-    size?: number;
-    position?: 'left' | 'center';
-  };
-  const drawText = (
-    text: string,
-    { font = helveticaFont, size = textSize, position = 'left' }: DrawProps = {},
-  ) => {
-    const textWidth = font.widthOfTextAtSize(text, size);
-    page.drawText(text, {
-      x: position === 'center' ? Math.max(marginX, page.getWidth() / 2 - textWidth / 2) : marginX,
-      y: startY,
-      size,
-      font,
-    });
-    // Move down for the next line
-    startY -= size + 10;
-  };
-
-  drawText('Document automatiquement généré', {
-    position: 'center',
-    font: helveticaObliqueFont,
-    size: titleTextSize * 0.6,
+export const générerDocumentPdf = (event: Event, typeDocument: string) =>
+  générerFauxDocumentPdf({
+    titre: formatterLibellé(event.type),
+    sousTitre: formatterLibellé(typeDocument),
+    contenu: JSON.stringify(event, null, 2),
   });
-  drawText(event.type.replace(/-V\d$/, '').replace(/([a-z])([A-Z])/g, '$1 $2'), {
-    position: 'center',
-    size: titleTextSize,
-  });
-  drawText(typeDocument.replace(/-V\d$/, '').replace(/([a-z])([A-Z])/g, '$1 $2'), {
-    position: 'center',
-    size: titleTextSize * 0.8,
-  });
-
-  const content = JSON.stringify(event, null, 2);
-  for (const line of content.split('\n')) {
-    drawText(line);
-  }
-
-  const pdfBytes = await pdfDoc.save();
-  return new Blob([new Uint8Array(pdfBytes)], {
-    type: 'application/pdf',
-  }).stream();
-};
