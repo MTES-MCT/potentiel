@@ -2,6 +2,7 @@ import { mediator } from 'mediateur';
 import type { Metadata } from 'next';
 import { z } from 'zod';
 
+import { AppelOffre } from '@potentiel-domain/appel-offre';
 import { mapToPlainObject } from '@potentiel-domain/core';
 import type { Notification } from '@potentiel-domain/notifications';
 
@@ -11,6 +12,7 @@ import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { mapToRangeOptions } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import { transformToOptionalEnumArray } from '../_helpers';
+import { getAppelOffresFiltrés } from '../_helpers/getAppelOffresFiltrés';
 import { getAppelOffresParCycle } from '../_helpers/getAppelOffresParCycle';
 import {
   domainesAvecInformationEnregistrée,
@@ -42,15 +44,17 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
     withUtilisateur(async (utilisateur) => {
       const { page, appelOffre, domaine, nomProjet } = searchParamsSchema.parse(searchParams);
 
-      // à changer rebase
       const appelOffresRegroupés = await getAppelOffresParCycle();
-      const appelOffresFiltrésParCycle = appelOffresRegroupés.total;
+
+      const appelOffresFiltrés = getAppelOffresFiltrés(appelOffresRegroupés, appelOffre);
+
+      const appelOffresOptions = [...AppelOffre.cycles, ...appelOffresRegroupés.total];
 
       const notifications = await mediator.send<Notification.ListerNotificationsQuery>({
         type: 'Notification.Query.ListerNotifications',
         data: {
           identifiantUtilisateur: utilisateur.identifiantUtilisateur.email,
-          appelOffre: appelOffresFiltrésParCycle,
+          appelOffre: appelOffresFiltrés,
           nomProjet,
           domaine,
           range: mapToRangeOptions({
@@ -64,7 +68,7 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
         {
           label: `Appel d'offres`,
           searchParamKey: 'appelOffre',
-          options: appelOffresFiltrésParCycle.map((appelOffre) => ({
+          options: appelOffresOptions.map((appelOffre) => ({
             label: appelOffre,
             value: appelOffre,
           })),
