@@ -13,6 +13,7 @@ export type ListerNotificationsItemReadModel = {
   typeNotification: NotificationEntity['typeNotification'];
   domaine: NotificationEntity['domaine'];
   nomProjet: string;
+  estLue?: true;
 };
 
 export type ListerNotificationsReadModel = {
@@ -84,6 +85,7 @@ const mapToReadModel = ({
   typeNotification,
   domaine,
   date,
+  estLue,
   lauréat: { nomProjet },
 }: NotificationEntity & Joined<Lauréat.LauréatEntity>): ListerNotificationsItemReadModel => ({
   identifiantUtilisateur: Email.convertirEnValueType(identifiantUtilisateur),
@@ -92,4 +94,5 @@ const mapToReadModel = ({
   domaine,
   date: DateTime.convertirEnValueType(date),
   nomProjet,
+  estLue,
 });
