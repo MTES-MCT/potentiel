@@ -1,3 +1,5 @@
+'use client';
+
 import Button from '@codegouvfr/react-dsfr/Button';
 import type { FC } from 'react';
 import { match } from 'ts-pattern';
@@ -16,7 +18,7 @@ import {
   getDomaineAvecInformationEnregistréeLabel,
   getDomaineAvecInformationEnregistréeTitleLabel,
 } from '../_helpers/getDomaineAvecInformationEnregistréeLabel';
-import { supprimerNotificationAction } from './supprimerNotification.action';
+import { marquerNotificationLueAction } from './marquerLue.action';
 
 export type NotificationListItemProps = PlainType<
   Notification.ListerNotificationsReadModel['items'][number]
@@ -29,6 +31,7 @@ export const NotificationListItem: FC<NotificationListItemProps> = ({
   nomProjet,
 }) => {
   const id = IdentifiantProjet.bind(identifiantProjet).formatter();
+
   return (
     <ListItem
       heading={
@@ -39,34 +42,37 @@ export const NotificationListItem: FC<NotificationListItemProps> = ({
         />
       }
       actions={
-        <div className="flex flex-row items-center gap-4 w-fit">
-          <Button
-            size="small"
-            priority="primary"
-            linkProps={{
-              href: mapDomaineNotificationToLink(domaine, id, date.date),
-              'aria-label': `Voir le changement de ${getDomaineAvecInformationEnregistréeLabel(domaine)} du projet ${nomProjet}`,
-            }}
-          >
-            Consulter
-          </Button>
-          <Form action={supprimerNotificationAction} omitMandatoryFieldsLegend>
-            <input type="hidden" value={domaine} name="domaine" />
-            <input type="hidden" value={id} name="identifiantProjet" />
-            <input type="hidden" value={date.date} name="date" />
+        <Form action={marquerNotificationLueAction} omitMandatoryFieldsLegend>
+          <input type="hidden" value={domaine} name="domaine" />
+          <input type="hidden" value={id} name="identifiantProjet" />
+          <input type="hidden" value={date.date} name="date" />
+          <div className="flex flex-row items-center gap-4 w-fit">
             <Button
               size="small"
-              iconId="ri-delete-bin-line"
+              priority="primary"
+              nativeButtonProps={{
+                type: 'submit',
+                name: 'redirectUrl',
+                value: mapDomaineNotificationToLink(domaine, id, date.date),
+                'aria-label': `Consulter la notification du changement de ${getDomaineAvecInformationEnregistréeLabel(domaine)} du projet ${nomProjet}`,
+              }}
+            >
+              Consulter
+            </Button>
+            <Button
+              size="small"
+              iconId="ri-eye-fill"
               priority="tertiary no outline"
               nativeButtonProps={{
                 type: 'submit',
-                'aria-label': `Supprimer la notification du changement de ${getDomaineAvecInformationEnregistréeLabel(domaine)} du projet ${nomProjet}`,
+                value: 'marquer-lue',
+                'aria-label': `Marquer la notification du changement de ${getDomaineAvecInformationEnregistréeLabel(domaine)} du projet ${nomProjet} comme lue`,
               }}
             >
-              Supprimer
+              Marquer comme lue
             </Button>
-          </Form>
-        </div>
+          </div>
+        </Form>
       }
       subtext={<span className="text-sm">En date du {<FormattedDate date={date.date} />}</span>}
     >

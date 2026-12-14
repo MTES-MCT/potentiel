@@ -29,6 +29,7 @@ export type ListerNotificationsQuery = Message<
     domaine?: Array<NotificationEntity['domaine']>;
     appelOffre?: Array<string>;
     nomProjet?: string;
+    estLue?: boolean;
     range?: RangeOptions;
   },
   ListerNotificationsReadModel
@@ -45,6 +46,7 @@ export const registerListerNotificationsQuery = ({ list }: ListerNotificationsDe
     appelOffre,
     nomProjet,
     range,
+    estLue,
   }) => {
     const {
       items,
@@ -54,6 +56,8 @@ export const registerListerNotificationsQuery = ({ list }: ListerNotificationsDe
       where: {
         identifiantUtilisateur: Where.equal(identifiantUtilisateur),
         domaine: domaine?.length ? Where.matchAny(domaine) : undefined,
+        estLue:
+          estLue === true ? Where.equal(true) : estLue === false ? Where.equalNull() : undefined,
       },
       orderBy: {
         date: 'descending',
