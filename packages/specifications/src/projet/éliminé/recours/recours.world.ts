@@ -63,6 +63,7 @@ export class RecoursWord {
 
     const expected: Éliminé.Recours.ConsulterDemandeRecoursReadModel = {
       statut,
+      archivée: false,
       identifiantProjet,
       autoritéCompétente: Éliminé.Recours.AutoritéCompétente.dgec,
       demande: {

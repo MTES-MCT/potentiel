@@ -69,6 +69,52 @@ Alors(
   },
 );
 
+Alors(
+  /^la demande de recours est (archivée|désarchivée) et son statut est (demandé|en-instruction)$/,
+  async function (this: PotentielWorld, état: string, statut: string) {
+    await waitForExpect(async () => {
+      const demande = await mediator.send<Éliminé.Recours.ConsulterDemandeRecoursQuery>({
+        type: 'Éliminé.Recours.Query.ConsulterDemandeRecours',
+        data: {
+          identifiantProjetValue: this.éliminéWorld.identifiantProjet.formatter(),
+          dateDemandeValue: this.éliminéWorld.recoursWorld.demanderRecoursFixture.demandéLe,
+        },
+      });
+      assert(Option.isSome(demande));
+      assert.equal(demande.archivée, état === 'archivée');
+      assert.equal(demande.statut.statut, statut);
+    });
+  },
+);
+
+Alors(
+  /^l'a du recours contient (l'archivage|le désarchivage) par la (dgec|dreal)$/,
+  async function (this: PotentielWorld, action: string, rôle: 'dgec' | 'dreal') {
+    await waitForExpect(async () => {
+      const historique = await mediator.send<Éliminé.Recours.ListerHistoriqueRecoursProjetQuery>({
+        type: 'Éliminé.Query.ListerHistoriqueRecoursProjet',
+        data: { identifiantProjet: this.éliminéWorld.identifiantProjet.formatter() },
+      });
+      const email =
+        rôle === 'dgec'
+          ? this.utilisateurWorld.dgecFixture.email
+          : this.utilisateurWorld.drealFixture.email;
+      const événement = historique.items.find((item) =>
+        action === "l'archivage"
+          ? item.type === 'RecoursArchivé-V1' &&
+            item.payload.archivéPar === email &&
+            item.payload.demandéLe ===
+              this.éliminéWorld.recoursWorld.demanderRecoursFixture.demandéLe
+          : item.type === 'RecoursDésarchivé-V1' &&
+            item.payload.désarchivéPar === email &&
+            item.payload.demandéLe ===
+              this.éliminéWorld.recoursWorld.demanderRecoursFixture.demandéLe,
+      );
+      assert.exists(événement);
+    });
+  },
+);
+
 async function vérifierRecours(
   this: PotentielWorld,
   identifiantProjet: IdentifiantProjet.ValueType,

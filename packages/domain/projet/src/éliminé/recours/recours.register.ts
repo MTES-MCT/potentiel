@@ -3,6 +3,10 @@ import { registerAccorderRecoursCommand } from './accorder/accorderRecours.comma
 import { registerAccorderRecoursUseCase } from './accorder/accorderRecours.usecase.js';
 import { registerAnnulerRecoursCommand } from './annuler/annulerRecours.command.js';
 import { registerAnnulerRecoursUseCase } from './annuler/annulerRecours.usecase.js';
+import { registerArchiverRecoursCommand } from './archiver/archiverRecours.command.js';
+import { registerArchiverRecoursUseCase } from './archiver/archiverRecours.usecase.js';
+import { registerDésarchiverRecoursCommand } from './archiver/désarchiverRecours.command.js';
+import { registerDésarchiverRecoursUseCase } from './archiver/désarchiverRecours.usecase.js';
 import {
   type ConsulterDemandeRecoursDependencies,
   registerConsulterDemandeRecoursQuery,
@@ -36,6 +40,8 @@ export type RecoursCommandDependencies = {
 };
 
 export const registerRecoursUseCases = ({ getProjetAggregateRoot }: RecoursCommandDependencies) => {
+  registerArchiverRecoursCommand(getProjetAggregateRoot);
+  registerDésarchiverRecoursCommand(getProjetAggregateRoot);
   registerDemanderRecoursCommand(getProjetAggregateRoot);
   registerAccorderRecoursCommand(getProjetAggregateRoot);
   registerRejeterRecoursCommand(getProjetAggregateRoot);
@@ -47,6 +53,8 @@ export const registerRecoursUseCases = ({ getProjetAggregateRoot }: RecoursComma
   registerRejeterRecoursUseCase();
   registerAnnulerRecoursUseCase();
   registerPasserRecoursEnInstructionUseCase();
+  registerArchiverRecoursUseCase();
+  registerDésarchiverRecoursUseCase();
 };
 
 export const registerRecoursQueries = (dependencies: RecoursQueryDependencies) => {

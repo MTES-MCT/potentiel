@@ -54,8 +54,9 @@ export default async function Page(props: PageProps) {
           recours={mapToPlainObject(recours)}
           identifiantProjet={identifiantProjet}
           actions={mapToActions({
-            role: utilisateur.rôle.nom,
+            rôle: utilisateur.rôle,
             statut: recours.statut.statut,
+            archivée: recours.archivée === true,
           })}
           historique={historique.items.map((item) =>
             mapToRecoursTimelineItemProps(
@@ -70,12 +71,13 @@ export default async function Page(props: PageProps) {
 }
 
 type MapToActionsProps = {
-  role: Role.RawType;
+  rôle: Role.ValueType;
   statut: Éliminé.Recours.StatutRecours.RawType;
+  archivée: boolean;
 };
 
-const mapToActions = (props: MapToActionsProps) =>
-  match(props)
+const mapToActions = (props: MapToActionsProps): ReadonlyArray<AvailableRecoursAction> => {
+  const actions = match({ role: props.rôle.nom, statut: props.statut })
     .returnType<ReadonlyArray<AvailableRecoursAction>>()
     .with(
       {
@@ -111,3 +113,16 @@ const mapToActions = (props: MapToActionsProps) =>
       () => ['annuler'],
     )
     .otherwise(() => []);
+
+  if (props.archivée && props.rôle.aLaPermission('recours.désarchiver')) {
+    return [...actions, 'désarchiver'];
+  }
+  if (
+    !props.archivée &&
+    props.rôle.aLaPermission('recours.archiver') &&
+    ['demandé', 'en-instruction'].includes(props.statut)
+  ) {
+    return [...actions, 'archiver'];
+  }
+  return actions;
+};
