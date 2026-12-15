@@ -3,7 +3,7 @@ export type NotificationCommand = AjouterNotificationCommand | MarquerLueCommand
 import type { AjouterNotificationCommand } from './ajouter/ajouterNotification.command.js';
 import type { NotificationAjoutéeEvent } from './ajouter/ajouterNotification.event.js';
 import type { ConsulterNombreNotificationsQuery } from './consulter-nombre/consulterNombreNotifications.query.js';
-import type { MarquerLueCommand } from './lire/marquerLu.command.js';
+import type { MarquerLueCommand } from './lire/marquerLue.command.js';
 import type { NotificationMarquéeLueEvent } from './lire/marquerLue.event.js';
 import type { MarquerLueUseCase } from './lire/marquerLue.usecase.js';
 import type {
