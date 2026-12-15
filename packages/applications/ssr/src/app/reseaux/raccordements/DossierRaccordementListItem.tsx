@@ -51,7 +51,7 @@ export const DossierRaccordementListItem: FC<DossierRaccordementListItemProps> =
           linkProps={{
             href: Routes.Raccordement.détail(IdentifiantProjet.bind(identifiantProjet).formatter()),
           }}
-          aria-label={`Consulter le dossier de raccordement ${référenceDossier}`}
+          aria-label={`Consulter le dossier de raccordement ${référenceDossier.référence}`}
         >
           Consulter
         </Button>
