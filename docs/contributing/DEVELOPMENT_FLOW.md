@@ -80,9 +80,9 @@ Vous trouverez ci-dessous une description du fonctionnement de l'ensemble des sc
 
 - `dev` : Lance l'application ssr en mode développement
 
-- `lint` : Exécute Biome pour identifier et signaler les patterns trouvés dans le code.
+- `lint` : Vérifie le formatage des fichiers TypeSpec avec `tsp format --check`, puis exécute Biome pour identifier et signaler les patterns trouvés dans le code.
 
-- `lint:fix` : Exécute Biome avec l'option `--write` pour corriger automatiquement les problèmes de code détectables.
+- `lint:fix` : Formate les fichiers TypeSpec avec `tsp format`, puis exécute Biome avec l'option `--write` pour corriger automatiquement les problèmes de code détectables. Le hook pre-commit formate également les fichiers TypeSpec indexés.
 
 - `format` : Formate le code dans tous les workspaces qui définissent le script `format`, si présent.
 

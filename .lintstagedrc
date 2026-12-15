@@ -1,3 +1,4 @@
 {
-  "*.{js,ts,jsx,tsx,json}": "biome check --write"
+  "*.{js,ts,jsx,tsx,json}": "biome check --write",
+  "*.tsp": "tsp format"
 }
