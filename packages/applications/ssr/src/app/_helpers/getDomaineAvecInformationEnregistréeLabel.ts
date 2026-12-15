@@ -1,17 +1,5 @@
 import { match } from 'ts-pattern';
 
-export const domainesAvecInformationEnregistrée = [
-  'actionnaire',
-  'puissance',
-  'représentant-légal',
-  'fournisseur',
-  'producteur',
-  'nature-de-l-exploitation',
-  'installateur',
-  'lauréat',
-  'dispositif-de-stockage',
-] as const;
-
 export const getDomaineAvecInformationEnregistréeLabel = (domaine: string) =>
   match(domaine)
     .with('actionnaire', () => 'actionnaire')
@@ -23,7 +11,7 @@ export const getDomaineAvecInformationEnregistréeLabel = (domaine: string) =>
     .with('installateur', () => 'installateur')
     .with('lauréat', () => 'nom du projet')
     .with('dispositif-de-stockage', () => 'dispositif de stockage')
-    .otherwise(() => 'Domaine non défini');
+    .otherwise(() => '!!!DOMAINE INCONNU!!!');
 
 export const getDomaineAvecInformationEnregistréeTitleLabel = (domaine: string) =>
   match(domaine)

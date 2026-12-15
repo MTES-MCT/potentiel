@@ -4,7 +4,7 @@ import { z } from 'zod';
 
 import { AppelOffre } from '@potentiel-domain/appel-offre';
 import { mapToPlainObject } from '@potentiel-domain/core';
-import type { Notification } from '@potentiel-domain/notifications';
+import { Notification } from '@potentiel-domain/notifications';
 
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import type { IdentifiantParameter } from '@/utils/identifiantParameter';
@@ -14,17 +14,14 @@ import { withUtilisateur } from '@/utils/withUtilisateur';
 import { transformToOptionalEnumArray } from '../_helpers';
 import { getAppelOffresFiltrés } from '../_helpers/getAppelOffresFiltrés';
 import { getAppelOffresParCycle } from '../_helpers/getAppelOffresParCycle';
-import {
-  domainesAvecInformationEnregistrée,
-  getDomaineAvecInformationEnregistréeLabel,
-} from '../_helpers/getDomaineAvecInformationEnregistréeLabel';
+import { getDomaineAvecInformationEnregistréeLabel } from '../_helpers/getDomaineAvecInformationEnregistréeLabel';
 import { optionalStringArray } from '../_helpers/optionalStringArray';
 import { NotificationsListPage } from './NotificationsList.page';
 
 const searchParamsSchema = z.object({
   page: z.coerce.number().default(1),
   appelOffre: optionalStringArray,
-  domaine: transformToOptionalEnumArray(z.enum(domainesAvecInformationEnregistrée)),
+  domaine: transformToOptionalEnumArray(z.enum(Notification.Saga.notificationsDomaines)),
   nomProjet: z.string().optional(),
   estLue: z.stringbool().optional(),
 });
@@ -78,7 +75,7 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
         {
           label: 'Type de modification',
           searchParamKey: 'domaine',
-          options: domainesAvecInformationEnregistrée.map((domaine) => ({
+          options: Notification.Saga.notificationsDomaines.map((domaine) => ({
             label: getDomaineAvecInformationEnregistréeLabel(domaine),
             value: domaine,
           })),
