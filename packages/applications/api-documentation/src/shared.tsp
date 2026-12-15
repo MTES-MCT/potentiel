@@ -33,8 +33,6 @@ scalar Siren extends string;
 @example("12345678900012")
 scalar Siret extends string;
 
-
-
 union TypologieInstallation {
   "bâtiment.neuf",
   "bâtiment.existant-avec-rénovation-de-toiture",
