@@ -8,6 +8,6 @@ export const getFilterLabel = (value: UserFiltersType[keyof UserFiltersType][num
     .with('PPE2', () => 'PPE2')
     .with('pv', () => 'Photovoltaïque')
     .with('eolien', () => 'Éolien')
-    .with('hydraulique', () => 'Hydraulique')
+    .with('hydraulique', () => 'Hydroélectrique')
     .exhaustive();
 };
