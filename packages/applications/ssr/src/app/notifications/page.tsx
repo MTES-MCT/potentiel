@@ -26,7 +26,7 @@ const searchParamsSchema = z.object({
   appelOffre: optionalStringArray,
   domaine: transformToOptionalEnumArray(z.enum(domainesAvecInformationEnregistrée)),
   nomProjet: z.string().optional(),
-  estLue: z.stringbool(),
+  estLue: z.stringbool().optional(),
 });
 
 type SearchParams = keyof z.infer<typeof searchParamsSchema>;

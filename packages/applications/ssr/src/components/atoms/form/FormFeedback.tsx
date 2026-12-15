@@ -22,10 +22,18 @@ export const FormFeedback: FC<FormFeedbackProps> = ({ formState }) => {
     return undefined;
   }
 
+  console.log('result viovio', formState);
+
   return match(formState)
     .with({ status: 'success' }, ({ result }) => {
+      console.log('result viovio', result);
+
       if (result) {
-        const { successMessage, errors, link } = result;
+        const { successMessage, errors, link, hideSuccessMessage } = result;
+
+        if (hideSuccessMessage) {
+          return null;
+        }
 
         return (
           <>
