@@ -150,7 +150,7 @@ const action: FormAction<FormState, typeof schema> = async (
           ? {
               url: Routes.Période.lister({
                 appelOffre: parsedData[0].appelOffre,
-                statut: 'a-notifier',
+                statut: Période.StatutPériode.statuts.filter((s) => s !== 'notifiée'),
               }),
             }
           : undefined,

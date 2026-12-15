@@ -13,8 +13,8 @@ import { getLogger } from '@potentiel-libraries/monitoring';
 import { getSearchParamsValues } from '@/app/_helpers';
 import { apiAction } from '@/utils/apiAction';
 import { withUtilisateur } from '@/utils/withUtilisateur';
-import { formatNumberForDocument } from '../helpers/formatNumbersForDocument';
-import { getPériodePrixMoyenPondéré } from '../helpers/getPériodePrixMoyenPondéré';
+import { formatNumberForDocument } from '../_helpers/formatNumbersForDocument';
+import { getPériodePrixMoyenPondéré } from '../_helpers/getPériodePrixMoyenPondéré';
 
 type GetProjetsLauréatsDeLaPériodeParTypeProps = {
   email: Email.RawType;

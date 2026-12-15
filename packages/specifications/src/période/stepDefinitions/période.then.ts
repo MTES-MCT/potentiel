@@ -225,6 +225,8 @@ async function vérifierPériode(
   const actual = mapToPlainObject(période);
   const expected = mapToPlainObject(this.périodeWorld.mapToExpected(identifiantPériode));
 
+  assert(Option.isSome(actual));
+
   actual.should.be.deep.equal(expected);
 }
 

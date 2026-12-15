@@ -3,7 +3,10 @@ import { withFilters } from '../_helpers/withFilters.js';
 
 export const importer = withFilters<{
   estUnReimport?: boolean;
+  appelOffre?: string;
+  periode?: string;
 }>(`/candidatures/importer`);
+
 export const corrigerParLot = '/candidatures/corriger-par-lot';
 
 export const lister = withFilters<{

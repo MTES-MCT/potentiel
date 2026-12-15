@@ -30,7 +30,7 @@ export const PériodeListPage: FC<PériodeListPageProps> = ({ filters, périodes
       ItemComponent={PériodeListItem}
       items={périodes.map((période) => ({
         ...période,
-        key: `${période.appelOffre}#${période.période}`,
+        key: `${période.identifiantPériode}`,
       }))}
     />
   );

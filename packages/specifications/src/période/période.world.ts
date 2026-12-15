@@ -44,10 +44,16 @@ export class PériodeWorld {
     const expected: Période.ConsulterPériodeReadModel = {
       identifiantPériode,
       statutPériode: statutPériode,
-      ...(statutPériode.estNotifiée() && {
+      ...(this.#notifierPériodeFixture.aÉtéCréé && {
         notifiéeLe: DateTime.convertirEnValueType(this.#notifierPériodeFixture.notifiéeLe),
         notifiéePar: Email.convertirEnValueType(this.#notifierPériodeFixture.notifiéePar),
       }),
+      ...(this.#importerPériodeFixture.aÉtéCréé && {
+        importéePar: Email.convertirEnValueType(this.#importerPériodeFixture.importéePar),
+        importInitiéPar: Email.convertirEnValueType(this.#importerPériodeFixture.importéePar),
+        importéeLe: DateTime.convertirEnValueType(this.#importerPériodeFixture.importéeLe),
+      }),
+      projetsEnErreur: this.#importerPériodeFixture.candidatsInvalides.map((c) => c.identifiant),
     };
 
     return expected;

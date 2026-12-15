@@ -93,14 +93,10 @@ const action: FormAction<FormState, typeof schema> = async (
     return {
       status: 'success',
       result: {
-        successMessage: `L'import peut prendre quelques minutes, veuillez patienter avant de consulter la liste des candidatures`,
+        successMessage: `Vous recevrez un email de notification une fois l'import terminé. Cette opération peut prendre quelques minutes.`,
         link: {
-          url: Routes.Candidature.lister({
-            appelOffre,
-            periode,
-            notifie: 'a-notifier',
-          }),
-          label: 'Voir les candidatures importées',
+          url: Routes.Période.consulter(`${appelOffre}#${periode}`),
+          label: 'Voir la période',
         },
         errors: [],
       },
