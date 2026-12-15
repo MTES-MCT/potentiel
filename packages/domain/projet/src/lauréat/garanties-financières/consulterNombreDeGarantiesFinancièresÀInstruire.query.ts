@@ -64,7 +64,7 @@ const joinCandidature = ({ technologie }: JoinCandidatureProps) => ({
   entity: 'candidature' as const,
   on: 'identifiantProjet' as const,
   where: {
-    technologieCalculée: Where.matchAny(technologie),
+    technologieCalculée: technologie?.length ? Where.matchAny(technologie) : undefined,
   },
 });
 
