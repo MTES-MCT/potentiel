@@ -59,38 +59,40 @@ export const NotificationListItem: FC<NotificationListItemProps> = ({
             Consulter
           </Button>
         ) : (
-          <Form action={marquerNotificationLueAction} omitMandatoryFieldsLegend>
-            <input type="hidden" value={domaine} name="domaine" />
-            <input type="hidden" value={id} name="identifiantProjet" />
-            <input type="hidden" value={date.date} name="date" />
-            <div className="flex flex-row items-center gap-4 w-fit">
+          <div className="flex flex-row items-center gap-4 w-fit">
+            <Form action={marquerNotificationLueAction} omitMandatoryFieldsLegend>
+              <input type="hidden" value={domaine} name="domaine" />
+              <input type="hidden" value={id} name="identifiantProjet" />
+              <input type="hidden" value={date.date} name="date" />
+              <input type="hidden" value={linkToDétail} name="redirectUrl" />
               <Button
                 size="small"
                 priority="primary"
+                type="submit"
                 nativeButtonProps={{
-                  type: 'submit',
-                  name: 'retour',
-                  value: mapDomaineNotificationToLink(domaine, id, date.date),
                   'aria-label': `Consulter la notification du changement de ${getDomaineAvecInformationEnregistréeLabel(domaine)} du projet ${nomProjet}`,
                 }}
               >
                 Consulter
               </Button>
-
+            </Form>
+            <Form action={marquerNotificationLueAction} omitMandatoryFieldsLegend>
+              <input type="hidden" value={domaine} name="domaine" />
+              <input type="hidden" value={id} name="identifiantProjet" />
+              <input type="hidden" value={date.date} name="date" />
               <Button
                 size="small"
                 iconId="ri-eye-fill"
                 priority="tertiary no outline"
+                type="submit"
                 nativeButtonProps={{
-                  type: 'submit',
-                  name: 'marquer-lue',
                   'aria-label': `Marquer la notification du changement de ${getDomaineAvecInformationEnregistréeLabel(domaine)} du projet ${nomProjet} comme lue`,
                 }}
               >
                 Marquer comme lue
               </Button>
-            </div>
-          </Form>
+            </Form>
+          </div>
         )
       }
       subtext={<span className="text-sm">En date du {<FormattedDate date={date.date} />}</span>}

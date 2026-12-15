@@ -47,9 +47,7 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
         searchParamsSchema.parse(searchParams);
 
       const appelOffresRegroupés = await getAppelOffresParCycle();
-
       const appelOffresFiltrés = getAppelOffresFiltrés(appelOffresRegroupés, appelOffre);
-
       const appelOffresOptions = [...AppelOffre.cycles, ...appelOffresRegroupés.total];
 
       const notifications = await mediator.send<Notification.ListerNotificationsQuery>({
