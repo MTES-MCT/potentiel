@@ -70,8 +70,8 @@ Alors(
 );
 
 Alors(
-  /^la demande de recours est (archivée|désarchivée) et son statut est (demandé|en-instruction)$/,
-  async function (this: PotentielWorld, état: string, statut: string) {
+  /^la demande de recours a le statut (archivé|demandé)$/,
+  async function (this: PotentielWorld, statut: string) {
     await waitForExpect(async () => {
       const demande = await mediator.send<Éliminé.Recours.ConsulterDemandeRecoursQuery>({
         type: 'Éliminé.Recours.Query.ConsulterDemandeRecours',
@@ -81,14 +81,13 @@ Alors(
         },
       });
       assert(Option.isSome(demande));
-      assert.equal(demande.archivée, état === 'archivée');
       assert.equal(demande.statut.statut, statut);
     });
   },
 );
 
 Alors(
-  /^l'a du recours contient (l'archivage|le désarchivage) par la (dgec|dreal)$/,
+  /^l'historique du recours contient (l'archivage|le désarchivage) par la (dgec|dreal)$/,
   async function (this: PotentielWorld, action: string, rôle: 'dgec' | 'dreal') {
     await waitForExpect(async () => {
       const historique = await mediator.send<Éliminé.Recours.ListerHistoriqueRecoursProjetQuery>({
@@ -110,7 +109,36 @@ Alors(
             item.payload.demandéLe ===
               this.éliminéWorld.recoursWorld.demanderRecoursFixture.demandéLe,
       );
+
       assert.exists(événement);
+    });
+  },
+);
+
+Alors(
+  /^la précédente demande de recours a le statut (archivé|demandé)$/,
+  async function (this: PotentielWorld, statut: string) {
+    const dateDemandeValue = this.éliminéWorld.recoursWorld.dateDemandeArchivée;
+    assert.exists(dateDemandeValue);
+    await waitForExpect(async () => {
+      const demande = await mediator.send<Éliminé.Recours.ConsulterDemandeRecoursQuery>({
+        type: 'Éliminé.Recours.Query.ConsulterDemandeRecours',
+        data: {
+          identifiantProjetValue: this.éliminéWorld.identifiantProjet.formatter(),
+          dateDemandeValue,
+        },
+      });
+      assert(Option.isSome(demande));
+      assert.equal(demande.statut.statut, statut);
+      if (statut === 'demandé') {
+        const recours = await mediator.send<Éliminé.Recours.ConsulterRecoursQuery>({
+          type: 'Éliminé.Recours.Query.ConsulterRecours',
+          data: { identifiantProjetValue: this.éliminéWorld.identifiantProjet.formatter() },
+        });
+        assert(Option.isSome(recours));
+        assert.equal(recours.dateDemande.formatter(), dateDemandeValue);
+        assert.equal(recours.statut.statut, statut);
+      }
     });
   },
 );

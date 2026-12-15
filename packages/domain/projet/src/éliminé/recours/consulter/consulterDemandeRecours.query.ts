@@ -13,7 +13,6 @@ export type ConsulterDemandeRecoursReadModel = {
   identifiantProjet: IdentifiantProjet.ValueType;
   statut: StatutRecours.ValueType;
   autoritéCompétente: AutoritéCompétente.ValueType;
-  archivée: boolean;
   demande: {
     raison: string;
     pièceJustificative: DocumentProjet.ValueType;
@@ -75,7 +74,6 @@ const mapToReadModel = (result: DemandeRecoursEntity) => {
     identifiantProjet: IdentifiantProjet.convertirEnValueType(result.identifiantProjet),
     statut: StatutRecours.convertirEnValueType(result.statut),
     autoritéCompétente: AutoritéCompétente.convertirEnValueType(result.autoritéCompétente),
-    archivée: result.archivée === true,
     demande: {
       demandéLe: DateTime.convertirEnValueType(result.demande.demandéLe),
       demandéPar: Email.convertirEnValueType(result.demande.demandéPar),

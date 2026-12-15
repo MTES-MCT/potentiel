@@ -56,7 +56,6 @@ export default async function Page(props: PageProps) {
           actions={mapToActions({
             rôle: utilisateur.rôle,
             statut: recours.statut.statut,
-            archivée: recours.archivée === true,
           })}
           historique={historique.items.map((item) =>
             mapToRecoursTimelineItemProps(
@@ -73,7 +72,6 @@ export default async function Page(props: PageProps) {
 type MapToActionsProps = {
   rôle: Role.ValueType;
   statut: Éliminé.Recours.StatutRecours.RawType;
-  archivée: boolean;
 };
 
 const mapToActions = (props: MapToActionsProps): ReadonlyArray<AvailableRecoursAction> => {
@@ -114,11 +112,10 @@ const mapToActions = (props: MapToActionsProps): ReadonlyArray<AvailableRecoursA
     )
     .otherwise(() => []);
 
-  if (props.archivée && props.rôle.aLaPermission('recours.désarchiver')) {
+  if (props.statut === 'archivé' && props.rôle.aLaPermission('recours.désarchiver')) {
     return [...actions, 'désarchiver'];
   }
   if (
-    !props.archivée &&
     props.rôle.aLaPermission('recours.archiver') &&
     ['demandé', 'en-instruction'].includes(props.statut)
   ) {

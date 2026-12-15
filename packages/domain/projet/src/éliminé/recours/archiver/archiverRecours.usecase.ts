@@ -9,6 +9,7 @@ export type ArchiverRecoursUseCase = Message<
   'Éliminé.Recours.UseCase.ArchiverRecours',
   {
     identifiantProjetValue: string;
+    demandéLeValue: string;
     dateArchivageValue: string;
     identifiantUtilisateurValue: string;
   }
@@ -20,6 +21,7 @@ export const registerArchiverRecoursUseCase = () => {
       type: 'Éliminé.Recours.Command.ArchiverRecours',
       data: {
         identifiantProjet: IdentifiantProjet.convertirEnValueType(data.identifiantProjetValue),
+        demandéLe: DateTime.convertirEnValueType(data.demandéLeValue),
         dateArchivage: DateTime.convertirEnValueType(data.dateArchivageValue),
         identifiantUtilisateur: Email.convertirEnValueType(data.identifiantUtilisateurValue),
       },

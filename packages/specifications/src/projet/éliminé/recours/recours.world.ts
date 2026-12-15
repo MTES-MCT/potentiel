@@ -8,6 +8,7 @@ import { PasserRecoursEnInstructionFixture } from './fixtures/passerRecoursEnIns
 import { RejeterRecoursFixture } from './fixtures/rejeterRecours.fixture.js';
 
 export class RecoursWord {
+  dateDemandeArchivée?: string;
   #accorderRecoursFixture: AccorderRecoursFixture;
 
   get accorderRecoursFixture() {
@@ -63,7 +64,6 @@ export class RecoursWord {
 
     const expected: Éliminé.Recours.ConsulterDemandeRecoursReadModel = {
       statut,
-      archivée: false,
       identifiantProjet,
       autoritéCompétente: Éliminé.Recours.AutoritéCompétente.dgec,
       demande: {

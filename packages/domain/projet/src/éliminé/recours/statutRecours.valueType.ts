@@ -10,6 +10,7 @@ export const statuts = [
   'demandé',
   'rejeté',
   'en-instruction',
+  'archivé',
   'inconnu',
 ] as const;
 
@@ -26,6 +27,7 @@ export type ValueType<Type extends RawType = RawType> = ReadonlyValueType<{
   estDemandé: () => boolean;
   estEnCours: () => boolean;
   estEnInstruction: () => boolean;
+  estArchivé: () => boolean;
   vérifierQueLeChangementDeStatutEstPossibleEn: (nouveauStatut: ValueType) => void;
 }>;
 
@@ -55,6 +57,9 @@ export const bind = <Type extends RawType = RawType>({
     estEnInstruction() {
       return this.statut === 'en-instruction';
     },
+    estArchivé() {
+      return this.statut === 'archivé';
+    },
     estEnCours() {
       return statutsEnCours.includes(this.statut);
     },
@@ -62,6 +67,9 @@ export const bind = <Type extends RawType = RawType>({
       return this.statut === valueType.statut;
     },
     vérifierQueLeChangementDeStatutEstPossibleEn(nouveauStatut: ValueType) {
+      if (this.estArchivé() && !nouveauStatut.estDemandé()) {
+        throw new RecoursArchivéError();
+      }
       if (nouveauStatut.estAccordé()) {
         if (this.estAccordé()) {
           throw new RecoursDéjàAccordéError();
@@ -140,6 +148,7 @@ export const annulé = convertirEnValueType<'annulé'>('annulé');
 export const demandé = convertirEnValueType<'demandé'>('demandé');
 export const rejeté = convertirEnValueType<'rejeté'>('rejeté');
 export const enInstruction = convertirEnValueType<'en-instruction'>('en-instruction');
+export const archivé = convertirEnValueType<'archivé'>('archivé');
 export const inconnu = convertirEnValueType<'inconnu'>('inconnu');
 
 class StatutRecoursInvalideError extends InvalidOperationError {
@@ -171,5 +180,11 @@ class RecoursEnCoursErreur extends InvalidOperationError {
 class RecoursDéjàAnnuléError extends InvalidOperationError {
   constructor() {
     super(`Le recours a déjà été annulé`);
+  }
+}
+
+class RecoursArchivéError extends InvalidOperationError {
+  constructor() {
+    super('La demande de recours est archivée');
   }
 }

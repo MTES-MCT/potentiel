@@ -145,6 +145,7 @@ Quand(
 
     const donnéesCommune = {
       identifiantProjetValue: this.éliminéWorld.identifiantProjet.formatter(),
+      demandéLeValue: this.éliminéWorld.recoursWorld.demanderRecoursFixture.demandéLe,
       identifiantUtilisateurValue:
         rôle === 'dgec'
           ? this.utilisateurWorld.dgecFixture.email
@@ -160,6 +161,7 @@ Quand(
             dateArchivageValue: new Date().toISOString(),
           },
         });
+        this.éliminéWorld.recoursWorld.dateDemandeArchivée = donnéesCommune.demandéLeValue;
       } else {
         await mediator.send<Éliminé.Recours.DésarchiverRecoursUseCase>({
           type: 'Éliminé.Recours.UseCase.DésarchiverRecours',
@@ -175,6 +177,41 @@ Quand(
   },
 );
 
+Quand(`la dgec archive une autre demande de recours`, async function (this: PotentielWorld) {
+  try {
+    await mediator.send<Éliminé.Recours.ArchiverRecoursUseCase>({
+      type: 'Éliminé.Recours.UseCase.ArchiverRecours',
+      data: {
+        identifiantProjetValue: this.éliminéWorld.identifiantProjet.formatter(),
+        demandéLeValue: '2000-01-01T00:00:00.000Z',
+        dateArchivageValue: new Date().toISOString(),
+        identifiantUtilisateurValue: this.utilisateurWorld.dgecFixture.email,
+      },
+    });
+  } catch (error) {
+    this.error = error as Error;
+  }
+});
+
+Quand(`la dgec désarchive la précédente demande de recours`, async function (this: PotentielWorld) {
+  const demandéLeValue = this.éliminéWorld.recoursWorld.dateDemandeArchivée;
+  if (!demandéLeValue) {
+    throw new Error('Aucune demande de recours archivée');
+  }
+  try {
+    await mediator.send<Éliminé.Recours.DésarchiverRecoursUseCase>({
+      type: 'Éliminé.Recours.UseCase.DésarchiverRecours',
+      data: {
+        identifiantProjetValue: this.éliminéWorld.identifiantProjet.formatter(),
+        demandéLeValue,
+        dateDésarchivageValue: new Date().toISOString(),
+        identifiantUtilisateurValue: this.utilisateurWorld.dgecFixture.email,
+      },
+    });
+  } catch (error) {
+    this.error = error as Error;
+  }
+});
 
 export async function accorderRecours(this: PotentielWorld, dateAccordSpécifique?: string) {
   const {
