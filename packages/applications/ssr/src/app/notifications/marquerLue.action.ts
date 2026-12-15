@@ -24,8 +24,8 @@ const action: FormAction<FormState, typeof schema> = async (
   withUtilisateur(async (utilisateur) => {
     const url = redirectUrl ? redirectUrl : Routes.Notification.lister;
 
-    await mediator.send<Notification.MarquerLuUseCase>({
-      type: 'Notification.UseCase.MarquerLu',
+    await mediator.send<Notification.MarquerLueUseCase>({
+      type: 'Notification.UseCase.MarquerLue',
       data: {
         domaineValue: domaine,
         identifiantProjetValue: identifiantProjet,

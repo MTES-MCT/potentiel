@@ -5,8 +5,8 @@ import { AbstractAggregate } from '@potentiel-domain/core';
 
 import type { NotificationAjoutéeEvent } from './ajouter/ajouterNotification.event.js';
 import type { AjouterNotificationOptions } from './ajouter/ajouterNotification.options.js';
-import type { NotificationMarquéeLueEvent } from './marquer-lu/marquerLu.event.js';
-import type { MarquerLuOptions } from './marquer-lu/marquerLu.options.js';
+import type { NotificationMarquéeLueEvent } from './lire/marquerLue.event.js';
+import type { MarquerLueOptions } from './lire/marquerLue.options.js';
 import { NotificationInexistanteError } from './notification.error.js';
 import type { NotificationEvent } from './notification.event.js';
 
@@ -36,7 +36,7 @@ export class NotificationAggregate extends AbstractAggregate<NotificationEvent, 
     await this.publish(event);
   }
 
-  async supprimer({ domaine, identifiantProjet, date }: MarquerLuOptions) {
+  async supprimer({ domaine, identifiantProjet, date }: MarquerLueOptions) {
     const event: NotificationMarquéeLueEvent = {
       type: 'NotificationMarquéeLue-V1',
       payload: {
