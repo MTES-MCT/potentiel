@@ -18,7 +18,7 @@ export const évaluationCarboneSimplifiéeCsvSchema = z
   .union([z.literal('N/A'), z.literal(''), strictlyPositiveNumberSchema])
   .transform((val) => (val === 'N/A' || val === '' ? 0 : val));
 export const technologieCsvSchema = z
-  .union([z.enum(['N/A', 'Eolien', 'Hydraulique', 'PV']), z.literal('')])
+  .union([z.enum(['N/A', 'Eolien', 'Hydroélectrique', 'PV']), z.literal('')])
   .optional()
   .transform((val) => val || 'N/A');
 

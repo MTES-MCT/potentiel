@@ -7,7 +7,7 @@ import {
   type ReadonlyValueType,
 } from '@potentiel-domain/core';
 
-export const types = ['pv', 'eolien', 'hydraulique', 'N/A'] as const;
+export const types = ['pv', 'eolien', 'hydroélectrique', 'N/A'] as const;
 export type RawType = (typeof types)[number];
 
 export type ValueType<T extends RawType = RawType> = ReadonlyValueType<{
@@ -61,13 +61,13 @@ export const déterminer = ({
   return match(technologie)
     .with('eolien', () => éolien)
     .with('pv', () => photovoltaïque)
-    .with('hydraulique', () => hydraulique)
+    .with('hydroélectrique', () => hydroélectrique)
     .exhaustive();
 };
 
 export const photovoltaïque = convertirEnValueType<'pv'>('pv');
 export const éolien = convertirEnValueType<'eolien'>('eolien');
-export const hydraulique = convertirEnValueType<'hydraulique'>('hydraulique');
+export const hydroélectrique = convertirEnValueType<'hydroélectrique'>('hydroélectrique');
 export const nonApplicable = convertirEnValueType<'N/A'>('N/A');
 
 class TypeTechnologieInvalideError extends InvalidOperationError {

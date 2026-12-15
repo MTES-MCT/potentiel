@@ -1,7 +1,7 @@
 import { AppelOffre } from '@potentiel-domain/appel-offre';
 
 import type { DéfinirFiltresFormKeys } from './définirFiltres.action';
-import { getFilterLabel } from './getfilterLabel';
+import { getFilterLabel } from './getFilterLabel';
 
 export type ListFilterItem<T = string> = {
   inputName: T;

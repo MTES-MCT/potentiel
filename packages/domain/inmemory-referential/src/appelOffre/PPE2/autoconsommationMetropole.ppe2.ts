@@ -58,7 +58,7 @@ Des délais supplémentaires pour l’Achèvement ou, pour ce qui concerne l’�
             min: 0.8,
             max: 1.4,
           },
-          hydraulique: {
+          hydroélectrique: {
             min: 0.9,
             max: 1.4,
           },
@@ -81,7 +81,7 @@ export const autoconsommationMetropolePPE2: AppelOffre.AppelOffreReadModel = {
     'https://www.cre.fr/documents/Appels-d-offres/appel-d-offres-portant-sur-la-realisation-et-l-exploitation-d-installations-de-production-d-electricite-a-partir-d-energies-renouvelables-en-autoco3',
   // dans les faits, seulement PV pour le moment (P1 à 4), mais théoriquement possible
   multiplesTechnologies: true,
-  unitePuissance: { eolien: 'MW', hydraulique: 'MW', pv: 'MWc' },
+  unitePuissance: { eolien: 'MW', hydroélectrique: 'MW', pv: 'MWc' },
   champsSupplémentaires: {
     typologieInstallation: { type: 'optionnel' },
     coefficientKChoisi: { type: 'défaut', valeur: false },
@@ -125,7 +125,7 @@ export const autoconsommationMetropolePPE2: AppelOffre.AppelOffreReadModel = {
             min: 0.8,
             max: 1.2,
           },
-          hydraulique: {
+          hydroélectrique: {
             min: 0.9,
             max: 1.1,
           },
@@ -144,7 +144,7 @@ export const autoconsommationMetropolePPE2: AppelOffre.AppelOffreReadModel = {
     },
     modification: { ...defaultModifications, typologieInstallation: true },
   },
-  délaiRéalisationEnMois: { eolien: 36, pv: 30, hydraulique: 0 },
+  délaiRéalisationEnMois: { eolien: 36, pv: 30, hydroélectrique: 0 },
   delaiRealisationTexte:
     'trente (30) mois pour les installations photovoltaïques ou trente-six (36) mois pour les installations éoliennes',
   paragraphePrixReference: '7.2',
