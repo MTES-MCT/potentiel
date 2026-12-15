@@ -12,6 +12,8 @@ import type {
 import type { AccorderOptions } from './accorder/recoursAccordé.options.js';
 import type { RecoursAnnuléEvent } from './annuler/annulerRecours.event.js';
 import type { AnnulerOptions } from './annuler/annulerRecours.options.js';
+import type { RecoursArchivéEvent } from './archiver/recoursArchivé.event.js';
+import type { RecoursDésarchivéEvent } from './archiver/recoursDésarchivé.event.js';
 import type { RecoursDemandéEvent } from './demander/demanderRecours.event.js';
 import type { DemanderOptions } from './demander/demanderRecours.options.js';
 import type { RecoursPasséEnInstructionEvent } from './instruire/passerRecoursEnInstruction.event.js';
@@ -21,7 +23,10 @@ import {
   DateRecoursAvantDateNotificationError,
   DateRecoursDansLeFuturError,
   DateRéponseSignéeAntérieureÀDateDemandeRecours,
+  DemandeRecoursPasEnCoursError,
+  RecoursDéjàArchivéError,
   RecoursDéjàEnInstructionAvecLeMêmeUtilisateurDgecError,
+  RecoursPasArchivéError,
   ÉliminéInexistantError,
 } from './recours.error.js';
 import type { RecoursEvent } from './recours.event.js';
@@ -37,9 +42,56 @@ export class RecoursAggregate extends AbstractAggregate<RecoursEvent, 'recours',
   };
 
   #dateDemande?: DateTime.ValueType;
+  #archivée = false;
 
   get éliminé() {
     return this.parent;
+  }
+
+  async archiver({
+    dateArchivage,
+    identifiantUtilisateur,
+  }: {
+    dateArchivage: DateTime.ValueType;
+    identifiantUtilisateur: Email.ValueType;
+  }) {
+    this.vérifierQueDemandeRecoursExiste();
+    if (!this.#statut.estEnCours()) {
+      throw new DemandeRecoursPasEnCoursError();
+    }
+    if (this.#archivée) {
+      throw new RecoursDéjàArchivéError();
+    }
+    const event: RecoursArchivéEvent = {
+      type: 'RecoursArchivé-V1',
+      payload: {
+        identifiantProjet: this.éliminé.projet.identifiantProjet.formatter(),
+        archivéLe: dateArchivage.formatter(),
+        archivéPar: identifiantUtilisateur.formatter(),
+      },
+    };
+    await this.publish(event);
+  }
+
+  async désarchiver({
+    dateDésarchivage,
+    identifiantUtilisateur,
+  }: {
+    dateDésarchivage: DateTime.ValueType;
+    identifiantUtilisateur: Email.ValueType;
+  }) {
+    if (!this.#archivée) {
+      throw new RecoursPasArchivéError();
+    }
+    const event: RecoursDésarchivéEvent = {
+      type: 'RecoursDésarchivé-V1',
+      payload: {
+        identifiantProjet: this.éliminé.projet.identifiantProjet.formatter(),
+        désarchivéLe: dateDésarchivage.formatter(),
+        désarchivéPar: identifiantUtilisateur.formatter(),
+      },
+    };
+    await this.publish(event);
   }
 
   async accorder({
@@ -225,6 +277,8 @@ export class RecoursAggregate extends AbstractAggregate<RecoursEvent, 'recours',
         },
         (event) => this.applyRecoursPasséEnInstructionV1(event),
       )
+      .with({ type: 'RecoursArchivé-V1' }, (event) => this.applyRecoursArchivéV1(event))
+      .with({ type: 'RecoursDésarchivé-V1' }, (event) => this.applyRecoursDésarchivéV1(event))
       .exhaustive();
   }
 
@@ -255,6 +309,14 @@ export class RecoursAggregate extends AbstractAggregate<RecoursEvent, 'recours',
     this.instruction = {
       instruitPar: Email.convertirEnValueType(passéEnInstructionPar),
     };
+  }
+
+  private applyRecoursArchivéV1(_: RecoursArchivéEvent) {
+    this.#archivée = true;
+  }
+
+  private applyRecoursDésarchivéV1(_: RecoursDésarchivéEvent) {
+    this.#archivée = false;
   }
 
   private vérifierQueDemandeRecoursExiste(): DateTime.ValueType {

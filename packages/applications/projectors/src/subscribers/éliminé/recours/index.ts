@@ -6,7 +6,9 @@ import type { RebuildTriggered } from '@potentiel-infrastructure/pg-event-sourci
 
 import { recoursAccordéProjector } from './recoursAccordé.projector.js';
 import { recoursAnnuléProjector } from './recoursAnnulé.projector.js';
+import { recoursArchivéProjector } from './recoursArchivé.projector.js';
 import { recoursDemandéProjector } from './recoursDemandé.projector.js';
+import { recoursDésarchivéProjector } from './recoursDésarchivé.projector.js';
 import { recoursPasséEnInstructionProjector } from './recoursPasséEnInstruction.projector.js';
 import { recoursRebuildTriggeredProjector } from './recoursRebuildTriggered.projector.js';
 import { recoursRejetéProjector } from './recoursRejeté.projector.js';
@@ -24,6 +26,8 @@ export const register = () => {
       .with({ type: 'RecoursRejeté-V1' }, recoursRejetéProjector)
       .with({ type: 'RecoursAnnulé-V1' }, recoursAnnuléProjector)
       .with({ type: 'RecoursPasséEnInstruction-V1' }, recoursPasséEnInstructionProjector)
+      .with({ type: 'RecoursArchivé-V1' }, recoursArchivéProjector)
+      .with({ type: 'RecoursDésarchivé-V1' }, recoursDésarchivéProjector)
       .exhaustive();
 
   mediator.register('System.Projector.Eliminé.Recours', handler);

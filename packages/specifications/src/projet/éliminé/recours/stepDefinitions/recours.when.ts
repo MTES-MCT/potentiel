@@ -133,6 +133,49 @@ Quand(
   },
 );
 
+Quand(
+  /^la (dgec|dreal) (archive|désarchive) la demande de recours$/,
+  async function (this: PotentielWorld, rôle: 'dgec' | 'dreal', action: 'archive' | 'désarchive') {
+    this.notificationEmailWorld.resetNotificationsEmail();
+    if (rôle === 'dreal' && !this.utilisateurWorld.drealFixture.aÉtéCréé) {
+      this.utilisateurWorld.drealFixture.créer({
+        région: this.candidatureWorld.importerCandidature.values.localitéValue.région,
+      });
+    }
+
+    const donnéesCommune = {
+      identifiantProjetValue: this.éliminéWorld.identifiantProjet.formatter(),
+      identifiantUtilisateurValue:
+        rôle === 'dgec'
+          ? this.utilisateurWorld.dgecFixture.email
+          : this.utilisateurWorld.drealFixture.email,
+    };
+
+    try {
+      if (action === 'archive') {
+        await mediator.send<Éliminé.Recours.ArchiverRecoursUseCase>({
+          type: 'Éliminé.Recours.UseCase.ArchiverRecours',
+          data: {
+            ...donnéesCommune,
+            dateArchivageValue: new Date().toISOString(),
+          },
+        });
+      } else {
+        await mediator.send<Éliminé.Recours.DésarchiverRecoursUseCase>({
+          type: 'Éliminé.Recours.UseCase.DésarchiverRecours',
+          data: {
+            ...donnéesCommune,
+            dateDésarchivageValue: new Date().toISOString(),
+          },
+        });
+      }
+    } catch (error) {
+      this.error = error as Error;
+    }
+  },
+);
+
+
 export async function accorderRecours(this: PotentielWorld, dateAccordSpécifique?: string) {
   const {
     accordéLe,

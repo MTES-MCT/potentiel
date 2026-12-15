@@ -1,3 +1,4 @@
+import Badge from '@codegouvfr/react-dsfr/Badge';
 import type { FC } from 'react';
 
 import { DateTime, Email } from '@potentiel-domain/common';
@@ -14,6 +15,7 @@ import { ActionsList } from '@/components/templates/ActionsList.template';
 import { ColumnPageTemplate } from '@/components/templates/ColumnPage.template';
 import { AccorderRecours } from './accorder/AccorderRecours.form';
 import { annulerRecoursAction } from './annuler/annulerRecours.action';
+import { ArchivageRecours } from './archiver/ArchivageRecours.form';
 import { passerRecoursEnInstructionAction } from './passerEnInstruction/passerRecoursEnInstruction.action';
 import { RejeterRecours } from './rejeter/RejeterRecours.form';
 
@@ -21,6 +23,8 @@ export type AvailableRecoursAction =
   | 'accorder'
   | 'rejeter'
   | 'annuler'
+  | 'archiver'
+  | 'désarchiver'
   | 'passer-en-instruction'
   | 'reprendre-instruction';
 
@@ -41,9 +45,10 @@ export const DétailsRecoursPage: FC<DétailsRecoursPageProps> = ({
     heading={<Heading1>Demande de recours</Heading1>}
     leftColumn={
       <>
-        <div className="flex flex-row gap-4">
+        <div className="flex flex-row gap-4 items-center">
           <Heading2>Détails</Heading2>
           <StatutDemandeBadge statut={recours.statut.statut} />
+          {recours.archivée && <Badge>Classé sans suite</Badge>}
         </div>
         <div className="flex flex-col gap-2">
           <div className="text-xs italic">
@@ -131,6 +136,13 @@ const mapToActionComponents = ({
           description: 'Êtes-vous sûr de vouloir annuler ce recours ?',
         }}
         formValues={{ identifiantProjet }}
+      />
+    )}
+    {(actions.includes('archiver') || actions.includes('désarchiver')) && (
+      <ArchivageRecours
+        identifiantProjet={identifiantProjet}
+        demandéLe={DateTime.bind(date).formatter()}
+        archivée={actions.includes('désarchiver')}
       />
     )}
   </ActionsList>

@@ -47,4 +47,14 @@ export const mapToRecoursTimelineItemProps = (
       },
       mapToRecoursPasséEnInstructionTimelineItemProp,
     )
+    .with({ type: 'RecoursArchivé-V1' }, ({ payload }) => ({
+      date: payload.archivéLe,
+      actor: payload.archivéPar,
+      title: 'Demande de recours archivée',
+    }))
+    .with({ type: 'RecoursDésarchivé-V1' }, ({ payload }) => ({
+      date: payload.désarchivéLe,
+      actor: payload.désarchivéPar,
+      title: 'Demande de recours désarchivée',
+    }))
     .exhaustive();

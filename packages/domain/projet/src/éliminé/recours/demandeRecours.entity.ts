@@ -9,6 +9,7 @@ export type DemandeRecoursEntity = Entity<
     statut: string;
     autoritéCompétente: AutoritéCompétente.RawType;
     miseÀJourLe: string;
+    archivée?: boolean;
 
     demande: {
       demandéPar: string;
