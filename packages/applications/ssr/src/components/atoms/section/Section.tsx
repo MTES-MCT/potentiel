@@ -23,7 +23,7 @@ export const Section = ({ title, children, picto, className = '', filters }: Sec
       className,
     )}
   >
-    <div className="flex flex-row items-center gap-8">
+    <div className="flex flex-col md:flex-row items-center gap-8">
       <Heading3 as="h2" className="flex gap-4 items-center mb-1">
         {picto && <span>{picto}</span>}
         {title}
