@@ -5,10 +5,10 @@ import type { LoadAggregate } from '@potentiel-domain/core';
 import type { IdentifiantProjet } from '@potentiel-domain/projet';
 
 import { NotificationAggregate } from '../notification.aggregate.js';
-import type { NotificationMarquéeLueEvent } from './marquerLu.event.js';
+import type { NotificationMarquéeLueEvent } from './marquerLue.event.js';
 
-export type MarquerLuCommand = Message<
-  'Notification.Command.MarquerLu',
+export type MarquerLueCommand = Message<
+  'Notification.Command.MarquerLue',
   {
     identifiantUtilisateur: Email.ValueType;
     domaine: NotificationMarquéeLueEvent['payload']['domaine'];
@@ -17,8 +17,8 @@ export type MarquerLuCommand = Message<
   }
 >;
 
-export const registerMarquerLuCommand = (loadAggregate: LoadAggregate) => {
-  const handler: MessageHandler<MarquerLuCommand> = async ({
+export const registerMarquerLueCommand = (loadAggregate: LoadAggregate) => {
+  const handler: MessageHandler<MarquerLueCommand> = async ({
     identifiantUtilisateur,
     domaine,
     identifiantProjet,
@@ -37,5 +37,5 @@ export const registerMarquerLuCommand = (loadAggregate: LoadAggregate) => {
     });
   };
 
-  mediator.register('Notification.Command.MarquerLu', handler);
+  mediator.register('Notification.Command.MarquerLue', handler);
 };
