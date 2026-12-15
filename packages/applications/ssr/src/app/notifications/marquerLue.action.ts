@@ -12,15 +12,18 @@ const schema = zod.object({
   domaine: zod.string().min(1),
   identifiantProjet: zod.string().min(1),
   date: zod.string().min(1),
+  redirectUrl: zod.string().min(1).optional(),
 });
 
 export type MarquerLuFormKeys = keyof zod.infer<typeof schema>;
 
 const action: FormAction<FormState, typeof schema> = async (
   _,
-  { identifiantProjet, domaine, date },
+  { identifiantProjet, domaine, date, redirectUrl },
 ) =>
   withUtilisateur(async (utilisateur) => {
+    const url = redirectUrl ? redirectUrl : Routes.Notification.lister;
+
     await mediator.send<Notification.MarquerLuUseCase>({
       type: 'Notification.UseCase.MarquerLu',
       data: {
@@ -35,7 +38,7 @@ const action: FormAction<FormState, typeof schema> = async (
       status: 'success',
       hideSuccessMessage: true,
       redirection: {
-        url: Routes.Notification.lister,
+        url,
       },
     };
   });

@@ -31,18 +31,21 @@ Quand('la dreal marque la notification comme lue', async function (this: Potenti
   }
 });
 
-Quand('la dreal marque une notification inexistante comme lue', async function (this: PotentielWorld) {
-  try {
-    await mediator.send<Notification.MarquerLuUseCase>({
-      type: 'Notification.UseCase.MarquerLu',
-      data: {
-        domaineValue: 'représentantLégal',
-        identifiantProjetValue: this.lauréatWorld.identifiantProjet.formatter(),
-        identifiantUtilisateurValue: this.utilisateurWorld.drealFixture.email,
-        dateValue: DateTime.now().formatter(),
-      },
-    });
-  } catch (error) {
-    this.error = error as Error;
-  }
-});
+Quand(
+  'la dreal marque une notification inexistante comme lue',
+  async function (this: PotentielWorld) {
+    try {
+      await mediator.send<Notification.MarquerLuUseCase>({
+        type: 'Notification.UseCase.MarquerLu',
+        data: {
+          domaineValue: 'représentantLégal',
+          identifiantProjetValue: this.lauréatWorld.identifiantProjet.formatter(),
+          identifiantUtilisateurValue: this.utilisateurWorld.drealFixture.email,
+          dateValue: DateTime.now().formatter(),
+        },
+      });
+    } catch (error) {
+      this.error = error as Error;
+    }
+  },
+);
