@@ -1,6 +1,8 @@
 'use client';
 
+import Badge from '@codegouvfr/react-dsfr/Badge';
 import Button from '@codegouvfr/react-dsfr/Button';
+import { useRouter } from 'next/navigation';
 import type { FC } from 'react';
 import { match } from 'ts-pattern';
 
@@ -29,8 +31,11 @@ export const NotificationListItem: FC<NotificationListItemProps> = ({
   date,
   domaine,
   nomProjet,
+  estLue,
 }) => {
   const id = IdentifiantProjet.bind(identifiantProjet).formatter();
+  const linkToDétail = mapDomaineNotificationToLink(domaine, id, date.date);
+  const router = useRouter();
 
   return (
     <ListItem
@@ -42,41 +47,62 @@ export const NotificationListItem: FC<NotificationListItemProps> = ({
         />
       }
       actions={
-        <Form action={marquerNotificationLueAction} omitMandatoryFieldsLegend>
-          <input type="hidden" value={domaine} name="domaine" />
-          <input type="hidden" value={id} name="identifiantProjet" />
-          <input type="hidden" value={date.date} name="date" />
-          <div className="flex flex-row items-center gap-4 w-fit">
-            <Button
-              size="small"
-              priority="primary"
-              nativeButtonProps={{
-                type: 'submit',
-                name: 'redirectUrl',
-                value: mapDomaineNotificationToLink(domaine, id, date.date),
-                'aria-label': `Consulter la notification du changement de ${getDomaineAvecInformationEnregistréeLabel(domaine)} du projet ${nomProjet}`,
-              }}
-            >
-              Consulter
-            </Button>
-            <Button
-              size="small"
-              iconId="ri-eye-fill"
-              priority="tertiary no outline"
-              nativeButtonProps={{
-                type: 'submit',
-                value: 'marquer-lue',
-                'aria-label': `Marquer la notification du changement de ${getDomaineAvecInformationEnregistréeLabel(domaine)} du projet ${nomProjet} comme lue`,
-              }}
-            >
-              Marquer comme lue
-            </Button>
-          </div>
-        </Form>
+        estLue ? (
+          <Button
+            size="small"
+            priority="primary"
+            onClick={() => router.push(linkToDétail)}
+            nativeButtonProps={{
+              'aria-label': `Consulter la notification du changement de ${getDomaineAvecInformationEnregistréeLabel(domaine)} du projet ${nomProjet}`,
+            }}
+          >
+            Consulter
+          </Button>
+        ) : (
+          <Form action={marquerNotificationLueAction} omitMandatoryFieldsLegend>
+            <input type="hidden" value={domaine} name="domaine" />
+            <input type="hidden" value={id} name="identifiantProjet" />
+            <input type="hidden" value={date.date} name="date" />
+            <div className="flex flex-row items-center gap-4 w-fit">
+              <Button
+                size="small"
+                priority="primary"
+                nativeButtonProps={{
+                  type: 'submit',
+                  name: 'retour',
+                  value: mapDomaineNotificationToLink(domaine, id, date.date),
+                  'aria-label': `Consulter la notification du changement de ${getDomaineAvecInformationEnregistréeLabel(domaine)} du projet ${nomProjet}`,
+                }}
+              >
+                Consulter
+              </Button>
+
+              <Button
+                size="small"
+                iconId="ri-eye-fill"
+                priority="tertiary no outline"
+                nativeButtonProps={{
+                  type: 'submit',
+                  name: 'marquer-lue',
+                  'aria-label': `Marquer la notification du changement de ${getDomaineAvecInformationEnregistréeLabel(domaine)} du projet ${nomProjet} comme lue`,
+                }}
+              >
+                Marquer comme lue
+              </Button>
+            </div>
+          </Form>
+        )
       }
       subtext={<span className="text-sm">En date du {<FormattedDate date={date.date} />}</span>}
     >
-      <StatutDemandeBadge statut="information-enregistrée" />
+      <div className="flex gap-2">
+        <StatutDemandeBadge statut="information-enregistrée" small />
+        {!estLue && (
+          <Badge severity="new" small>
+            Non Lue
+          </Badge>
+        )}
+      </div>
     </ListItem>
   );
 };
@@ -104,5 +130,5 @@ const mapDomaineNotificationToLink = (
     .with('représentant-légal', () =>
       Routes.ReprésentantLégal.changement.détails(identifiantProjet, date),
     )
-    .otherwise(() => '#');
+    .otherwise(() => Routes.Notification.lister);
 };

@@ -19,6 +19,7 @@ setupLocale();
 
 export type ActionResult = {
   successMessage?: string;
+  hideSuccessMessage?: true;
   link?: {
     url: string;
     label: string;
@@ -123,8 +124,6 @@ export const formAction =
         },
         {} as Record<string, unknown>,
       );
-
-      console.log('viovio', dataReduced);
 
       const data = schema
         ? await schema.parseAsync(unflatten(dataReduced))
