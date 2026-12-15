@@ -123,7 +123,7 @@ namespace Achevement {
       | "financement-participatif"
       | "investissement-participatif";
 
-    /** 
+    /**
    *  Prix de référence (€/MWh) 
    // 🍀 Domaine Candidature
    * */
