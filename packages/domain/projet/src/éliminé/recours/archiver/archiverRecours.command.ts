@@ -8,6 +8,7 @@ export type ArchiverRecoursCommand = Message<
   'Éliminé.Recours.Command.ArchiverRecours',
   {
     identifiantProjet: IdentifiantProjet.ValueType;
+    demandéLe: DateTime.ValueType;
     dateArchivage: DateTime.ValueType;
     identifiantUtilisateur: Email.ValueType;
   }
@@ -17,6 +18,7 @@ export const registerArchiverRecoursCommand = (getProjetAggregateRoot: GetProjet
   const handler: MessageHandler<ArchiverRecoursCommand> = async (data) => {
     const projet = await getProjetAggregateRoot(data.identifiantProjet);
     await projet.éliminé.recours.archiver({
+      demandéLe: data.demandéLe,
       dateArchivage: data.dateArchivage,
       identifiantUtilisateur: data.identifiantUtilisateur,
     });

@@ -1,16 +1,18 @@
-import { Where } from '@potentiel-domain/entity';
-import type { Éliminé } from '@potentiel-domain/projet';
-import { updateManyProjections } from '@potentiel-infrastructure/pg-projection-write';
+import { Éliminé } from '@potentiel-domain/projet';
+import { updateOneProjection } from '@potentiel-infrastructure/pg-projection-write';
 
 export const recoursDésarchivéProjector = async ({
-  payload: { identifiantProjet },
+  payload: { identifiantProjet, demandéLe, désarchivéLe },
 }: Éliminé.Recours.RecoursDésarchivéEvent) => {
-  await updateManyProjections<Éliminé.Recours.DemandeRecoursEntity>(
-    `demande-recours`,
+  await updateOneProjection<Éliminé.Recours.DemandeRecoursEntity>(
+    `demande-recours|${identifiantProjet}#${demandéLe}`,
     {
-      identifiantProjet: Where.equal(identifiantProjet),
-      statut: Where.matchAny(Éliminé.Recours.StatutRecours.statutsEnCours),
+      statut: Éliminé.Recours.StatutRecours.demandé.statut,
+      miseÀJourLe: désarchivéLe,
+      demande: { instruction: undefined },
     },
-    { archivée: false },
   );
+  await updateOneProjection<Éliminé.Recours.RecoursEntity>(`recours|${identifiantProjet}`, {
+    dernièreDemande: { date: demandéLe, statut: Éliminé.Recours.StatutRecours.demandé.statut },
+  });
 };

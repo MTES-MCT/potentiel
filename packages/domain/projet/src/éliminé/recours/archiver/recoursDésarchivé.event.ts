@@ -7,6 +7,7 @@ export type RecoursDésarchivéEvent = DomainEvent<
   'RecoursDésarchivé-V1',
   {
     identifiantProjet: IdentifiantProjet.RawType;
+    demandéLe: DateTime.RawType;
     désarchivéLe: DateTime.RawType;
     désarchivéPar: Email.RawType;
   }

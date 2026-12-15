@@ -52,3 +52,9 @@ export class DemandeRecoursPasEnCoursError extends InvalidOperationError {
     super("La demande de recours n'est pas en cours");
   }
 }
+
+export class DésarchivageRecoursEnCoursError extends InvalidOperationError {
+  constructor() {
+    super('Un autre recours est déjà en cours');
+  }
+}

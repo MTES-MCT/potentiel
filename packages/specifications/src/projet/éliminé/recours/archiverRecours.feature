@@ -9,18 +9,18 @@ Fonctionnalité: Archiver et désarchiver une demande de recours
     Plan du scénario: Une demande non traitée peut être archivée puis désarchivée
         Etant donné une demande de recours <état> pour le projet éliminé
         Quand la <acteur> archive la demande de recours
-        Alors la demande de recours est archivée et son statut est <statut>
+        Alors la demande de recours a le statut archivé
         Et l'historique du recours contient l'archivage par la <acteur>
         Et aucun email n'a été envoyé au porteur
         Quand la <autre acteur> désarchive la demande de recours
-        Alors la demande de recours est désarchivée et son statut est <statut>
+        Alors la demande de recours a le statut demandé
         Et l'historique du recours contient le désarchivage par la <autre acteur>
         Et aucun email n'a été envoyé au porteur
 
         Exemples:
-            | état           | statut         | acteur | autre acteur |
-            | en cours       | demandé        | dgec   | dreal        |
-            | en instruction | en-instruction | dreal  | dgec         |
+            | état           | acteur | autre acteur |
+            | en cours       | dgec   | dreal        |
+            | en instruction | dreal  | dgec         |
 
     Scénario: Une demande déjà archivée ne peut pas être archivée à nouveau
         Etant donné une demande de recours en cours pour le projet éliminé
@@ -44,8 +44,29 @@ Fonctionnalité: Archiver et désarchiver une demande de recours
             | annulée  |
             | rejetée  |
 
-    Scénario: Une date de demande incorrecte ne permet pas d'archiver un autre recours
+    Scénario: Impossible d'archiver une autre demande
         Etant donné une demande de recours en cours pour le projet éliminé
         Quand la dgec archive une autre demande de recours
         Alors la dgec devrait être informé que "La demande de recours n'est pas en cours"
 
+    Scénario: Une nouvelle demande peut être déposée après archivage
+        Etant donné une demande de recours en cours pour le projet éliminé
+        Quand la dgec archive la demande de recours
+        Et le porteur demande le recours pour le projet éliminé
+        Alors le recours du projet éliminé devrait être de nouveau demandé
+        Et la précédente demande de recours a le statut archivé
+
+    Scénario: Impossible de désarchiver si une autre demande est en cours
+        Etant donné une demande de recours en cours pour le projet éliminé
+        Quand la dgec archive la demande de recours
+        Et le porteur demande le recours pour le projet éliminé
+        Et la dgec désarchive la précédente demande de recours
+        Alors la dgec devrait être informé que "Un autre recours est déjà en cours"
+
+    Scénario: Une demande précédente peut être désarchivée après le rejet du nouveau recours
+        Etant donné une demande de recours en cours pour le projet éliminé
+        Quand la dgec archive la demande de recours
+        Et le porteur demande le recours pour le projet éliminé
+        Et la dgec rejette le recours pour le projet éliminé
+        Et la dgec désarchive la précédente demande de recours
+        Alors la précédente demande de recours a le statut demandé
