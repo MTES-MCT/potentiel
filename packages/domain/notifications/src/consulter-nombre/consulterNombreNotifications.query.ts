@@ -10,6 +10,7 @@ export type ConsulterNombreNotificationsQuery = Message<
   'Notification.Query.ConsulterNombreNotifications',
   {
     identifiantUtilisateur: string;
+    estLue?: boolean;
   },
   ConsulterNombreNotificationsReadModel
 >;
@@ -23,10 +24,13 @@ export const registerConsulterNombreNotificationsQuery = ({
 }: ConsulterNombreNotificationsQueryDependencies) => {
   const handler: MessageHandler<ConsulterNombreNotificationsQuery> = async ({
     identifiantUtilisateur,
+    estLue,
   }) => {
     const nombreNotifications = await count<NotificationEntity>('notification', {
       where: {
         identifiantUtilisateur: Where.equal(identifiantUtilisateur),
+        estLue:
+          estLue === true ? Where.equal(true) : estLue === false ? Where.equalNull() : undefined,
       },
     });
 

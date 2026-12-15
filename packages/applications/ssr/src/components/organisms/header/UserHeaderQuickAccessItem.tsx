@@ -115,14 +115,15 @@ async function InboxHeaderQuickAccessItem({ utilisateur }: { utilisateur: Utilis
     );
   }
 
-  const nombreNotifications = await mediator.send<Notification.ConsulterNombreNotificationsQuery>({
-    type: 'Notification.Query.ConsulterNombreNotifications',
-    data: { identifiantUtilisateur: utilisateur.identifiantUtilisateur.email },
-  });
+  const nombreNotificationsNonLues =
+    await mediator.send<Notification.ConsulterNombreNotificationsQuery>({
+      type: 'Notification.Query.ConsulterNombreNotifications',
+      data: { identifiantUtilisateur: utilisateur.identifiantUtilisateur.email, estLue: false },
+    });
 
   return (
     <Badge
-      badgeContent={nombreNotifications}
+      badgeContent={nombreNotificationsNonLues}
       max={99}
       showZero={false}
       color="primary"
@@ -130,12 +131,14 @@ async function InboxHeaderQuickAccessItem({ utilisateur }: { utilisateur: Utilis
     >
       <HeaderQuickAccessItem
         quickAccessItem={{
-          iconId: nombreNotifications === 0 ? 'ri-mail-check-line' : 'ri-mail-unread-line',
+          iconId: nombreNotificationsNonLues === 0 ? 'ri-mail-check-line' : 'ri-mail-unread-line',
           linkProps: {
             href: Routes.Notification.lister,
             prefetch: false,
           },
-          text: <div className={clsx({ 'mr-5': nombreNotifications > 0 })}>Notifications</div>,
+          text: (
+            <div className={clsx({ 'mr-5': nombreNotificationsNonLues > 0 })}>Notifications</div>
+          ),
         }}
       />
     </Badge>
