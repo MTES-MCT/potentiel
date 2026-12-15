@@ -21,15 +21,24 @@ const ChiffreClé = ({
   unité,
   symbol: { iconId, description, iconColor },
 }: ChiffreCléProps) => (
-  <div className="flex flex-1 flex-col items-start justify-center w-full" title={description}>
-    <div className="flex flex-row items-center max-lg:gap-4 lg:justify-between w-full">
-      <span className={clsx(Number(valeur) > 0 && 'text-xl')}>
-        {Number(valeur) > 0 ? valeur : '- - -'}
-      </span>
-      <Icon id={iconId} size="lg" className={clsx('opacity-60', iconColor)} />
+  <>
+    <div
+      aria-hidden
+      className="flex flex-1 flex-col items-start justify-center w-full"
+      title={description}
+    >
+      <div className="flex flex-row items-center max-lg:gap-4 lg:justify-between w-full">
+        <span className={clsx(Number(valeur) > 0 && 'text-xl')}>
+          {Number(valeur) > 0 ? valeur : '- - -'}
+        </span>
+        <Icon id={iconId} size="lg" className={clsx('opacity-60', iconColor)} />
+      </div>
+      <div className="italic text-xs">{unité}</div>
     </div>
-    <div className="italic text-xs">{unité}</div>
-  </div>
+    <div className="sr-only">
+      {description} : {valeur} {unité}
+    </div>
+  </>
 );
 type ChiffresClésProjetProps = {
   puissance: {

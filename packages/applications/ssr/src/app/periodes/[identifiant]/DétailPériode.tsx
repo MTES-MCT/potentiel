@@ -154,6 +154,7 @@ const Stat: FC<StatProps> = ({
         className={iconProps.className}
         size={iconProps.size}
         title={iconProps.title}
+        ariaLabel={iconProps.title}
       />
 
       <div className="">

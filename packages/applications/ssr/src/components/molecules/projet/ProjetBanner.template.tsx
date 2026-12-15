@@ -40,6 +40,7 @@ export const ProjetBannerTemplate: FC<ProjetBannerProps> = ({
               <Icon
                 id={symbols.technologie[technologie].iconId}
                 title={symbols.technologie[technologie].description}
+                ariaLabel={symbols.technologie[technologie].description}
                 size="md"
               />
             )}
