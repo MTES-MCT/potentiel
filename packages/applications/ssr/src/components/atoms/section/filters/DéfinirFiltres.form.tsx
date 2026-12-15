@@ -29,7 +29,7 @@ export const DéfinirFiltresForm: FC<DéfinirFiltresFormProps> = ({ userFilters 
   );
 
   return (
-    <>
+    <div className="flex md:flex-row flex-col items-center">
       <Button
         iconId="ri-equalizer-3-fill"
         priority="tertiary no outline"
@@ -75,7 +75,7 @@ export const DéfinirFiltresForm: FC<DéfinirFiltresFormProps> = ({ userFilters 
           ),
         }}
       />
-    </>
+    </div>
   );
 };
 

@@ -31,7 +31,7 @@ export const DemandesDétails = ({
     <div className="italic text-sm">
       Une demande récente est une demande datant de moins d'un mois.
     </div>
-    <div className="flex flex-row flex-wrap gap-2">
+    <div className="flex flex-row flex-wrap md:justify-start justify-center gap-2">
       {demandes.map(({ domain, total, new: newCount }) => (
         <DemandeTile
           key={domain}
