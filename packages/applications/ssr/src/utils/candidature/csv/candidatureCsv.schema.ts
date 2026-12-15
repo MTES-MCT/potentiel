@@ -64,7 +64,7 @@ const historiqueAbandon = [
 
 const technologie = {
   Eolien: 'eolien',
-  Hydraulique: 'hydraulique',
+  hydroélectrique: 'hydroélectrique',
   PV: 'pv',
   'N/A': 'N/A',
 } satisfies Record<string, Candidature.TypeTechnologie.RawType>;

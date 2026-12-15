@@ -45,7 +45,7 @@ Fonctionnalité: Calculer la date d'achèvement prévisionnel
             | appel d'offres | technologie du projet | date notification | date achèvement prévisionnel attendue |
             | PPE2 - Neutre  | pv                    | 2024-10-05        | 2027-04-04                            |
             | PPE2 - Neutre  | eolien                | 2024-10-05        | 2027-10-04                            |
-            | PPE2 - Neutre  | hydraulique           | 2024-10-05        | 2027-10-04                            |
+            | PPE2 - Neutre  | hydroélectrique       | 2024-10-05        | 2027-10-04                            |
 
     Plan du scénario: Appliquer le délai du CDC 2022 lorsqu'un projet lauréat change son cahier des charges pour celui paru le 30/08/2022
         Etant donné le projet lauréat "Du boulodrome de Bordeaux" avec :

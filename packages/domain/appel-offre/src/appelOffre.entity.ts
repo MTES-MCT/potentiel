@@ -224,7 +224,7 @@ export type CahierDesChargesModifié = {
 };
 
 // Technologies
-export const technologies = ['pv', 'eolien', 'hydraulique'] as const;
+export const technologies = ['pv', 'eolien', 'hydroélectrique'] as const;
 export type Technologie = (typeof technologies)[number];
 
 export const cycles = ['CRE4', 'PPE2'] as const;

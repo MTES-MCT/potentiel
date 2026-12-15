@@ -156,7 +156,7 @@ describe('Schéma dépôt', () => {
       assertError(
         result,
         ['technologie'],
-        'Option invalide : une valeur parmi "pv"|"eolien"|"hydraulique"|"N/A" attendue',
+        'Option invalide : une valeur parmi "pv"|"eolien"|"hydroélectrique"|"N/A" attendue',
       );
     });
 

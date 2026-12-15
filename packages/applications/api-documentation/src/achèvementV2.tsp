@@ -123,7 +123,7 @@ namespace Achevement {
       | "financement-participatif"
       | "investissement-participatif";
 
-    /**
+    /** 
    *  Prix de référence (€/MWh) 
    // 🍀 Domaine Candidature
    * */
@@ -191,7 +191,7 @@ namespace Achevement {
       Technologie (dispositif de production) 
     **/
     // 🍀 Domaine Candidature - champ technologieCalculée
-    technologie: "pv" | "eolien" | "hydraulique";
+    technologie: "pv" | "eolien" | "hydroélectrique";
 
     /* Coordonnées géodésiques WGS84 */
     // 🍀 Domaine Lauréat

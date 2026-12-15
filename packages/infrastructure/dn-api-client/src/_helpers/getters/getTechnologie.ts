@@ -11,6 +11,6 @@ export const getTechnologie = <T extends Record<string, string>, TName extends s
     : technologie === 'Installation éolienne à terre'
       ? 'eolien'
       : technologie === 'Installation hydroélectrique'
-        ? 'hydraulique'
+        ? 'hydroélectrique'
         : 'N/A';
 };

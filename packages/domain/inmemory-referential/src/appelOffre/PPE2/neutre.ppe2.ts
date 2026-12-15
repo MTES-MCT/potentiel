@@ -18,7 +18,7 @@ export const neutrePPE2: AppelOffre.AppelOffreReadModel = {
   cahiersDesChargesUrl:
     'https://www.cre.fr/documents/Appels-d-offres/appel-d-offres-portant-sur-la-realisation-et-l-exploitation-d-installations-de-production-d-electricite-a-partir-d-energie-solaire-photovoltaique',
   multiplesTechnologies: true,
-  unitePuissance: { eolien: 'MW', pv: 'MWc', hydraulique: 'MW' },
+  unitePuissance: { eolien: 'MW', pv: 'MWc', hydroélectrique: 'MW' },
   miseÀJour: {
     changement: {
       nomProjet: {
@@ -80,7 +80,7 @@ export const neutrePPE2: AppelOffre.AppelOffreReadModel = {
   renvoiEngagementIPFPGPFC: '3.3.8',
   renvoiDemandeCompleteRaccordement: '6.1',
   paragrapheDelaiDerogatoire: '6.3',
-  délaiRéalisationEnMois: { eolien: 36, pv: 30, hydraulique: 36 },
+  délaiRéalisationEnMois: { eolien: 36, pv: 30, hydroélectrique: 36 },
   delaiRealisationTexte:
     'trente (30) mois pour les installations photovoltaïques ou trente-six (36) mois pour les installations éoliennes ou hydroélectriques',
   paragrapheAttestationConformite: '6.6',

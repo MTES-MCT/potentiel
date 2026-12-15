@@ -12,7 +12,7 @@ import { ModalWithForm } from '@/components/molecules/ModalWithForm';
 import { MultipleSelect } from '@/components/molecules/MultipleSelect';
 import { définirFiltresAction } from './définirFiltres.action';
 import { filtersList } from './filtersList';
-import { getFilterLabel } from './getfilterLabel';
+import { getFilterLabel } from './getFilterLabel';
 
 export type DéfinirFiltresFormProps = {
   userFilters: UserFiltersType;

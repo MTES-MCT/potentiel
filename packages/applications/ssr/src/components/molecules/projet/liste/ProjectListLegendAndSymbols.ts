@@ -54,7 +54,7 @@ const technologie: Record<AppelOffre.Technologie, SymbolProps | null> = {
     iconId: 'ri-sun-line',
     description: 'Technologie Photovoltaïque',
   },
-  hydraulique: {
+  hydroélectrique: {
     iconId: 'ri-drop-line',
     description: 'Technologie Hydroélectrique',
   },
