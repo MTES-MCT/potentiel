@@ -7,7 +7,12 @@ import { Lauréat } from '@potentiel-domain/projet';
 
 import { transformToOptionalEnumArray } from '@/app/_helpers';
 import { getAppelOffresFiltrés } from '@/app/_helpers/getAppelOffresFiltrés';
-import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
+import {
+  commonParamsSchema,
+  getMotifDemandeFilter,
+  getPageFilters,
+  getStatutDemandeFilter,
+} from '@/app/_helpers/getPageFilters';
 import {
   DemandeDélaiListPage,
   type DemandeDélaiListPageProps,
@@ -24,13 +29,17 @@ type PageProps = {
 
 export const metadata: Metadata = { title: 'Demandes de délai' };
 
+const motifEnum = Lauréat.Délai.MotifDemandeDélai.motifs;
+
+const statutEnum = Lauréat.Délai.StatutDemandeDélai.statuts;
+
 const paramsSchema = commonParamsSchema
   .pick({ appelOffre: true, technologie: true, autorite: true })
   .extend({
     page: paginationSchema,
     nomProjet: z.string().optional(),
-    statut: transformToOptionalEnumArray(z.enum(Lauréat.Délai.StatutDemandeDélai.statuts)),
-    motif: z.enum(Lauréat.Délai.MotifDemandeDélai.motifs).optional(),
+    statut: transformToOptionalEnumArray(z.enum(statutEnum)),
+    motif: z.enum(motifEnum).optional(),
   });
 
 type SearchParams = keyof z.infer<typeof paramsSchema>;
@@ -71,27 +80,15 @@ export default async function Page(props: PageProps) {
         appelOffre,
       });
 
+      const statutFilter = getStatutDemandeFilter(statutEnum);
+
+      const motifFilter = getMotifDemandeFilter(motifEnum, getMotifDemandeDélaiLabel);
+
       const filters: ListFilterItem<SearchParams>[] = [
-        {
-          label: 'Statut',
-          searchParamKey: 'statut',
-          options: Lauréat.Délai.StatutDemandeDélai.statuts
-            .toSorted((a, b) => a.localeCompare(b))
-            .map((statut) => ({
-              label: statut.replace('-', ' ').toLocaleLowerCase(),
-              value: statut,
-            })),
-        },
+        statutFilter,
         appelOffreFilter,
         autoriteFilter,
-        {
-          label: 'Motif de la demande',
-          searchParamKey: 'motif',
-          options: Lauréat.Délai.MotifDemandeDélai.motifs.map((motif) => ({
-            label: getMotifDemandeDélaiLabel(motif),
-            value: motif,
-          })),
-        },
+        motifFilter,
         technologieFilter,
       ];
 

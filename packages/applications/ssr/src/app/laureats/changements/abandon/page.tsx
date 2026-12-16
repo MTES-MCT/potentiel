@@ -6,7 +6,11 @@ import { Lauréat } from '@potentiel-domain/projet';
 
 import { transformToOptionalEnumArray } from '@/app/_helpers';
 import { getAppelOffresFiltrés } from '@/app/_helpers/getAppelOffresFiltrés';
-import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
+import {
+  commonParamsSchema,
+  getPageFilters,
+  getStatutDemandeFilter,
+} from '@/app/_helpers/getPageFilters';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { mapToPagination, mapToRangeOptions, paginationSchema } from '@/utils/pagination';
@@ -19,6 +23,8 @@ type PageProps = {
 
 export const metadata: Metadata = { title: "Demandes d'abandon" };
 
+const statutEnum = Lauréat.Abandon.StatutAbandon.statuts;
+
 const paramsSchema = commonParamsSchema
   .pick({ appelOffre: true, technologie: true, autorite: true, PPA: true })
   .extend({
@@ -28,7 +34,7 @@ const paramsSchema = commonParamsSchema
       .optional()
       .transform((v) => (v === 'true' ? true : v === 'false' ? false : undefined)),
     nomProjet: z.string().optional(),
-    statut: transformToOptionalEnumArray(z.enum(Lauréat.Abandon.StatutAbandon.statuts)),
+    statut: transformToOptionalEnumArray(z.enum(statutEnum)),
     preuveRecandidatureStatut: z.enum(Lauréat.Abandon.StatutPreuveRecandidature.statuts).optional(),
   });
 
@@ -82,18 +88,10 @@ export default async function Page(props: PageProps) {
         appelOffre,
       });
 
+      const statutFilter = getStatutDemandeFilter(statutEnum);
+
       const filters: ListFilterItem<SearchParams>[] = [
-        {
-          label: 'Statut',
-          searchParamKey: 'statut',
-          options: Lauréat.Abandon.StatutAbandon.statuts
-            .filter((s) => s !== 'inconnu')
-            .sort((a, b) => a.localeCompare(b))
-            .map((statut) => ({
-              label: statut.replace('-', ' ').toLocaleLowerCase(),
-              value: statut,
-            })),
-        },
+        statutFilter,
         appelOffreFilter,
         autoriteFilter,
         PPAFilter,
