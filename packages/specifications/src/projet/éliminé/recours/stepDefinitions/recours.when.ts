@@ -134,43 +134,41 @@ Quand(
 );
 
 Quand(
-  /^la (dgec|dreal) (archive|désarchive) la demande de recours$/,
-  async function (this: PotentielWorld, rôle: 'dgec' | 'dreal', action: 'archive' | 'désarchive') {
-    this.notificationEmailWorld.resetNotificationsEmail();
-    if (rôle === 'dreal' && !this.utilisateurWorld.drealFixture.aÉtéCréé) {
-      this.utilisateurWorld.drealFixture.créer({
-        région: this.candidatureWorld.importerCandidature.values.localitéValue.région,
-      });
-    }
-
-    const donnéesCommune = {
-      identifiantProjetValue: this.éliminéWorld.identifiantProjet.formatter(),
-      demandéLeValue: this.éliminéWorld.recoursWorld.demanderRecoursFixture.demandéLe,
-      identifiantUtilisateurValue:
-        rôle === 'dgec'
-          ? this.utilisateurWorld.dgecFixture.email
-          : this.utilisateurWorld.drealFixture.email,
-    };
-
+  /^la (dgec|dreal) archive la demande de recours$/,
+  async function (this: PotentielWorld, rôle: 'dgec' | 'dreal') {
     try {
-      if (action === 'archive') {
-        await mediator.send<Éliminé.Recours.ArchiverRecoursUseCase>({
-          type: 'Éliminé.Recours.UseCase.ArchiverRecours',
-          data: {
-            ...donnéesCommune,
-            dateArchivageValue: new Date().toISOString(),
-          },
-        });
-        this.éliminéWorld.recoursWorld.dateDemandeArchivée = donnéesCommune.demandéLeValue;
-      } else {
-        await mediator.send<Éliminé.Recours.DésarchiverRecoursUseCase>({
-          type: 'Éliminé.Recours.UseCase.DésarchiverRecours',
-          data: {
-            ...donnéesCommune,
-            dateDésarchivageValue: new Date().toISOString(),
-          },
-        });
-      }
+      const fixture = this.éliminéWorld.recoursWorld.archiverDemandeFixture.créer({
+        archivéPar: this.utilisateurWorld.récupérerEmailSelonRôle(rôle),
+      });
+      await mediator.send<Éliminé.Recours.ArchiverRecoursUseCase>({
+        type: 'Éliminé.Recours.UseCase.ArchiverRecours',
+        data: {
+          identifiantProjetValue: this.éliminéWorld.identifiantProjet.formatter(),
+          identifiantUtilisateurValue: fixture.archivéPar,
+          dateArchivageValue: fixture.archivéLe,
+        },
+      });
+    } catch (error) {
+      this.error = error as Error;
+    }
+  },
+);
+
+Quand(
+  /^la (dgec|dreal) désarchive la demande de recours$/,
+  async function (this: PotentielWorld, rôle: 'dgec' | 'dreal') {
+    try {
+      const fixture = this.éliminéWorld.recoursWorld.désarchiverDemandeFixture.créer({
+        désarchivéPar: this.utilisateurWorld.récupérerEmailSelonRôle(rôle),
+      });
+      await mediator.send<Éliminé.Recours.DésarchiverRecoursUseCase>({
+        type: 'Éliminé.Recours.UseCase.DésarchiverRecours',
+        data: {
+          identifiantProjetValue: this.éliminéWorld.identifiantProjet.formatter(),
+          identifiantUtilisateurValue: fixture.désarchivéPar,
+          dateDésarchivageValue: fixture.désarchivéLe,
+        },
+      });
     } catch (error) {
       this.error = error as Error;
     }
@@ -178,14 +176,16 @@ Quand(
 );
 
 Quand(`la dgec archive une autre demande de recours`, async function (this: PotentielWorld) {
+  const fixture = this.éliminéWorld.recoursWorld.archiverDemandeFixture.créer({
+    archivéPar: this.utilisateurWorld.dgecFixture.email,
+  });
   try {
     await mediator.send<Éliminé.Recours.ArchiverRecoursUseCase>({
       type: 'Éliminé.Recours.UseCase.ArchiverRecours',
       data: {
         identifiantProjetValue: this.éliminéWorld.identifiantProjet.formatter(),
-        demandéLeValue: '2000-01-01T00:00:00.000Z',
-        dateArchivageValue: new Date().toISOString(),
-        identifiantUtilisateurValue: this.utilisateurWorld.dgecFixture.email,
+        dateArchivageValue: fixture.archivéLe,
+        identifiantUtilisateurValue: fixture.archivéPar,
       },
     });
   } catch (error) {
@@ -194,18 +194,16 @@ Quand(`la dgec archive une autre demande de recours`, async function (this: Pote
 });
 
 Quand(`la dgec désarchive la précédente demande de recours`, async function (this: PotentielWorld) {
-  const demandéLeValue = this.éliminéWorld.recoursWorld.dateDemandeArchivée;
-  if (!demandéLeValue) {
-    throw new Error('Aucune demande de recours archivée');
-  }
+  const fixture = this.éliminéWorld.recoursWorld.désarchiverDemandeFixture.créer({
+    désarchivéPar: this.utilisateurWorld.dgecFixture.email,
+  });
   try {
     await mediator.send<Éliminé.Recours.DésarchiverRecoursUseCase>({
       type: 'Éliminé.Recours.UseCase.DésarchiverRecours',
       data: {
         identifiantProjetValue: this.éliminéWorld.identifiantProjet.formatter(),
-        demandéLeValue,
-        dateDésarchivageValue: new Date().toISOString(),
-        identifiantUtilisateurValue: this.utilisateurWorld.dgecFixture.email,
+        dateDésarchivageValue: fixture.désarchivéLe,
+        identifiantUtilisateurValue: fixture.désarchivéPar,
       },
     });
   } catch (error) {

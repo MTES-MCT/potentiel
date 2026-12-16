@@ -25,7 +25,6 @@ const action: FormAction<FormState, typeof schema> = async (_, data) =>
 
     const donnéesCommune = {
       identifiantProjetValue: data.identifiantProjet,
-      demandéLeValue: data.demandéLe,
       identifiantUtilisateurValue: utilisateur.identifiantUtilisateur.formatter(),
     };
     if (data.action === 'archiver') {

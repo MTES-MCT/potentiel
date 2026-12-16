@@ -9,7 +9,6 @@ export type DésarchiverRecoursUseCase = Message<
   'Éliminé.Recours.UseCase.DésarchiverRecours',
   {
     identifiantProjetValue: string;
-    demandéLeValue: string;
     dateDésarchivageValue: string;
     identifiantUtilisateurValue: string;
   }
@@ -21,7 +20,6 @@ export const registerDésarchiverRecoursUseCase = () => {
       type: 'Éliminé.Recours.Command.DésarchiverRecours',
       data: {
         identifiantProjet: IdentifiantProjet.convertirEnValueType(data.identifiantProjetValue),
-        demandéLe: DateTime.convertirEnValueType(data.demandéLeValue),
         dateDésarchivage: DateTime.convertirEnValueType(data.dateDésarchivageValue),
         identifiantUtilisateur: Email.convertirEnValueType(data.identifiantUtilisateurValue),
       },

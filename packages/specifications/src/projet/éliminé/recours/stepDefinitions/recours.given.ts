@@ -16,6 +16,25 @@ EtantDonné(
 );
 
 EtantDonné(
+  `une demande de recours archivée pour le projet éliminé`,
+  async function (this: PotentielWorld) {
+    await créerDemandeRecours.call(this);
+    await archiverDemandeRecours.call(this);
+  },
+);
+
+EtantDonné(
+  /une nouvelle demande de recours (en cours|rejetée) pour le projet éliminé$/,
+  async function (this: PotentielWorld, état: string) {
+    this.éliminéWorld.recoursWorld.reinitialiserEnDemande();
+    await créerDemandeRecours.call(this);
+    if (état === 'rejetée') {
+      await créerRejetDemandeRecours.call(this);
+    }
+  },
+);
+
+EtantDonné(
   /une demande de recours en cours pour le projet éliminé avec :$/,
   async function (this: PotentielWorld, datatable: DataTable) {
     const exemple = datatable.rowsHash();
@@ -77,6 +96,20 @@ async function créerDemandeRecours(this: PotentielWorld, dateDemande?: DateTime
       raisonValue: raison,
       dateDemandeValue: demandéLe,
       identifiantUtilisateurValue: demandéPar,
+    },
+  });
+}
+
+async function archiverDemandeRecours(this: PotentielWorld) {
+  const fixture = this.éliminéWorld.recoursWorld.archiverDemandeFixture.créer({
+    archivéPar: this.utilisateurWorld.dgecFixture.email,
+  });
+  await mediator.send<Éliminé.Recours.ArchiverRecoursUseCase>({
+    type: 'Éliminé.Recours.UseCase.ArchiverRecours',
+    data: {
+      identifiantProjetValue: this.éliminéWorld.identifiantProjet.formatter(),
+      dateArchivageValue: fixture.archivéLe,
+      identifiantUtilisateurValue: fixture.archivéPar,
     },
   });
 }
