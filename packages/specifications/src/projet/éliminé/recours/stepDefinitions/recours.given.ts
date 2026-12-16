@@ -9,28 +9,12 @@ import type { PotentielWorld } from '../../../../potentiel.world.js';
 import { accorderRecours } from './recours.when.js';
 
 EtantDonné(
-  /une demande de recours en cours pour le projet éliminé$/,
-  async function (this: PotentielWorld) {
-    await créerDemandeRecours.call(this);
-  },
-);
-
-EtantDonné(
-  `une demande de recours archivée pour le projet éliminé`,
-  async function (this: PotentielWorld) {
-    await créerDemandeRecours.call(this);
-    await archiverDemandeRecours.call(this);
-  },
-);
-
-EtantDonné(
-  /une nouvelle demande de recours (en cours|rejetée) pour le projet éliminé$/,
-  async function (this: PotentielWorld, état: string) {
-    this.éliminéWorld.recoursWorld.reinitialiserEnDemande();
-    await créerDemandeRecours.call(this);
-    if (état === 'rejetée') {
-      await créerRejetDemandeRecours.call(this);
+  /une (nouvelle )?demande de recours en cours pour le projet éliminé$/,
+  async function (this: PotentielWorld, nouvelle: string | undefined) {
+    if (nouvelle) {
+      this.éliminéWorld.recoursWorld.reinitialiserEnDemande();
     }
+    await créerDemandeRecours.call(this);
   },
 );
 
@@ -56,8 +40,11 @@ EtantDonné(
 );
 
 EtantDonné(
-  /une demande de recours rejetée pour le projet éliminé/,
-  async function (this: PotentielWorld) {
+  /une (nouvelle )?demande de recours rejetée pour le projet éliminé$/,
+  async function (this: PotentielWorld, nouvelle: string | undefined) {
+    if (nouvelle) {
+      this.éliminéWorld.recoursWorld.reinitialiserEnDemande();
+    }
     await créerDemandeRecours.call(this);
     await créerRejetDemandeRecours.call(this);
   },
@@ -76,6 +63,17 @@ EtantDonné(
   async function (this: PotentielWorld) {
     await créerDemandeRecours.call(this);
     await créerAnnulationDemandeRecours.call(this);
+  },
+);
+
+EtantDonné(
+  /une (nouvelle )?demande de recours archivée pour le projet éliminé$/,
+  async function (this: PotentielWorld, nouvelle: string | undefined) {
+    if (nouvelle) {
+      this.éliminéWorld.recoursWorld.reinitialiserEnDemande();
+    }
+    await créerDemandeRecours.call(this);
+    await archiverDemandeRecours.call(this);
   },
 );
 

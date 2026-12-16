@@ -193,24 +193,6 @@ Quand(`la dgec archive une autre demande de recours`, async function (this: Pote
   }
 });
 
-Quand(`la dgec désarchive la précédente demande de recours`, async function (this: PotentielWorld) {
-  const fixture = this.éliminéWorld.recoursWorld.désarchiverDemandeFixture.créer({
-    désarchivéPar: this.utilisateurWorld.dgecFixture.email,
-  });
-  try {
-    await mediator.send<Éliminé.Recours.DésarchiverRecoursUseCase>({
-      type: 'Éliminé.Recours.UseCase.DésarchiverRecours',
-      data: {
-        identifiantProjetValue: this.éliminéWorld.identifiantProjet.formatter(),
-        dateDésarchivageValue: fixture.désarchivéLe,
-        identifiantUtilisateurValue: fixture.désarchivéPar,
-      },
-    });
-  } catch (error) {
-    this.error = error as Error;
-  }
-});
-
 export async function accorderRecours(this: PotentielWorld, dateAccordSpécifique?: string) {
   const {
     accordéLe,
