@@ -23,8 +23,6 @@ import {
   DateRecoursAvantDateNotificationError,
   DateRecoursDansLeFuturError,
   DateRéponseSignéeAntérieureÀDateDemandeRecours,
-  DemandeRecoursPasEnCoursError,
-  RecoursDéjàArchivéError,
   RecoursDéjàEnInstructionAvecLeMêmeUtilisateurDgecError,
   RecoursPasArchivéError,
   ÉliminéInexistantError,
@@ -45,52 +43,6 @@ export class RecoursAggregate extends AbstractAggregate<RecoursEvent, 'recours',
 
   get éliminé() {
     return this.parent;
-  }
-
-  async archiver({
-    dateArchivage,
-    identifiantUtilisateur,
-  }: {
-    dateArchivage: DateTime.ValueType;
-    identifiantUtilisateur: Email.ValueType;
-  }) {
-    this.vérifierQueDemandeRecoursExiste();
-    if (this.#statut.estArchivé()) {
-      throw new RecoursDéjàArchivéError();
-    }
-    if (!this.#statut.estEnCours()) {
-      throw new DemandeRecoursPasEnCoursError();
-    }
-    const event: RecoursArchivéEvent = {
-      type: 'RecoursArchivé-V1',
-      payload: {
-        identifiantProjet: this.éliminé.projet.identifiantProjet.formatter(),
-        archivéLe: dateArchivage.formatter(),
-        archivéPar: identifiantUtilisateur.formatter(),
-      },
-    };
-    await this.publish(event);
-  }
-
-  async désarchiver({
-    dateDésarchivage,
-    identifiantUtilisateur,
-  }: {
-    dateDésarchivage: DateTime.ValueType;
-    identifiantUtilisateur: Email.ValueType;
-  }) {
-    if (!this.#statut.estArchivé()) {
-      throw new RecoursPasArchivéError();
-    }
-    const event: RecoursDésarchivéEvent = {
-      type: 'RecoursDésarchivé-V1',
-      payload: {
-        identifiantProjet: this.éliminé.projet.identifiantProjet.formatter(),
-        désarchivéLe: dateDésarchivage.formatter(),
-        désarchivéPar: identifiantUtilisateur.formatter(),
-      },
-    };
-    await this.publish(event);
   }
 
   async accorder({
@@ -241,6 +193,47 @@ export class RecoursAggregate extends AbstractAggregate<RecoursEvent, 'recours',
       },
     };
 
+    await this.publish(event);
+  }
+
+  async archiver({
+    dateArchivage,
+    identifiantUtilisateur,
+  }: {
+    dateArchivage: DateTime.ValueType;
+    identifiantUtilisateur: Email.ValueType;
+  }) {
+    this.vérifierQueDemandeRecoursExiste();
+    this.#statut.vérifierQueLeChangementDeStatutEstPossibleEn(StatutRecours.archivé);
+    const event: RecoursArchivéEvent = {
+      type: 'RecoursArchivé-V1',
+      payload: {
+        identifiantProjet: this.éliminé.projet.identifiantProjet.formatter(),
+        archivéLe: dateArchivage.formatter(),
+        archivéPar: identifiantUtilisateur.formatter(),
+      },
+    };
+    await this.publish(event);
+  }
+
+  async désarchiver({
+    dateDésarchivage,
+    identifiantUtilisateur,
+  }: {
+    dateDésarchivage: DateTime.ValueType;
+    identifiantUtilisateur: Email.ValueType;
+  }) {
+    if (!this.#statut.estArchivé()) {
+      throw new RecoursPasArchivéError();
+    }
+    const event: RecoursDésarchivéEvent = {
+      type: 'RecoursDésarchivé-V1',
+      payload: {
+        identifiantProjet: this.éliminé.projet.identifiantProjet.formatter(),
+        désarchivéLe: dateDésarchivage.formatter(),
+        désarchivéPar: identifiantUtilisateur.formatter(),
+      },
+    };
     await this.publish(event);
   }
 
