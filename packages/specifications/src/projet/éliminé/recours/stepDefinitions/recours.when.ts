@@ -134,8 +134,8 @@ Quand(
 );
 
 Quand(
-  /^la (dgec|dreal) archive la demande de recours$/,
-  async function (this: PotentielWorld, rôle: 'dgec' | 'dreal') {
+  /^la (dgec|dreal) archive (une autre|la) demande de recours$/,
+  async function (this: PotentielWorld, rôle: 'dgec' | 'dreal', _: string) {
     try {
       const fixture = this.éliminéWorld.recoursWorld.archiverDemandeFixture.créer({
         archivéPar: this.utilisateurWorld.récupérerEmailSelonRôle(rôle),
@@ -174,24 +174,6 @@ Quand(
     }
   },
 );
-
-Quand(`la dgec archive une autre demande de recours`, async function (this: PotentielWorld) {
-  const fixture = this.éliminéWorld.recoursWorld.archiverDemandeFixture.créer({
-    archivéPar: this.utilisateurWorld.dgecFixture.email,
-  });
-  try {
-    await mediator.send<Éliminé.Recours.ArchiverRecoursUseCase>({
-      type: 'Éliminé.Recours.UseCase.ArchiverRecours',
-      data: {
-        identifiantProjetValue: this.éliminéWorld.identifiantProjet.formatter(),
-        dateArchivageValue: fixture.archivéLe,
-        identifiantUtilisateurValue: fixture.archivéPar,
-      },
-    });
-  } catch (error) {
-    this.error = error as Error;
-  }
-});
 
 export async function accorderRecours(this: PotentielWorld, dateAccordSpécifique?: string) {
   const {

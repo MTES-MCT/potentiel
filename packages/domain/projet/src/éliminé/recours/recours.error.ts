@@ -35,20 +35,8 @@ export class DateRéponseSignéeAntérieureÀDateDemandeRecours extends InvalidO
   }
 }
 
-export class RecoursDéjàArchivéError extends InvalidOperationError {
-  constructor() {
-    super('La demande de recours est déjà archivée');
-  }
-}
-
 export class RecoursPasArchivéError extends InvalidOperationError {
   constructor() {
     super("La demande de recours n'est pas archivée");
-  }
-}
-
-export class DemandeRecoursPasEnCoursError extends InvalidOperationError {
-  constructor() {
-    super("La demande de recours n'est pas en cours");
   }
 }
