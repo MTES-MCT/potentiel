@@ -42,7 +42,6 @@ export const getPageFilters = async (props: Props): Promise<GetPageFiltersReturn
       ? await getSingleAppelOffresComplet(props.appelOffre[0])
       : undefined;
 
-
   const périodeOptions =
     appelOffreFiltrés?.périodes.map(({ title, id }) => ({
       label: title,
