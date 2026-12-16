@@ -1,10 +1,11 @@
-import { withFilters } from '../_helpers/withFilters.js';
-import { encodeParameter } from '../encodeParameter.js';
+import { withFilters } from "../_helpers/withFilters.js";
+import { encodeParameter } from "../encodeParameter.js";
 
 export const lister = () => `/laureats`;
 
 export const détails = {
-  tableauDeBord: (identifiantProjet: string) => `/laureats/${encodeParameter(identifiantProjet)}`,
+  tableauDeBord: (identifiantProjet: string) =>
+    `/laureats/${encodeParameter(identifiantProjet)}`,
   informationGénérales: (identifiantProjet: string) =>
     `/laureats/${encodeParameter(identifiantProjet)}/informations-generales`,
   installation: (identifiantProjet: string) =>
@@ -36,7 +37,7 @@ export const exporter = withFilters<{
   appelOffre?: string[];
   periode?: string;
   famille?: string;
-  statut?: string[];
+  statutProjet?: string[];
   identifiantProjet?: string;
   typeActionnariat?: string[];
   PPA?: boolean;
