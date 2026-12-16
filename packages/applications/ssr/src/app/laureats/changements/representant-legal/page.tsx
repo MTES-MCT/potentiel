@@ -23,7 +23,7 @@ import {
 } from './ChangementReprésentantLégalList.page';
 
 type PageProps = {
-  searchParams?: Promise<Record<SearchParams, string>>;
+  searchParams?: Promise<Record<ReprésentantLégalSearchParams, string>>;
 };
 
 export const metadata: Metadata = { title: 'Changements de représentant légal' };
@@ -38,7 +38,7 @@ const paramsSchema = z.object({
   technologie: transformToOptionalEnumArray(z.enum(AppelOffre.technologies)),
 });
 
-type SearchParams = keyof z.infer<typeof paramsSchema>;
+export type ReprésentantLégalSearchParams = keyof z.infer<typeof paramsSchema>;
 
 export default async function Page(props: PageProps) {
   const searchParams = await props.searchParams;
