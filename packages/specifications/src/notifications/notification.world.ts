@@ -31,12 +31,12 @@ export class NotificationWorld {
 
 const mapDomaineLabelToDomaine: Record<string, Domaine> = {
   'changement de puissance': 'puissance',
-  'changement de nom de projet': 'lauréat',
+  'changement de nom de projet': 'nom-de-projet',
   "changement d'actionnaire": 'actionnaire',
   "changement de nature de l'exploitation": 'nature-de-l-exploitation',
   'changement de producteur': 'producteur',
-  'changement de dispositif de stockage': 'installateur',
-  "changement d'installation": 'installateur',
+  'changement de dispositif de stockage': 'dispositif-de-stockage',
+  "changement d'installateur": 'installateur',
   'changement de représentant légal': 'représentant-légal',
   'changement de fournisseur': 'fournisseur',
 };
