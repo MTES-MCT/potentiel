@@ -22,9 +22,7 @@ Fonctionnalité: Enregistrer un changement de nom d'un projet lauréat en tant q
         Et un email a été envoyé au porteur avec :
             | sujet | Potentiel - Du boulodrome de Merignac - Déclaration de changement de nom du projet |
             | url   | https://potentiel.beta.gouv.fr/laureats/.*                                         |
-        Et une notification "changement du nom de projet" en date du "2026-01-18" est consultable par la dreal
-
-
+        Et une notification "changement du nom du projet" en date du "2026-01-18" est consultable par la dreal
 
     Scénario: Impossible d'enregistrer un changement de nom d'un projet abandonné
         Etant donné une demande d'abandon accordée pour le projet lauréat "Du boulodrome de Marseille"

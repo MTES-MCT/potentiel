@@ -23,7 +23,9 @@ export class NotificationWorld {
       typeNotification: 'information-enregistrée',
       domaine: mapDomaineLabelToDomaine[data.domaine] || '',
       date: DateTime.convertirEnValueType(new Date(data.date)),
-      nomProjet: this.potentielWorld.candidatureWorld.importerCandidature.dépôtValue.nomProjet,
+      nomProjet: this.potentielWorld.lauréatWorld.enregistrerChangementNomProjetFixture.aÉtéCréé
+        ? this.potentielWorld.lauréatWorld.enregistrerChangementNomProjetFixture.nomProjet
+        : this.potentielWorld.candidatureWorld.importerCandidature.dépôtValue.nomProjet,
       estLue: data.estLue,
     };
   }
@@ -31,7 +33,7 @@ export class NotificationWorld {
 
 const mapDomaineLabelToDomaine: Record<string, Domaine> = {
   'changement de puissance': 'puissance',
-  'changement de nom de projet': 'nom-de-projet',
+  'changement du nom du projet': 'nom-projet',
   "changement d'actionnaire": 'actionnaire',
   "changement de nature de l'exploitation": 'nature-de-l-exploitation',
   'changement de producteur': 'producteur',
