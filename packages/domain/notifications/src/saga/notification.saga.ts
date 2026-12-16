@@ -96,7 +96,7 @@ export const eventTypeToDomaineMapper = {
   'ChangementFournisseurEnregistré-V1': 'fournisseur',
   'ChangementProducteurEnregistré-V1': 'producteur',
   'ChangementNatureDeLExploitationEnregistré-V1': 'nature-de-l-exploitation',
-  'ChangementNomProjetEnregistré-V1': 'lauréat',
+  'ChangementNomProjetEnregistré-V1': 'nom-projet',
   'ChangementDispositifDeStockageEnregistré-V1': 'dispositif-de-stockage',
   'ChangementInstallateurEnregistré-V1': 'installateur',
 } as const satisfies Record<SubscriptionEvent['type'], string>;
