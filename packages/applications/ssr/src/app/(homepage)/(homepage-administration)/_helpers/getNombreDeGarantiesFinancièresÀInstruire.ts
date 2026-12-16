@@ -11,8 +11,8 @@ export const getNombreDeGarantiesFinancièresÀInstruire = cache(
   async (utilisateur: string, userFilters?: UserFiltersType) => {
     const appelOffresRegroupés = await getAppelOffresParCycle();
     const appelOffresFiltrésParCycle = userFilters?.cycle
-      ? userFilters.cycle.flatMap((c) => appelOffresRegroupés[c])
-      : appelOffresRegroupés.total;
+      ? userFilters.cycle.flatMap((c) => appelOffresRegroupés[c].map((ao) => ao.id))
+      : appelOffresRegroupés.total.map((ao) => ao.id);
 
     return mediator.send<Lauréat.GarantiesFinancières.ConsulterNombreDeGarantiesFinancièresÀInstruireQuery>(
       {

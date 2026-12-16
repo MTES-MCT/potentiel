@@ -15,7 +15,7 @@ export const getAppelOffresFiltrés = (
   const appelOffresFiltrés =
     cyclesDemandés.length > 0
       ? [
-          ...cyclesDemandés.flatMap((c) => appelOffresParCycle[c]),
+          ...cyclesDemandés.flatMap((c) => appelOffresParCycle[c].map((ao) => ao.id)),
           ...appelOffreSearchParams.filter(isNotCycle),
         ]
       : appelOffreSearchParams;
@@ -26,5 +26,4 @@ export const getAppelOffresFiltrés = (
 const isCycle = (value: string): value is AppelOffre.Cycle =>
   AppelOffre.cycles.some((cycle) => cycle === value);
 
-const isNotCycle = (value: string): value is AppelOffre.Cycle =>
-  !AppelOffre.cycles.some((cycle) => cycle === value);
+const isNotCycle = (value: string): boolean => !AppelOffre.cycles.some((cycle) => cycle === value);

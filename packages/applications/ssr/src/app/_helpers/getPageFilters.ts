@@ -55,7 +55,10 @@ export const getPageFilters = async (props: Props): Promise<GetPageFiltersReturn
 
   const appelOffresFiltrés = getAppelOffresFiltrés(appelOffresRegroupés, props.appelOffre);
 
-  const appelOffresOptions = [...AppelOffre.cycles, ...appelOffresRegroupés.total];
+  const appelOffresOptions = [
+    ...AppelOffre.cycles,
+    ...appelOffresRegroupés.total.map((ao) => ao.id),
+  ];
 
   // const périodeFiltrée = appelOffresFiltrés?.periodes.find((p) => p.id === periode);
 
@@ -133,6 +136,8 @@ const getCycleDesAppelOffresFiltrés = (
   }
 
   return AppelOffre.cycles.find((cycle) =>
-    appelOffresFiltrés.every((appelOffre) => appelOffresParCycle[cycle].includes(appelOffre)),
+    appelOffresFiltrés.every((appelOffre) =>
+      appelOffresParCycle[cycle].some((ao) => ao.id === appelOffre),
+    ),
   );
 };
