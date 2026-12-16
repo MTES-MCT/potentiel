@@ -8,7 +8,7 @@ import type { GestionnaireRéseau } from '@potentiel-domain/reseau';
 
 import { getAppelOffresFiltrés } from '@/app/_helpers/getAppelOffresFiltrés';
 import { getAppelOffresParCycle } from '@/app/_helpers/getAppelOffresParCycle';
-import { commonParamsSchema, getFiltres } from '@/app/_helpers/getFiltres';
+import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { mapToRangeOptions } from '@/utils/pagination';
@@ -78,7 +78,7 @@ export default async function Page(props: PageProps) {
         statut: statutFilter,
         appelOffre: appelOffreFilter,
         PPA: PPAFilter,
-      } = await getFiltres({
+      } = await getPageFilters({
         appelOffre,
       });
 

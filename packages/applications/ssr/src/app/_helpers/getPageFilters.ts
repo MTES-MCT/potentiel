@@ -41,15 +41,15 @@ export const commonParamsSchema = z.object({
 //   .optional(),
 // typeActionnariat: transformToOptionalEnumArray(z.enum(Candidature.TypeActionnariat.types)),
 
-type GetFiltres<TKey extends string = string> = {
+type GetPageFilters<TKey extends string = string> = {
   [K in TKey]: ListFilterItem<K>;
 };
 
 type Props = z.infer<typeof commonParamsSchema>;
 
-type GetFiltresReturn = GetFiltres<keyof Props>;
+type GetPageFiltersReturn = GetPageFilters<keyof Props>;
 
-export const getFiltres = async (props: Props): Promise<GetFiltresReturn> => {
+export const getPageFilters = async (props: Props): Promise<GetPageFiltersReturn> => {
   const appelOffresRegroupés = await getAppelOffresParCycle();
 
   const appelOffresFiltrés = getAppelOffresFiltrés(appelOffresRegroupés, props.appelOffre);

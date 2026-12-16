@@ -6,7 +6,7 @@ import { Routes } from '@potentiel-applications/routes';
 import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { Candidature } from '@potentiel-domain/projet';
 
-import { commonParamsSchema, getFiltres } from '@/app/_helpers/getFiltres';
+import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
 import type { PotentielUtilisateur } from '@/auth/utilisateur';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
@@ -52,7 +52,7 @@ export default async function Page(props: PageProps) {
       const familleOptions =
         périodeFiltrée?.familles.map(({ title, id }) => ({ label: title, value: id })) ?? [];
 
-      const { statut: statutFilter, PPA: PPAFilter } = await getFiltres({});
+      const { statut: statutFilter, PPA: PPAFilter } = await getPageFilters({});
 
       const filters: ListFilterItem<SearchParams>[] = [
         statutFilter,

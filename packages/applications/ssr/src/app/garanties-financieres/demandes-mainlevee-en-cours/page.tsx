@@ -7,7 +7,7 @@ import { Lauréat } from '@potentiel-domain/projet';
 import { transformToOptionalEnumArray } from '@/app/_helpers';
 import { getAppelOffresFiltrés } from '@/app/_helpers/getAppelOffresFiltrés';
 import { getAppelOffresParCycle } from '@/app/_helpers/getAppelOffresParCycle';
-import { commonParamsSchema, getFiltres } from '@/app/_helpers/getFiltres';
+import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
 import { getMotifMainlevéeLabel } from '@/app/laureats/[identifiant]/(details)/garanties-financieres/_helpers/getMotifMainlevéeLabel';
 import { getStatutMainlevéeLabel } from '@/app/laureats/[identifiant]/(details)/garanties-financieres/_helpers/statutMainlevéeLabels';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
@@ -76,9 +76,11 @@ export default async function Page(props: PageProps) {
 
       const motifMainlevée = Lauréat.GarantiesFinancières.MotifMainlevéeGarantiesFinancières.motifs;
 
-      const { appelOffre: appelOffreFilter, technologie: technologieFilter } = await getFiltres({
-        appelOffre,
-      });
+      const { appelOffre: appelOffreFilter, technologie: technologieFilter } = await getPageFilters(
+        {
+          appelOffre,
+        },
+      );
 
       const filters: ListFilterItem<SearchParams>[] = [
         {

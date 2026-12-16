@@ -8,7 +8,7 @@ import { Lauréat } from '@potentiel-domain/projet';
 import { transformToOptionalEnumArray } from '@/app/_helpers';
 import { getAppelOffresFiltrés } from '@/app/_helpers/getAppelOffresFiltrés';
 import { getAppelOffresParCycle } from '@/app/_helpers/getAppelOffresParCycle';
-import { commonParamsSchema, getFiltres } from '@/app/_helpers/getFiltres';
+import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
@@ -19,7 +19,7 @@ import {
 } from './ChangementReprésentantLégalList.page';
 
 type PageProps = {
-  searchParams?: Promise<Record<ReprésentantLégalSearchParams, string>>;
+  searchParams?: Promise<Record<SearchParams, string>>;
 };
 
 export const metadata: Metadata = { title: 'Changements de représentant légal' };
@@ -32,7 +32,7 @@ const paramsSchema = commonParamsSchema.pick({ appelOffre: true, technologie: tr
   ),
 });
 
-export type ReprésentantLégalSearchParams = keyof z.infer<typeof paramsSchema>;
+type SearchParams = keyof z.infer<typeof paramsSchema>;
 
 export default async function Page(props: PageProps) {
   const searchParams = await props.searchParams;
@@ -67,11 +67,13 @@ export default async function Page(props: PageProps) {
           },
         });
 
-      const { appelOffre: appelOffreFilter, technologie: technologieFilter } = await getFiltres({
-        appelOffre,
-      });
+      const { appelOffre: appelOffreFilter, technologie: technologieFilter } = await getPageFilters(
+        {
+          appelOffre,
+        },
+      );
 
-      const filters: ListFilterItem<ReprésentantLégalSearchParams>[] = [
+      const filters: ListFilterItem<SearchParams>[] = [
         {
           label: 'Statut',
           searchParamKey: 'statut',
