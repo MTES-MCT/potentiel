@@ -12,6 +12,10 @@ import { getTechnologieTypeLabel } from './getTechnologieTypeLabel';
 import { optionalStringArray } from './optionalStringArray';
 import { transformToOptionalEnumArray } from './transformToOptionalEnumArray';
 
+type GetPageFilters<TKey extends string = string> = {
+  [K in TKey]: ListFilterItem<K>;
+};
+
 export const commonParamsSchema = z.object({
   appelOffre: optionalStringArray,
   technologie: transformToOptionalEnumArray(z.enum(AppelOffre.technologies)),
@@ -21,12 +25,7 @@ export const commonParamsSchema = z.object({
   typeActionnariat: transformToOptionalEnumArray(z.enum(Candidature.TypeActionnariat.types)),
 });
 
-type GetPageFilters<TKey extends string = string> = {
-  [K in TKey]: ListFilterItem<K>;
-};
-
 type Props = z.infer<typeof commonParamsSchema>;
-
 type GetPageFiltersReturn = GetPageFilters<keyof Props>;
 
 export const getPageFilters = async (props: Props): Promise<GetPageFiltersReturn> => {
