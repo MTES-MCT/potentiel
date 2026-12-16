@@ -1,94 +1,103 @@
 import z from 'zod';
 
 import { AppelOffre } from '@potentiel-domain/appel-offre';
-import { Candidature, Lauréat } from '@potentiel-domain/projet';
+import { Lauréat } from '@potentiel-domain/projet';
 
-import { getMotifMainlevéeLabel } from '../laureats/[identifiant]/(details)/garanties-financieres/_helpers/getMotifMainlevéeLabel';
-import { getStatutMainlevéeLabel } from '../laureats/[identifiant]/(details)/garanties-financieres/_helpers/statutMainlevéeLabels';
+import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { getAppelOffresFiltrés } from './getAppelOffresFiltrés';
 import { getAppelOffresParCycle } from './getAppelOffresParCycle';
+import { getAutoritéCompétenteLabel } from './getAutoritéCompétenteLabel';
+import { getStatutLauréatLabel } from './getStatutLauréatLabel';
 import { getTechnologieTypeLabel } from './getTechnologieTypeLabel';
 import { optionalStringArray } from './optionalStringArray';
 import { transformToOptionalEnumArray } from './transformToOptionalEnumArray';
 
 const commonParamsSchema = z.object({
-  page: z.coerce.number().int().optional().default(1),
-  nomProjet: z.string().optional(),
   appelOffre: optionalStringArray,
-  statut: transformToOptionalEnumArray(
-    z.enum(Lauréat.ReprésentantLégal.StatutChangementReprésentantLégal.statuts),
-  ),
   technologie: transformToOptionalEnumArray(z.enum(AppelOffre.technologies)),
-  motifMainLevée: z
-    .enum(Lauréat.GarantiesFinancières.MotifMainlevéeGarantiesFinancières.motifs)
-    .optional(),
-  search: z.string().optional(),
-  // statut: instructionSchema.shape.statut.optional(),
-  periode: z.string().optional(),
-  famille: z.string().optional(),
-  notifie: z
-    .enum(['notifie', 'a-notifier'])
-    .transform((val) => (val === 'notifie' ? true : val === 'a-notifier' ? false : undefined))
-    .optional(),
-  typeActionnariat: transformToOptionalEnumArray(z.enum(Candidature.TypeActionnariat.types)),
+  autorite: z.enum(Lauréat.Abandon.AutoritéCompétente.autoritésCompétentes).optional(),
+  statut: z.enum(Lauréat.StatutLauréat.statuts).optional(),
 });
+
+// à ajouter
+// famille période
+
+// à réfléchir
+// statut
+
+// statutRL: transformToOptionalEnumArray(
+//   z.enum(Lauréat.ReprésentantLégal.StatutChangementReprésentantLégal.statuts),
+// ),
+// motifMainLevée: z
+//   .enum(Lauréat.GarantiesFinancières.MotifMainlevéeGarantiesFinancières.motifs)
+//   .optional(),
+// statut: instructionSchema.shape.statut.optional(),
+// periode: z.string().optional(),
+// famille: z.string().optional(),
+// notifie: z
+//   .enum(['notifie', 'a-notifier'])
+//   .transform((val) => (val === 'notifie' ? true : val === 'a-notifier' ? false : undefined))
+//   .optional(),
+// typeActionnariat: transformToOptionalEnumArray(z.enum(Candidature.TypeActionnariat.types)),
+
+type GetFiltres<TKey extends string = string> = {
+  [K in TKey]: ListFilterItem<K>;
+};
 
 type Props = z.infer<typeof commonParamsSchema>;
 
-export const getFiltres = async (props: Props) => {
+type GetFiltresReturn = GetFiltres<keyof Props>;
+
+export const getFiltres = async (props: Props): Promise<GetFiltresReturn> => {
   const appelOffresRegroupés = await getAppelOffresParCycle();
 
   const appelOffresFiltrés = getAppelOffresFiltrés(appelOffresRegroupés, props.appelOffre);
 
   const appelOffresOptions = [...AppelOffre.cycles, ...appelOffresRegroupés.total];
 
-  return [
-    {
-      appelOffre: {
-        label: `Appel d'offres`,
-        searchParamKey: 'appelOffre',
-        options: appelOffresOptions.map((ao) => ({
-          label: ao,
-          value: ao,
-        })),
-        multiple: { search: true, selectAll: true },
-      },
+  // const périodeFiltrée = appelOffresFiltrés?.periodes.find((p) => p.id === periode);
+
+  // const périodeOptions =
+  //   appelOffresOptions?.periodes.map((p) => ({ label: p.title, value: p.id })) ?? [];
+
+  // const familleOptions =
+  //   périodeFiltrée?.familles.map((f) => ({ label: f.title, value: f.id })) ?? [];
+
+  return {
+    appelOffre: {
+      label: `Appel d'offres`,
+      searchParamKey: 'appelOffre',
+      options: appelOffresOptions.map((ao) => ({
+        label: ao,
+        value: ao,
+      })),
+      multiple: { search: true, selectAll: true },
     },
-    {
-      technologie: {
-        label: 'Technologie',
-        searchParamKey: 'technologie',
-        options: AppelOffre.technologies.map((technologie) => ({
-          label: getTechnologieTypeLabel(technologie),
-          value: technologie,
-        })),
-        multiple: true,
-      },
-    },
-    {
-      motifMainLevée: {
-        label: 'Motif de mainlevée',
-        searchParamKey: 'motif',
-        options: Lauréat.GarantiesFinancières.MotifMainlevéeGarantiesFinancières.motifs.map(
-          (motif) => ({
-            // viovio a mettre ailleurs
-            label: getMotifMainlevéeLabel(motif),
-            value: motif,
-          }),
-        ),
-      },
-    },
-    // statut un peu chiant, à voir ce qu'on peut faire
-    {
-      label: 'Statut de mainlevée',
-      searchParamKey: 'statut',
+    technologie: {
+      label: 'Technologie',
+      searchParamKey: 'technologie',
+      options: AppelOffre.technologies.map((technologie) => ({
+        label: getTechnologieTypeLabel(technologie),
+        value: technologie,
+      })),
       multiple: true,
-      options: Lauréat.GarantiesFinancières.StatutMainlevéeGarantiesFinancières.statuts
-        .toSorted((a, b) => a.localeCompare(b))
-        .map((statut) => ({
-          label: getStatutMainlevéeLabel(statut),
-          value: statut,
-        })),
     },
-  ];
+    autorite: {
+      label: 'Autorité compétente',
+      searchParamKey: 'autorite',
+      options: Lauréat.Puissance.AutoritéCompétente.autoritésCompétentes.map((autorité) => ({
+        label: getAutoritéCompétenteLabel(autorité),
+        value: autorité,
+      })),
+    },
+    statut: {
+      label: 'Statut du projet',
+      searchParamKey: 'statut',
+      options: Lauréat.StatutLauréat.statuts.map((value) => ({
+        label: getStatutLauréatLabel(value),
+        value,
+      })),
+      multiple: true,
+    },
+  };
 };
