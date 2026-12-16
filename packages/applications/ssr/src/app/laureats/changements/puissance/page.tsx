@@ -7,11 +7,10 @@ import { Lauréat } from '@potentiel-domain/projet';
 
 import { transformToOptionalEnumArray } from '@/app/_helpers';
 import { getAppelOffresFiltrés } from '@/app/_helpers/getAppelOffresFiltrés';
-import { getAppelOffresParCycle } from '@/app/_helpers/getAppelOffresParCycle';
 import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
-import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
+import { mapToPagination, mapToRangeOptions, paginationSchema } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import {
   ChangementPuissanceListPage,
@@ -27,7 +26,7 @@ export const metadata: Metadata = { title: 'Changements de puissance' };
 const paramsSchema = commonParamsSchema
   .pick({ appelOffre: true, technologie: true, autorite: true })
   .extend({
-    page: z.coerce.number().int().optional().default(1),
+    page: paginationSchema,
     nomProjet: z.string().optional(),
     statut: transformToOptionalEnumArray(
       z.enum(Lauréat.Puissance.StatutChangementPuissance.statuts),
@@ -44,9 +43,7 @@ export default async function Page(props: PageProps) {
       const { page, nomProjet, appelOffre, statut, autorite, technologie } =
         paramsSchema.parse(searchParams);
 
-      const appelOffresRegroupés = await getAppelOffresParCycle();
-
-      const appelOffresFiltrés = getAppelOffresFiltrés(appelOffresRegroupés, appelOffre);
+      const appelOffresFiltrés = await getAppelOffresFiltrés(appelOffre);
 
       const changements = await mediator.send<Lauréat.Puissance.ListerChangementPuissanceQuery>({
         type: 'Lauréat.Puissance.Query.ListerChangementPuissance',

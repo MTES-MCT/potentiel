@@ -10,7 +10,7 @@ import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilter
 import { candidatureListLegendSymbols } from '@/components/molecules/candidature/CandidatureListLegendAndSymbols';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
-import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
+import { mapToPagination, mapToRangeOptions, paginationSchema } from '@/utils/pagination';
 import { instructionSchema } from '../../../utils/candidature';
 import { CandidatureListPage } from './CandidatureList.page';
 
@@ -21,7 +21,7 @@ type PageProps = {
 export const metadata: Metadata = { title: 'Candidatures' };
 
 const paramsSchema = commonParamsSchema.pick({ appelOffre: true, typeActionnariat: true }).extend({
-  page: z.coerce.number().int().optional().default(1),
+  page: paginationSchema,
   search: z.string().optional(),
   statut: instructionSchema.shape.statut.optional(),
   periode: z.string().optional(),

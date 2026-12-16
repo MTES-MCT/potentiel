@@ -11,7 +11,7 @@ import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilter
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { projectListLegendSymbols } from '@/components/molecules/projet/liste/ProjectListLegendAndSymbols';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
-import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
+import { mapToPagination, mapToRangeOptions, paginationSchema } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import { LauréatListPage, type LauréatListPageProps } from './LauréatList.page';
 
@@ -24,7 +24,7 @@ export const metadata: Metadata = { title: 'Projets lauréats' };
 const paramsSchema = commonParamsSchema
   .pick({ appelOffre: true, statut: true, PPA: true, typeActionnariat: true })
   .extend({
-    page: z.coerce.number().int().optional().default(1),
+    page: paginationSchema,
     search: z.string().optional(),
     periode: z.string().optional(),
     famille: z.string().optional(),

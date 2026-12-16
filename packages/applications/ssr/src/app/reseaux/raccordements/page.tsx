@@ -7,11 +7,10 @@ import type { Lauréat } from '@potentiel-domain/projet';
 import type { GestionnaireRéseau } from '@potentiel-domain/reseau';
 
 import { getAppelOffresFiltrés } from '@/app/_helpers/getAppelOffresFiltrés';
-import { getAppelOffresParCycle } from '@/app/_helpers/getAppelOffresParCycle';
 import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
-import { mapToRangeOptions } from '@/utils/pagination';
+import { mapToRangeOptions, paginationSchema } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import { DossierRaccordementListPage } from './DossierRaccordementList.page';
 
@@ -24,7 +23,7 @@ export const metadata: Metadata = { title: 'Dossiers de raccordement' };
 const searchParamsSchema = commonParamsSchema
   .pick({ appelOffre: true, statut: true, PPA: true })
   .extend({
-    page: z.coerce.number().int().optional().default(1),
+    page: paginationSchema,
     referenceDossier: z.string().optional(),
     identifiantGestionnaireReseau: z.string().optional(),
     avecDateMiseEnService: z.stringbool().optional(),
@@ -45,9 +44,7 @@ export default async function Page(props: PageProps) {
         statut,
         PPA,
       } = searchParamsSchema.parse(searchParams);
-
-      const appelOffresRegroupés = await getAppelOffresParCycle();
-      const appelOffresFiltrés = getAppelOffresFiltrés(appelOffresRegroupés, appelOffre);
+      const appelOffresFiltrés = await getAppelOffresFiltrés(appelOffre);
 
       const dossiers = await mediator.send<Lauréat.Raccordement.ListerDossierRaccordementQuery>({
         type: 'Lauréat.Raccordement.Query.ListerDossierRaccordementQuery',

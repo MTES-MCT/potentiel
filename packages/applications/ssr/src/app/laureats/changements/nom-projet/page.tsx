@@ -6,11 +6,10 @@ import { mapToPlainObject } from '@potentiel-domain/core';
 import type { Lauréat } from '@potentiel-domain/projet';
 
 import { getAppelOffresFiltrés } from '@/app/_helpers/getAppelOffresFiltrés';
-import { getAppelOffresParCycle } from '@/app/_helpers/getAppelOffresParCycle';
 import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
-import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
+import { mapToPagination, mapToRangeOptions, paginationSchema } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import {
   ChangementNomProjetListPage,
@@ -24,7 +23,7 @@ type PageProps = {
 export const metadata: Metadata = { title: 'Changements de nom projet' };
 
 const paramsSchema = commonParamsSchema.pick({ appelOffre: true }).extend({
-  page: z.coerce.number().int().optional().default(1),
+  page: paginationSchema,
   nomProjet: z.string().optional(),
 });
 
@@ -36,9 +35,7 @@ export default async function Page(props: PageProps) {
     withUtilisateur(async (utilisateur) => {
       const { page, nomProjet, appelOffre } = paramsSchema.parse(searchParams);
 
-      const appelOffresRegroupés = await getAppelOffresParCycle();
-
-      const appelOffresFiltrés = getAppelOffresFiltrés(appelOffresRegroupés, appelOffre);
+      const appelOffresFiltrés = await getAppelOffresFiltrés(appelOffre);
 
       const changements = await mediator.send<Lauréat.ListerChangementNomProjetQuery>({
         type: 'Lauréat.Query.ListerChangementNomProjet',

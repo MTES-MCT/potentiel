@@ -7,7 +7,7 @@ import { Période } from '@potentiel-domain/periode';
 
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
-import { mapToRangeOptions } from '@/utils/pagination';
+import { mapToRangeOptions, paginationSchema } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import { transformToOptionalEnumArray } from '../_helpers';
 import { getCandidaturesStatsForPériode } from './_helpers/getCandidaturesStatsForPériode';
@@ -16,7 +16,7 @@ import { PériodeListPage } from './PériodeList.page';
 import type { PériodeListItemProps } from './PériodeListItem';
 
 const paramsSchema = z.object({
-  page: z.coerce.number().int().optional().default(1),
+  page: paginationSchema,
   appelOffre: z.string().optional(),
   statut: transformToOptionalEnumArray(z.enum(Période.StatutPériode.statuts)),
 });
