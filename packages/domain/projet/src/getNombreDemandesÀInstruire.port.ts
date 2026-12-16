@@ -10,4 +10,5 @@ export type GetNombreDemandesÀInstruire = (
   newBeforeDate: DateTime.RawType,
   régions?: Région.RawType[],
   userFilters?: UserFiltersType,
+  appelOffre?: Array<string>,
 ) => Promise<DemandesProjetScope>;

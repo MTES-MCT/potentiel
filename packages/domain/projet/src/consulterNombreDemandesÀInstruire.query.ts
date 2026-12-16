@@ -18,8 +18,8 @@ export type ConsulterNombreDemandesÀInstruireQuery = Message<
   'Projet.Query.ConsulterNombreDemandesÀInstruire',
   {
     utilisateur: Email.RawType;
-    appelOffre?: Array<string>;
     autoritéCompétente: AutoritéCompétente.RawType;
+    appelOffre?: Array<string>;
     filtres?: UserFiltersType;
   },
   ConsulterNombreDemandesÀInstruireReadModel
@@ -37,6 +37,7 @@ export const registerConsulterNombreDemandesÀInstruireQuery = ({
   const handler: MessageHandler<ConsulterNombreDemandesÀInstruireQuery> = async ({
     autoritéCompétente,
     utilisateur,
+    appelOffre,
     filtres,
   }) => {
     const scope = await getScopeProjetUtilisateur(Email.convertirEnValueType(utilisateur));
@@ -46,6 +47,7 @@ export const registerConsulterNombreDemandesÀInstruireQuery = ({
       DateTime.now().retirerNombreDeMois(1).formatter(),
       scope.régions,
       filtres,
+      appelOffre,
     );
 
     return nombreDemandes;
