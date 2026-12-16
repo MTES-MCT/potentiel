@@ -1,32 +1,25 @@
-import { mediator } from "mediateur";
-import type { Metadata } from "next";
-import { z } from "zod";
+import { mediator } from 'mediateur';
+import type { Metadata } from 'next';
+import { z } from 'zod';
 
-import { Routes } from "@potentiel-applications/routes";
-import type { AppelOffre } from "@potentiel-domain/appel-offre";
-import { mapToPlainObject } from "@potentiel-domain/core";
-import type { Lauréat } from "@potentiel-domain/projet";
+import { Routes } from '@potentiel-applications/routes';
+import type { AppelOffre } from '@potentiel-domain/appel-offre';
+import { mapToPlainObject } from '@potentiel-domain/core';
+import type { Lauréat } from '@potentiel-domain/projet';
 
-import {
-  commonParamsSchema,
-  getPageFilters,
-} from "@/app/_helpers/getPageFilters";
-import type { ListFilterItem } from "@/components/molecules/ListFilters";
-import { projectListLegendSymbols } from "@/components/molecules/projet/liste/ProjectListLegendAndSymbols";
-import { PageWithErrorHandling } from "@/utils/PageWithErrorHandling";
-import {
-  mapToPagination,
-  mapToRangeOptions,
-  paginationSchema,
-} from "@/utils/pagination";
-import { withUtilisateur } from "@/utils/withUtilisateur";
-import { LauréatListPage, type LauréatListPageProps } from "./LauréatList.page";
+import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
+import type { ListFilterItem } from '@/components/molecules/ListFilters';
+import { projectListLegendSymbols } from '@/components/molecules/projet/liste/ProjectListLegendAndSymbols';
+import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
+import { mapToPagination, mapToRangeOptions, paginationSchema } from '@/utils/pagination';
+import { withUtilisateur } from '@/utils/withUtilisateur';
+import { LauréatListPage, type LauréatListPageProps } from './LauréatList.page';
 
 type PageProps = {
   searchParams?: Promise<Record<SearchParams, string>>;
 };
 
-export const metadata: Metadata = { title: "Projets lauréats" };
+export const metadata: Metadata = { title: 'Projets lauréats' };
 
 const paramsSchema = commonParamsSchema
   .pick({
@@ -48,19 +41,11 @@ export default async function Page(props: PageProps) {
   const searchParams = await props.searchParams;
   return PageWithErrorHandling(async () =>
     withUtilisateur(async (utilisateur) => {
-      const {
-        page,
-        search,
-        appelOffre,
-        periode,
-        famille,
-        statutProjet,
-        typeActionnariat,
-        PPA,
-      } = paramsSchema.parse(searchParams);
+      const { page, search, appelOffre, periode, famille, statutProjet, typeActionnariat, PPA } =
+        paramsSchema.parse(searchParams);
 
       const lauréats = await mediator.send<Lauréat.ListerLauréatQuery>({
-        type: "Lauréat.Query.ListerLauréat",
+        type: 'Lauréat.Query.ListerLauréat',
         data: {
           utilisateur: utilisateur.identifiantUtilisateur.email,
           search,
@@ -77,20 +62,14 @@ export default async function Page(props: PageProps) {
         },
       });
 
-      const appelOffres = await mediator.send<AppelOffre.ListerAppelOffreQuery>(
-        {
-          type: "AppelOffre.Query.ListerAppelOffre",
-          data: {},
-        },
-      );
+      const appelOffres = await mediator.send<AppelOffre.ListerAppelOffreQuery>({
+        type: 'AppelOffre.Query.ListerAppelOffre',
+        data: {},
+      });
 
-      const appelOffresFiltré = appelOffres.items.find((a) =>
-        appelOffre?.includes(a.id),
-      );
+      const appelOffresFiltré = appelOffres.items.find((a) => appelOffre?.includes(a.id));
 
-      const périodeFiltrée = appelOffresFiltré?.periodes.find(
-        (p) => p.id === periode,
-      );
+      const périodeFiltrée = appelOffresFiltré?.periodes.find((p) => p.id === periode);
 
       const périodeOptions =
         appelOffresFiltré?.periodes.map(({ title, id }) => ({
@@ -114,31 +93,31 @@ export default async function Page(props: PageProps) {
         statutProjetFilter,
         {
           label: `Appel d'offres`,
-          searchParamKey: "appelOffre",
+          searchParamKey: 'appelOffre',
           options: appelOffres.items.map((appelOffre) => ({
             label: appelOffre.id,
             value: appelOffre.id,
           })),
           multiple: true,
-          affects: ["periode", "famille"],
+          affects: ['periode', 'famille'],
         },
         {
-          label: "Période",
-          searchParamKey: "periode",
+          label: 'Période',
+          searchParamKey: 'periode',
           options: périodeOptions,
-          affects: ["famille"],
+          affects: ['famille'],
         },
         {
-          label: "Famille",
-          searchParamKey: "famille",
+          label: 'Famille',
+          searchParamKey: 'famille',
           options: familleOptions,
         },
         typeActionnariatFilter,
         PPAFilter,
       ];
 
-      const actions: LauréatListPageProps["actions"] =
-        utilisateur.rôle.aLaPermission("période.consulterSynthèse") &&
+      const actions: LauréatListPageProps['actions'] =
+        utilisateur.rôle.aLaPermission('période.consulterSynthèse') &&
         appelOffre?.length === 1 &&
         periode &&
         lauréats.total > 0
@@ -148,9 +127,9 @@ export default async function Page(props: PageProps) {
                 href: Routes.Période.exporterSynthèsePériode({
                   appelOffre: appelOffre[0],
                   periode,
-                  type: "laureat",
+                  type: 'laureat',
                 }),
-                type: "download-document",
+                type: 'download-document',
               },
             ]
           : [];
