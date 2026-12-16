@@ -32,10 +32,7 @@ type GetPageFiltersReturn = GetPageFilters<keyof Props>;
 export const getPageFilters = async (props: Props): Promise<GetPageFiltersReturn> => {
   const appelOffresRegroupés = await getAppelOffresParCycle();
 
-  const appelOffresOptions = [
-    ...AppelOffre.cycles,
-    ...appelOffresRegroupés.total.map((ao) => ao.id),
-  ];
+  const appelOffresOptions = [...AppelOffre.cycles, ...appelOffresRegroupés.total];
 
   return {
     appelOffre: {
