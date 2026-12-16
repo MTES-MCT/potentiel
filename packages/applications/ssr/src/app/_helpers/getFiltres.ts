@@ -12,11 +12,12 @@ import { getTechnologieTypeLabel } from './getTechnologieTypeLabel';
 import { optionalStringArray } from './optionalStringArray';
 import { transformToOptionalEnumArray } from './transformToOptionalEnumArray';
 
-const commonParamsSchema = z.object({
+export const commonParamsSchema = z.object({
   appelOffre: optionalStringArray,
   technologie: transformToOptionalEnumArray(z.enum(AppelOffre.technologies)),
   autorite: z.enum(Lauréat.Abandon.AutoritéCompétente.autoritésCompétentes).optional(),
-  statut: z.enum(Lauréat.StatutLauréat.statuts).optional(),
+  statut: transformToOptionalEnumArray(z.enum(Lauréat.StatutLauréat.statuts)),
+  PPA: z.stringbool().optional(),
 });
 
 // à ajouter
@@ -98,6 +99,14 @@ export const getFiltres = async (props: Props): Promise<GetFiltresReturn> => {
         value,
       })),
       multiple: true,
+    },
+    PPA: {
+      label: 'PPA',
+      searchParamKey: 'PPA',
+      options: [
+        { label: 'Oui', value: 'true' },
+        { label: 'Non', value: 'false' },
+      ],
     },
   };
 };

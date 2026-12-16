@@ -2,14 +2,12 @@ import { mediator } from 'mediateur';
 import type { Metadata } from 'next';
 import { z } from 'zod';
 
-import { AppelOffre } from '@potentiel-domain/appel-offre';
 import { mapToPlainObject } from '@potentiel-domain/core';
 import type { Lauréat } from '@potentiel-domain/projet';
 
-import { getTechnologieTypeLabel, transformToOptionalEnumArray } from '@/app/_helpers';
 import { getAppelOffresFiltrés } from '@/app/_helpers/getAppelOffresFiltrés';
 import { getAppelOffresParCycle } from '@/app/_helpers/getAppelOffresParCycle';
-import { optionalStringArray } from '@/app/_helpers/optionalStringArray';
+import { commonParamsSchema, getFiltres } from '@/app/_helpers/getFiltres';
 import { getGarantiesFinancièresTypeLabel } from '@/app/laureats/[identifiant]/(details)/garanties-financieres/_helpers/getGarantiesFinancièresTypeLabel';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
@@ -24,10 +22,8 @@ type PageProps = {
   searchParams?: Promise<Record<SearchParams, string>>;
 };
 
-const searchParamsSchema = z.object({
+const searchParamsSchema = commonParamsSchema.pick({ appelOffre: true, technologie: true }).extend({
   page: z.coerce.number().default(1),
-  appelOffre: optionalStringArray,
-  technologie: transformToOptionalEnumArray(z.enum(AppelOffre.technologies)),
 });
 
 type SearchParams = keyof z.infer<typeof searchParamsSchema>;
@@ -44,8 +40,6 @@ export default async function Page(props: PageProps) {
 
       const appelOffresFiltrés = getAppelOffresFiltrés(appelOffresRegroupés, appelOffre);
 
-      const appelOffresOptions = [...AppelOffre.cycles, ...appelOffresRegroupés.total];
-
       const dépôtsEnCoursGarantiesFinancières =
         await mediator.send<Lauréat.GarantiesFinancières.ListerDépôtsGarantiesFinancièresQuery>({
           type: 'Lauréat.GarantiesFinancières.Query.ListerDépôtsGarantiesFinancières',
@@ -59,26 +53,11 @@ export default async function Page(props: PageProps) {
           },
         });
 
-      const filters: ListFilterItem<SearchParams>[] = [
-        {
-          label: `Appel d'offres`,
-          searchParamKey: 'appelOffre',
-          options: appelOffresOptions.map((appelOffre) => ({
-            label: appelOffre,
-            value: appelOffre,
-          })),
-          multiple: { search: true, selectAll: true },
-        },
-        {
-          label: 'Technologie',
-          searchParamKey: 'technologie',
-          options: AppelOffre.technologies.map((technologie) => ({
-            label: getTechnologieTypeLabel(technologie),
-            value: technologie,
-          })),
-          multiple: true,
-        },
-      ];
+      const { appelOffre: appelOffreFilter, technologie: technologieFilter } = await getFiltres({
+        appelOffre,
+      });
+
+      const filters: ListFilterItem<SearchParams>[] = [appelOffreFilter, technologieFilter];
 
       return (
         <ListDépôtsGarantiesFinancièresPage

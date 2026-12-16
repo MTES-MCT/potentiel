@@ -2,17 +2,14 @@ import { mediator } from 'mediateur';
 import type { Metadata } from 'next';
 import { z } from 'zod';
 
-import { AppelOffre } from '@potentiel-domain/appel-offre';
 import { DateTime } from '@potentiel-domain/common';
 import { mapToPlainObject } from '@potentiel-domain/core';
 import { Lauréat } from '@potentiel-domain/projet';
 import type { Role } from '@potentiel-domain/utilisateur';
 
-import { transformToOptionalEnumArray } from '@/app/_helpers';
 import { getAppelOffresFiltrés } from '@/app/_helpers/getAppelOffresFiltrés';
 import { getAppelOffresParCycle } from '@/app/_helpers/getAppelOffresParCycle';
-import { getFiltres } from '@/app/_helpers/getFiltres';
-import { optionalStringArray } from '@/app/_helpers/optionalStringArray';
+import { commonParamsSchema, getFiltres } from '@/app/_helpers/getFiltres';
 import { getGarantiesFinancièresMotifLabel } from '@/app/laureats/[identifiant]/(details)/garanties-financieres/_helpers/getGarantiesFinancièresMotifLabel';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
@@ -24,13 +21,12 @@ import {
 } from './ListerProjetsAvecGarantiesFinancièresEnAttente.page';
 import type { ListItemProjetAvecGarantiesFinancièresEnAttenteActions } from './ListItemProjetAvecGarantiesFinancièresEnAttente';
 
-const searchParamsSchema = z.object({
-  page: z.coerce.number().default(1),
-  appelOffre: optionalStringArray,
-  motif: z.enum(Lauréat.GarantiesFinancières.MotifDemandeGarantiesFinancières.motifs).optional(),
-  statut: z.enum(Lauréat.StatutLauréat.statuts).optional(),
-  technologie: transformToOptionalEnumArray(z.enum(AppelOffre.technologies)),
-});
+const searchParamsSchema = commonParamsSchema
+  .pick({ appelOffre: true, technologie: true, statut: true })
+  .extend({
+    page: z.coerce.number().default(1),
+    motif: z.enum(Lauréat.GarantiesFinancières.MotifDemandeGarantiesFinancières.motifs).optional(),
+  });
 
 type SearchParams = keyof z.infer<typeof searchParamsSchema>;
 

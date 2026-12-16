@@ -4,29 +4,22 @@ import * as z from 'zod';
 
 import { Routes } from '@potentiel-applications/routes';
 import type { AppelOffre } from '@potentiel-domain/appel-offre';
-import { Candidature, Lauréat } from '@potentiel-domain/projet';
+import { Candidature } from '@potentiel-domain/projet';
 
+import { commonParamsSchema, getFiltres } from '@/app/_helpers/getFiltres';
 import type { PotentielUtilisateur } from '@/auth/utilisateur';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { withUtilisateur } from '@/utils/withUtilisateur';
-import {
-  getStatutLauréatLabel,
-  getTypeActionnariatFilterOptions,
-  optionalStringArray,
-  transformToOptionalEnumArray,
-} from '../_helpers';
+import { getTypeActionnariatFilterOptions, transformToOptionalEnumArray } from '../_helpers';
 import { ExportPage, type ExportPageProps } from './export.page';
 
 export const metadata: Metadata = { title: 'Export de données' };
 
-const paramsSchema = z.object({
-  statut: transformToOptionalEnumArray(z.enum(Lauréat.StatutLauréat.statuts)),
-  appelOffre: optionalStringArray,
+const paramsSchema = commonParamsSchema.pick({ appelOffre: true, statut: true, PPA: true }).extend({
   periode: z.string().optional(),
   famille: z.string().optional(),
   typeActionnariat: transformToOptionalEnumArray(z.enum(Candidature.TypeActionnariat.types)),
-  PPA: z.stringbool().optional(),
 });
 
 type PageProps = {
@@ -59,16 +52,10 @@ export default async function Page(props: PageProps) {
       const familleOptions =
         périodeFiltrée?.familles.map(({ title, id }) => ({ label: title, value: id })) ?? [];
 
+      const { statut: statutFilter, PPA: PPAFilter } = await getFiltres({});
+
       const filters: ListFilterItem<SearchParams>[] = [
-        {
-          label: 'Statut du projet',
-          searchParamKey: 'statut',
-          options: Lauréat.StatutLauréat.statuts.map((value) => ({
-            label: getStatutLauréatLabel(value),
-            value,
-          })),
-          multiple: true,
-        },
+        statutFilter,
         {
           label: `Appel d'offres`,
           searchParamKey: 'appelOffre',
@@ -96,14 +83,7 @@ export default async function Page(props: PageProps) {
           options: getTypeActionnariatFilterOptions(appelOffresFiltré?.cycleAppelOffre),
           multiple: true,
         },
-        {
-          label: 'PPA',
-          searchParamKey: 'PPA',
-          options: [
-            { label: 'Oui', value: 'true' },
-            { label: 'Non', value: 'false' },
-          ],
-        },
+        PPAFilter,
       ];
 
       return (

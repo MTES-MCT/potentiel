@@ -5,12 +5,11 @@ import { z } from 'zod';
 import { Routes } from '@potentiel-applications/routes';
 import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { mapToPlainObject } from '@potentiel-domain/core';
-import { Candidature, Lauréat } from '@potentiel-domain/projet';
+import { Candidature, type Lauréat } from '@potentiel-domain/projet';
 
 import { transformToOptionalEnumArray } from '@/app/_helpers';
 import { getTypeActionnariatFilterOptions } from '@/app/_helpers/filters/getTypeActionnariatFilterOptions';
-import { getStatutLauréatLabel } from '@/app/_helpers/getStatutLauréatLabel';
-import { optionalStringArray } from '@/app/_helpers/optionalStringArray';
+import { commonParamsSchema, getFiltres } from '@/app/_helpers/getFiltres';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { projectListLegendSymbols } from '@/components/molecules/projet/liste/ProjectListLegendAndSymbols';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
@@ -24,15 +23,12 @@ type PageProps = {
 
 export const metadata: Metadata = { title: 'Projets lauréats' };
 
-const paramsSchema = z.object({
+const paramsSchema = commonParamsSchema.pick({ appelOffre: true, statut: true, PPA: true }).extend({
   page: z.coerce.number().int().optional().default(1),
   search: z.string().optional(),
-  statut: transformToOptionalEnumArray(z.enum(Lauréat.StatutLauréat.statuts)),
-  appelOffre: optionalStringArray,
   periode: z.string().optional(),
   famille: z.string().optional(),
   typeActionnariat: transformToOptionalEnumArray(z.enum(Candidature.TypeActionnariat.types)),
-  PPA: z.stringbool().optional(),
 });
 
 type SearchParams = keyof z.infer<typeof paramsSchema>;
@@ -77,16 +73,10 @@ export default async function Page(props: PageProps) {
       const familleOptions =
         périodeFiltrée?.familles.map(({ title, id }) => ({ label: title, value: id })) ?? [];
 
+      const { statut: statutFilter, PPA: PPAFilter } = await getFiltres({});
+
       const filters: ListFilterItem<SearchParams>[] = [
-        {
-          label: 'Statut du projet',
-          searchParamKey: 'statut',
-          options: Lauréat.StatutLauréat.statuts.map((value) => ({
-            label: getStatutLauréatLabel(value),
-            value,
-          })),
-          multiple: true,
-        },
+        statutFilter,
         {
           label: `Appel d'offres`,
           searchParamKey: 'appelOffre',
@@ -114,14 +104,7 @@ export default async function Page(props: PageProps) {
           options: getTypeActionnariatFilterOptions(appelOffresFiltré?.cycleAppelOffre),
           multiple: true,
         },
-        {
-          label: 'PPA',
-          searchParamKey: 'PPA',
-          options: [
-            { label: 'Oui', value: 'true' },
-            { label: 'Non', value: 'false' },
-          ],
-        },
+        PPAFilter,
       ];
 
       const actions: LauréatListPageProps['actions'] =
