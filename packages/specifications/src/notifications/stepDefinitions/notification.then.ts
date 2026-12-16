@@ -19,11 +19,8 @@ Alors(
       }),
     );
 
-    console.log('expected', expected);
-
     await waitForExpect(async () => {
       const items = await listerNotifications(identifiantUtilisateur);
-      console.log('items', mapToPlainObject(items));
 
       expect(items).not.to.be.empty;
       expect(items.length).to.be.equal(1);
