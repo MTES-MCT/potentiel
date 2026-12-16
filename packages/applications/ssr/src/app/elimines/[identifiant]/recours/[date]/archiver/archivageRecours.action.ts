@@ -23,15 +23,12 @@ const action: FormAction<FormState, typeof schema> = async (_, data) =>
       throw new AccèsFonctionnalitéRefuséError(permission, utilisateur.rôle.nom);
     }
 
-    const donnéesCommune = {
-      identifiantProjetValue: data.identifiantProjet,
-      identifiantUtilisateurValue: utilisateur.identifiantUtilisateur.formatter(),
-    };
     if (data.action === 'archiver') {
       await mediator.send<Éliminé.Recours.ArchiverRecoursUseCase>({
         type: 'Éliminé.Recours.UseCase.ArchiverRecours',
         data: {
-          ...donnéesCommune,
+          identifiantProjetValue: data.identifiantProjet,
+          identifiantUtilisateurValue: utilisateur.identifiantUtilisateur.formatter(),
           dateArchivageValue: new Date().toISOString(),
         },
       });
@@ -39,7 +36,8 @@ const action: FormAction<FormState, typeof schema> = async (_, data) =>
       await mediator.send<Éliminé.Recours.DésarchiverRecoursUseCase>({
         type: 'Éliminé.Recours.UseCase.DésarchiverRecours',
         data: {
-          ...donnéesCommune,
+          identifiantProjetValue: data.identifiantProjet,
+          identifiantUtilisateurValue: utilisateur.identifiantUtilisateur.formatter(),
           dateDésarchivageValue: new Date().toISOString(),
         },
       });
