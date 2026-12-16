@@ -3,7 +3,11 @@ import { assert } from 'chai';
 import { mediator } from 'mediateur';
 
 import { mapToPlainObject } from '@potentiel-domain/core';
-import { type IdentifiantProjet, Éliminé } from '@potentiel-domain/projet';
+import {
+  type ConsulterNombreDemandesÀInstruireQuery,
+  type IdentifiantProjet,
+  Éliminé,
+} from '@potentiel-domain/projet';
 import { Option } from '@potentiel-libraries/monads';
 
 import { expectFileContent, waitForExpect } from '#helpers';
@@ -139,6 +143,22 @@ Alors(
         assert.equal(recours.dateDemande.formatter(), dateDemandeValue);
         assert.equal(recours.statut.statut, statut);
       }
+    });
+  },
+);
+
+Alors(
+  /^la dgec a (\d+) recours à instruire$/,
+  async function (this: PotentielWorld, nombre: string) {
+    await waitForExpect(async () => {
+      const résultat = await mediator.send<ConsulterNombreDemandesÀInstruireQuery>({
+        type: 'Projet.Query.ConsulterNombreDemandesÀInstruire',
+        data: { utilisateur: this.utilisateurWorld.dgecFixture.email, autoritéCompétente: 'dgec' },
+      });
+      const recours = résultat.find((item) => item.domain === 'recours');
+      assert.exists(recours);
+      assert.equal(Number(recours.total), Number(nombre));
+      assert.equal(Number(recours.new), Number(nombre));
     });
   },
 );
