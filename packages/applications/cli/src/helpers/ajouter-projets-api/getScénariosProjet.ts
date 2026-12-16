@@ -315,7 +315,7 @@ export const getScénariosProjet = () => {
           département: 'Isère',
           région: 'Auvergne-Rhône-Alpes',
         },
-        technologie: 'hydraulique',
+        technologie: 'hydroélectrique',
         actionnariat: 'gouvernance-partagée',
       },
       typeReprésentantLégal: 'personne-morale',
