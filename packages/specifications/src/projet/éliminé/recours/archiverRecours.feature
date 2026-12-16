@@ -50,10 +50,17 @@ Fonctionnalité: Archiver et désarchiver une demande de recours
         Alors le recours du projet éliminé devrait être de nouveau demandé
         Et la précédente demande de recours a le statut archivé
 
+    Scénario: Seule la dernière demande est désarchivée
+        Etant donné une demande de recours archivée pour le projet éliminé
+        Et une nouvelle demande de recours archivée pour le projet éliminé
+        Quand la dgec désarchive la demande de recours
+        Alors la demande de recours a le statut demandé
+        Et la précédente demande de recours a le statut archivé
+
     Scénario: Une nouvelle demande ne reprend pas l'instruction d'une demande archivée
         Etant donné une demande de recours en instruction pour le projet éliminé
-        Quand la dgec archive la demande de recours
-        Alors la demande de recours a le statut demandé
+        Et la dgec archive la demande de recours
+        Et une nouvelle demande de recours en cours pour le projet éliminé
         Quand la dgec passe en instruction le recours pour le projet éliminé
         Alors la demande de recours du projet éliminé devrait être en instruction
 
