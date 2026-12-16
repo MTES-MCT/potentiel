@@ -14,10 +14,8 @@ export const getAppelOffresParCycle = cache(async (): Promise<AppelOffresParCycl
   const parCycle = Object.groupBy(appelOffres.items, (ao) => ao.cycleAppelOffre);
 
   return {
-    total: appelOffres.items.map(toAppelOffreId),
-    CRE4: (parCycle['CRE4'] ?? []).map(toAppelOffreId),
-    PPE2: (parCycle['PPE2'] ?? []).map(toAppelOffreId),
+    total: appelOffres.items.map((ao) => ao.id),
+    CRE4: (parCycle['CRE4'] ?? []).map((ao) => ao.id),
+    PPE2: (parCycle['PPE2'] ?? []).map((ao) => ao.id),
   };
 });
-
-const toAppelOffreId = (appelOffre: AppelOffre.AppelOffreReadModel): string => appelOffre.id;
