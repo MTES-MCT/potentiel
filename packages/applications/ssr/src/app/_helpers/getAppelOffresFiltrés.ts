@@ -22,7 +22,7 @@ export const getAppelOffresFiltrés = async (appelOffreSearchParams?: string[]) 
   return appelOffresFiltrés;
 };
 
-const isCycle = (value: string): value is AppelOffre.Cycle =>
+export const isCycle = (value: string): value is AppelOffre.Cycle =>
   AppelOffre.cycles.some((cycle) => cycle === value);
 
 const isNotCycle = (value: string): boolean => !AppelOffre.cycles.some((cycle) => cycle === value);
