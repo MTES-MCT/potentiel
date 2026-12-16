@@ -47,7 +47,7 @@ export const NotificationListItem: FC<NotificationListItemProps> = ({
         />
       }
       actions={
-        estLue ? (
+        <div className="flex flex-row items-center gap-4 w-fit">
           <Button
             size="small"
             priority="primary"
@@ -58,24 +58,7 @@ export const NotificationListItem: FC<NotificationListItemProps> = ({
           >
             Consulter
           </Button>
-        ) : (
-          <div className="flex flex-row items-center gap-4 w-fit">
-            <Form action={marquerNotificationLueAction} omitMandatoryFieldsLegend>
-              <input type="hidden" value={domaine} name="domaine" />
-              <input type="hidden" value={id} name="identifiantProjet" />
-              <input type="hidden" value={date.date} name="date" />
-              <input type="hidden" value={linkToDétail} name="redirectUrl" />
-              <Button
-                size="small"
-                priority="primary"
-                type="submit"
-                nativeButtonProps={{
-                  'aria-label': `Consulter la notification du changement de ${getDomaineAvecInformationEnregistréeLabel(domaine)} du projet ${nomProjet}`,
-                }}
-              >
-                Consulter
-              </Button>
-            </Form>
+          {!estLue && (
             <Form action={marquerNotificationLueAction} omitMandatoryFieldsLegend>
               <input type="hidden" value={domaine} name="domaine" />
               <input type="hidden" value={id} name="identifiantProjet" />
@@ -92,8 +75,8 @@ export const NotificationListItem: FC<NotificationListItemProps> = ({
                 Marquer comme lue
               </Button>
             </Form>
-          </div>
-        )
+          )}
+        </div>
       }
       subtext={<span className="text-sm">En date du {<FormattedDate date={date.date} />}</span>}
     >
