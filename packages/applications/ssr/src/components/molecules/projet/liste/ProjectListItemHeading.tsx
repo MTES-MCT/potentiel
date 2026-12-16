@@ -30,6 +30,7 @@ export const ProjectListItemHeading: FC<ProjectListItemHeadingProps> = ({
       <Icon
         id={symbols.technologie[technologie].iconId}
         title={symbols.technologie[technologie].description}
+        ariaLabel={symbols.technologie[technologie].description}
         size="sm"
         className="mr-2 text-dsfr-text-title-blueFrance-default"
       />

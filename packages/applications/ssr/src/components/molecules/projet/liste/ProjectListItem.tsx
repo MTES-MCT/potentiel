@@ -64,6 +64,7 @@ export const ProjectListItem: FC<ProjectListItemProps> = ({
           <Icon
             id={symbols.localité.iconId}
             title={symbols.localité.description}
+            ariaLabel={symbols.localité.description}
             className={symbols.localité.iconColor}
             size="sm"
           />
@@ -75,6 +76,7 @@ export const ProjectListItem: FC<ProjectListItemProps> = ({
           <Icon
             id={symbols.nomProducteur.iconId}
             title={symbols.nomProducteur.description}
+            ariaLabel={symbols.nomProducteur.description}
             className={symbols.nomProducteur.iconColor}
             size="sm"
           />
@@ -84,6 +86,7 @@ export const ProjectListItem: FC<ProjectListItemProps> = ({
           <Icon
             id={symbols.représentantLégal.iconId}
             title={symbols.représentantLégal.description}
+            ariaLabel={symbols.représentantLégal.description}
             className={symbols.représentantLégal.iconColor}
             size="sm"
           />
@@ -93,6 +96,7 @@ export const ProjectListItem: FC<ProjectListItemProps> = ({
           <Icon
             id={symbols.email.iconId}
             title={symbols.email.description}
+            ariaLabel={symbols.email.description}
             className={symbols.email.iconColor}
             size="sm"
           />
