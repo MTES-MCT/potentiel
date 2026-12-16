@@ -84,12 +84,12 @@ export class ÉliminéWorld {
       attestationDésignation: this.potentielWorld.éliminéWorld.recoursWorld.accorderRecoursFixture
         .aÉtéCréé
         ? undefined
-        : DocumentProjet.convertirEnValueType(
-            this.identifiantProjet.formatter(),
-            'attestation',
-            this.notifierEliminéFixture.notifiéLe,
-            'application/pdf',
-          ),
+        : DocumentProjet.bind({
+            identifiantProjet: this.identifiantProjet.formatter(),
+            typeDocument: 'attestation',
+            dateCréation: this.notifierEliminéFixture.notifiéLe,
+            format: 'application/pdf',
+          }),
       technologie,
       ...this.notifierEliminéFixture.mapToExpected(),
     };
