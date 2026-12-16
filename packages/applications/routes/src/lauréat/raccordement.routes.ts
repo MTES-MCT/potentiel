@@ -1,5 +1,5 @@
-import { withFilters } from "../_helpers/withFilters.js";
-import { encodeParameter } from "../encodeParameter.js";
+import { withFilters } from '../_helpers/withFilters.js';
+import { encodeParameter } from '../encodeParameter.js';
 
 type ListerFilters = {
   identifiantGestionnaireReseau: string;
@@ -22,9 +22,7 @@ export const corrigerRéférenceDossier = (
 export const modifierGestionnaireDeRéseau = (identifiantProjet: string) =>
   `/laureats/${encodeParameter(identifiantProjet)}/raccordements/gestionnaire/modifier`;
 
-export const transmettreDemandeComplèteRaccordement = (
-  identifiantProjet: string,
-) =>
+export const transmettreDemandeComplèteRaccordement = (identifiantProjet: string) =>
   `/laureats/${encodeParameter(
     identifiantProjet,
   )}/raccordements/demande-complete-raccordement/transmettre`;
@@ -38,18 +36,11 @@ export const modifierDemandeComplèteRaccordement = (
   )}/demande-complete-raccordement/modifier`;
 
 export const document = {
-  transmettre: (
-    identifiantProjet: string,
-    référenceDossierRaccordement: string,
-  ) =>
+  transmettre: (identifiantProjet: string, référenceDossierRaccordement: string) =>
     `/laureats/${encodeParameter(identifiantProjet)}/raccordements/${encodeParameter(
       référenceDossierRaccordement,
     )}/document/transmettre`,
-  modifier: (
-    identifiantProjet: string,
-    référenceDossierRaccordement: string,
-    type: string,
-  ) =>
+  modifier: (identifiantProjet: string, référenceDossierRaccordement: string, type: string) =>
     `/laureats/${encodeParameter(identifiantProjet)}/raccordements/${encodeParameter(
       référenceDossierRaccordement,
     )}/document/${encodeParameter(type)}/modifier`,

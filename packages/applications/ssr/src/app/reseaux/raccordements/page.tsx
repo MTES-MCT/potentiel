@@ -1,27 +1,24 @@
-import { mediator } from "mediateur";
-import type { Metadata } from "next";
-import { z } from "zod";
+import { mediator } from 'mediateur';
+import type { Metadata } from 'next';
+import { z } from 'zod';
 
-import { mapToPlainObject } from "@potentiel-domain/core";
-import type { Lauréat } from "@potentiel-domain/projet";
-import type { GestionnaireRéseau } from "@potentiel-domain/reseau";
+import { mapToPlainObject } from '@potentiel-domain/core';
+import type { Lauréat } from '@potentiel-domain/projet';
+import type { GestionnaireRéseau } from '@potentiel-domain/reseau';
 
-import { getAppelOffresFiltrés } from "@/app/_helpers/getAppelOffresFiltrés";
-import {
-  commonParamsSchema,
-  getPageFilters,
-} from "@/app/_helpers/getPageFilters";
-import type { ListFilterItem } from "@/components/molecules/ListFilters";
-import { PageWithErrorHandling } from "@/utils/PageWithErrorHandling";
-import { mapToRangeOptions, paginationSchema } from "@/utils/pagination";
-import { withUtilisateur } from "@/utils/withUtilisateur";
-import { DossierRaccordementListPage } from "./DossierRaccordementList.page";
+import { getAppelOffresFiltrés } from '@/app/_helpers/getAppelOffresFiltrés';
+import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
+import type { ListFilterItem } from '@/components/molecules/ListFilters';
+import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
+import { mapToRangeOptions, paginationSchema } from '@/utils/pagination';
+import { withUtilisateur } from '@/utils/withUtilisateur';
+import { DossierRaccordementListPage } from './DossierRaccordementList.page';
 
 type PageProps = {
   searchParams?: Promise<Record<SearchParams, string>>;
 };
 
-export const metadata: Metadata = { title: "Dossiers de raccordement" };
+export const metadata: Metadata = { title: 'Dossiers de raccordement' };
 
 const searchParamsSchema = commonParamsSchema
   .pick({ appelOffre: true, statutProjet: true, PPA: true })
@@ -49,34 +46,29 @@ export default async function Page(props: PageProps) {
       } = searchParamsSchema.parse(searchParams);
       const appelOffresFiltrés = await getAppelOffresFiltrés(appelOffre);
 
-      const dossiers =
-        await mediator.send<Lauréat.Raccordement.ListerDossierRaccordementQuery>(
-          {
-            type: "Lauréat.Raccordement.Query.ListerDossierRaccordementQuery",
-            data: {
-              utilisateur: utilisateur.identifiantUtilisateur.email,
-              identifiantGestionnaireRéseau: identifiantGestionnaireReseau,
-              appelOffre: appelOffresFiltrés,
-              avecDateMiseEnService,
-              range: mapToRangeOptions({
-                currentPage: page,
-              }),
-              référenceDossier: referenceDossier,
-              statutProjet,
-              estPartiEnPPA: PPA,
-            },
-          },
-        );
+      const dossiers = await mediator.send<Lauréat.Raccordement.ListerDossierRaccordementQuery>({
+        type: 'Lauréat.Raccordement.Query.ListerDossierRaccordementQuery',
+        data: {
+          utilisateur: utilisateur.identifiantUtilisateur.email,
+          identifiantGestionnaireRéseau: identifiantGestionnaireReseau,
+          appelOffre: appelOffresFiltrés,
+          avecDateMiseEnService,
+          range: mapToRangeOptions({
+            currentPage: page,
+          }),
+          référenceDossier: referenceDossier,
+          statutProjet,
+          estPartiEnPPA: PPA,
+        },
+      });
 
       const listeGestionnaireRéseau = utilisateur.rôle.estGrd()
         ? []
         : (
-            await mediator.send<GestionnaireRéseau.ListerGestionnaireRéseauQuery>(
-              {
-                type: "Réseau.Gestionnaire.Query.ListerGestionnaireRéseau",
-                data: {},
-              },
-            )
+            await mediator.send<GestionnaireRéseau.ListerGestionnaireRéseauQuery>({
+              type: 'Réseau.Gestionnaire.Query.ListerGestionnaireRéseau',
+              data: {},
+            })
           ).items;
 
       const {
@@ -91,8 +83,8 @@ export default async function Page(props: PageProps) {
         statutProjetFilter,
         appelOffreFilter,
         {
-          label: "Gestionnaires réseaux",
-          searchParamKey: "identifiantGestionnaireReseau",
+          label: 'Gestionnaires réseaux',
+          searchParamKey: 'identifiantGestionnaireReseau',
           options: listeGestionnaireRéseau.map(
             ({ raisonSociale, identifiantGestionnaireRéseau }) => ({
               label: raisonSociale,
@@ -101,16 +93,16 @@ export default async function Page(props: PageProps) {
           ),
         },
         {
-          label: "Mise en service",
-          searchParamKey: "avecDateMiseEnService",
+          label: 'Mise en service',
+          searchParamKey: 'avecDateMiseEnService',
           options: [
             {
-              label: "Date transmise",
-              value: "true",
+              label: 'Date transmise',
+              value: 'true',
             },
             {
-              label: "Date non transmise",
-              value: "false",
+              label: 'Date non transmise',
+              value: 'false',
             },
           ],
         },
@@ -129,9 +121,7 @@ export default async function Page(props: PageProps) {
   );
 }
 
-const mapToProps = (
-  dossiers: Lauréat.Raccordement.ListerDossierRaccordementReadModel,
-) => {
+const mapToProps = (dossiers: Lauréat.Raccordement.ListerDossierRaccordementReadModel) => {
   return {
     ...dossiers,
     items: dossiers.items.map((dossier) => ({
