@@ -7,7 +7,7 @@ export type ListLegendProps = {
 };
 
 export const ListLegend: FC<ListLegendProps> = ({ symbols }) => (
-  <div className="mt-8">
+  <div className="mt-8" aria-hidden>
     <div className="mb-4">Légende</div>
     <ul className="flex flex-col gap-2 mt-0">
       {symbols.map((symbol) => (
