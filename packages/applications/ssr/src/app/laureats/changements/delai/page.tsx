@@ -6,7 +6,7 @@ import { mapToPlainObject } from '@potentiel-domain/core';
 import { Lauréat } from '@potentiel-domain/projet';
 
 import { transformToOptionalEnumArray } from '@/app/_helpers';
-import { getAppelOffresFiltrés } from '@/app/_helpers/getAppelOffresFiltrés';
+import { getAppelOffresIdFiltrés } from '@/app/_helpers/getAppelOffresIdFiltrés';
 import {
   commonParamsSchema,
   getMotifDemandeFilter,
@@ -51,7 +51,7 @@ export default async function Page(props: PageProps) {
       const { page, nomProjet, appelOffre, statut, autorite, motif, technologie } =
         paramsSchema.parse(searchParams);
 
-      const appelOffresFiltrés = await getAppelOffresFiltrés(appelOffre);
+      const appelOffresFiltrés = await getAppelOffresIdFiltrés(appelOffre);
 
       const changements = await mediator.send<Lauréat.Délai.ListerDemandeDélaiQuery>({
         type: 'Lauréat.Délai.Query.ListerDemandeDélai',

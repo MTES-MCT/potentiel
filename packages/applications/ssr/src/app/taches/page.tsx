@@ -10,7 +10,7 @@ import type { IdentifiantParameter } from '@/utils/identifiantParameter';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { mapToRangeOptions, paginationSchema } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
-import { getAppelOffresFiltrés } from '../_helpers/getAppelOffresFiltrés';
+import { getAppelOffresIdFiltrés } from '../_helpers/getAppelOffresIdFiltrés';
 import { commonParamsSchema, getPageFilters } from '../_helpers/getPageFilters';
 import { TâcheListPage } from './TâcheList.page';
 
@@ -44,7 +44,7 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
       const { page, appelOffre, catégorieTâche, nomProjet } =
         searchParamsSchema.parse(searchParams);
 
-      const appelOffresFiltrés = await getAppelOffresFiltrés(appelOffre);
+      const appelOffresFiltrés = await getAppelOffresIdFiltrés(appelOffre);
 
       const tâches = await mediator.send<Lauréat.Tâche.ListerTâchesQuery>({
         type: 'Tâche.Query.ListerTâches',

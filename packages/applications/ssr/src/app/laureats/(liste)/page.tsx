@@ -3,10 +3,10 @@ import type { Metadata } from 'next';
 import { z } from 'zod';
 
 import { Routes } from '@potentiel-applications/routes';
-import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { mapToPlainObject } from '@potentiel-domain/core';
 import type { Lauréat } from '@potentiel-domain/projet';
 
+import { getAppelOffresIdFiltrés } from '@/app/_helpers/getAppelOffresIdFiltrés';
 import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { projectListLegendSymbols } from '@/components/molecules/projet/liste/ProjectListLegendAndSymbols';
@@ -27,12 +27,12 @@ const paramsSchema = commonParamsSchema
     statutProjet: true,
     PPA: true,
     typeActionnariat: true,
+    famille: true,
+    periode: true,
   })
   .extend({
     page: paginationSchema,
     search: z.string().optional(),
-    periode: z.string().optional(),
-    famille: z.string().optional(),
   });
 
 type SearchParams = keyof z.infer<typeof paramsSchema>;
@@ -44,12 +44,14 @@ export default async function Page(props: PageProps) {
       const { page, search, appelOffre, periode, famille, statutProjet, typeActionnariat, PPA } =
         paramsSchema.parse(searchParams);
 
+      const appelOffresFiltrés = await getAppelOffresIdFiltrés(appelOffre);
+
       const lauréats = await mediator.send<Lauréat.ListerLauréatQuery>({
         type: 'Lauréat.Query.ListerLauréat',
         data: {
           utilisateur: utilisateur.identifiantUtilisateur.email,
           search,
-          appelOffre,
+          appelOffre: appelOffresFiltrés,
           periode,
           famille,
           statut: statutProjet,
@@ -62,56 +64,20 @@ export default async function Page(props: PageProps) {
         },
       });
 
-      const appelOffres = await mediator.send<AppelOffre.ListerAppelOffreQuery>({
-        type: 'AppelOffre.Query.ListerAppelOffre',
-        data: {},
-      });
-
-      const appelOffresFiltré = appelOffres.items.find((a) => appelOffre?.includes(a.id));
-
-      const périodeFiltrée = appelOffresFiltré?.periodes.find((p) => p.id === periode);
-
-      const périodeOptions =
-        appelOffresFiltré?.periodes.map(({ title, id }) => ({
-          label: title,
-          value: id,
-        })) ?? [];
-
-      const familleOptions =
-        périodeFiltrée?.familles.map(({ title, id }) => ({
-          label: title,
-          value: id,
-        })) ?? [];
-
       const {
         statutProjet: statutProjetFilter,
         PPA: PPAFilter,
         typeActionnariat: typeActionnariatFilter,
-      } = await getPageFilters({ appelOffre });
+        periode: périodeFilter,
+        famille: familleFilter,
+        appelOffre: appelOffreFilter,
+      } = await getPageFilters({ appelOffre, periode });
 
       const filters: ListFilterItem<SearchParams>[] = [
         statutProjetFilter,
-        {
-          label: `Appel d'offres`,
-          searchParamKey: 'appelOffre',
-          options: appelOffres.items.map((appelOffre) => ({
-            label: appelOffre.id,
-            value: appelOffre.id,
-          })),
-          multiple: true,
-          affects: ['periode', 'famille'],
-        },
-        {
-          label: 'Période',
-          searchParamKey: 'periode',
-          options: périodeOptions,
-          affects: ['famille'],
-        },
-        {
-          label: 'Famille',
-          searchParamKey: 'famille',
-          options: familleOptions,
-        },
+        appelOffreFilter,
+        périodeFilter,
+        familleFilter,
         typeActionnariatFilter,
         PPAFilter,
       ];

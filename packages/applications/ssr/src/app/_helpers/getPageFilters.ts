@@ -1,11 +1,13 @@
+import { mediator } from 'mediateur';
 import z from 'zod';
 
 import { AppelOffre } from '@potentiel-domain/appel-offre';
 import { Candidature, Lauréat } from '@potentiel-domain/projet';
+import { Option } from '@potentiel-libraries/monads';
 
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { getTypeActionnariatFilterOptions } from './filters/getTypeActionnariatFilterOptions';
-import { getAppelOffresParCycle } from './getAppelOffresParCycle';
+import { getAppelOffresIdParCycle } from './getAppelOffresIdParCycle';
 import { autoritésCompétentes, getAutoritéCompétenteLabel } from './getAutoritéCompétenteLabel';
 import { getStatutLauréatLabel } from './getStatutLauréatLabel';
 import { getTechnologieTypeLabel } from './getTechnologieTypeLabel';
@@ -23,13 +25,37 @@ export const commonParamsSchema = z.object({
   statutProjet: transformToOptionalEnumArray(z.enum(Lauréat.StatutLauréat.statuts)),
   PPA: z.stringbool().optional(),
   typeActionnariat: transformToOptionalEnumArray(z.enum(Candidature.TypeActionnariat.types)),
+  periode: z.string().optional(),
+  famille: z.string().optional(),
 });
 
-type Props = z.infer<typeof commonParamsSchema>;
-type GetPageFiltersReturn = GetPageFilters<keyof Props>;
+type keys = keyof z.infer<typeof commonParamsSchema>;
+type GetPageFiltersReturn = GetPageFilters<keys>;
+
+type Props = { appelOffre?: string[]; periode?: string };
 
 export const getPageFilters = async (props: Props): Promise<GetPageFiltersReturn> => {
-  const appelOffresRegroupés = await getAppelOffresParCycle();
+  const appelOffresRegroupés = await getAppelOffresIdParCycle();
+
+  const appelOffreFiltrés =
+    props.appelOffre?.length === 1
+      ? await getSingleAppelOffresComplet(props.appelOffre[0])
+      : undefined;
+
+
+  const périodeOptions =
+    appelOffreFiltrés?.périodes.map(({ title, id }) => ({
+      label: title,
+      value: id,
+    })) ?? [];
+
+  const périodeFiltrée = appelOffreFiltrés?.périodes.find((p) => p.id === props.periode);
+
+  const familleOptions =
+    périodeFiltrée?.familles.map(({ title, id }) => ({
+      label: title,
+      value: id,
+    })) ?? [];
 
   const appelOffresOptions = [...AppelOffre.cycles, ...appelOffresRegroupés.total];
 
@@ -42,6 +68,7 @@ export const getPageFilters = async (props: Props): Promise<GetPageFiltersReturn
         value: ao,
       })),
       multiple: { search: true, selectAll: true },
+      affects: ['periode', 'famille'],
     },
     technologie: {
       label: 'Technologie',
@@ -83,6 +110,17 @@ export const getPageFilters = async (props: Props): Promise<GetPageFiltersReturn
       options: getTypeActionnariatFilterOptions(props.appelOffre),
       multiple: true,
     },
+    periode: {
+      label: 'Période',
+      searchParamKey: 'periode',
+      options: périodeOptions,
+      affects: ['famille'],
+    },
+    famille: {
+      label: 'Famille',
+      searchParamKey: 'famille',
+      options: familleOptions,
+    },
   };
 };
 
@@ -115,3 +153,20 @@ export const getMotifDemandeFilter = <TMotif extends string>(
     value: motif,
   })),
 });
+
+type AppelOffreParCycle = { id: string; périodes: AppelOffre.Periode[] };
+
+export const getSingleAppelOffresComplet = async (
+  appelOffreSearchParams: string,
+): Promise<AppelOffreParCycle | undefined> => {
+  const appelOffre = await mediator.send<AppelOffre.ConsulterAppelOffreQuery>({
+    type: 'AppelOffre.Query.ConsulterAppelOffre',
+    data: { identifiantAppelOffre: appelOffreSearchParams },
+  });
+
+  if (Option.isNone(appelOffre)) {
+    return undefined;
+  }
+
+  return { id: appelOffre.id, périodes: appelOffre.periodes };
+};

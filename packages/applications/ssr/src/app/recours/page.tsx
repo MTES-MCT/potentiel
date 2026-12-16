@@ -10,7 +10,7 @@ import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { mapToPagination, mapToRangeOptions, paginationSchema } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
-import { getAppelOffresFiltrés } from '../_helpers/getAppelOffresFiltrés';
+import { getAppelOffresIdFiltrés } from '../_helpers/getAppelOffresIdFiltrés';
 import {
   commonParamsSchema,
   getPageFilters,
@@ -40,7 +40,7 @@ export default async function Page(props: PageProps) {
     withUtilisateur(async (utilisateur) => {
       const { page, nomProjet, appelOffre, statut, technologie } = paramsSchema.parse(searchParams);
 
-      const appelOffresFiltrés = await getAppelOffresFiltrés(appelOffre);
+      const appelOffresFiltrés = await getAppelOffresIdFiltrés(appelOffre);
 
       const { items, range, total } =
         await mediator.send<Éliminé.Recours.ListerDemandeRecoursQuery>({

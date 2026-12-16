@@ -1,10 +1,9 @@
-import { mediator } from 'mediateur';
 import type { Metadata } from 'next';
-import * as z from 'zod';
+import type * as z from 'zod';
 
 import { Routes } from '@potentiel-applications/routes';
-import type { AppelOffre } from '@potentiel-domain/appel-offre';
 
+import { getAppelOffresIdFiltrés } from '@/app/_helpers/getAppelOffresIdFiltrés';
 import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
 import type { PotentielUtilisateur } from '@/auth/utilisateur';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
@@ -14,17 +13,14 @@ import { ExportPage, type ExportPageProps } from './export.page';
 
 export const metadata: Metadata = { title: 'Export de données' };
 
-const paramsSchema = commonParamsSchema
-  .pick({
-    appelOffre: true,
-    statutProjet: true,
-    PPA: true,
-    typeActionnariat: true,
-  })
-  .extend({
-    periode: z.string().optional(),
-    famille: z.string().optional(),
-  });
+const paramsSchema = commonParamsSchema.pick({
+  appelOffre: true,
+  statutProjet: true,
+  PPA: true,
+  typeActionnariat: true,
+  periode: true,
+  famille: true,
+});
 
 type PageProps = {
   searchParams?: Promise<Record<SearchParams, string>>;
@@ -41,56 +37,22 @@ export default async function Page(props: PageProps) {
       const { appelOffre, periode, famille, statutProjet, typeActionnariat, PPA } =
         paramsSchema.parse(searchParams);
 
-      const appelOffres = await mediator.send<AppelOffre.ListerAppelOffreQuery>({
-        type: 'AppelOffre.Query.ListerAppelOffre',
-        data: {},
-      });
-
-      const appelOffresFiltré = appelOffres.items.find((a) => appelOffre?.includes(a.id));
-
-      const périodeFiltrée = appelOffresFiltré?.periodes.find((p) => p.id === periode);
-
-      const périodeOptions =
-        appelOffresFiltré?.periodes.map(({ title, id }) => ({
-          label: title,
-          value: id,
-        })) ?? [];
-
-      const familleOptions =
-        périodeFiltrée?.familles.map(({ title, id }) => ({
-          label: title,
-          value: id,
-        })) ?? [];
+      const appelOffresFiltrés = await getAppelOffresIdFiltrés(appelOffre);
 
       const {
         statutProjet: statutProjetFilter,
         PPA: PPAFilter,
         typeActionnariat: typeActionnariatFilter,
-      } = await getPageFilters({ appelOffre });
+        appelOffre: appelOffreFilter,
+        periode: périodeFilter,
+        famille: familleFilter,
+      } = await getPageFilters({ appelOffre, periode });
 
       const filters: ListFilterItem<SearchParams>[] = [
         statutProjetFilter,
-        {
-          label: `Appel d'offres`,
-          searchParamKey: 'appelOffre',
-          options: appelOffres.items.map((appelOffre) => ({
-            label: appelOffre.id,
-            value: appelOffre.id,
-          })),
-          multiple: true,
-          affects: ['periode', 'famille'],
-        },
-        {
-          label: 'Période',
-          searchParamKey: 'periode',
-          options: périodeOptions,
-          affects: ['famille'],
-        },
-        {
-          label: 'Famille',
-          searchParamKey: 'famille',
-          options: familleOptions,
-        },
+        appelOffreFilter,
+        périodeFilter,
+        familleFilter,
         typeActionnariatFilter,
         PPAFilter,
       ];
@@ -98,7 +60,7 @@ export default async function Page(props: PageProps) {
       return (
         <ExportPage
           actions={mapToAction(utilisateur, {
-            appelOffre,
+            appelOffre: appelOffresFiltrés.length ? appelOffresFiltrés : undefined,
             periode,
             famille,
             statutProjet,
