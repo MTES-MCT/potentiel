@@ -7,7 +7,7 @@ import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { getTypeActionnariatFilterOptions } from './filters/getTypeActionnariatFilterOptions';
 import { getAppelOffresFiltrés } from './getAppelOffresFiltrés';
 import { type AppelOffresParCycle, getAppelOffresParCycle } from './getAppelOffresParCycle';
-import { getAutoritéCompétenteLabel } from './getAutoritéCompétenteLabel';
+import { autoritésCompétentes, getAutoritéCompétenteLabel } from './getAutoritéCompétenteLabel';
 import { getStatutLauréatLabel } from './getStatutLauréatLabel';
 import { getTechnologieTypeLabel } from './getTechnologieTypeLabel';
 import { optionalStringArray } from './optionalStringArray';
@@ -16,7 +16,7 @@ import { transformToOptionalEnumArray } from './transformToOptionalEnumArray';
 export const commonParamsSchema = z.object({
   appelOffre: optionalStringArray,
   technologie: transformToOptionalEnumArray(z.enum(AppelOffre.technologies)),
-  autorite: z.enum(Lauréat.Abandon.AutoritéCompétente.autoritésCompétentes).optional(),
+  autorite: z.enum(autoritésCompétentes).optional(),
   statut: transformToOptionalEnumArray(z.enum(Lauréat.StatutLauréat.statuts)),
   PPA: z.stringbool().optional(),
   typeActionnariat: transformToOptionalEnumArray(z.enum(Candidature.TypeActionnariat.types)),
@@ -87,7 +87,7 @@ export const getPageFilters = async (props: Props): Promise<GetPageFiltersReturn
     autorite: {
       label: 'Autorité compétente',
       searchParamKey: 'autorite',
-      options: Lauréat.Puissance.AutoritéCompétente.autoritésCompétentes.map((autorité) => ({
+      options: autoritésCompétentes.map((autorité) => ({
         label: getAutoritéCompétenteLabel(autorité),
         value: autorité,
       })),

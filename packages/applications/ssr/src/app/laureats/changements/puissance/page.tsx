@@ -24,12 +24,15 @@ type PageProps = {
 
 export const metadata: Metadata = { title: 'Changements de puissance' };
 
-const paramsSchema = commonParamsSchema.pick({ appelOffre: true, technologie: true }).extend({
-  page: z.coerce.number().int().optional().default(1),
-  nomProjet: z.string().optional(),
-  statut: transformToOptionalEnumArray(z.enum(Lauréat.Puissance.StatutChangementPuissance.statuts)),
-  autorite: z.enum(Lauréat.Puissance.AutoritéCompétente.autoritésCompétentes).optional(),
-});
+const paramsSchema = commonParamsSchema
+  .pick({ appelOffre: true, technologie: true, autorite: true })
+  .extend({
+    page: z.coerce.number().int().optional().default(1),
+    nomProjet: z.string().optional(),
+    statut: transformToOptionalEnumArray(
+      z.enum(Lauréat.Puissance.StatutChangementPuissance.statuts),
+    ),
+  });
 
 type SearchParams = keyof z.infer<typeof paramsSchema>;
 
