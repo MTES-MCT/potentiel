@@ -6,9 +6,7 @@ import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { mapToPlainObject } from '@potentiel-domain/core';
 import { Candidature } from '@potentiel-domain/projet';
 
-import { transformToOptionalEnumArray } from '@/app/_helpers';
-import { getTypeActionnariatFilterOptions } from '@/app/_helpers/filters/getTypeActionnariatFilterOptions';
-import { optionalStringArray } from '@/app/_helpers/optionalStringArray';
+import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
 import { candidatureListLegendSymbols } from '@/components/molecules/candidature/CandidatureListLegendAndSymbols';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
@@ -22,18 +20,16 @@ type PageProps = {
 
 export const metadata: Metadata = { title: 'Candidatures' };
 
-const paramsSchema = z.object({
+const paramsSchema = commonParamsSchema.pick({ appelOffre: true, typeActionnariat: true }).extend({
   page: z.coerce.number().int().optional().default(1),
   search: z.string().optional(),
   statut: instructionSchema.shape.statut.optional(),
-  appelOffre: optionalStringArray,
   periode: z.string().optional(),
   famille: z.string().optional(),
   notifie: z
     .enum(['notifie', 'a-notifier'])
     .transform((val) => (val === 'notifie' ? true : val === 'a-notifier' ? false : undefined))
     .optional(),
-  typeActionnariat: transformToOptionalEnumArray(z.enum(Candidature.TypeActionnariat.types)),
 });
 
 type SearchParams = keyof z.infer<typeof paramsSchema>;
@@ -76,6 +72,8 @@ export default async function Page(props: PageProps) {
     const familleOptions =
       périodeFiltrée?.familles.map(({ title, id }) => ({ label: title, value: id })) ?? [];
 
+    const { typeActionnariat: typeActionnariatFilter } = await getPageFilters({ appelOffre });
+
     const filters: ListFilterItem<SearchParams>[] = [
       {
         label: 'Statut de la candidature',
@@ -113,12 +111,7 @@ export default async function Page(props: PageProps) {
         searchParamKey: 'famille',
         options: familleOptions,
       },
-      {
-        label: "Type d'actionnariat",
-        searchParamKey: 'typeActionnariat',
-        options: getTypeActionnariatFilterOptions(appelOffresFiltré?.cycleAppelOffre),
-        multiple: true,
-      },
+      typeActionnariatFilter,
     ];
 
     return (

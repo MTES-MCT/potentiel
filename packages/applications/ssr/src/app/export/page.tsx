@@ -4,23 +4,22 @@ import * as z from 'zod';
 
 import { Routes } from '@potentiel-applications/routes';
 import type { AppelOffre } from '@potentiel-domain/appel-offre';
-import { Candidature } from '@potentiel-domain/projet';
 
 import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
 import type { PotentielUtilisateur } from '@/auth/utilisateur';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { withUtilisateur } from '@/utils/withUtilisateur';
-import { getTypeActionnariatFilterOptions, transformToOptionalEnumArray } from '../_helpers';
 import { ExportPage, type ExportPageProps } from './export.page';
 
 export const metadata: Metadata = { title: 'Export de données' };
 
-const paramsSchema = commonParamsSchema.pick({ appelOffre: true, statut: true, PPA: true }).extend({
-  periode: z.string().optional(),
-  famille: z.string().optional(),
-  typeActionnariat: transformToOptionalEnumArray(z.enum(Candidature.TypeActionnariat.types)),
-});
+const paramsSchema = commonParamsSchema
+  .pick({ appelOffre: true, statut: true, PPA: true, typeActionnariat: true })
+  .extend({
+    periode: z.string().optional(),
+    famille: z.string().optional(),
+  });
 
 type PageProps = {
   searchParams?: Promise<Record<SearchParams, string>>;
@@ -52,7 +51,11 @@ export default async function Page(props: PageProps) {
       const familleOptions =
         périodeFiltrée?.familles.map(({ title, id }) => ({ label: title, value: id })) ?? [];
 
-      const { statut: statutFilter, PPA: PPAFilter } = await getPageFilters({});
+      const {
+        statut: statutFilter,
+        PPA: PPAFilter,
+        typeActionnariat: typeActionnariatFilter,
+      } = await getPageFilters({ appelOffre });
 
       const filters: ListFilterItem<SearchParams>[] = [
         statutFilter,
@@ -77,12 +80,7 @@ export default async function Page(props: PageProps) {
           searchParamKey: 'famille',
           options: familleOptions,
         },
-        {
-          label: "Type d'actionnariat",
-          searchParamKey: 'typeActionnariat',
-          options: getTypeActionnariatFilterOptions(appelOffresFiltré?.cycleAppelOffre),
-          multiple: true,
-        },
+        typeActionnariatFilter,
         PPAFilter,
       ];
 
