@@ -3,25 +3,23 @@ import { mediator } from 'mediateur';
 import type { Metadata } from 'next';
 import z from 'zod';
 
-import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import type { Accès } from '@potentiel-domain/projet';
 
+import { getAppelOffresIdFiltrés } from '@/app/_helpers/getAppelOffresIdFiltrés';
+import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
 import { Link } from '@/components/atoms/LinkNoPrefetch';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { paginationSchema } from '@/utils/pagination';
 import { PageWithErrorHandling } from '../../utils/PageWithErrorHandling';
 import { mapToRangeOptions } from '../../utils/pagination';
 import { withUtilisateur } from '../../utils/withUtilisateur';
-import { optionalStringArray } from '../_helpers/optionalStringArray';
 import { chiffrerIdentifiantProjet, generateIV } from './_helpers/chiffrement';
 import { RéclamerProjetsListPage } from './RéclamerProjetList.page';
 import type { RéclamerProjetsListItemProps } from './RéclamerProjetsListItem';
 
-const searchParamsSchema = z.object({
+const searchParamsSchema = commonParamsSchema.pick({ appelOffre: true, periode: true }).extend({
   page: paginationSchema,
   nomProjet: z.string().optional(),
-  appelOffre: optionalStringArray,
-  periode: z.string().optional(),
 });
 
 type SearchParams = keyof z.infer<typeof searchParamsSchema>;
@@ -49,10 +47,12 @@ export default async function Page(props: PageProps) {
         periode: période,
       } = searchParamsSchema.parse(searchParams);
 
+      const appelOffresFiltrés = await getAppelOffresIdFiltrés(appelOffre);
+
       const projetsÀRéclamer = await mediator.send<Accès.ListerProjetsÀRéclamerQuery>({
         type: 'Projet.Accès.Query.ListerProjetsÀRéclamer',
         data: {
-          appelOffre,
+          appelOffre: appelOffresFiltrés,
           période,
           nomProjet,
           range: mapToRangeOptions({
@@ -62,36 +62,11 @@ export default async function Page(props: PageProps) {
         },
       });
 
-      const appelOffres = await mediator.send<AppelOffre.ListerAppelOffreQuery>({
-        type: 'AppelOffre.Query.ListerAppelOffre',
-        data: {},
+      const { appelOffre: appelOffreFilter, periode: périodeFilter } = await getPageFilters({
+        appelOffre,
       });
 
-      const périodesOption =
-        appelOffres.items
-          .find((ao) => appelOffre?.includes(ao.id))
-          ?.periodes.map((p) => ({
-            label: p.title,
-            value: p.id,
-          })) ?? [];
-
-      const filters: ListFilterItem<SearchParams>[] = [
-        {
-          label: `Appel d'offres`,
-          searchParamKey: 'appelOffre',
-          options: appelOffres.items.map((appelOffre) => ({
-            label: appelOffre.id,
-            value: appelOffre.id,
-          })),
-          multiple: true,
-          affects: ['periode'],
-        },
-        {
-          label: `Période`,
-          searchParamKey: 'periode',
-          options: périodesOption,
-        },
-      ];
+      const filters: ListFilterItem<SearchParams>[] = [appelOffreFilter, périodeFilter];
 
       const iv = generateIV();
 

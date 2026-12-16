@@ -1,7 +1,7 @@
 import { Candidature } from '@potentiel-domain/projet';
 
 import { getActionnariatTypeLabel } from '../getActionnariatTypeLabel';
-import { isCycle } from '../getAppelOffresFiltrés';
+import { isCycle } from '../getAppelOffresIdFiltrés';
 
 const CRE4_OPTIONS = Candidature.TypeActionnariat.cre4Types.map((t) => ({
   label: getActionnariatTypeLabel(t),

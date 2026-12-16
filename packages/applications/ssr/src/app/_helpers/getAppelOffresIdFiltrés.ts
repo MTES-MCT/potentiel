@@ -1,9 +1,9 @@
 import { AppelOffre } from '@potentiel-domain/appel-offre'; // adaptez l'import
 
-import { getAppelOffresParCycle } from './getAppelOffresParCycle';
+import { getAppelOffresIdParCycle } from './getAppelOffresIdParCycle';
 
-export const getAppelOffresFiltrés = async (appelOffreSearchParams?: string[]) => {
-  const appelOffresRegroupés = await getAppelOffresParCycle();
+export const getAppelOffresIdFiltrés = async (appelOffreSearchParams?: string[]) => {
+  const appelOffresRegroupés = await getAppelOffresIdParCycle();
 
   if (!appelOffreSearchParams) {
     return [];

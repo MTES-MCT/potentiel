@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { mapToPlainObject } from '@potentiel-domain/core';
 import type { Lauréat } from '@potentiel-domain/projet';
 
-import { getAppelOffresFiltrés } from '@/app/_helpers/getAppelOffresFiltrés';
+import { getAppelOffresIdFiltrés } from '@/app/_helpers/getAppelOffresIdFiltrés';
 import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
@@ -35,7 +35,7 @@ export default async function Page(props: PageProps) {
     withUtilisateur(async (utilisateur) => {
       const { page, nomProjet, appelOffre } = paramsSchema.parse(searchParams);
 
-      const appelOffresFiltrés = await getAppelOffresFiltrés(appelOffre);
+      const appelOffresFiltrés = await getAppelOffresIdFiltrés(appelOffre);
 
       const changements =
         await mediator.send<Lauréat.Installation.ListerChangementDispositifDeStockageQuery>({

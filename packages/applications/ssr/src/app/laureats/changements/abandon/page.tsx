@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { Lauréat } from '@potentiel-domain/projet';
 
 import { transformToOptionalEnumArray } from '@/app/_helpers';
-import { getAppelOffresFiltrés } from '@/app/_helpers/getAppelOffresFiltrés';
+import { getAppelOffresIdFiltrés } from '@/app/_helpers/getAppelOffresIdFiltrés';
 import {
   commonParamsSchema,
   getPageFilters,
@@ -56,7 +56,7 @@ export default async function Page(props: PageProps) {
         technologie,
       } = paramsSchema.parse(searchParams);
 
-      const appelOffresFiltrés = await getAppelOffresFiltrés(appelOffre);
+      const appelOffresFiltrés = await getAppelOffresIdFiltrés(appelOffre);
 
       const abandons = await mediator.send<Lauréat.Abandon.ListerDemandesAbandonQuery>({
         type: 'Lauréat.Abandon.Query.ListerDemandesAbandon',
