@@ -2,15 +2,15 @@ import { match } from 'ts-pattern';
 
 export const getDomaineAvecInformationEnregistréeLabel = (domaine: string) =>
   match(domaine)
-    .with('actionnaire', () => 'actionnaire')
-    .with('puissance', () => 'puissance')
-    .with('représentant-légal', () => 'représentant légal')
-    .with('fournisseur', () => 'fournisseur')
-    .with('producteur', () => 'producteur')
-    .with('nature-de-l-exploitation', () => 'nature de l’exploitation')
-    .with('installateur', () => 'installateur')
-    .with('lauréat', () => 'nom du projet')
-    .with('dispositif-de-stockage', () => 'dispositif de stockage')
+    .with('actionnaire', () => 'Actionnaire')
+    .with('puissance', () => 'Puissance')
+    .with('représentant-légal', () => 'Représentant légal')
+    .with('fournisseur', () => 'Fournisseur')
+    .with('producteur', () => 'Producteur')
+    .with('nature-de-l-exploitation', () => 'Nature de l’exploitation')
+    .with('installateur', () => 'Installateur')
+    .with('lauréat', () => 'Nom du projet')
+    .with('dispositif-de-stockage', () => 'Dispositif de stockage')
     .otherwise(() => '!!!DOMAINE INCONNU!!!');
 
 export const getDomaineAvecInformationEnregistréeTitleLabel = (domaine: string) =>
