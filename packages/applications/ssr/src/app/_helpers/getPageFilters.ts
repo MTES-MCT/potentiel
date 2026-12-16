@@ -5,8 +5,7 @@ import { Candidature, Lauréat } from '@potentiel-domain/projet';
 
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { getTypeActionnariatFilterOptions } from './filters/getTypeActionnariatFilterOptions';
-import { getAppelOffresFiltrés } from './getAppelOffresFiltrés';
-import { type AppelOffresParCycle, getAppelOffresParCycle } from './getAppelOffresParCycle';
+import { getAppelOffresParCycle } from './getAppelOffresParCycle';
 import { autoritésCompétentes, getAutoritéCompétenteLabel } from './getAutoritéCompétenteLabel';
 import { getStatutLauréatLabel } from './getStatutLauréatLabel';
 import { getTechnologieTypeLabel } from './getTechnologieTypeLabel';
@@ -32,8 +31,6 @@ type GetPageFiltersReturn = GetPageFilters<keyof Props>;
 
 export const getPageFilters = async (props: Props): Promise<GetPageFiltersReturn> => {
   const appelOffresRegroupés = await getAppelOffresParCycle();
-
-  const appelOffresFiltrés = await getAppelOffresFiltrés(props.appelOffre);
 
   const appelOffresOptions = [
     ...AppelOffre.cycles,
@@ -87,30 +84,8 @@ export const getPageFilters = async (props: Props): Promise<GetPageFiltersReturn
     typeActionnariat: {
       label: "Type d'actionnariat",
       searchParamKey: 'typeActionnariat',
-      options: getTypeActionnariatFilterOptions(
-        getCycleDesAppelOffresFiltrés(appelOffresRegroupés, appelOffresFiltrés),
-      ),
+      options: getTypeActionnariatFilterOptions(props.appelOffre),
       multiple: true,
     },
   };
-};
-
-// viovio
-/**
- * Retourne le cycle commun à tous les appels d'offres filtrés,
- * ou undefined si aucun filtre ou si les appels d'offres appartiennent à plusieurs cycles
- */
-const getCycleDesAppelOffresFiltrés = (
-  appelOffresParCycle: AppelOffresParCycle,
-  appelOffresFiltrés: string[],
-): AppelOffre.Cycle | undefined => {
-  if (appelOffresFiltrés.length === 0) {
-    return undefined;
-  }
-
-  return AppelOffre.cycles.find((cycle) =>
-    appelOffresFiltrés.every((appelOffre) =>
-      appelOffresParCycle[cycle].some((ao) => ao.id === appelOffre),
-    ),
-  );
 };

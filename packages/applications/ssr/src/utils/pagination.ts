@@ -7,7 +7,6 @@ export type Pagination = {
   itemsPerPage: number;
 };
 
-
 export const paginationSchema = z.coerce.number().int().optional().default(1);
 
 export const mapToPagination = (
