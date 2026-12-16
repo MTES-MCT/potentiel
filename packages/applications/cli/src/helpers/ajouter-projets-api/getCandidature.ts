@@ -1,25 +1,15 @@
 import { appelsOffreData } from '@potentiel-domain/inmemory-referential';
-import { type Candidature, IdentifiantProjet } from '@potentiel-domain/projet';
+import type { Candidature } from '@potentiel-domain/projet';
 
-import type { ProjetJeuDeTest } from './projetJeuDeTest.js';
+import { getEmailPorteur } from './getEmailPorteur.js';
+import type { ScénarioProjet } from './getScénariosProjet.js';
 
 export type CandidatureJeuDeTest = Omit<
   Candidature.ImporterCandidatureUseCase['data'],
   'importéLe' | 'importéPar'
 >;
 
-export const construireIdentifiantProjet = ({
-  appelOffre,
-  période,
-  famille = '',
-  numéroCRE,
-}: ProjetJeuDeTest) =>
-  IdentifiantProjet.bind({ appelOffre, période, famille, numéroCRE }).formatter();
-
-export const construireEmailPorteur = ({ numéroCRE }: Pick<ProjetJeuDeTest, 'numéroCRE'>) =>
-  `porteur.${numéroCRE.toLowerCase()}@example.com`;
-
-export const construireCandidature = (projet: ProjetJeuDeTest): CandidatureJeuDeTest => {
+export const getCandidature = (projet: ScénarioProjet): CandidatureJeuDeTest => {
   const appelOffreData = appelsOffreData.find(({ id }) => id === projet.appelOffre);
   const périodeData = appelOffreData?.periodes.find(({ id }) => id === projet.période);
 
@@ -35,7 +25,7 @@ export const construireCandidature = (projet: ProjetJeuDeTest): CandidatureJeuDe
   const dépôtParDéfaut: Candidature.Dépôt.RawType = {
     nomProjet: `Projet test EDF OA ${projet.numéroCRE}`,
     nomCandidat: `Candidat ${projet.numéroCRE}`,
-    emailContact: construireEmailPorteur(projet),
+    emailContact: getEmailPorteur(projet),
     sociétéMère: '',
     nomReprésentantLégal: `Représentant ${projet.numéroCRE}`,
     prixReference: 80,
@@ -74,7 +64,7 @@ export const construireCandidature = (projet: ProjetJeuDeTest): CandidatureJeuDe
   };
 
   return {
-    identifiantProjetValue: construireIdentifiantProjet(projet),
+    identifiantProjetValue: projet.identifiantProjet,
     dépôtValue: { ...dépôtParDéfaut, ...projet.dépôt },
     instructionValue: {
       statut: 'classé',
