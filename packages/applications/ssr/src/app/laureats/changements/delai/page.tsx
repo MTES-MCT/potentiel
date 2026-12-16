@@ -25,13 +25,14 @@ type PageProps = {
 
 export const metadata: Metadata = { title: 'Demandes de délai' };
 
-const paramsSchema = commonParamsSchema.pick({ appelOffre: true, technologie: true }).extend({
-  page: z.coerce.number().int().optional().default(1),
-  nomProjet: z.string().optional(),
-  statut: transformToOptionalEnumArray(z.enum(Lauréat.Délai.StatutDemandeDélai.statuts)),
-  autorite: z.enum(Lauréat.Délai.AutoritéCompétente.autoritésCompétentes).optional(),
-  motif: z.enum(Lauréat.Délai.MotifDemandeDélai.motifs).optional(),
-});
+const paramsSchema = commonParamsSchema
+  .pick({ appelOffre: true, technologie: true, autorite: true })
+  .extend({
+    page: z.coerce.number().int().optional().default(1),
+    nomProjet: z.string().optional(),
+    statut: transformToOptionalEnumArray(z.enum(Lauréat.Délai.StatutDemandeDélai.statuts)),
+    motif: z.enum(Lauréat.Délai.MotifDemandeDélai.motifs).optional(),
+  });
 
 type SearchParams = keyof z.infer<typeof paramsSchema>;
 

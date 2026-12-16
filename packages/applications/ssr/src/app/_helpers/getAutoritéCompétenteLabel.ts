@@ -1,13 +1,13 @@
 import { match } from 'ts-pattern';
 
-import type { Lauréat } from '@potentiel-domain/projet';
+/**
+ * Les autorités compétentes d'abandon, délai et puissance partagent les mêmes valeurs.
+ */
+export const autoritésCompétentes = ['dreal', 'dgec'] as const;
 
-export const getAutoritéCompétenteLabel = (
-  autorité:
-    | Lauréat.Abandon.AutoritéCompétente.RawType
-    | Lauréat.Délai.AutoritéCompétente.RawType
-    | Lauréat.Puissance.AutoritéCompétente.RawType,
-): string =>
+export type AutoritéCompétente = (typeof autoritésCompétentes)[number];
+
+export const getAutoritéCompétenteLabel = (autorité: AutoritéCompétente): string =>
   match(autorité)
     .with('dreal', () => 'DREAL, DEAL')
     .with('dgec', () => 'DGEC')
