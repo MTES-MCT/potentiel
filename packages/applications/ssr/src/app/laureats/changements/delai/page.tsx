@@ -8,7 +8,7 @@ import { Lauréat } from '@potentiel-domain/projet';
 import { transformToOptionalEnumArray } from '@/app/_helpers';
 import { getAppelOffresFiltrés } from '@/app/_helpers/getAppelOffresFiltrés';
 import { getAppelOffresParCycle } from '@/app/_helpers/getAppelOffresParCycle';
-import { commonParamsSchema, getFiltres } from '@/app/_helpers/getFiltres';
+import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
 import {
   DemandeDélaiListPage,
   type DemandeDélaiListPageProps,
@@ -69,7 +69,7 @@ export default async function Page(props: PageProps) {
         appelOffre: appelOffreFilter,
         technologie: technologieFilter,
         autorite: autoriteFilter,
-      } = await getFiltres({
+      } = await getPageFilters({
         appelOffre,
       });
 

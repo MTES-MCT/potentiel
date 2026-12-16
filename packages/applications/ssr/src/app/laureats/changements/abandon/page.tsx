@@ -7,7 +7,7 @@ import { Lauréat } from '@potentiel-domain/projet';
 import { transformToOptionalEnumArray } from '@/app/_helpers';
 import { getAppelOffresFiltrés } from '@/app/_helpers/getAppelOffresFiltrés';
 import { getAppelOffresParCycle } from '@/app/_helpers/getAppelOffresParCycle';
-import { commonParamsSchema, getFiltres } from '@/app/_helpers/getFiltres';
+import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
@@ -81,7 +81,7 @@ export default async function Page(props: PageProps) {
         technologie: technologieFilter,
         autorite: autoriteFilter,
         PPA: PPAFilter,
-      } = await getFiltres({
+      } = await getPageFilters({
         appelOffre,
       });
 

@@ -12,7 +12,7 @@ import { mapToRangeOptions } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import { getAppelOffresFiltrés } from '../_helpers/getAppelOffresFiltrés';
 import { getAppelOffresParCycle } from '../_helpers/getAppelOffresParCycle';
-import { commonParamsSchema, getFiltres } from '../_helpers/getFiltres';
+import { commonParamsSchema, getPageFilters } from '../_helpers/getPageFilters';
 import { TâcheListPage } from './TâcheList.page';
 
 const searchParamsSchema = commonParamsSchema.pick({ appelOffre: true }).extend({
@@ -62,7 +62,7 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
         },
       });
 
-      const { appelOffre: appelOffreFilter } = await getFiltres({ appelOffre });
+      const { appelOffre: appelOffreFilter } = await getPageFilters({ appelOffre });
 
       const filters: ListFilterItem<SearchParams>[] = [
         appelOffreFilter,

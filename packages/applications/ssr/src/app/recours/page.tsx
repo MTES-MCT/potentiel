@@ -12,7 +12,7 @@ import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import { getAppelOffresFiltrés } from '../_helpers/getAppelOffresFiltrés';
 import { getAppelOffresParCycle } from '../_helpers/getAppelOffresParCycle';
-import { commonParamsSchema, getFiltres } from '../_helpers/getFiltres';
+import { commonParamsSchema, getPageFilters } from '../_helpers/getPageFilters';
 import { RecoursListPage } from './RecoursList.page';
 
 type PageProps = {
@@ -57,9 +57,11 @@ export default async function Page(props: PageProps) {
           },
         });
 
-      const { appelOffre: appelOffreFilter, technologie: technologieFilter } = await getFiltres({
-        appelOffre,
-      });
+      const { appelOffre: appelOffreFilter, technologie: technologieFilter } = await getPageFilters(
+        {
+          appelOffre,
+        },
+      );
 
       const filters: ListFilterItem<SearchParams>[] = [
         {
