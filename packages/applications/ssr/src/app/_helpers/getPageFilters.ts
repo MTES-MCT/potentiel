@@ -89,3 +89,33 @@ export const getPageFilters = async (props: Props): Promise<GetPageFiltersReturn
     },
   };
 };
+
+export const getStatutDemandeFilter = <TStatut extends string>(
+  statuts: ReadonlyArray<TStatut>,
+): ListFilterItem<'statut'> => ({
+  label: 'Statut',
+  searchParamKey: 'statut',
+  options: statuts
+    .filter((s) => s !== 'inconnu')
+    .toSorted((a, b) => a.localeCompare(b))
+    .map((statut) => {
+      const label = statut.replaceAll('-', ' ').toLocaleLowerCase();
+      return {
+        label: label.charAt(0).toLocaleUpperCase() + label.slice(1),
+        value: statut,
+      };
+    }),
+  multiple: true,
+});
+
+export const getMotifDemandeFilter = <TMotif extends string>(
+  motifs: ReadonlyArray<TMotif>,
+  getLabel: (motif: TMotif) => string,
+): ListFilterItem<'motif'> => ({
+  label: 'Motif',
+  searchParamKey: 'motif',
+  options: motifs.map((motif) => ({
+    label: getLabel(motif),
+    value: motif,
+  })),
+});

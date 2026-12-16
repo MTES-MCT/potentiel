@@ -8,7 +8,11 @@ import { Lauréat } from '@potentiel-domain/projet';
 import type { Role } from '@potentiel-domain/utilisateur';
 
 import { getAppelOffresFiltrés } from '@/app/_helpers/getAppelOffresFiltrés';
-import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
+import {
+  commonParamsSchema,
+  getMotifDemandeFilter,
+  getPageFilters,
+} from '@/app/_helpers/getPageFilters';
 import { getGarantiesFinancièresMotifLabel } from '@/app/laureats/[identifiant]/(details)/garanties-financieres/_helpers/getGarantiesFinancièresMotifLabel';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
@@ -20,11 +24,13 @@ import {
 } from './ListerProjetsAvecGarantiesFinancièresEnAttente.page';
 import type { ListItemProjetAvecGarantiesFinancièresEnAttenteActions } from './ListItemProjetAvecGarantiesFinancièresEnAttente';
 
+const motifEnum = Lauréat.GarantiesFinancières.MotifDemandeGarantiesFinancières.motifs;
+
 const searchParamsSchema = commonParamsSchema
   .pick({ appelOffre: true, technologie: true, statut: true })
   .extend({
     page: paginationSchema,
-    motif: z.enum(Lauréat.GarantiesFinancières.MotifDemandeGarantiesFinancières.motifs).optional(),
+    motif: z.enum(motifEnum).optional(),
   });
 
 type SearchParams = keyof z.infer<typeof searchParamsSchema>;
@@ -66,19 +72,12 @@ export default async function Page(props: PageProps) {
         appelOffre,
       });
 
+      const motifFilter = getMotifDemandeFilter(motifEnum, getGarantiesFinancièresMotifLabel);
+
       const filters: ListFilterItem<SearchParams>[] = [
         statutFilter,
         appelOffreFilter,
-        {
-          label: 'Motif',
-          searchParamKey: 'motif',
-          options: Lauréat.GarantiesFinancières.MotifDemandeGarantiesFinancières.motifs.map(
-            (motif) => ({
-              label: getGarantiesFinancièresMotifLabel(motif),
-              value: motif,
-            }),
-          ),
-        },
+        motifFilter,
         technologieFilter,
       ];
 

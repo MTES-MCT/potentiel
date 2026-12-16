@@ -7,7 +7,11 @@ import { Lauréat } from '@potentiel-domain/projet';
 
 import { transformToOptionalEnumArray } from '@/app/_helpers';
 import { getAppelOffresFiltrés } from '@/app/_helpers/getAppelOffresFiltrés';
-import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
+import {
+  commonParamsSchema,
+  getPageFilters,
+  getStatutDemandeFilter,
+} from '@/app/_helpers/getPageFilters';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { mapToPagination, mapToRangeOptions, paginationSchema } from '@/utils/pagination';
@@ -23,12 +27,12 @@ type PageProps = {
 
 export const metadata: Metadata = { title: "Changements d'actionnaire" };
 
+const statutEnum = Lauréat.Actionnaire.StatutChangementActionnaire.statuts;
+
 const paramsSchema = commonParamsSchema.pick({ appelOffre: true, technologie: true }).extend({
   page: paginationSchema,
   nomProjet: z.string().optional(),
-  statut: transformToOptionalEnumArray(
-    z.enum(Lauréat.Actionnaire.StatutChangementActionnaire.statuts),
-  ),
+  statut: transformToOptionalEnumArray(z.enum(statutEnum)),
 });
 
 type SearchParams = keyof z.infer<typeof paramsSchema>;
@@ -69,17 +73,10 @@ export default async function Page(props: PageProps) {
         },
       );
 
+      const statutFilter = getStatutDemandeFilter(statutEnum);
+
       const filters: ListFilterItem<SearchParams>[] = [
-        {
-          label: 'Statut',
-          searchParamKey: 'statut',
-          options: Lauréat.Actionnaire.StatutChangementActionnaire.statuts
-            .toSorted((a, b) => a.localeCompare(b))
-            .map((statut) => ({
-              label: statut.replace('-', ' ').toLocaleLowerCase(),
-              value: statut,
-            })),
-        },
+        statutFilter,
         appelOffreFilter,
         technologieFilter,
       ];

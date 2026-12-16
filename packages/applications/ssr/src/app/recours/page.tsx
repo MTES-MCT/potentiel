@@ -11,7 +11,11 @@ import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { mapToPagination, mapToRangeOptions, paginationSchema } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import { getAppelOffresFiltrés } from '../_helpers/getAppelOffresFiltrés';
-import { commonParamsSchema, getPageFilters } from '../_helpers/getPageFilters';
+import {
+  commonParamsSchema,
+  getPageFilters,
+  getStatutDemandeFilter,
+} from '../_helpers/getPageFilters';
 import { RecoursListPage } from './RecoursList.page';
 
 type PageProps = {
@@ -20,10 +24,12 @@ type PageProps = {
 
 export const metadata: Metadata = { title: 'Demandes de recours' };
 
+const statutEnum = Éliminé.Recours.StatutRecours.statuts;
+
 const paramsSchema = commonParamsSchema.pick({ appelOffre: true, technologie: true }).extend({
   page: paginationSchema,
   nomProjet: z.string().optional(),
-  statut: transformToOptionalEnumArray(z.enum(Éliminé.Recours.StatutRecours.statuts)),
+  statut: transformToOptionalEnumArray(z.enum(statutEnum)),
 });
 
 type SearchParams = keyof z.infer<typeof paramsSchema>;
@@ -59,19 +65,10 @@ export default async function Page(props: PageProps) {
           appelOffre,
         },
       );
+      const statutFilter = getStatutDemandeFilter(statutEnum);
 
       const filters: ListFilterItem<SearchParams>[] = [
-        {
-          label: 'Statut',
-          searchParamKey: 'statut',
-          options: Éliminé.Recours.StatutRecours.statuts
-            .filter((statut) => statut !== 'inconnu')
-            .sort((a, b) => a.localeCompare(b))
-            .map((statut) => ({
-              label: statut.replace('-', ' ').toLocaleLowerCase(),
-              value: statut,
-            })),
-        },
+        statutFilter,
         appelOffreFilter,
         technologieFilter,
       ];
