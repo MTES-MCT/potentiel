@@ -14,7 +14,7 @@ export const getAppelOffresFiltrés = async (appelOffreSearchParams?: string[]) 
   const appelOffresFiltrés =
     cyclesDemandés.length > 0
       ? [
-          ...cyclesDemandés.flatMap((c) => appelOffresRegroupés[c].map((ao) => ao.id)),
+          ...cyclesDemandés.flatMap((c) => appelOffresRegroupés[c]),
           ...appelOffreSearchParams.filter(isNotCycle),
         ]
       : appelOffreSearchParams;
