@@ -11,7 +11,6 @@ import { candidatureListLegendSymbols } from '@/components/molecules/candidature
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { mapToPagination, mapToRangeOptions, paginationSchema } from '@/utils/pagination';
-import { instructionSchema } from '../../../utils/candidature';
 import { CandidatureListPage } from './CandidatureList.page';
 
 type PageProps = {
@@ -20,10 +19,12 @@ type PageProps = {
 
 export const metadata: Metadata = { title: 'Candidatures' };
 
+const candidatureEnum = Candidature.StatutCandidature.statuts;
+
 const paramsSchema = commonParamsSchema.pick({ appelOffre: true, typeActionnariat: true }).extend({
   page: paginationSchema,
   search: z.string().optional(),
-  statut: instructionSchema.shape.statut.optional(),
+  statut: z.enum(candidatureEnum).optional(),
   periode: z.string().optional(),
   famille: z.string().optional(),
   notifie: z
@@ -78,10 +79,10 @@ export default async function Page(props: PageProps) {
       {
         label: 'Statut de la candidature',
         searchParamKey: 'statut',
-        options: [
-          { label: 'Classé', value: Candidature.StatutCandidature.classé.formatter() },
-          { label: 'Éliminé', value: Candidature.StatutCandidature.éliminé.formatter() },
-        ],
+        options: candidatureEnum.map((statut) => ({
+          label: statut.toLocaleUpperCase(),
+          value: statut,
+        })),
       },
       {
         label: 'Statut de la notification',

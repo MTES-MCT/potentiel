@@ -1,8 +1,8 @@
-import type { AppelOffre } from '@potentiel-domain/appel-offre';
-import type { Lauréat } from '@potentiel-domain/projet';
+import type { AppelOffre } from "@potentiel-domain/appel-offre";
+import type { Lauréat } from "@potentiel-domain/projet";
 
-import { withFilters } from '../_helpers/withFilters.js';
-import { encodeParameter } from '../encodeParameter.js';
+import { withFilters } from "../_helpers/withFilters.js";
+import { encodeParameter } from "../encodeParameter.js";
 
 type ListerMainlevéesFilters = {
   statut?: Lauréat.GarantiesFinancières.StatutMainlevéeGarantiesFinancières.RawType[];
@@ -16,7 +16,7 @@ type ListerDépôtsFilters = {
 };
 
 type ListerEnAttenteFilters = {
-  statut?: Lauréat.StatutLauréat.RawType;
+  statutProjet?: Lauréat.StatutLauréat.RawType;
   appelOffre?: Array<string>;
   technologie?: Array<AppelOffre.Technologie>;
 };
@@ -28,7 +28,9 @@ export const dépôt = {
     `/laureats/${encodeParameter(identifiantProjet)}/garanties-financieres/depot/soumettre`,
   modifier: (identifiantProjet: string) =>
     `/laureats/${encodeParameter(identifiantProjet)}/garanties-financieres/depot/modifier`,
-  lister: withFilters<ListerDépôtsFilters>(`/garanties-financieres/depots-en-cours`),
+  lister: withFilters<ListerDépôtsFilters>(
+    `/garanties-financieres/depots-en-cours`,
+  ),
 };
 
 export const actuelles = {
@@ -63,5 +65,7 @@ export const téléchargerModèleMiseEnDemeure = (identitifiantProjet: string) =
   `/laureats/${encodeParameter(identitifiantProjet)}/garanties-financieres/mainlevee/modele-mise-en-demeure`;
 
 export const enAttente = {
-  lister: withFilters<ListerEnAttenteFilters>(`/garanties-financieres/projets-en-attente`),
+  lister: withFilters<ListerEnAttenteFilters>(
+    `/garanties-financieres/projets-en-attente`,
+  ),
 };
