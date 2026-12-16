@@ -23,7 +23,7 @@ const Laureat = (project: AttestationCRE4Options) => {
   const objet = `Désignation des lauréats de la ${période.title} période de l'appel d'offres ${période.cahierDesCharges.référence} ${appelOffre.title}`;
 
   const garantieFinanciereEnMois =
-    famille?.garantiesFinancières.soumisAuxGarantiesFinancieres === 'après candidature'
+    famille?.garantiesFinancières?.soumisAuxGarantiesFinancieres === 'après candidature'
       ? famille.garantiesFinancières.garantieFinanciereEnMois
       : appelOffre.garantiesFinancières.soumisAuxGarantiesFinancieres === 'après candidature'
         ? appelOffre.garantiesFinancières.garantieFinanciereEnMois

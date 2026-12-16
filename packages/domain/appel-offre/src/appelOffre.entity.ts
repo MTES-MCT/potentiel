@@ -270,7 +270,7 @@ export type Famille = {
   id: string;
   title: string;
   puissanceMax?: number;
-  garantiesFinancières: GarantiesFinancièresFamille;
+  garantiesFinancières?: GarantiesFinancièresFamille;
 };
 
 export type Validateur = {

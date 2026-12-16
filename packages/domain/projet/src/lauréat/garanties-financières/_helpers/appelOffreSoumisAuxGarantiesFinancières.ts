@@ -13,7 +13,7 @@ export const appelOffreSoumisAuxGarantiesFinancières = ({
     .find((p) => p.id === période)
     ?.familles.find((f) => f.id === famille);
 
-  return familleDétails
+  return familleDétails?.garantiesFinancières
     ? familleDétails.garantiesFinancières.soumisAuxGarantiesFinancieres !== 'non soumis'
     : appelOffre.garantiesFinancières.soumisAuxGarantiesFinancieres !== 'non soumis';
 };
