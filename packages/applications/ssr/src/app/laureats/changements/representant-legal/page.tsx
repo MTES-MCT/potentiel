@@ -2,17 +2,13 @@ import { mediator } from 'mediateur';
 import type { Metadata } from 'next';
 import { z } from 'zod';
 
-import { AppelOffre } from '@potentiel-domain/appel-offre';
 import { mapToPlainObject } from '@potentiel-domain/core';
 import { Lauréat } from '@potentiel-domain/projet';
 
-import {
-  getTechnologieTypeLabel,
-  optionalStringArray,
-  transformToOptionalEnumArray,
-} from '@/app/_helpers';
+import { transformToOptionalEnumArray } from '@/app/_helpers';
 import { getAppelOffresFiltrés } from '@/app/_helpers/getAppelOffresFiltrés';
 import { getAppelOffresParCycle } from '@/app/_helpers/getAppelOffresParCycle';
+import { commonParamsSchema, getFiltres } from '@/app/_helpers/getFiltres';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
@@ -28,14 +24,12 @@ type PageProps = {
 
 export const metadata: Metadata = { title: 'Changements de représentant légal' };
 
-const paramsSchema = z.object({
+const paramsSchema = commonParamsSchema.pick({ appelOffre: true, technologie: true }).extend({
   page: z.coerce.number().int().optional().default(1),
   nomProjet: z.string().optional(),
-  appelOffre: optionalStringArray,
   statut: transformToOptionalEnumArray(
     z.enum(Lauréat.ReprésentantLégal.StatutChangementReprésentantLégal.statuts),
   ),
-  technologie: transformToOptionalEnumArray(z.enum(AppelOffre.technologies)),
 });
 
 export type ReprésentantLégalSearchParams = keyof z.infer<typeof paramsSchema>;
@@ -49,8 +43,6 @@ export default async function Page(props: PageProps) {
       const appelOffresRegroupés = await getAppelOffresParCycle();
 
       const appelOffresFiltrés = getAppelOffresFiltrés(appelOffresRegroupés, appelOffre);
-
-      const appelOffresOptions = [...AppelOffre.cycles, ...appelOffresRegroupés.total];
 
       const changements =
         await mediator.send<Lauréat.ReprésentantLégal.ListerChangementReprésentantLégalQuery>({
@@ -75,7 +67,11 @@ export default async function Page(props: PageProps) {
           },
         });
 
-      const filters: ListFilterItem<SearchParams>[] = [
+      const { appelOffre: appelOffreFilter, technologie: technologieFilter } = await getFiltres({
+        appelOffre,
+      });
+
+      const filters: ListFilterItem<ReprésentantLégalSearchParams>[] = [
         {
           label: 'Statut',
           searchParamKey: 'statut',
@@ -86,24 +82,8 @@ export default async function Page(props: PageProps) {
               value: statut,
             })),
         },
-        {
-          label: `Appel d'offres`,
-          searchParamKey: 'appelOffre',
-          options: appelOffresOptions.map((appelOffre) => ({
-            label: appelOffre,
-            value: appelOffre,
-          })),
-          multiple: { search: true, selectAll: true },
-        },
-        {
-          label: 'Technologie',
-          searchParamKey: 'technologie',
-          options: AppelOffre.technologies.map((technologie) => ({
-            label: getTechnologieTypeLabel(technologie),
-            value: technologie,
-          })),
-          multiple: true,
-        },
+        appelOffreFilter,
+        technologieFilter,
       ];
 
       return (

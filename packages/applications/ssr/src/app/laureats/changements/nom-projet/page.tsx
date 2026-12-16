@@ -2,13 +2,12 @@ import { mediator } from 'mediateur';
 import type { Metadata } from 'next';
 import { z } from 'zod';
 
-import { AppelOffre } from '@potentiel-domain/appel-offre';
 import { mapToPlainObject } from '@potentiel-domain/core';
 import type { Lauréat } from '@potentiel-domain/projet';
 
-import { optionalStringArray } from '@/app/_helpers';
 import { getAppelOffresFiltrés } from '@/app/_helpers/getAppelOffresFiltrés';
 import { getAppelOffresParCycle } from '@/app/_helpers/getAppelOffresParCycle';
+import { commonParamsSchema, getFiltres } from '@/app/_helpers/getFiltres';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
@@ -24,10 +23,9 @@ type PageProps = {
 
 export const metadata: Metadata = { title: 'Changements de nom projet' };
 
-const paramsSchema = z.object({
+const paramsSchema = commonParamsSchema.pick({ appelOffre: true }).extend({
   page: z.coerce.number().int().optional().default(1),
   nomProjet: z.string().optional(),
-  appelOffre: optionalStringArray,
 });
 
 type SearchParams = keyof z.infer<typeof paramsSchema>;
@@ -42,8 +40,6 @@ export default async function Page(props: PageProps) {
 
       const appelOffresFiltrés = getAppelOffresFiltrés(appelOffresRegroupés, appelOffre);
 
-      const appelOffresOptions = [...AppelOffre.cycles, ...appelOffresRegroupés.total];
-
       const changements = await mediator.send<Lauréat.ListerChangementNomProjetQuery>({
         type: 'Lauréat.Query.ListerChangementNomProjet',
         data: {
@@ -57,17 +53,9 @@ export default async function Page(props: PageProps) {
         },
       });
 
-      const filters: ListFilterItem<SearchParams>[] = [
-        {
-          label: `Appel d'offres`,
-          searchParamKey: 'appelOffre',
-          options: appelOffresOptions.map((appelOffre) => ({
-            label: appelOffre,
-            value: appelOffre,
-          })),
-          multiple: { search: true, selectAll: true },
-        },
-      ];
+      const { appelOffre: appelOffreFilter } = await getFiltres({ appelOffre });
+
+      const filters: ListFilterItem<SearchParams>[] = [appelOffreFilter];
 
       return <ChangementNomProjetListPage list={mapToListProps(changements)} filters={filters} />;
     }),
