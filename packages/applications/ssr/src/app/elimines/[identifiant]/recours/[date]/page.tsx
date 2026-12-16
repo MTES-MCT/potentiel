@@ -85,8 +85,12 @@ type MapToActionsProps = {
   estDernièreDemande: boolean;
 };
 
-const mapToActions = (props: MapToActionsProps): ReadonlyArray<AvailableRecoursAction> => {
-  const actions = match({ role: props.rôle.nom, statut: props.statut })
+const mapToActions = ({
+  rôle,
+  statut,
+  estDernièreDemande,
+}: MapToActionsProps): ReadonlyArray<AvailableRecoursAction> => {
+  const actions = match({ role: rôle.nom, statut: statut })
     .returnType<ReadonlyArray<AvailableRecoursAction>>()
     .with(
       {
@@ -123,17 +127,10 @@ const mapToActions = (props: MapToActionsProps): ReadonlyArray<AvailableRecoursA
     )
     .otherwise(() => []);
 
-  if (
-    props.statut === 'archivé' &&
-    props.estDernièreDemande &&
-    props.rôle.aLaPermission('recours.désarchiver')
-  ) {
+  if (statut === 'archivé' && estDernièreDemande && rôle.aLaPermission('recours.désarchiver')) {
     return [...actions, 'désarchiver'];
   }
-  if (
-    props.rôle.aLaPermission('recours.archiver') &&
-    ['demandé', 'en-instruction'].includes(props.statut)
-  ) {
+  if (rôle.aLaPermission('recours.archiver') && ['demandé', 'en-instruction'].includes(statut)) {
     return [...actions, 'archiver'];
   }
   return actions;
