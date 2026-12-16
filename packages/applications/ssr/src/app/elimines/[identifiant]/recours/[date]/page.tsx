@@ -42,6 +42,13 @@ export default async function Page(props: PageProps) {
         return notFound();
       }
 
+      const recoursActuel = recours.statut.estArchivé()
+        ? await mediator.send<Éliminé.Recours.ConsulterRecoursQuery>({
+            type: 'Éliminé.Recours.Query.ConsulterRecours',
+            data: { identifiantProjetValue: identifiantProjet },
+          })
+        : Option.none;
+
       const historique = await mediator.send<Éliminé.Recours.ListerHistoriqueRecoursProjetQuery>({
         type: 'Éliminé.Query.ListerHistoriqueRecoursProjet',
         data: {
@@ -56,6 +63,9 @@ export default async function Page(props: PageProps) {
           actions={mapToActions({
             rôle: utilisateur.rôle,
             statut: recours.statut.statut,
+            estDernièreDemande:
+              Option.isSome(recoursActuel) &&
+              recoursActuel.dateDemande.estÉgaleÀ(recours.demande.demandéLe),
           })}
           historique={historique.items.map((item) =>
             mapToRecoursTimelineItemProps(
@@ -72,6 +82,7 @@ export default async function Page(props: PageProps) {
 type MapToActionsProps = {
   rôle: Role.ValueType;
   statut: Éliminé.Recours.StatutRecours.RawType;
+  estDernièreDemande: boolean;
 };
 
 const mapToActions = (props: MapToActionsProps): ReadonlyArray<AvailableRecoursAction> => {
@@ -112,7 +123,11 @@ const mapToActions = (props: MapToActionsProps): ReadonlyArray<AvailableRecoursA
     )
     .otherwise(() => []);
 
-  if (props.statut === 'archivé' && props.rôle.aLaPermission('recours.désarchiver')) {
+  if (
+    props.statut === 'archivé' &&
+    props.estDernièreDemande &&
+    props.rôle.aLaPermission('recours.désarchiver')
+  ) {
     return [...actions, 'désarchiver'];
   }
   if (

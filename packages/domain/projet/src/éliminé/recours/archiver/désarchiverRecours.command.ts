@@ -8,7 +8,6 @@ export type DésarchiverRecoursCommand = Message<
   'Éliminé.Recours.Command.DésarchiverRecours',
   {
     identifiantProjet: IdentifiantProjet.ValueType;
-    demandéLe: DateTime.ValueType;
     dateDésarchivage: DateTime.ValueType;
     identifiantUtilisateur: Email.ValueType;
   }
@@ -20,7 +19,6 @@ export const registerDésarchiverRecoursCommand = (
   const handler: MessageHandler<DésarchiverRecoursCommand> = async (data) => {
     const projet = await getProjetAggregateRoot(data.identifiantProjet);
     await projet.éliminé.recours.désarchiver({
-      demandéLe: data.demandéLe,
       dateDésarchivage: data.dateDésarchivage,
       identifiantUtilisateur: data.identifiantUtilisateur,
     });

@@ -1,6 +1,8 @@
 import { DateTime, Email } from '@potentiel-domain/common';
 import { type IdentifiantProjet, Éliminé } from '@potentiel-domain/projet';
 
+import { ArchiverDemandeFixture } from '../../fixtures/archiverDemande.fixture.js';
+import { DésarchiverDemandeFixture } from '../../fixtures/désarchiverDemande.fixture.js';
 import { AccorderRecoursFixture } from './fixtures/accorderRecours.fixture.js';
 import { AnnulerRecoursFixture } from './fixtures/annulerRecours.fixture.js';
 import { DemanderRecoursFixture } from './fixtures/demanderRecours.fixture.js';
@@ -8,7 +10,8 @@ import { PasserRecoursEnInstructionFixture } from './fixtures/passerRecoursEnIns
 import { RejeterRecoursFixture } from './fixtures/rejeterRecours.fixture.js';
 
 export class RecoursWord {
-  dateDemandeArchivée?: string;
+  archiverDemandeFixture = new ArchiverDemandeFixture();
+  désarchiverDemandeFixture = new DésarchiverDemandeFixture();
   #accorderRecoursFixture: AccorderRecoursFixture;
 
   get accorderRecoursFixture() {

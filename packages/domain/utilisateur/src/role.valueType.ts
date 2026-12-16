@@ -2069,8 +2069,6 @@ const drealPolicies: ReadonlyArray<Policy> = [
 
   // Recours
   'recours.consulter.liste',
-  'recours.archiver',
-  'recours.désarchiver',
 
   // Raccordement
   'raccordement.listerDossierRaccordement',

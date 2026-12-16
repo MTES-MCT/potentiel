@@ -74,7 +74,7 @@ Alors(
 );
 
 Alors(
-  /^la demande de recours a le statut (archivé|demandé)$/,
+  /^la demande de recours a le statut (archivé|demandé|en-instruction)$/,
   async function (this: PotentielWorld, statut: string) {
     await waitForExpect(async () => {
       const demande = await mediator.send<Éliminé.Recours.ConsulterDemandeRecoursQuery>({
@@ -86,6 +86,45 @@ Alors(
       });
       assert(Option.isSome(demande));
       assert.equal(demande.statut.statut, statut);
+    });
+  },
+);
+
+Alors(
+  `l'instruction de la demande de recours est conservée`,
+  async function (this: PotentielWorld) {
+    await waitForExpect(async () => {
+      const demande = await mediator.send<Éliminé.Recours.ConsulterDemandeRecoursQuery>({
+        type: 'Éliminé.Recours.Query.ConsulterDemandeRecours',
+        data: {
+          identifiantProjetValue: this.éliminéWorld.identifiantProjet.formatter(),
+          dateDemandeValue: this.éliminéWorld.recoursWorld.demanderRecoursFixture.demandéLe,
+        },
+      });
+      assert(Option.isSome(demande));
+      const instructionFixture = this.éliminéWorld.recoursWorld.passerRecoursEnInstructionFixture;
+      if (instructionFixture.aÉtéCréé) {
+        assert.exists(demande.demande.instruction);
+        assert.equal(
+          demande.demande.instruction.passéEnInstructionLe.formatter(),
+          instructionFixture.passéEnInstructionLe,
+        );
+        assert.equal(
+          demande.demande.instruction.passéEnInstructionPar.formatter(),
+          instructionFixture.passéEnInstructionPar,
+        );
+      } else {
+        assert.isUndefined(demande.demande.instruction);
+      }
+      const recours = await mediator.send<Éliminé.Recours.ConsulterRecoursQuery>({
+        type: 'Éliminé.Recours.Query.ConsulterRecours',
+        data: { identifiantProjetValue: this.éliminéWorld.identifiantProjet.formatter() },
+      });
+      assert(Option.isSome(recours));
+      assert.equal(
+        recours.statut.statut,
+        instructionFixture.aÉtéCréé ? 'en-instruction' : 'demandé',
+      );
     });
   },
 );
@@ -106,12 +145,12 @@ Alors(
         action === "l'archivage"
           ? item.type === 'RecoursArchivé-V1' &&
             item.payload.archivéPar === email &&
-            item.payload.demandéLe ===
-              this.éliminéWorld.recoursWorld.demanderRecoursFixture.demandéLe
+            item.payload.archivéLe ===
+              this.éliminéWorld.recoursWorld.archiverDemandeFixture.values.archivéLe
           : item.type === 'RecoursDésarchivé-V1' &&
             item.payload.désarchivéPar === email &&
-            item.payload.demandéLe ===
-              this.éliminéWorld.recoursWorld.demanderRecoursFixture.demandéLe,
+            item.payload.désarchivéLe ===
+              this.éliminéWorld.recoursWorld.désarchiverDemandeFixture.values.désarchivéLe,
       );
 
       assert.exists(événement);
@@ -122,7 +161,8 @@ Alors(
 Alors(
   /^la précédente demande de recours a le statut (archivé|demandé)$/,
   async function (this: PotentielWorld, statut: string) {
-    const dateDemandeValue = this.éliminéWorld.recoursWorld.dateDemandeArchivée;
+    const dateDemandeValue =
+      this.éliminéWorld.recoursWorld.demanderRecoursFixture.demandéLePrécédent;
     assert.exists(dateDemandeValue);
     await waitForExpect(async () => {
       const demande = await mediator.send<Éliminé.Recours.ConsulterDemandeRecoursQuery>({

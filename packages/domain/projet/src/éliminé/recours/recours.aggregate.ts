@@ -24,7 +24,6 @@ import {
   DateRecoursDansLeFuturError,
   DateRéponseSignéeAntérieureÀDateDemandeRecours,
   DemandeRecoursPasEnCoursError,
-  DésarchivageRecoursEnCoursError,
   RecoursDéjàArchivéError,
   RecoursDéjàEnInstructionAvecLeMêmeUtilisateurDgecError,
   RecoursPasArchivéError,
@@ -43,33 +42,29 @@ export class RecoursAggregate extends AbstractAggregate<RecoursEvent, 'recours',
   };
 
   #dateDemande?: DateTime.ValueType;
-  #demandesArchivées = new Set<string>();
 
   get éliminé() {
     return this.parent;
   }
 
   async archiver({
-    demandéLe,
     dateArchivage,
     identifiantUtilisateur,
   }: {
-    demandéLe: DateTime.ValueType;
     dateArchivage: DateTime.ValueType;
     identifiantUtilisateur: Email.ValueType;
   }) {
-    if (this.#demandesArchivées.has(demandéLe.formatter())) {
+    this.vérifierQueDemandeRecoursExiste();
+    if (this.#statut.estArchivé()) {
       throw new RecoursDéjàArchivéError();
     }
-    const dateDemande = this.vérifierQueDemandeRecoursExiste();
-    if (!dateDemande.estÉgaleÀ(demandéLe) || !this.#statut.estEnCours()) {
+    if (!this.#statut.estEnCours()) {
       throw new DemandeRecoursPasEnCoursError();
     }
     const event: RecoursArchivéEvent = {
       type: 'RecoursArchivé-V1',
       payload: {
         identifiantProjet: this.éliminé.projet.identifiantProjet.formatter(),
-        demandéLe: demandéLe.formatter(),
         archivéLe: dateArchivage.formatter(),
         archivéPar: identifiantUtilisateur.formatter(),
       },
@@ -78,26 +73,19 @@ export class RecoursAggregate extends AbstractAggregate<RecoursEvent, 'recours',
   }
 
   async désarchiver({
-    demandéLe,
     dateDésarchivage,
     identifiantUtilisateur,
   }: {
-    demandéLe: DateTime.ValueType;
     dateDésarchivage: DateTime.ValueType;
     identifiantUtilisateur: Email.ValueType;
   }) {
-    if (!this.#demandesArchivées.has(demandéLe.formatter())) {
+    if (!this.#statut.estArchivé()) {
       throw new RecoursPasArchivéError();
     }
-    if (this.#statut.estEnCours()) {
-      throw new DésarchivageRecoursEnCoursError();
-    }
-    this.#statut.vérifierQueLeChangementDeStatutEstPossibleEn(StatutRecours.demandé);
     const event: RecoursDésarchivéEvent = {
       type: 'RecoursDésarchivé-V1',
       payload: {
         identifiantProjet: this.éliminé.projet.identifiantProjet.formatter(),
-        demandéLe: demandéLe.formatter(),
         désarchivéLe: dateDésarchivage.formatter(),
         désarchivéPar: identifiantUtilisateur.formatter(),
       },
@@ -306,6 +294,7 @@ export class RecoursAggregate extends AbstractAggregate<RecoursEvent, 'recours',
   private applyRecoursDemandéV1({ payload: { demandéLe } }: RecoursDemandéEvent) {
     this.#statut = StatutRecours.demandé;
     this.#dateDemande = DateTime.convertirEnValueType(demandéLe);
+    this.instruction = undefined;
   }
 
   private applyRecoursRejetéV1(_: RecoursRejetéEvent) {
@@ -322,17 +311,12 @@ export class RecoursAggregate extends AbstractAggregate<RecoursEvent, 'recours',
     };
   }
 
-  private applyRecoursArchivéV1({ payload: { demandéLe } }: RecoursArchivéEvent) {
-    this.#demandesArchivées.add(demandéLe);
+  private applyRecoursArchivéV1(_: RecoursArchivéEvent) {
     this.#statut = StatutRecours.archivé;
-    this.instruction = undefined;
   }
 
-  private applyRecoursDésarchivéV1({ payload: { demandéLe } }: RecoursDésarchivéEvent) {
-    this.#demandesArchivées.delete(demandéLe);
-    this.#dateDemande = DateTime.convertirEnValueType(demandéLe);
-    this.#statut = StatutRecours.demandé;
-    this.instruction = undefined;
+  private applyRecoursDésarchivéV1(_: RecoursDésarchivéEvent) {
+    this.#statut = this.instruction ? StatutRecours.enInstruction : StatutRecours.demandé;
   }
 
   private vérifierQueDemandeRecoursExiste(): DateTime.ValueType {
