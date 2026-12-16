@@ -27,7 +27,7 @@ export const mapToProducteurModifiéTimelineItemsProps = (
         enregistréLe: modifiéLe,
         pièceJustificative,
       }),
-      ariaLabel: `Télécharger le justificatif du changement de producteur enregistré le ${formatDateToText(modifiéLe)}`,
+      ariaLabel: `Télécharger le document joint au changement de producteur enregistré le ${formatDateToText({ date: modifiéLe, formatLong: true })}`,
     },
     details: (
       <div className="flex flex-col gap-2">

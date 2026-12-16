@@ -38,7 +38,7 @@ export const mapToChangementReprésentantLégalEnregistréTimelineItemProps = (
       ? {
           url: Routes.ReprésentantLégal.changement.détails(identifiantProjet, enregistréLe),
           label: 'Détail du changement',
-          ariaLabel: `Voir le détail du changement de représentant légal enregistré le ${formatDateToText(enregistréLe)}`,
+          ariaLabel: `Détail du changement de représentant légal enregistré le ${formatDateToText({ date: enregistréLe, formatLong: true })}`,
         }
       : undefined,
   };

@@ -14,7 +14,8 @@ export const mapToAbandonAccordéTimelineItemProps = (
     actor: accordéPar,
     file: {
       document: Lauréat.Abandon.DocumentAbandon.abandonAccordé(event.payload),
-      ariaLabel: `Télécharger la réponse signée de l'abandon accordé le ${formatDateToText(accordéLe)}`,
+      label: 'Télécharger la réponse signée',
+      ariaLabel: `Télécharger la réponse signée de l'abandon accordé le ${formatDateToText({ date: accordéLe, formatLong: true })}`,
     },
   };
 };

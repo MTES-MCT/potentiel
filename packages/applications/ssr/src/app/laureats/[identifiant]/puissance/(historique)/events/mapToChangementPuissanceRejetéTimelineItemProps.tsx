@@ -14,7 +14,8 @@ export const mapToChangementPuissanceRejetéTimelineItemProps = (
     actor: rejetéPar,
     file: {
       document: Lauréat.Puissance.DocumentPuissance.changementRejeté(event.payload),
-      ariaLabel: `Télécharger la réponse signée de la demande de changement de puissance rejetée le ${formatDateToText(rejetéLe)}`,
+      label: 'Télécharger la réponse signée',
+      ariaLabel: `Télécharger la réponse signée de la demande de changement de puissance rejetée le ${formatDateToText({ date: rejetéLe, formatLong: true })}`,
     },
     details: (
       <div className="flex flex-col gap-2">

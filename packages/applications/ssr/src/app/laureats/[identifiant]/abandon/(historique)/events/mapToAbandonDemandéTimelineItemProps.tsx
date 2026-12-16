@@ -21,12 +21,12 @@ export const mapToAbandonDemandéTimelineItemProps = (
         demandéLe,
         pièceJustificative,
       }),
-      ariaLabel: `Télécharger le justificatif de la demande d'abandon en date du ${formatDateToText(demandéLe)}`,
+      ariaLabel: `Télécharger le document joint à la demande d'abandon en date du ${formatDateToText({ date: demandéLe, formatLong: true })}`,
     },
     link: permissionConsulterChangement
       ? {
           url: Routes.Abandon.détail(identifiantProjet, demandéLe),
-          ariaLabel: `Voir le détail de la demande d'abandon en date du ${formatDateToText(demandéLe)}`,
+          ariaLabel: `Détail de la demande d'abandon en date du ${formatDateToText({ date: demandéLe, formatLong: true })}`,
           label: 'Détail de la demande',
         }
       : undefined,

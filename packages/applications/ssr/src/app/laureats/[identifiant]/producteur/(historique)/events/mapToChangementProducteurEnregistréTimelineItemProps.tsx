@@ -24,7 +24,7 @@ export const mapToChangementProducteurEnregistréTimelineItemProps = (
     actor: enregistréPar,
     file: {
       document: Lauréat.Producteur.DocumentProducteur.pièceJustificative(event.payload),
-      ariaLabel: `Télécharger le justificatif du changement de producteur enregistré le ${formatDateToText(enregistréLe)}`,
+      ariaLabel: `Télécharger le document joint  au changement de producteur enregistré le ${formatDateToText({ date: enregistréLe, formatLong: true })}`,
     },
     details: (
       <div className="flex flex-col gap-2">
@@ -44,7 +44,7 @@ export const mapToChangementProducteurEnregistréTimelineItemProps = (
       ? {
           url: Routes.Producteur.changement.détails(identifiantProjet, enregistréLe),
           label: `Détail du changement`,
-          ariaLabel: `Voir le détail du changement de producteur enregistré le ${formatDateToText(enregistréLe)}`,
+          ariaLabel: `Détail du changement de producteur enregistré le ${formatDateToText({ date: enregistréLe, formatLong: true })}`,
         }
       : undefined,
   };

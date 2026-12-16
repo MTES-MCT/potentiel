@@ -27,7 +27,7 @@ export const mapToDispositifDeStockageModifiéTimelineItemsProps = ({
             format: pièceJustificative.format,
           },
         }),
-        ariaLabel: `Télécharger le justificatif du changement de dispositif de stockage modifié le ${formatDateToText(modifiéLe)}`,
+        ariaLabel: `Télécharger le document joint au changement de dispositif de stockage modifié le ${formatDateToText({ date: modifiéLe, formatLong: true })}`,
       }
     : undefined,
   details: (

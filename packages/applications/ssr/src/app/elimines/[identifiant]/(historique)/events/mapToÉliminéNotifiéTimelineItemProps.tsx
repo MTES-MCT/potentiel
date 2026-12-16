@@ -18,7 +18,7 @@ export const mapToÉliminéNotifiéTimelineItemProps = (
         attestation,
       }),
       label: "Télécharger l'avis de rejet",
-      ariaLabel: `Télécharger l'avis de rejet de la candidature notifiée le ${formatDateToText(notifiéLe)}`,
+      ariaLabel: `Télécharger l'avis de rejet de la candidature notifiée le ${formatDateToText({ date: notifiéLe, formatLong: true })}`,
     },
   };
 };

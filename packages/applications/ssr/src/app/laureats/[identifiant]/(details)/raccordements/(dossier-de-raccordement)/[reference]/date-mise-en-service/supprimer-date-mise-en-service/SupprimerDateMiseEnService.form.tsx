@@ -48,8 +48,11 @@ export const SupprimerDateMiseEnService = ({
             <>
               <p className="mt-3">
                 Êtes-vous sûr de vouloir supprimer la date de mise en service actuelle{' '}
-                <span className="font-semibold">{formatDateToText(dateMiseEnService)}</span> du
-                dossier de raccordement <span className="font-semibold">{référenceDossier}</span> ?
+                <span className="font-semibold">
+                  {formatDateToText({ date: dateMiseEnService, formatLong: true })}
+                </span>{' '}
+                du dossier de raccordement <span className="font-semibold">{référenceDossier}</span>{' '}
+                ?
               </p>
 
               <input type={'hidden'} value={identifiantProjet} name="identifiantProjet" />

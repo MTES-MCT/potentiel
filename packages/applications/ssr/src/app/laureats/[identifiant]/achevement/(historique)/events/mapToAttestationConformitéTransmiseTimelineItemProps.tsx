@@ -55,19 +55,19 @@ export const mapToAttestationConformitéTransmiseTimelineItemProps = (
         <TimelineItemFile
           label="Télécharger l'attestation de conformité"
           document={attestationConformité}
-          ariaLabel={`Télécharger l'attestation de conformité du projet achevé le ${formatDateToText(date)}`}
+          ariaLabel={`Télécharger l'attestation de conformité du projet achevé le ${formatDateToText({ date, formatLong: true })}`}
         />
         {rapportAssocié && (
           <TimelineItemFile
             label="Télécharger le rapport associé"
             document={rapportAssocié}
-            ariaLabel={`Télécharger le rapport associé du projet achevé le ${formatDateToText(date)}`}
+            ariaLabel={`Télécharger le rapport associé du projet achevé le ${formatDateToText({ date, formatLong: true })}`}
           />
         )}
         <TimelineItemFile
           label="Télécharger la preuve de transmission au Cocontractant"
           document={preuveTransmission}
-          ariaLabel={`Télécharger la preuve de transmission au Cocontractant du projet achevé le ${formatDateToText(dateTransmissionAuCocontractant)}`}
+          ariaLabel={`Télécharger la preuve de transmission au Cocontractant du projet achevé le ${formatDateToText({ date: dateTransmissionAuCocontractant, formatLong: true })}`}
         />
       </div>
     ),

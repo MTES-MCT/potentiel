@@ -29,7 +29,7 @@ export const mapToChangementActionnaireEnregistréTimelineItemProps = (
           format: pièceJustificative.format,
         },
       }),
-      ariaLabel: `Télécharger le justificatif du changement d'actionnaire en date du ${formatDateToText(enregistréLe)}`,
+      ariaLabel: `Télécharger le document joint au changement d'actionnaire en date du ${formatDateToText({ date: enregistréLe, formatLong: true })}`,
     },
     details: (
       <div className="flex flex-col gap-2">
@@ -43,7 +43,7 @@ export const mapToChangementActionnaireEnregistréTimelineItemProps = (
       ? {
           url: Routes.Actionnaire.changement.détails(identifiantProjet, enregistréLe),
           label: 'Détail du changement',
-          ariaLabel: `Voir le détail du changement d'actionnaire enregistré le ${formatDateToText(enregistréLe)}`,
+          ariaLabel: `Détail du changement d'actionnaire enregistré le ${formatDateToText({ date: enregistréLe, formatLong: true })}`,
         }
       : undefined,
   };

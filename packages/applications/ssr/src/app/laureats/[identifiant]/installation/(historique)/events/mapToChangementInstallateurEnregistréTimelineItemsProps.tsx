@@ -25,7 +25,7 @@ export const mapToChangementInstallateurEnregistréTimelineItemsProps = (
       ? {
           url: Routes.Installation.changement.installateur.détails(identifiantProjet, enregistréLe),
           label: 'Détail du changement',
-          ariaLabel: `Voir le détail du changement d'installateur enregistré le ${formatDateToText(enregistréLe)}`,
+          ariaLabel: `Détail du changement d'installateur enregistré le ${formatDateToText({ date: enregistréLe, formatLong: true })}`,
         }
       : undefined,
   };

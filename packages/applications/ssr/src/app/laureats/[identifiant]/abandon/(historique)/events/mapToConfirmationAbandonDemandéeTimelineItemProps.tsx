@@ -14,7 +14,8 @@ export const mapToConfirmationAbandonDemandéeTimelineItemProps = (
     actor: confirmationDemandéePar,
     file: {
       document: Lauréat.Abandon.DocumentAbandon.abandonAConfirmer(event.payload),
-      ariaLabel: `Télécharger la demande de confirmation d'abandon du ${formatDateToText(confirmationDemandéeLe)}`,
+      label: 'Télécharger la demande de confirmation',
+      ariaLabel: `Télécharger la demande de confirmation d'abandon du ${formatDateToText({ date: confirmationDemandéeLe, formatLong: true })}`,
     },
   };
 };

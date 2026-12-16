@@ -26,7 +26,7 @@ export const mapToChangementActionnaireRejetéTimelineItemProps = (
         },
       }),
       label: 'Télécharger la réponse signée',
-      ariaLabel: `Télécharger la réponse signée de la demande de changement d'actionnaire rejetée le ${formatDateToText(rejetéLe)}`,
+      ariaLabel: `Télécharger la réponse signée de la demande de changement d'actionnaire rejetée le ${formatDateToText({ date: rejetéLe, formatLong: true })}`,
     },
   };
 };

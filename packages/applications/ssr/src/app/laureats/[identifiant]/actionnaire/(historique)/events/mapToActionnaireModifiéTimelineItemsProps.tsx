@@ -21,7 +21,7 @@ export const mapToActionnaireModifiéTimelineItemProps = (
           format: pièceJustificative.format,
         },
       }),
-      ariaLabel: `Télécharger le justificatif de la modification d'actionnaire enregistrée le ${formatDateToText(modifiéLe)}`,
+      ariaLabel: `Télécharger le document joint à la modification d'actionnaire enregistrée le ${formatDateToText({ date: modifiéLe, formatLong: true })}`,
     },
     details: (
       <div className="flex flex-col gap-2">

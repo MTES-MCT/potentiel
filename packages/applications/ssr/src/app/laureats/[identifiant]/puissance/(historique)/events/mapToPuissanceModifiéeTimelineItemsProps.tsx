@@ -27,7 +27,7 @@ export const mapToPuissanceModifiéeTimelineItemsProps = (
         demandéLe: modifiéeLe,
         pièceJustificative,
       }),
-      ariaLabel: `Télécharger le justificatif du changement de puissance enregistré le ${formatDateToText(modifiéeLe)}`,
+      ariaLabel: `Télécharger le document joint au changement de puissance enregistré le ${formatDateToText({ date: modifiéeLe, formatLong: true })}`,
     },
     details: (
       <div className="flex flex-col gap-2">
