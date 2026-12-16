@@ -1,11 +1,12 @@
 import z from 'zod';
 
 import { AppelOffre } from '@potentiel-domain/appel-offre';
-import { Lauréat } from '@potentiel-domain/projet';
+import { Candidature, Lauréat } from '@potentiel-domain/projet';
 
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
+import { getTypeActionnariatFilterOptions } from './filters/getTypeActionnariatFilterOptions';
 import { getAppelOffresFiltrés } from './getAppelOffresFiltrés';
-import { getAppelOffresParCycle } from './getAppelOffresParCycle';
+import { type AppelOffresParCycle, getAppelOffresParCycle } from './getAppelOffresParCycle';
 import { getAutoritéCompétenteLabel } from './getAutoritéCompétenteLabel';
 import { getStatutLauréatLabel } from './getStatutLauréatLabel';
 import { getTechnologieTypeLabel } from './getTechnologieTypeLabel';
@@ -18,6 +19,7 @@ export const commonParamsSchema = z.object({
   autorite: z.enum(Lauréat.Abandon.AutoritéCompétente.autoritésCompétentes).optional(),
   statut: transformToOptionalEnumArray(z.enum(Lauréat.StatutLauréat.statuts)),
   PPA: z.stringbool().optional(),
+  typeActionnariat: transformToOptionalEnumArray(z.enum(Candidature.TypeActionnariat.types)),
 });
 
 // à ajouter
@@ -39,7 +41,6 @@ export const commonParamsSchema = z.object({
 //   .enum(['notifie', 'a-notifier'])
 //   .transform((val) => (val === 'notifie' ? true : val === 'a-notifier' ? false : undefined))
 //   .optional(),
-// typeActionnariat: transformToOptionalEnumArray(z.enum(Candidature.TypeActionnariat.types)),
 
 type GetPageFilters<TKey extends string = string> = {
   [K in TKey]: ListFilterItem<K>;
@@ -108,5 +109,30 @@ export const getPageFilters = async (props: Props): Promise<GetPageFiltersReturn
         { label: 'Non', value: 'false' },
       ],
     },
+    typeActionnariat: {
+      label: "Type d'actionnariat",
+      searchParamKey: 'typeActionnariat',
+      options: getTypeActionnariatFilterOptions(
+        getCycleDesAppelOffresFiltrés(appelOffresRegroupés, appelOffresFiltrés),
+      ),
+      multiple: true,
+    },
   };
+};
+
+/**
+ * Retourne le cycle commun à tous les appels d'offres filtrés,
+ * ou undefined si aucun filtre ou si les appels d'offres appartiennent à plusieurs cycles
+ */
+const getCycleDesAppelOffresFiltrés = (
+  appelOffresParCycle: AppelOffresParCycle,
+  appelOffresFiltrés: string[],
+): AppelOffre.Cycle | undefined => {
+  if (appelOffresFiltrés.length === 0) {
+    return undefined;
+  }
+
+  return AppelOffre.cycles.find((cycle) =>
+    appelOffresFiltrés.every((appelOffre) => appelOffresParCycle[cycle].includes(appelOffre)),
+  );
 };

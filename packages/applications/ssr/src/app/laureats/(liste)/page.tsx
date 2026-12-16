@@ -5,10 +5,8 @@ import { z } from 'zod';
 import { Routes } from '@potentiel-applications/routes';
 import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { mapToPlainObject } from '@potentiel-domain/core';
-import { Candidature, type Lauréat } from '@potentiel-domain/projet';
+import type { Lauréat } from '@potentiel-domain/projet';
 
-import { transformToOptionalEnumArray } from '@/app/_helpers';
-import { getTypeActionnariatFilterOptions } from '@/app/_helpers/filters/getTypeActionnariatFilterOptions';
 import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { projectListLegendSymbols } from '@/components/molecules/projet/liste/ProjectListLegendAndSymbols';
@@ -23,13 +21,14 @@ type PageProps = {
 
 export const metadata: Metadata = { title: 'Projets lauréats' };
 
-const paramsSchema = commonParamsSchema.pick({ appelOffre: true, statut: true, PPA: true }).extend({
-  page: z.coerce.number().int().optional().default(1),
-  search: z.string().optional(),
-  periode: z.string().optional(),
-  famille: z.string().optional(),
-  typeActionnariat: transformToOptionalEnumArray(z.enum(Candidature.TypeActionnariat.types)),
-});
+const paramsSchema = commonParamsSchema
+  .pick({ appelOffre: true, statut: true, PPA: true, typeActionnariat: true })
+  .extend({
+    page: z.coerce.number().int().optional().default(1),
+    search: z.string().optional(),
+    periode: z.string().optional(),
+    famille: z.string().optional(),
+  });
 
 type SearchParams = keyof z.infer<typeof paramsSchema>;
 
@@ -73,7 +72,11 @@ export default async function Page(props: PageProps) {
       const familleOptions =
         périodeFiltrée?.familles.map(({ title, id }) => ({ label: title, value: id })) ?? [];
 
-      const { statut: statutFilter, PPA: PPAFilter } = await getPageFilters({});
+      const {
+        statut: statutFilter,
+        PPA: PPAFilter,
+        typeActionnariat: typeActionnariatFilter,
+      } = await getPageFilters({ appelOffre });
 
       const filters: ListFilterItem<SearchParams>[] = [
         statutFilter,
@@ -98,12 +101,7 @@ export default async function Page(props: PageProps) {
           searchParamKey: 'famille',
           options: familleOptions,
         },
-        {
-          label: "Type d'actionnariat",
-          searchParamKey: 'typeActionnariat',
-          options: getTypeActionnariatFilterOptions(appelOffresFiltré?.cycleAppelOffre),
-          multiple: true,
-        },
+        typeActionnariatFilter,
         PPAFilter,
       ];
 
