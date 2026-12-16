@@ -1,11 +1,10 @@
 import { AppelOffre } from '@potentiel-domain/appel-offre'; // adaptez l'import
 
-import type { AppelOffresParCycle } from './getAppelOffresParCycle';
+import { getAppelOffresParCycle } from './getAppelOffresParCycle';
 
-export const getAppelOffresFiltrés = (
-  appelOffresParCycle: AppelOffresParCycle,
-  appelOffreSearchParams?: string[],
-) => {
+export const getAppelOffresFiltrés = async (appelOffreSearchParams?: string[]) => {
+  const appelOffresRegroupés = await getAppelOffresParCycle();
+
   if (!appelOffreSearchParams) {
     return [];
   }
@@ -15,7 +14,7 @@ export const getAppelOffresFiltrés = (
   const appelOffresFiltrés =
     cyclesDemandés.length > 0
       ? [
-          ...cyclesDemandés.flatMap((c) => appelOffresParCycle[c].map((ao) => ao.id)),
+          ...cyclesDemandés.flatMap((c) => appelOffresRegroupés[c].map((ao) => ao.id)),
           ...appelOffreSearchParams.filter(isNotCycle),
         ]
       : appelOffreSearchParams;

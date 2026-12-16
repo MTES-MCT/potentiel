@@ -1,17 +1,16 @@
 import { mediator } from 'mediateur';
 import type { Metadata } from 'next';
-import { z } from 'zod';
+import type { z } from 'zod';
 
 import { mapToPlainObject } from '@potentiel-domain/core';
 import type { Lauréat } from '@potentiel-domain/projet';
 
 import { getAppelOffresFiltrés } from '@/app/_helpers/getAppelOffresFiltrés';
-import { getAppelOffresParCycle } from '@/app/_helpers/getAppelOffresParCycle';
 import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
 import { getGarantiesFinancièresTypeLabel } from '@/app/laureats/[identifiant]/(details)/garanties-financieres/_helpers/getGarantiesFinancièresTypeLabel';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
-import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
+import { mapToPagination, mapToRangeOptions, paginationSchema } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import {
   ListDépôtsGarantiesFinancièresPage,
@@ -23,7 +22,7 @@ type PageProps = {
 };
 
 const searchParamsSchema = commonParamsSchema.pick({ appelOffre: true, technologie: true }).extend({
-  page: z.coerce.number().default(1),
+  page: paginationSchema,
 });
 
 type SearchParams = keyof z.infer<typeof searchParamsSchema>;
@@ -36,9 +35,7 @@ export default async function Page(props: PageProps) {
     withUtilisateur(async (utilisateur) => {
       const { page, appelOffre, technologie } = searchParamsSchema.parse(searchParams);
 
-      const appelOffresRegroupés = await getAppelOffresParCycle();
-
-      const appelOffresFiltrés = getAppelOffresFiltrés(appelOffresRegroupés, appelOffre);
+      const appelOffresFiltrés = await getAppelOffresFiltrés(appelOffre);
 
       const dépôtsEnCoursGarantiesFinancières =
         await mediator.send<Lauréat.GarantiesFinancières.ListerDépôtsGarantiesFinancièresQuery>({

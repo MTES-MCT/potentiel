@@ -8,10 +8,9 @@ import { Éliminé } from '@potentiel-domain/projet';
 import { transformToOptionalEnumArray } from '@/app/_helpers';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
-import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
+import { mapToPagination, mapToRangeOptions, paginationSchema } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import { getAppelOffresFiltrés } from '../_helpers/getAppelOffresFiltrés';
-import { getAppelOffresParCycle } from '../_helpers/getAppelOffresParCycle';
 import { commonParamsSchema, getPageFilters } from '../_helpers/getPageFilters';
 import { RecoursListPage } from './RecoursList.page';
 
@@ -22,7 +21,7 @@ type PageProps = {
 export const metadata: Metadata = { title: 'Demandes de recours' };
 
 const paramsSchema = commonParamsSchema.pick({ appelOffre: true, technologie: true }).extend({
-  page: z.coerce.number().int().optional().default(1),
+  page: paginationSchema,
   nomProjet: z.string().optional(),
   statut: transformToOptionalEnumArray(z.enum(Éliminé.Recours.StatutRecours.statuts)),
 });
@@ -35,9 +34,7 @@ export default async function Page(props: PageProps) {
     withUtilisateur(async (utilisateur) => {
       const { page, nomProjet, appelOffre, statut, technologie } = paramsSchema.parse(searchParams);
 
-      const appelOffresRegroupés = await getAppelOffresParCycle();
-
-      const appelOffresFiltrés = getAppelOffresFiltrés(appelOffresRegroupés, appelOffre);
+      const appelOffresFiltrés = await getAppelOffresFiltrés(appelOffre);
 
       const { items, range, total } =
         await mediator.send<Éliminé.Recours.ListerDemandeRecoursQuery>({

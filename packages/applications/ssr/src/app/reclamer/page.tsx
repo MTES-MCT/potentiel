@@ -8,6 +8,7 @@ import type { Accès } from '@potentiel-domain/projet';
 
 import { Link } from '@/components/atoms/LinkNoPrefetch';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
+import { paginationSchema } from '@/utils/pagination';
 import { PageWithErrorHandling } from '../../utils/PageWithErrorHandling';
 import { mapToRangeOptions } from '../../utils/pagination';
 import { withUtilisateur } from '../../utils/withUtilisateur';
@@ -17,7 +18,7 @@ import { RéclamerProjetsListPage } from './RéclamerProjetList.page';
 import type { RéclamerProjetsListItemProps } from './RéclamerProjetsListItem';
 
 const searchParamsSchema = z.object({
-  page: z.coerce.number().int().optional().default(1),
+  page: paginationSchema,
   nomProjet: z.string().optional(),
   appelOffre: optionalStringArray,
   periode: z.string().optional(),

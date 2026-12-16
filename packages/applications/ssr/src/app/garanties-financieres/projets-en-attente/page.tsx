@@ -8,12 +8,11 @@ import { Lauréat } from '@potentiel-domain/projet';
 import type { Role } from '@potentiel-domain/utilisateur';
 
 import { getAppelOffresFiltrés } from '@/app/_helpers/getAppelOffresFiltrés';
-import { getAppelOffresParCycle } from '@/app/_helpers/getAppelOffresParCycle';
 import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
 import { getGarantiesFinancièresMotifLabel } from '@/app/laureats/[identifiant]/(details)/garanties-financieres/_helpers/getGarantiesFinancièresMotifLabel';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
-import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
+import { mapToPagination, mapToRangeOptions, paginationSchema } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import {
   ListerProjetsAvecGarantiesFinancièresEnAttentePage,
@@ -24,7 +23,7 @@ import type { ListItemProjetAvecGarantiesFinancièresEnAttenteActions } from './
 const searchParamsSchema = commonParamsSchema
   .pick({ appelOffre: true, technologie: true, statut: true })
   .extend({
-    page: z.coerce.number().default(1),
+    page: paginationSchema,
     motif: z.enum(Lauréat.GarantiesFinancières.MotifDemandeGarantiesFinancières.motifs).optional(),
   });
 
@@ -44,9 +43,7 @@ export default async function Page(props: PageProps) {
     withUtilisateur(async (utilisateur) => {
       const { page, appelOffre, motif, statut, technologie } =
         searchParamsSchema.parse(searchParams);
-
-      const appelOffresRegroupés = await getAppelOffresParCycle();
-      const appelOffresFiltrés = getAppelOffresFiltrés(appelOffresRegroupés, appelOffre);
+      const appelOffresFiltrés = await getAppelOffresFiltrés(appelOffre);
 
       const projetsAvecGarantiesFinancièresEnAttente =
         await mediator.send<Lauréat.GarantiesFinancières.ListerGarantiesFinancièresEnAttenteQuery>({
