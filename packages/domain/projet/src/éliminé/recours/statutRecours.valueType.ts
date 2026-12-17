@@ -101,9 +101,6 @@ export const bind = <Type extends RawType = RawType>({
         if (this.estEnCours()) {
           throw new RecoursEnCoursErreur();
         }
-        if (this.estArchivé()) {
-          throw new RecoursArchivéError();
-        }
       } else if (nouveauStatut.estRejeté()) {
         if (this.estAccordé()) {
           throw new RecoursDéjàAccordéError();
