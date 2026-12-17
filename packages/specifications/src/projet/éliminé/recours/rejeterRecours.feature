@@ -41,3 +41,9 @@ Fonctionnalité: Rejeter le recours d'un projet éliminé
         Etant donné une demande de recours annulée pour le projet éliminé
         Quand la dgec rejette le recours pour le projet éliminé
         Alors le DGEC validateur devrait être informé que "Le recours a déjà été annulé"
+
+    Scénario: Impossible de rejeter un recours archivé
+        Etant donné une demande de recours archivée pour le projet éliminé
+        Quand la dgec rejette le recours pour le projet éliminé
+        Alors la dgec devrait être informé que "La demande de recours est archivée"
+        Et la demande de recours a le statut archivé

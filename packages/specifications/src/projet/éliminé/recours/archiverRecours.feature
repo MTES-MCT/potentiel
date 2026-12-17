@@ -86,4 +86,3 @@ Fonctionnalité: Archiver et désarchiver une demande de recours
         Quand la dgec désarchive la demande de recours
         Alors la dgec devrait être informé que "La demande de recours n'est pas archivée"
         Et la précédente demande de recours a le statut archivé
-
