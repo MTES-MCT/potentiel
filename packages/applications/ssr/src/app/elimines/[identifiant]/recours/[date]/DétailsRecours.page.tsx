@@ -125,7 +125,6 @@ const mapToActionComponents = ({
       <ConfirmationAction
         action={annulerRecoursAction}
         label="Annuler"
-        buttonProps={{ priority: 'secondary' }}
         confirmation={{
           title: 'Annuler le recours',
           description: 'Êtes-vous sûr de vouloir annuler ce recours ?',
