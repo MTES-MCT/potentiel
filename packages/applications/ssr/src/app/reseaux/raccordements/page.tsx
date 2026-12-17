@@ -2,16 +2,15 @@ import { mediator } from 'mediateur';
 import type { Metadata } from 'next';
 import { z } from 'zod';
 
-import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { mapToPlainObject } from '@potentiel-domain/core';
 import type { Lauréat } from '@potentiel-domain/projet';
 import type { GestionnaireRéseau } from '@potentiel-domain/reseau';
 
-import { getStatutLauréatLabel } from '@/app/_helpers/getStatutLauréatLabel';
-import { optionalStringArray } from '@/app/_helpers/optionalStringArray';
+import { getAppelOffresIdFiltrés } from '@/app/_helpers/getAppelOffresIdFiltrés';
+import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
-import { mapToRangeOptions } from '@/utils/pagination';
+import { mapToRangeOptions, paginationSchema } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import { DossierRaccordementListPage } from './DossierRaccordementList.page';
 
@@ -21,15 +20,14 @@ type PageProps = {
 
 export const metadata: Metadata = { title: 'Dossiers de raccordement' };
 
-const searchParamsSchema = z.object({
-  page: z.coerce.number().int().optional().default(1),
-  referenceDossier: z.string().optional(),
-  appelOffre: optionalStringArray,
-  identifiantGestionnaireReseau: z.string().optional(),
-  avecDateMiseEnService: z.stringbool().optional(),
-  statutProjet: z.enum(['actif', 'achevé', 'abandonné']).optional(),
-  PPA: z.stringbool().optional(),
-});
+const searchParamsSchema = commonParamsSchema
+  .pick({ appelOffre: true, statutProjet: true, PPA: true })
+  .extend({
+    page: paginationSchema,
+    referenceDossier: z.string().optional(),
+    identifiantGestionnaireReseau: z.string().optional(),
+    avecDateMiseEnService: z.stringbool().optional(),
+  });
 
 type SearchParams = keyof z.infer<typeof searchParamsSchema>;
 
@@ -46,26 +44,22 @@ export default async function Page(props: PageProps) {
         statutProjet,
         PPA,
       } = searchParamsSchema.parse(searchParams);
+      const appelOffresFiltrés = await getAppelOffresIdFiltrés(appelOffre);
 
       const dossiers = await mediator.send<Lauréat.Raccordement.ListerDossierRaccordementQuery>({
         type: 'Lauréat.Raccordement.Query.ListerDossierRaccordementQuery',
         data: {
           utilisateur: utilisateur.identifiantUtilisateur.email,
           identifiantGestionnaireRéseau: identifiantGestionnaireReseau,
-          appelOffre,
+          appelOffre: appelOffresFiltrés,
           avecDateMiseEnService,
           range: mapToRangeOptions({
             currentPage: page,
           }),
           référenceDossier: referenceDossier,
-          statutProjet: statutProjet ? [statutProjet] : undefined,
+          statutProjet,
           estPartiEnPPA: PPA,
         },
-      });
-
-      const appelOffres = await mediator.send<AppelOffre.ListerAppelOffreQuery>({
-        type: 'AppelOffre.Query.ListerAppelOffre',
-        data: {},
       });
 
       const listeGestionnaireRéseau = utilisateur.rôle.estGrd()
@@ -77,26 +71,17 @@ export default async function Page(props: PageProps) {
             })
           ).items;
 
+      const {
+        statutProjet: statutProjetFilter,
+        appelOffre: appelOffreFilter,
+        PPA: PPAFilter,
+      } = await getPageFilters({
+        appelOffre,
+      });
+
       const filters: ListFilterItem<SearchParams>[] = [
-        {
-          label: 'Statut du projet',
-          searchParamKey: 'statutProjet',
-          options: (['actif', 'achevé', 'abandonné'] satisfies Lauréat.StatutLauréat.RawType[]).map(
-            (value) => ({
-              label: getStatutLauréatLabel(value),
-              value,
-            }),
-          ),
-        },
-        {
-          label: `Appel d'offres`,
-          searchParamKey: 'appelOffre',
-          options: appelOffres.items.map((appelOffre) => ({
-            label: appelOffre.id,
-            value: appelOffre.id,
-          })),
-          multiple: { search: true, selectAll: true },
-        },
+        statutProjetFilter,
+        appelOffreFilter,
         {
           label: 'Gestionnaires réseaux',
           searchParamKey: 'identifiantGestionnaireReseau',
@@ -121,14 +106,7 @@ export default async function Page(props: PageProps) {
             },
           ],
         },
-        {
-          label: 'PPA',
-          searchParamKey: 'PPA',
-          options: [
-            { label: 'Oui', value: 'true' },
-            { label: 'Non', value: 'false' },
-          ],
-        },
+        PPAFilter,
       ];
 
       const filteredFilters = filters.filter((filter) => filter.options.length);

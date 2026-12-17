@@ -2,17 +2,15 @@ import { mediator } from 'mediateur';
 import type { Metadata } from 'next';
 import { z } from 'zod';
 
-import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { mapToPlainObject } from '@potentiel-domain/core';
-import { Candidature, type Éliminé } from '@potentiel-domain/projet';
+import type { Éliminé } from '@potentiel-domain/projet';
 
-import { transformToOptionalEnumArray } from '@/app/_helpers';
-import { getTypeActionnariatFilterOptions } from '@/app/_helpers/filters/getTypeActionnariatFilterOptions';
-import { optionalStringArray } from '@/app/_helpers/optionalStringArray';
+import { getAppelOffresIdFiltrés } from '@/app/_helpers/getAppelOffresIdFiltrés';
+import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { projectListLegendSymbols } from '@/components/molecules/projet/liste/ProjectListLegendAndSymbols';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
-import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
+import { mapToPagination, mapToRangeOptions, paginationSchema } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import { ÉliminéListPage } from './ÉliminéList.page';
 
@@ -22,14 +20,17 @@ type PageProps = {
 
 export const metadata: Metadata = { title: 'Projets éliminés' };
 
-const paramsSchema = z.object({
-  page: z.coerce.number().int().optional().default(1),
-  appelOffre: optionalStringArray,
-  periode: z.string().optional(),
-  famille: z.string().optional(),
-  search: z.string().optional(),
-  typeActionnariat: transformToOptionalEnumArray(z.enum(Candidature.TypeActionnariat.types)),
-});
+const paramsSchema = commonParamsSchema
+  .pick({
+    appelOffre: true,
+    typeActionnariat: true,
+    periode: true,
+    famille: true,
+  })
+  .extend({
+    page: paginationSchema,
+    search: z.string().optional(),
+  });
 
 type SearchParams = keyof z.infer<typeof paramsSchema>;
 
@@ -40,11 +41,13 @@ export default async function Page(props: PageProps) {
       const { page, appelOffre, periode, famille, search, typeActionnariat } =
         paramsSchema.parse(searchParams);
 
+      const appelOffresFiltrés = await getAppelOffresIdFiltrés(appelOffre);
+
       const éliminés = await mediator.send<Éliminé.ListerÉliminéQuery>({
         type: 'Éliminé.Query.ListerÉliminé',
         data: {
           utilisateur: utilisateur.identifiantUtilisateur.email,
-          appelOffre,
+          appelOffre: appelOffresFiltrés,
           periode,
           famille,
           search,
@@ -56,49 +59,18 @@ export default async function Page(props: PageProps) {
         },
       });
 
-      const appelOffres = await mediator.send<AppelOffre.ListerAppelOffreQuery>({
-        type: 'AppelOffre.Query.ListerAppelOffre',
-        data: {},
-      });
-
-      const appelOffresFiltré = appelOffres.items.find((a) => appelOffre?.includes(a.id));
-
-      const périodeFiltrée = appelOffresFiltré?.periodes.find((p) => p.id === periode);
-
-      const périodeOptions =
-        appelOffresFiltré?.periodes.map((p) => ({ label: p.title, value: p.id })) ?? [];
-
-      const familleOptions =
-        périodeFiltrée?.familles.map((f) => ({ label: f.title, value: f.id })) ?? [];
+      const {
+        appelOffre: appelOffreFilter,
+        periode: périodeFilter,
+        famille: familleFilter,
+        typeActionnariat: typeActionnariatFilter,
+      } = await getPageFilters({ appelOffre, periode });
 
       const filters: ListFilterItem<SearchParams>[] = [
-        {
-          label: `Appel d'offres`,
-          searchParamKey: 'appelOffre',
-          options: appelOffres.items.map((appelOffre) => ({
-            label: appelOffre.id,
-            value: appelOffre.id,
-          })),
-          multiple: true,
-          affects: ['periode', 'famille'],
-        },
-        {
-          label: 'Période',
-          searchParamKey: 'periode',
-          options: périodeOptions,
-          affects: ['famille'],
-        },
-        {
-          label: 'Famille',
-          searchParamKey: 'famille',
-          options: familleOptions,
-        },
-        {
-          label: "Type d'actionnariat",
-          searchParamKey: 'typeActionnariat',
-          options: getTypeActionnariatFilterOptions(appelOffresFiltré?.cycleAppelOffre),
-          multiple: true,
-        },
+        appelOffreFilter,
+        périodeFilter,
+        familleFilter,
+        typeActionnariatFilter,
       ];
 
       return (

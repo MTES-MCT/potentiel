@@ -18,7 +18,7 @@ import { Option } from '@potentiel-libraries/monads';
 
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
-import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
+import { mapToPagination, mapToRangeOptions, paginationSchema } from '@/utils/pagination';
 import { listeDesRoles } from '@/utils/utilisateur/format-role';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import { getZoneLabel } from '../_helpers/getZoneLabel';
@@ -34,7 +34,7 @@ type PageProps = {
 };
 
 const paramsSchema = z.object({
-  page: z.coerce.number().int().optional().default(1),
+  page: paginationSchema,
   identifiantUtilisateur: z.string().optional(),
   role: z.string().optional(),
   identifiantGestionnaireReseau: z.string().optional(),

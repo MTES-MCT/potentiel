@@ -29,7 +29,7 @@ export const GET = async (request: Request) =>
         famille,
         typeActionnariat,
         identifiantProjet,
-        statut,
+        statutProjet,
         estPartiEnPPA,
       } = getSearchParamsValues({
         searchParams: new URL(request.url).searchParams,
@@ -39,7 +39,7 @@ export const GET = async (request: Request) =>
           famille: 'single',
           typeActionnariat: 'multiple',
           identifiantProjet: 'single',
-          statut: 'multiple',
+          statutProjet: 'multiple',
           estPartiEnPPA: 'single',
         },
       });
@@ -54,8 +54,10 @@ export const GET = async (request: Request) =>
           appelOffre,
           famille,
           periode,
-          statut: statut?.length
-            ? statut.map((value) => Lauréat.StatutLauréat.convertirEnValueType(value).formatter())
+          statut: statutProjet?.length
+            ? statutProjet.map((value) =>
+                Lauréat.StatutLauréat.convertirEnValueType(value).formatter(),
+              )
             : undefined,
           typeActionnariat: typeActionnariat?.length
             ? typeActionnariat.map((value) =>
@@ -96,11 +98,20 @@ export const GET = async (request: Request) =>
           { value: 'siret', label: 'Numéro SIRET' },
           { value: 'actionnaire', label: 'Actionnaire' },
           { value: 'typeActionnariat', label: "Type d'actionnariat" },
-          { value: 'raisonSocialeGestionnaireRéseau', label: 'Gestionnaire réseau' },
-          { value: 'dateAchèvementPrévisionnelle', label: "Date d'achèvement prévisionnelle" },
+          {
+            value: 'raisonSocialeGestionnaireRéseau',
+            label: 'Gestionnaire réseau',
+          },
+          {
+            value: 'dateAchèvementPrévisionnelle',
+            label: "Date d'achèvement prévisionnelle",
+          },
           { value: 'dateAchèvementRéelle', label: "Date d'achèvement réelle" },
           { value: 'dateMiseEnService', label: 'Date de mise en service' },
-          { value: 'référenceDossierRaccordement', label: 'Référence dossier de raccordement' },
+          {
+            value: 'référenceDossierRaccordement',
+            label: 'Référence dossier de raccordement',
+          },
           { value: 'prixReference', label: 'Prix de référence' },
           { value: 'puissance', label: 'Puissance installée' },
           { value: 'puissanceDeSite', label: 'Puissance de site' },
@@ -172,14 +183,29 @@ export const GET = async (request: Request) =>
             value: 'typeDeZonePluOuPlui',
             label: 'Type de zone pour les implantations sur PLU ou PLUi',
           },
-          { value: 'typeDeZonePos', label: 'Type de zone pour les implantations sur POS' },
-          { value: 'typeDeZoneAutres', label: 'Type de zone pour les implantations "Autres"' },
+          {
+            value: 'typeDeZonePos',
+            label: 'Type de zone pour les implantations sur POS',
+          },
+          {
+            value: 'typeDeZoneAutres',
+            label: 'Type de zone pour les implantations "Autres"',
+          },
           { value: 'technologieÉolien', label: 'Technologie (éolien)' },
           { value: 'diamètreRotorEnMètres', label: 'Diamètre rotor (m)' },
-          { value: 'hauteurBoutDePâleEnMètres', label: 'Hauteur bout de pâle (m)' },
+          {
+            value: 'hauteurBoutDePâleEnMètres',
+            label: 'Hauteur bout de pâle (m)',
+          },
           { value: 'installationRenouvelée', label: 'Installation renouvelée' },
-          { value: 'puissanceDuProjetInitial', label: 'Puissance du projet initial' },
-          { value: 'nombreDAérogénérateurs', label: "Nombre d'aérogénérateurs" },
+          {
+            value: 'puissanceDuProjetInitial',
+            label: 'Puissance du projet initial',
+          },
+          {
+            value: 'nombreDAérogénérateurs',
+            label: "Nombre d'aérogénérateurs",
+          },
           {
             value: 'puissanceUnitaireDesAérogénérateurs',
             label: 'Puissance unitaire des aérogénérateurs',
@@ -248,7 +274,7 @@ export const GET = async (request: Request) =>
               appelOffre,
               periode,
               famille,
-              statut,
+              statutProjet,
               typeActionnariat,
               identifiantProjet,
               estPartiEnPPA,

@@ -1,32 +1,25 @@
-import { mediator } from 'mediateur';
 import type { Metadata } from 'next';
-import * as z from 'zod';
+import type * as z from 'zod';
 
 import { Routes } from '@potentiel-applications/routes';
-import type { AppelOffre } from '@potentiel-domain/appel-offre';
-import { Candidature, Lauréat } from '@potentiel-domain/projet';
 
+import { getAppelOffresIdFiltrés } from '@/app/_helpers/getAppelOffresIdFiltrés';
+import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
 import type { PotentielUtilisateur } from '@/auth/utilisateur';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { withUtilisateur } from '@/utils/withUtilisateur';
-import {
-  getStatutLauréatLabel,
-  getTypeActionnariatFilterOptions,
-  optionalStringArray,
-  transformToOptionalEnumArray,
-} from '../_helpers';
 import { ExportPage, type ExportPageProps } from './export.page';
 
 export const metadata: Metadata = { title: 'Export de données' };
 
-const paramsSchema = z.object({
-  statut: transformToOptionalEnumArray(z.enum(Lauréat.StatutLauréat.statuts)),
-  appelOffre: optionalStringArray,
-  periode: z.string().optional(),
-  famille: z.string().optional(),
-  typeActionnariat: transformToOptionalEnumArray(z.enum(Candidature.TypeActionnariat.types)),
-  PPA: z.stringbool().optional(),
+const paramsSchema = commonParamsSchema.pick({
+  appelOffre: true,
+  statutProjet: true,
+  PPA: true,
+  typeActionnariat: true,
+  periode: true,
+  famille: true,
 });
 
 type PageProps = {
@@ -41,78 +34,36 @@ export default async function Page(props: PageProps) {
   const searchParams = await props.searchParams;
   return PageWithErrorHandling(async () =>
     withUtilisateur(async (utilisateur) => {
-      const { appelOffre, periode, famille, statut, typeActionnariat, PPA } =
+      const { appelOffre, periode, famille, statutProjet, typeActionnariat, PPA } =
         paramsSchema.parse(searchParams);
 
-      const appelOffres = await mediator.send<AppelOffre.ListerAppelOffreQuery>({
-        type: 'AppelOffre.Query.ListerAppelOffre',
-        data: {},
-      });
+      const appelOffresFiltrés = await getAppelOffresIdFiltrés(appelOffre);
 
-      const appelOffresFiltré = appelOffres.items.find((a) => appelOffre?.includes(a.id));
-
-      const périodeFiltrée = appelOffresFiltré?.periodes.find((p) => p.id === periode);
-
-      const périodeOptions =
-        appelOffresFiltré?.periodes.map(({ title, id }) => ({ label: title, value: id })) ?? [];
-
-      const familleOptions =
-        périodeFiltrée?.familles.map(({ title, id }) => ({ label: title, value: id })) ?? [];
+      const {
+        statutProjet: statutProjetFilter,
+        PPA: PPAFilter,
+        typeActionnariat: typeActionnariatFilter,
+        appelOffre: appelOffreFilter,
+        periode: périodeFilter,
+        famille: familleFilter,
+      } = await getPageFilters({ appelOffre, periode });
 
       const filters: ListFilterItem<SearchParams>[] = [
-        {
-          label: 'Statut du projet',
-          searchParamKey: 'statut',
-          options: Lauréat.StatutLauréat.statuts.map((value) => ({
-            label: getStatutLauréatLabel(value),
-            value,
-          })),
-          multiple: true,
-        },
-        {
-          label: `Appel d'offres`,
-          searchParamKey: 'appelOffre',
-          options: appelOffres.items.map((appelOffre) => ({
-            label: appelOffre.id,
-            value: appelOffre.id,
-          })),
-          multiple: true,
-          affects: ['periode', 'famille'],
-        },
-        {
-          label: 'Période',
-          searchParamKey: 'periode',
-          options: périodeOptions,
-          affects: ['famille'],
-        },
-        {
-          label: 'Famille',
-          searchParamKey: 'famille',
-          options: familleOptions,
-        },
-        {
-          label: "Type d'actionnariat",
-          searchParamKey: 'typeActionnariat',
-          options: getTypeActionnariatFilterOptions(appelOffresFiltré?.cycleAppelOffre),
-          multiple: true,
-        },
-        {
-          label: 'PPA',
-          searchParamKey: 'PPA',
-          options: [
-            { label: 'Oui', value: 'true' },
-            { label: 'Non', value: 'false' },
-          ],
-        },
+        statutProjetFilter,
+        appelOffreFilter,
+        périodeFilter,
+        familleFilter,
+        typeActionnariatFilter,
+        PPAFilter,
       ];
 
       return (
         <ExportPage
           actions={mapToAction(utilisateur, {
-            appelOffre,
+            appelOffre: appelOffresFiltrés.length ? appelOffresFiltrés : undefined,
             periode,
             famille,
-            statut,
+            statutProjet,
             typeActionnariat,
             PPA,
           })}
@@ -125,12 +76,12 @@ export default async function Page(props: PageProps) {
 
 type MapToAction = (
   utilisateur: PotentielUtilisateur,
-  { appelOffre, famille, periode, statut, typeActionnariat }: ParamsType,
+  { appelOffre, famille, periode, statutProjet, typeActionnariat }: ParamsType,
 ) => ExportPageProps['actions'];
 
 const mapToAction: MapToAction = (
   utilisateur,
-  { appelOffre, famille, periode, statut, typeActionnariat, PPA },
+  { appelOffre, famille, periode, statutProjet, typeActionnariat, PPA },
 ) => {
   const actions: ExportPageProps['actions'] = [];
 
@@ -142,11 +93,18 @@ const mapToAction: MapToAction = (
         appelOffre,
         periode,
         famille,
-        statut,
+        statutProjet,
         typeActionnariat,
         PPA,
       }),
-      availableFilters: ['appelOffre', 'periode', 'famille', 'statut', 'typeActionnariat', 'PPA'],
+      availableFilters: [
+        'appelOffre',
+        'periode',
+        'famille',
+        'statutProjet',
+        'typeActionnariat',
+        'PPA',
+      ],
       description:
         'Exporter la liste des dossiers de raccordement. Un même projet peut avoir plusieurs dossiers de raccordement.',
     });
@@ -156,8 +114,22 @@ const mapToAction: MapToAction = (
     actions.push({
       type: 'lister-lauréat-enrichi',
       label: 'Projets lauréats',
-      url: Routes.Lauréat.exporter({ appelOffre, periode, famille, statut, typeActionnariat, PPA }),
-      availableFilters: ['appelOffre', 'periode', 'famille', 'statut', 'typeActionnariat', 'PPA'],
+      url: Routes.Lauréat.exporter({
+        appelOffre,
+        periode,
+        famille,
+        statutProjet,
+        typeActionnariat,
+        PPA,
+      }),
+      availableFilters: [
+        'appelOffre',
+        'periode',
+        'famille',
+        'statutProjet',
+        'typeActionnariat',
+        'PPA',
+      ],
       description: 'Exporter la liste des projets lauréats',
     });
   }
@@ -166,7 +138,12 @@ const mapToAction: MapToAction = (
     actions.push({
       type: 'lister-éliminé-enrichi',
       label: 'Projets éliminés',
-      url: Routes.Éliminé.exporter({ appelOffre, periode, famille, typeActionnariat }),
+      url: Routes.Éliminé.exporter({
+        appelOffre,
+        periode,
+        famille,
+        typeActionnariat,
+      }),
       availableFilters: ['appelOffre', 'periode', 'famille', 'typeActionnariat'],
 
       description: 'Exporter la liste des projets éliminés',

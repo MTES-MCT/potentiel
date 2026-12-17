@@ -2,14 +2,14 @@ import { mediator } from 'mediateur';
 import type { Metadata } from 'next';
 import { z } from 'zod';
 
-import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { mapToPlainObject } from '@potentiel-domain/core';
 import type { Lauréat } from '@potentiel-domain/projet';
 
-import { optionalStringArray } from '@/app/_helpers';
+import { getAppelOffresIdFiltrés } from '@/app/_helpers/getAppelOffresIdFiltrés';
+import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
-import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
+import { mapToPagination, mapToRangeOptions, paginationSchema } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import {
   ChangementDispositifDeStockageListPage,
@@ -22,10 +22,9 @@ type PageProps = {
 
 export const metadata: Metadata = { title: 'Changements de dispositif de stockage' };
 
-const paramsSchema = z.object({
-  page: z.coerce.number().int().optional().default(1),
+const paramsSchema = commonParamsSchema.pick({ appelOffre: true }).extend({
+  page: paginationSchema,
   nomProjet: z.string().optional(),
-  appelOffre: optionalStringArray,
 });
 
 type SearchParams = keyof z.infer<typeof paramsSchema>;
@@ -36,6 +35,8 @@ export default async function Page(props: PageProps) {
     withUtilisateur(async (utilisateur) => {
       const { page, nomProjet, appelOffre } = paramsSchema.parse(searchParams);
 
+      const appelOffresFiltrés = await getAppelOffresIdFiltrés(appelOffre);
+
       const changements =
         await mediator.send<Lauréat.Installation.ListerChangementDispositifDeStockageQuery>({
           type: 'Lauréat.Installation.Query.ListerChangementDispositifDeStockage',
@@ -45,27 +46,14 @@ export default async function Page(props: PageProps) {
               currentPage: page,
               itemsPerPage: 10,
             }),
-            appelOffre,
+            appelOffre: appelOffresFiltrés,
             nomProjet,
           },
         });
 
-      const appelOffres = await mediator.send<AppelOffre.ListerAppelOffreQuery>({
-        type: 'AppelOffre.Query.ListerAppelOffre',
-        data: {},
-      });
+      const { appelOffre: appelOffreFilter } = await getPageFilters({ appelOffre });
 
-      const filters: ListFilterItem<SearchParams>[] = [
-        {
-          label: `Appel d'offres`,
-          searchParamKey: 'appelOffre',
-          options: appelOffres.items.map((appelOffre) => ({
-            label: appelOffre.id,
-            value: appelOffre.id,
-          })),
-          multiple: { search: true, selectAll: true },
-        },
-      ];
+      const filters: ListFilterItem<SearchParams>[] = [appelOffreFilter];
 
       return (
         <ChangementDispositifDeStockageListPage

@@ -2,20 +2,18 @@ import { mediator } from 'mediateur';
 import type { Metadata } from 'next';
 import { z } from 'zod';
 
-import { AppelOffre } from '@potentiel-domain/appel-offre';
 import { Lauréat } from '@potentiel-domain/projet';
 
+import { transformToOptionalEnumArray } from '@/app/_helpers';
+import { getAppelOffresIdFiltrés } from '@/app/_helpers/getAppelOffresIdFiltrés';
 import {
-  getAutoritéCompétenteLabel,
-  getTechnologieTypeLabel,
-  optionalStringArray,
-  transformToOptionalEnumArray,
-} from '@/app/_helpers';
-import { getAppelOffresFiltrés } from '@/app/_helpers/getAppelOffresFiltrés';
-import { getAppelOffresParCycle } from '@/app/_helpers/getAppelOffresParCycle';
+  commonParamsSchema,
+  getPageFilters,
+  getStatutDemandeFilter,
+} from '@/app/_helpers/getPageFilters';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
-import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
+import { mapToPagination, mapToRangeOptions, paginationSchema } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import { AbandonListPage, type AbandonListPageProps } from './AbandonList.page';
 
@@ -25,20 +23,20 @@ type PageProps = {
 
 export const metadata: Metadata = { title: "Demandes d'abandon" };
 
-const paramsSchema = z.object({
-  page: z.coerce.number().int().optional().default(1),
-  recandidature: z
-    .string()
-    .optional()
-    .transform((v) => (v === 'true' ? true : v === 'false' ? false : undefined)),
-  nomProjet: z.string().optional(),
-  appelOffre: optionalStringArray,
-  statut: transformToOptionalEnumArray(z.enum(Lauréat.Abandon.StatutAbandon.statuts)),
-  preuveRecandidatureStatut: z.enum(Lauréat.Abandon.StatutPreuveRecandidature.statuts).optional(),
-  autorite: z.enum(Lauréat.Abandon.AutoritéCompétente.autoritésCompétentes).optional(),
-  PPA: z.stringbool().optional(),
-  technologie: transformToOptionalEnumArray(z.enum(AppelOffre.technologies)),
-});
+const statutEnum = Lauréat.Abandon.StatutAbandon.statuts;
+
+const paramsSchema = commonParamsSchema
+  .pick({ appelOffre: true, technologie: true, autorite: true, PPA: true })
+  .extend({
+    page: paginationSchema,
+    recandidature: z
+      .string()
+      .optional()
+      .transform((v) => (v === 'true' ? true : v === 'false' ? false : undefined)),
+    nomProjet: z.string().optional(),
+    statut: transformToOptionalEnumArray(z.enum(statutEnum)),
+    preuveRecandidatureStatut: z.enum(Lauréat.Abandon.StatutPreuveRecandidature.statuts).optional(),
+  });
 
 type SearchParams = keyof z.infer<typeof paramsSchema>;
 
@@ -58,11 +56,7 @@ export default async function Page(props: PageProps) {
         technologie,
       } = paramsSchema.parse(searchParams);
 
-      const appelOffresRegroupés = await getAppelOffresParCycle();
-
-      const appelOffresFiltrés = getAppelOffresFiltrés(appelOffresRegroupés, appelOffre);
-
-      const appelOffresOptions = [...AppelOffre.cycles, ...appelOffresRegroupés.total];
+      const appelOffresFiltrés = await getAppelOffresIdFiltrés(appelOffre);
 
       const abandons = await mediator.send<Lauréat.Abandon.ListerDemandesAbandonQuery>({
         type: 'Lauréat.Abandon.Query.ListerDemandesAbandon',
@@ -85,43 +79,22 @@ export default async function Page(props: PageProps) {
         },
       });
 
+      const {
+        appelOffre: appelOffreFilter,
+        technologie: technologieFilter,
+        autorite: autoriteFilter,
+        PPA: PPAFilter,
+      } = await getPageFilters({
+        appelOffre,
+      });
+
+      const statutFilter = getStatutDemandeFilter(statutEnum);
+
       const filters: ListFilterItem<SearchParams>[] = [
-        {
-          label: 'Statut',
-          searchParamKey: 'statut',
-          options: Lauréat.Abandon.StatutAbandon.statuts
-            .filter((s) => s !== 'inconnu')
-            .sort((a, b) => a.localeCompare(b))
-            .map((statut) => ({
-              label: statut.replace('-', ' ').toLocaleLowerCase(),
-              value: statut,
-            })),
-        },
-        {
-          label: `Appel d'offres`,
-          searchParamKey: 'appelOffre',
-          options: appelOffresOptions.map((appelOffre) => ({
-            label: appelOffre,
-            value: appelOffre,
-          })),
-          multiple: { search: true, selectAll: true },
-        },
-        {
-          label: 'Autorité compétente',
-          searchParamKey: 'autorite',
-          options: Lauréat.Abandon.AutoritéCompétente.autoritésCompétentes.map((autorité) => ({
-            label: getAutoritéCompétenteLabel(autorité),
-            value: autorité,
-          })),
-        },
-        {
-          label: 'PPA',
-          searchParamKey: 'PPA',
-          options: [
-            { label: 'Oui', value: 'true' },
-            { label: 'Non', value: 'false' },
-          ],
-        },
+        statutFilter,
+        appelOffreFilter,
+        autoriteFilter,
+        PPAFilter,
         {
           label: 'Recandidature',
           searchParamKey: 'recandidature',
@@ -147,15 +120,7 @@ export default async function Page(props: PageProps) {
               value: statut,
             })),
         },
-        {
-          label: 'Technologie',
-          searchParamKey: 'technologie',
-          options: AppelOffre.technologies.map((technologie) => ({
-            label: getTechnologieTypeLabel(technologie),
-            value: technologie,
-          })),
-          multiple: true,
-        },
+        technologieFilter,
       ];
 
       return <AbandonListPage list={mapToListProps(abandons)} filters={filters} />;
