@@ -1,5 +1,4 @@
 import { writeFile } from 'node:fs/promises';
-import { setTimeout } from 'node:timers/promises';
 
 import { Command } from '@oclif/core';
 import { mediator } from 'mediateur';
@@ -24,7 +23,11 @@ import {
   réactiverNotificationsEmail,
 } from '#helpers/ajouter-projets-api';
 import { générerFauxDocumentPdf } from '#helpers/files';
-import { attendreProjections, vérifierSubscribersDémarrés } from '#helpers/process';
+import {
+  attendreFinDesSagas,
+  attendreProjections,
+  vérifierSubscribersDémarrés,
+} from '#helpers/process';
 
 const envSchema = z.object({
   ...stageSchema.shape,
@@ -40,6 +43,17 @@ type ErreurProjet = {
 
 const getMessageErreur = (error: unknown) =>
   error instanceof Error ? error.message : String(error);
+
+type TraiterLotProps = {
+  lot: ReadonlyArray<ProjetJeuDeTest>;
+  dateImport: DateTime.RawType;
+  dateNotification: DateTime.RawType;
+};
+
+type RésultatLot = {
+  nombreDeSuccès: number;
+  erreurs: Array<ErreurProjet>;
+};
 
 type GénérerPièceJointeProps = {
   titre: string;
@@ -92,10 +106,54 @@ export class AjouterProjetsApiAchèvementCommand extends Command {
   }
 
   private async ajouterProjets() {
-    const logger = getLogger();
-
     const { scénarios, dateImport, dateNotification } = getScénariosProjet();
     const projets = getProjetsAvecVariantes({ scénarios });
+
+    const erreurs: Array<ErreurProjet> = [];
+    let nombreDeSuccès = 0;
+
+    // Chaque lot contient une variante de chaque scénario
+    const tailleLot = scénarios.length;
+    const nombreDeLots = Math.ceil(projets.length / tailleLot);
+
+    for (let index = 0; index < nombreDeLots; index++) {
+      console.log(`\n📦 Lot ${index + 1}/${nombreDeLots}`);
+
+      const résultat = await this.traiterLot({
+        lot: projets.slice(index * tailleLot, (index + 1) * tailleLot),
+        dateImport,
+        dateNotification,
+      });
+
+      nombreDeSuccès += résultat.nombreDeSuccès;
+      erreurs.push(...résultat.erreurs);
+    }
+
+    /**
+     * 5. Afficher les résultats
+     */
+    console.log('\n📊 Résultat :');
+    console.log(`   📋 ${projets.length} projets à traiter`);
+    console.log(`   ✅ ${nombreDeSuccès} succès`);
+    console.log(`   ❌ ${projets.length - nombreDeSuccès} en erreur`);
+
+    if (erreurs.length) {
+      const csv = await ExportCSV.toCSV({
+        data: erreurs,
+        fields: ['identifiantProjet', 'identifiantPériode', 'message'],
+      });
+
+      await writeFile('erreurs-ajout-projets-api.csv', csv);
+      console.log('\n📄 Détail des erreurs dans le fichier erreurs-ajout-projets-api.csv');
+    }
+  }
+
+  private async traiterLot({
+    lot,
+    dateImport,
+    dateNotification,
+  }: TraiterLotProps): Promise<RésultatLot> {
+    const logger = getLogger();
 
     const erreurs: Array<ErreurProjet> = [];
 
@@ -107,9 +165,9 @@ export class AjouterProjetsApiAchèvementCommand extends Command {
     /**
      * 1 - Notifier les candidatures
      */
-    console.log(`📥 Import de ${projets.length} candidatures`);
+    console.log(`📥 Import de ${lot.length} candidatures`);
 
-    for (const projet of projets) {
+    for (const projet of lot) {
       const candidature = getCandidature(projet);
       try {
         await mediator.send<Candidature.ImporterCandidatureUseCase>({
@@ -136,9 +194,14 @@ export class AjouterProjetsApiAchèvementCommand extends Command {
     /**
      * 1 - Notifier les périodes
      */
-    const projetsImportés = projets.filter((p) =>
+    const projetsImportés = lot.filter((p) =>
       this.vérifierProjetPasEnErreur(erreurs, p.identifiantProjet),
     );
+
+    // Les sagas déclenchées par la notification consultent la projection de la candidature
+    for (const { identifiantProjet } of projetsImportés) {
+      await attendreProjections({ identifiantProjet });
+    }
 
     const projetsParPériode: Map<Période.IdentifiantPériode.RawType, ProjetJeuDeTest[]> =
       Map.groupBy(projetsImportés, ({ appelOffre, période }) =>
@@ -179,19 +242,7 @@ export class AjouterProjetsApiAchèvementCommand extends Command {
      */
     console.log(`⏳ Attente des subscribers (si ça dure, vérifier qu'ils sont démarrés)`);
 
-    for (const { identifiantProjet } of projetsNotifiés) {
-      // Le raccordement est créé par les subscribers suite à la notification du lauréat
-      while (
-        Option.isNone(
-          await mediator.send<Lauréat.Raccordement.ConsulterRaccordementQuery>({
-            type: 'Lauréat.Raccordement.Query.ConsulterRaccordement',
-            data: { identifiantProjetValue: identifiantProjet },
-          }),
-        )
-      ) {
-        await setTimeout(2000);
-      }
-    }
+    await attendreFinDesSagas();
 
     /**
      * 4. Appliquer les usecases nécessaire
@@ -202,6 +253,20 @@ export class AjouterProjetsApiAchèvementCommand extends Command {
       const { identifiantProjet } = projet;
       console.log(`🛠️  ${identifiantProjet}`);
       try {
+        await attendreProjections({ identifiantProjet });
+
+        // Le raccordement est créé par les subscribers suite à la notification du lauréat
+        const raccordement = await mediator.send<Lauréat.Raccordement.ConsulterRaccordementQuery>({
+          type: 'Lauréat.Raccordement.Query.ConsulterRaccordement',
+          data: { identifiantProjetValue: identifiantProjet },
+        });
+
+        if (Option.isNone(raccordement)) {
+          throw new Error(
+            `Le raccordement n'a pas été créé, vérifier les logs des subscribers et que le gestionnaire de réseau existe en base`,
+          );
+        }
+
         const maintenant = DateTime.now().formatter();
         const emailPorteur = getEmailPorteur(projet);
 
@@ -335,22 +400,6 @@ export class AjouterProjetsApiAchèvementCommand extends Command {
       }
     }
 
-    /**
-     * 5. Afficher les résultats
-     */
-    console.log('\n📊 Résultat :');
-    console.log(`   📋 ${projets.length} projets à traiter`);
-    console.log(`   ✅ ${nombreDeSuccès} succès`);
-    console.log(`   ❌ ${projets.length - nombreDeSuccès} en erreur`);
-
-    if (erreurs.length) {
-      const csv = await ExportCSV.toCSV({
-        data: erreurs,
-        fields: ['identifiantProjet', 'identifiantPériode', 'message'],
-      });
-
-      await writeFile('erreurs-ajout-projets-api.csv', csv);
-      console.log('\n📄 Détail des erreurs dans le fichier erreurs-ajout-projets-api.csv');
-    }
+    return { nombreDeSuccès, erreurs };
   }
 }

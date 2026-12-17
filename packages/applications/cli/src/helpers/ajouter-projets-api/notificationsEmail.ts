@@ -19,7 +19,8 @@ export const désactiverNotificationsEmail = () =>
   executeSelect<SubscriberNotificationEmail>(
     `
       DELETE FROM event_store.subscriber
-      WHERE subscriber_name = 'notifications-email';
+      WHERE subscriber_name = 'notifications-email'
+      RETURNING stream_category, subscriber_name, filter;
     `,
   );
 

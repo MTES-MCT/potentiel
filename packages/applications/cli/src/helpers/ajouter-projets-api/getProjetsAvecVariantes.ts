@@ -25,8 +25,9 @@ export const getProjetsAvecVariantes = ({
     return `${préfixe}-${numéroDossier.toString().padStart(6, '0')}`;
   };
 
-  for (const scénario of scénarios) {
-    for (let variante = 1; variante <= NOMBRE_DE_VARIANTES; variante++) {
+  // Les projets sont triés par variante, pour que chaque lot traité contienne tous les scénarios
+  for (let variante = 1; variante <= NOMBRE_DE_VARIANTES; variante++) {
+    for (const scénario of scénarios) {
       projets.push({
         ...scénario,
         identifiantProjet: `${scénario.identifiantProjet}-${variante}`,
