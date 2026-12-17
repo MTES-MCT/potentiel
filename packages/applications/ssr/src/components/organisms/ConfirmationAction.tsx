@@ -3,13 +3,12 @@
 import Button, { type ButtonProps } from '@codegouvfr/react-dsfr/Button';
 import clsx from 'clsx';
 import type React from 'react';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 
 import { ModalWithForm } from '@/components/molecules/ModalWithForm';
 import type { formAction } from '@/utils/formAction';
 
 export type ConfirmationActionProps = {
-  id: string;
   formValues: Record<string, string>;
   action: ReturnType<typeof formAction>;
   label: string;
@@ -22,7 +21,6 @@ export type ConfirmationActionProps = {
 };
 
 export const ConfirmationAction = ({
-  id,
   action,
   formValues,
   label,
@@ -30,6 +28,7 @@ export const ConfirmationAction = ({
   buttonProps,
 }: ConfirmationActionProps) => {
   const [isOpen, setIsOpen] = useState(false);
+  const id = useId();
 
   return (
     <>

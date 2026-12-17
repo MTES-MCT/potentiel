@@ -7,13 +7,13 @@ import type { Éliminé } from '@potentiel-domain/projet';
 import { DisplayAuteur } from '@/components/atoms/demande/DisplayAuteur';
 import { FormattedDate } from '@/components/atoms/FormattedDate';
 import { Heading1, Heading2 } from '@/components/atoms/headings';
-import { ButtonWithConfirmation } from '@/components/organisms/ButtonWithConfirmation';
+import { ConfirmationAction } from '@/components/organisms/ConfirmationAction';
 import { StatutDemandeBadge } from '@/components/organisms/demande/StatutDemandeBadge';
 import { Timeline, type TimelineItemProps } from '@/components/organisms/timeline';
 import { ActionsList } from '@/components/templates/ActionsList.template';
 import { ColumnPageTemplate } from '@/components/templates/ColumnPage.template';
 import { AccorderRecours } from './accorder/AccorderRecours.form';
-import { AnnulerRecours } from './annuler/AnnulerRecours.form';
+import { annulerRecoursAction } from './annuler/annulerRecours.action';
 import { passerRecoursEnInstructionAction } from './passerEnInstruction/passerRecoursEnInstruction.action';
 import { RejeterRecours } from './rejeter/RejeterRecours.form';
 
@@ -94,20 +94,24 @@ const mapToActionComponents = ({
 }: MapToActionsComponentsProps) => (
   <ActionsList actionsListLength={actions.length}>
     {actions.includes('passer-en-instruction') && (
-      <ButtonWithConfirmation
+      <ConfirmationAction
         action={passerRecoursEnInstructionAction}
-        buttonLabel="Instruire"
-        modalTitle="Passer le recours en instruction"
-        confirmationText="Êtes-vous sûr de vouloir passer ce recours en instruction ?"
+        label="Instruire"
+        confirmation={{
+          title: 'Passer le recours en instruction',
+          description: 'Êtes-vous sûr de vouloir passer ce recours en instruction ?',
+        }}
         formValues={{ identifiantProjet }}
       />
     )}
     {actions.includes('reprendre-instruction') && (
-      <ButtonWithConfirmation
+      <ConfirmationAction
         action={passerRecoursEnInstructionAction}
-        buttonLabel="Reprendre l'instruction"
-        modalTitle="Reprendre l'instruction du recours"
-        confirmationText="Êtes-vous sûr de vouloir reprendre l'instruction du recours ?"
+        label="Reprendre l'instruction"
+        confirmation={{
+          title: "Reprendre l'instruction du recours",
+          description: "Êtes-vous sûr de vouloir reprendre l'instruction du recours ?",
+        }}
         formValues={{ identifiantProjet }}
       />
     )}
@@ -117,6 +121,16 @@ const mapToActionComponents = ({
     {actions.includes('rejeter') && (
       <RejeterRecours identifiantProjet={identifiantProjet} date={date} />
     )}
-    {actions.includes('annuler') && <AnnulerRecours identifiantProjet={identifiantProjet} />}
+    {actions.includes('annuler') && (
+      <ConfirmationAction
+        action={annulerRecoursAction}
+        label="Annuler"
+        confirmation={{
+          title: 'Annuler le recours',
+          description: 'Êtes-vous sûr de vouloir annuler ce recours ?',
+        }}
+        formValues={{ identifiantProjet }}
+      />
+    )}
   </ActionsList>
 );
