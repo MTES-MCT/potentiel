@@ -34,10 +34,10 @@ Fonctionnalité: Enregistrer un changement de dispositif de stockage d'un projet
             | sujet      | Potentiel - Du boulodrome de Morteau - Déclaration de changement du couplage avec un dispositif de stockage |
             | nom_projet | Du boulodrome de Morteau                                                                                    |
             | url        | https://potentiel.beta.gouv.fr/laureats/.*/installation/dispositif-de-stockage/changement/.*                |
-        # Et une notification a été ajoutée pour la dreal avec :
-        #     | type    | changement   |
-        #     | domaine | installation |
-        #     | date    | 2026-01-18   |
+        Et une notification a été ajoutée pour la dreal avec :
+            | type    | changement   |
+            | domaine | installation |
+            | date    | 2026-01-18   |
 
     Scénario: Impossible d'enregistrer un changement de dispositif de stockage d'un projet abandonné
         Etant donné une demande d'abandon accordée pour le projet lauréat

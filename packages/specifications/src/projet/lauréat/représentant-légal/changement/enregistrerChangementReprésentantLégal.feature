@@ -25,10 +25,10 @@ Fonctionnalité: Enregistrer un changement de représentant légal
             | sujet      | Potentiel - Du boulodrome de Strasbourg - Déclaration de changement de représentant légal |
             | nom_projet | Du boulodrome de Strasbourg                                                               |
             | url        | https://potentiel.beta.gouv.fr/laureats/.*                                                |
-        # Et une notification a été ajoutée pour la dreal avec :
-        #     | type    | changement         |
-        #     | domaine | représentant-légal |
-        #     | date    | 2024-10-24         |
+        Et une notification a été ajoutée pour la dreal avec :
+            | type    | changement         |
+            | domaine | représentant-légal |
+            | date    | 2024-10-24         |
         Et une tâche "supprimer automatiquement le document à trois mois" est planifiée à la date du "2025-01-24" pour le projet lauréat
 
     Scénario: Impossible d'enregistrer un changement de représentant légal si l'AO ne le permet pas
