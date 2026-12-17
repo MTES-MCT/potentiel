@@ -1,6 +1,5 @@
 # language: fr
 @recours
-@select
 Fonctionnalité: Passer la demande de recours d'un projet éliminé en instruction
 
     Contexte:
