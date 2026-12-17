@@ -1,4 +1,4 @@
-import { type Message, type MessageHandler, mediator } from 'mediateur';
+import { mediator, type Message, type MessageHandler } from 'mediateur';
 import { match, P } from 'ts-pattern';
 
 import { DateTime, Email } from '@potentiel-domain/common';
@@ -26,6 +26,12 @@ const notificationAjoutéeHandler = async ({
   stream_id,
   payload: { identifiantProjet, enregistréLe },
 }: SubscriptionEvent & Event) => {
+  const isEnabled = process.env.FEATURES?.includes('notifications');
+
+  if (!isEnabled) {
+    return;
+  }
+
   const projet = await mediator.send<Lauréat.ConsulterLauréatQuery>({
     type: 'Lauréat.Query.ConsulterLauréat',
     data: {
