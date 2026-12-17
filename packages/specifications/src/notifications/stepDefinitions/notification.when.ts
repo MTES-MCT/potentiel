@@ -17,7 +17,7 @@ Quand('la dreal marque la notification comme lue', async function (this: Potenti
 
     const { domaine, identifiantProjet, date, identifiantUtilisateur } = notifications[0];
 
-    await mediator.send<Notification.MarquerLueUseCase>({
+    await mediator.send<Notification.MarquerNotificationLueUseCase>({
       type: 'Notification.UseCase.MarquerLue',
       data: {
         domaineValue: domaine,
@@ -35,7 +35,7 @@ Quand(
   'la dreal marque une notification inexistante comme lue',
   async function (this: PotentielWorld) {
     try {
-      await mediator.send<Notification.MarquerLueUseCase>({
+      await mediator.send<Notification.MarquerNotificationLueUseCase>({
         type: 'Notification.UseCase.MarquerLue',
         data: {
           domaineValue: 'représentantLégal',

@@ -3,10 +3,10 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 import { DateTime, Email } from '@potentiel-domain/common';
 import { IdentifiantProjet } from '@potentiel-domain/projet';
 
-import type { MarquerLueCommand } from './marquerLue.command.js';
+import type { MarquerNotificationLueCommand } from './marquerLue.command.js';
 import type { NotificationMarquéeLueEvent } from './marquerLue.event.js';
 
-export type MarquerLueUseCase = Message<
+export type MarquerNotificationLueUseCase = Message<
   'Notification.UseCase.MarquerLue',
   {
     identifiantUtilisateurValue: string;
@@ -16,8 +16,8 @@ export type MarquerLueUseCase = Message<
   }
 >;
 
-export const registerMarquerLueUseCase = () => {
-  const runner: MessageHandler<MarquerLueUseCase> = async ({
+export const registerMarquerNotificationLueUseCase = () => {
+  const runner: MessageHandler<MarquerNotificationLueUseCase> = async ({
     domaineValue,
     identifiantProjetValue,
     identifiantUtilisateurValue,
@@ -27,7 +27,7 @@ export const registerMarquerLueUseCase = () => {
     const identifiantUtilisateur = Email.convertirEnValueType(identifiantUtilisateurValue);
     const date = DateTime.convertirEnValueType(dateValue);
 
-    await mediator.send<MarquerLueCommand>({
+    await mediator.send<MarquerNotificationLueCommand>({
       type: 'Notification.Command.MarquerLue',
       data: {
         domaine: domaineValue,

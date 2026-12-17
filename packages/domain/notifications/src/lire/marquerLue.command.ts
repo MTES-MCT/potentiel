@@ -7,7 +7,7 @@ import type { IdentifiantProjet } from '@potentiel-domain/projet';
 import { NotificationAggregate } from '../notification.aggregate.js';
 import type { NotificationMarquéeLueEvent } from './marquerLue.event.js';
 
-export type MarquerLueCommand = Message<
+export type MarquerNotificationLueCommand = Message<
   'Notification.Command.MarquerLue',
   {
     identifiantUtilisateur: Email.ValueType;
@@ -17,8 +17,8 @@ export type MarquerLueCommand = Message<
   }
 >;
 
-export const registerMarquerLueCommand = (loadAggregate: LoadAggregate) => {
-  const handler: MessageHandler<MarquerLueCommand> = async ({
+export const registerMarquerNotificationLueCommand = (loadAggregate: LoadAggregate) => {
+  const handler: MessageHandler<MarquerNotificationLueCommand> = async ({
     identifiantUtilisateur,
     domaine,
     identifiantProjet,
