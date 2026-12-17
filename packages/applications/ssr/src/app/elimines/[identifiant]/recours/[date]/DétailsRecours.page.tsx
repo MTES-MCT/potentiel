@@ -1,4 +1,3 @@
-import Badge from '@codegouvfr/react-dsfr/Badge';
 import type { FC } from 'react';
 
 import { DateTime, Email } from '@potentiel-domain/common';
@@ -8,6 +7,7 @@ import type { Éliminé } from '@potentiel-domain/projet';
 import { DisplayAuteur } from '@/components/atoms/demande/DisplayAuteur';
 import { FormattedDate } from '@/components/atoms/FormattedDate';
 import { Heading1, Heading2 } from '@/components/atoms/headings';
+import { ButtonWithConfirmation } from '@/components/organisms/ButtonWithConfirmation';
 import { ConfirmationAction } from '@/components/organisms/ConfirmationAction';
 import { StatutDemandeBadge } from '@/components/organisms/demande/StatutDemandeBadge';
 import { Timeline, type TimelineItemProps } from '@/components/organisms/timeline';
@@ -15,7 +15,8 @@ import { ActionsList } from '@/components/templates/ActionsList.template';
 import { ColumnPageTemplate } from '@/components/templates/ColumnPage.template';
 import { AccorderRecours } from './accorder/AccorderRecours.form';
 import { annulerRecoursAction } from './annuler/annulerRecours.action';
-import { ArchivageRecours } from './archiver/ArchivageRecours.form';
+import { archiverRecoursAction } from './archiver/archiverRecours.action';
+import { désarchiverRecoursAction } from './archiver/désarchiverRecours.action';
 import { passerRecoursEnInstructionAction } from './passerEnInstruction/passerRecoursEnInstruction.action';
 import { RejeterRecours } from './rejeter/RejeterRecours.form';
 
@@ -137,11 +138,32 @@ const mapToActionComponents = ({
         formValues={{ identifiantProjet }}
       />
     )}
-    {(actions.includes('archiver') || actions.includes('désarchiver')) && (
-      <ArchivageRecours
+    {actions.includes('archiver') && (
+      <ButtonWithConfirmation
         identifiantProjet={identifiantProjet}
-        demandéLe={DateTime.bind(date).formatter()}
-        archivée={actions.includes('désarchiver')}
+        demandéLe={date.date}
+        buttonLabel="Archiver"
+        confirmationText="Êtes-vous sûr de vouloir archiver cette demande ?"
+        title="Archiver la demande"
+        action={archiverRecoursAction}
+        formValues={{
+          identifiantProjet,
+          demandéLe: date.date,
+        }}
+      />
+    )}
+    {actions.includes('désarchiver') && (
+      <ButtonWithConfirmation
+        identifiantProjet={identifiantProjet}
+        demandéLe={date.date}
+        buttonLabel="Désarchiver"
+        confirmationText="Êtes-vous sûr de vouloir désarchiver cette demande ?"
+        title="Désarchiver la demande"
+        action={désarchiverRecoursAction}
+        formValues={{
+          identifiantProjet,
+          demandéLe: date.date,
+        }}
       />
     )}
   </ActionsList>
