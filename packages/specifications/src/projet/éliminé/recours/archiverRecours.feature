@@ -23,6 +23,35 @@ Fonctionnalité: Archiver et désarchiver une demande de recours
             | en cours       | demandé         |
             | en instruction | en-instruction  |
 
+    Scénario: Une nouvelle demande peut être déposée après archivage
+        Etant donné une demande de recours archivée pour le projet éliminé
+        Quand le porteur demande le recours pour le projet éliminé
+        Alors le recours du projet éliminé devrait être de nouveau demandé
+        Et la précédente demande de recours a le statut archivé
+
+    Scénario: Seule la dernière demande est désarchivée
+        Etant donné une demande de recours archivée pour le projet éliminé
+        Et une nouvelle demande de recours archivée pour le projet éliminé
+        Quand la dgec désarchive la demande de recours
+        Alors la demande de recours a le statut demandé
+        Et la précédente demande de recours a le statut archivé
+
+    Scénario: Une nouvelle demande ne reprend pas l'instruction d'une demande archivée
+        Etant donné une demande de recours en instruction pour le projet éliminé
+        Et la dgec archive la demande de recours
+        Et une nouvelle demande de recours en cours pour le projet éliminé
+        Quand la dgec passe en instruction le recours pour le projet éliminé
+        Alors la demande de recours du projet éliminé devrait être en instruction
+
+
+    Scénario: Les statistiques des recours à instruire excluent les demandes archivées
+        Etant donné une demande de recours en cours pour le projet éliminé
+        Alors la dgec a 1 recours à instruire
+        Quand la dgec archive la demande de recours
+        Alors la dgec a 0 recours à instruire
+        Quand la dgec désarchive la demande de recours
+        Alors la dgec a 1 recours à instruire
+
     Scénario: Impossible d'archiver une demande déjà archivée
         Etant donné une demande de recours archivée pour le projet éliminé
         Quand la dgec archive la demande de recours
@@ -44,26 +73,6 @@ Fonctionnalité: Archiver et désarchiver une demande de recours
             | annulée  |
             | rejetée  |
 
-    Scénario: Une nouvelle demande peut être déposée après archivage
-        Etant donné une demande de recours archivée pour le projet éliminé
-        Quand le porteur demande le recours pour le projet éliminé
-        Alors le recours du projet éliminé devrait être de nouveau demandé
-        Et la précédente demande de recours a le statut archivé
-
-    Scénario: Seule la dernière demande est désarchivée
-        Etant donné une demande de recours archivée pour le projet éliminé
-        Et une nouvelle demande de recours archivée pour le projet éliminé
-        Quand la dgec désarchive la demande de recours
-        Alors la demande de recours a le statut demandé
-        Et la précédente demande de recours a le statut archivé
-
-    Scénario: Une nouvelle demande ne reprend pas l'instruction d'une demande archivée
-        Etant donné une demande de recours en instruction pour le projet éliminé
-        Et la dgec archive la demande de recours
-        Et une nouvelle demande de recours en cours pour le projet éliminé
-        Quand la dgec passe en instruction le recours pour le projet éliminé
-        Alors la demande de recours du projet éliminé devrait être en instruction
-
     Scénario: Impossible de désarchiver si une nouvelle demande est en cours
         Etant donné une demande de recours archivée pour le projet éliminé
         Quand le porteur demande le recours pour le projet éliminé
@@ -78,10 +87,3 @@ Fonctionnalité: Archiver et désarchiver une demande de recours
         Alors la dgec devrait être informé que "La demande de recours n'est pas archivée"
         Et la précédente demande de recours a le statut archivé
 
-    Scénario: Les statistiques des recours à instruire excluent les demandes archivées
-        Etant donné une demande de recours en cours pour le projet éliminé
-        Alors la dgec a 1 recours à instruire
-        Quand la dgec archive la demande de recours
-        Alors la dgec a 0 recours à instruire
-        Quand la dgec désarchive la demande de recours
-        Alors la dgec a 1 recours à instruire
