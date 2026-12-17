@@ -42,3 +42,9 @@ Fonctionnalité: Annuler la demande de recours d'un projet éliminé
         Etant donné une demande de recours annulée pour le projet éliminé
         Quand le porteur annule le recours pour le projet éliminé
         Alors le porteur devrait être informé que "Le recours a déjà été annulé"
+
+    Scénario: Impossible d'annuler un recours archivé
+        Etant donné une demande de recours archivée pour le projet éliminé
+        Quand le porteur annule le recours pour le projet éliminé
+        Alors le porteur devrait être informé que "La demande de recours est archivée"
+        Et la demande de recours a le statut archivé

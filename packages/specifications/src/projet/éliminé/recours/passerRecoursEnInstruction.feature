@@ -44,15 +44,8 @@ Fonctionnalité: Passer la demande de recours d'un projet éliminé en instructi
         Quand la dgec passe en instruction le recours pour le projet éliminé
         Alors la dgec devrait être informé que "Le recours a déjà été annulé"
 
-    Plan du scénario: Impossible de passer un recours archivé en instruction
-        Etant donné une demande de recours <état> pour le projet éliminé
-        Et la dgec archive la demande de recours
-        Alors la demande de recours a le statut archivé
+    Scénario: Impossible de passer un recours archivé en instruction
+        Etant donné une demande de recours archivée pour le projet éliminé
         Quand un nouvel utilisateur dgec passe en instruction le recours pour le projet éliminé
         Alors la dgec devrait être informé que "La demande de recours est archivée"
         Et la demande de recours a le statut archivé
-
-        Exemples:
-            | état           |
-            | en cours       |
-            | en instruction |
