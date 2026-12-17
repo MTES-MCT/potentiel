@@ -31,7 +31,6 @@ Fonctionnalité: Enregistrer un changement de puissance d'un projet lauréat par
             | domaine | puissance  |
             | date    | 2026-04-02 |
 
-
     Scénario: Enregistrer un changement de puissance et de puissance de site, en modifiant ou non la puissance, d'un projet lauréat pour un projet dont l'AO requiert la puissance de site
         Etant donné le projet lauréat "Du bouchon lyonnais" avec :
             | appel d'offres    | PPE2 - Petit PV Bâtiment |

@@ -26,6 +26,12 @@ const notificationAjoutéeHandler = async ({
   stream_id,
   payload: { identifiantProjet, enregistréLe },
 }: SubscriptionEvent & Event) => {
+  const isEnabled = process.env.FEATURES?.includes('notifications');
+
+  if (!isEnabled) {
+    return;
+  }
+
   const projet = await mediator.send<Lauréat.ConsulterLauréatQuery>({
     type: 'Lauréat.Query.ConsulterLauréat',
     data: {
