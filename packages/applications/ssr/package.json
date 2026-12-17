@@ -25,6 +25,7 @@
     "@potentiel-applications/routes": "*",
     "@potentiel-domain/appel-offre": "*",
     "@potentiel-domain/entity": "*",
+    "@potentiel-domain/notifications": "*",
     "@potentiel-domain/nouveautes": "*",
     "@potentiel-domain/projet": "*",
     "@potentiel-domain/reseau": "*",

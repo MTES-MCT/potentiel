@@ -5,10 +5,10 @@ import { AbstractAggregate } from '@potentiel-domain/core';
 
 import type { NotificationAjoutéeEvent } from './ajouter/ajouterNotification.event.js';
 import type { AjouterNotificationOptions } from './ajouter/ajouterNotification.options.js';
+import type { NotificationMarquéeLueEvent } from './lire/marquerLue.event.js';
+import type { MarquerLueOptions } from './lire/marquerLue.options.js';
 import { NotificationInexistanteError } from './notification.error.js';
 import type { NotificationEvent } from './notification.event.js';
-import type { NotificationSuppriméeEvent } from './supprimer/supprimerNotification.event.js';
-import type { SupprimerNotificationOptions } from './supprimer/supprimerNotification.options.js';
 
 export class NotificationAggregate extends AbstractAggregate<NotificationEvent, 'notification'> {
   #notifications = new Set<string>();
@@ -36,9 +36,9 @@ export class NotificationAggregate extends AbstractAggregate<NotificationEvent, 
     await this.publish(event);
   }
 
-  async supprimer({ domaine, identifiantProjet, date }: SupprimerNotificationOptions) {
-    const event: NotificationSuppriméeEvent = {
-      type: 'NotificationSupprimée-V1',
+  async supprimer({ domaine, identifiantProjet, date }: MarquerLueOptions) {
+    const event: NotificationMarquéeLueEvent = {
+      type: 'NotificationMarquéeLue-V1',
       payload: {
         typeNotification: 'information-enregistrée',
         domaine,
@@ -62,14 +62,14 @@ export class NotificationAggregate extends AbstractAggregate<NotificationEvent, 
   apply(event: NotificationEvent) {
     match(event)
       .with({ type: 'NotificationAjoutée-V1' }, this.applyNotificationAjoutée.bind(this))
-      .with({ type: 'NotificationSupprimée-V1' }, this.applyNotificationSupprimée.bind(this))
+      .with({ type: 'NotificationMarquéeLue-V1' }, this.applyNotificationMarquéeLue.bind(this))
       .exhaustive();
   }
 
   applyNotificationAjoutée({ payload }: NotificationAjoutéeEvent) {
     this.#notifications.add(formatterCléNotification(payload));
   }
-  applyNotificationSupprimée({ payload }: NotificationSuppriméeEvent) {
+  applyNotificationMarquéeLue({ payload }: NotificationMarquéeLueEvent) {
     this.#notifications.delete(formatterCléNotification(payload));
   }
 }

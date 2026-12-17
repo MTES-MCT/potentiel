@@ -19,6 +19,7 @@ setupLocale();
 
 export type ActionResult = {
   successMessage?: string;
+  hideSuccessMessage?: true;
   link?: {
     url: string;
     label: string;

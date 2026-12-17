@@ -1,4 +1,4 @@
 import type { NotificationAjoutéeEvent } from './ajouter/ajouterNotification.event.js';
-import type { NotificationSuppriméeEvent } from './supprimer/supprimerNotification.event.js';
+import type { NotificationMarquéeLueEvent } from './lire/marquerLue.event.js';
 
-export type NotificationEvent = NotificationAjoutéeEvent | NotificationSuppriméeEvent;
+export type NotificationEvent = NotificationAjoutéeEvent | NotificationMarquéeLueEvent;

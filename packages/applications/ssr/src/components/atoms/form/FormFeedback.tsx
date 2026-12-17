@@ -25,7 +25,11 @@ export const FormFeedback: FC<FormFeedbackProps> = ({ formState }) => {
   return match(formState)
     .with({ status: 'success' }, ({ result }) => {
       if (result) {
-        const { successMessage, errors, link } = result;
+        const { successMessage, errors, link, hideSuccessMessage } = result;
+
+        if (hideSuccessMessage) {
+          return null;
+        }
 
         return (
           <>

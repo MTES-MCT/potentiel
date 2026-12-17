@@ -23,7 +23,7 @@ export type SubscriptionEvent =
 export type Execute = Message<'System.Notification.Saga.Execute', SubscriptionEvent>;
 
 const notificationAjoutéeHandler = async ({
-  stream_id,
+  type,
   payload: { identifiantProjet, enregistréLe },
 }: SubscriptionEvent & Event) => {
   const projet = await mediator.send<Lauréat.ConsulterLauréatQuery>({
@@ -50,7 +50,7 @@ const notificationAjoutéeHandler = async ({
     return;
   }
 
-  const domaine = stream_id.split('|')[0];
+  const domaine = eventTypeToDomaineMapper[type];
 
   for (const dreal of dreals.items) {
     await mediator.send<AjouterNotificationCommand>({
@@ -88,3 +88,17 @@ export const register = () => {
   };
   mediator.register('System.Notification.Saga.Execute', handler);
 };
+
+export const eventTypeToDomaineMapper = {
+  'ChangementReprésentantLégalEnregistré-V1': 'représentant-légal',
+  'ChangementActionnaireEnregistré-V1': 'actionnaire',
+  'ChangementPuissanceEnregistré-V1': 'puissance',
+  'ChangementFournisseurEnregistré-V1': 'fournisseur',
+  'ChangementProducteurEnregistré-V1': 'producteur',
+  'ChangementNatureDeLExploitationEnregistré-V1': 'nature-de-l-exploitation',
+  'ChangementNomProjetEnregistré-V1': 'nom-projet',
+  'ChangementDispositifDeStockageEnregistré-V1': 'dispositif-de-stockage',
+  'ChangementInstallateurEnregistré-V1': 'installateur',
+} as const satisfies Record<SubscriptionEvent['type'], string>;
+
+export const notificationsDomaines = Object.values(eventTypeToDomaineMapper);
