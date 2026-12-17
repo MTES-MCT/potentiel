@@ -64,8 +64,8 @@ export class MiseÀJourListeContactsMailjetCommand extends Command {
 
     const contactsMailjet = await mailjetClient.contactList.lister({ listId });
 
-    console.info(`📊 ${potentielUtilisateurs.length} utilisateurs dans Potentiel`);
-    console.info(`📬 ${contactsMailjet.length} contacts dans la liste Mailjet ${listId}`);
+    logger.info(`📊 ${potentielUtilisateurs.length} utilisateurs dans Potentiel`);
+    logger.info(`📬 ${contactsMailjet.length} contacts dans la liste Mailjet ${listId}`);
 
     const emailsMailjet = new Set(contactsMailjet.map(({ Email }) => Email.toLowerCase()));
 
@@ -79,10 +79,10 @@ export class MiseÀJourListeContactsMailjetCommand extends Command {
       }));
 
     if (!utilisateursÀAjouter.length) {
-      console.info(`✅ Aucun utilisateur à ajouter dans Mailjet`);
+      logger.info(`✅ Aucun utilisateur à ajouter dans Mailjet`);
       return;
     }
-    console.info(`📊 ${utilisateursÀAjouter.length} contacts à ajouter à Mailjet`);
+    logger.info(`📊 ${utilisateursÀAjouter.length} contacts à ajouter à Mailjet`);
 
     const jobId = await mailjetClient.contactList.ajouter({
       listId,
@@ -91,13 +91,13 @@ export class MiseÀJourListeContactsMailjetCommand extends Command {
     const job = await mailjetClient.job.attendreFin({ listId, jobId });
 
     if (job.Status !== 'Completed' || job.Error) {
-      console.error(`❌ Job Mailjet en échec (${job.Status}) : ${job.Error}`);
+      logger.error(`❌ Job Mailjet en échec (${job.Status}) : ${job.Error}`);
       const erreurs = await mailjetClient.job.récupérerErreurs({ jobId });
-      console.error(`📄 Détail des erreurs :`, JSON.stringify(erreurs));
+      logger.error(`📄 Détail des erreurs :`, { erreurs });
       return;
     }
 
-    console.info(
+    logger.info(
       `⚡️ ${job.Count} utilisateurs ajoutés à la liste ${listId} dans Mailjet (${utilisateursÀAjouter.length})`,
     );
   }

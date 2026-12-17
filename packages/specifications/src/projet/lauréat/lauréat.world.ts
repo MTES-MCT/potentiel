@@ -236,12 +236,12 @@ export class LauréatWorld {
       attestationDésignation: this.potentielWorld.éliminéWorld.recoursWorld.accorderRecoursFixture
         .aÉtéCréé
         ? undefined
-        : DocumentProjet.convertirEnValueType(
-            this.identifiantProjet.formatter(),
-            'attestation',
-            this.notifierLauréatFixture.notifiéLe,
-            'application/pdf',
-          ),
+        : DocumentProjet.bind({
+            identifiantProjet: this.identifiantProjet.formatter(),
+            typeDocument: 'attestation',
+            dateCréation: this.notifierLauréatFixture.notifiéLe,
+            format: 'application/pdf',
+          }),
     };
     return expected;
   }
