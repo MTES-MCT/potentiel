@@ -7,13 +7,14 @@ import type { Éliminé } from '@potentiel-domain/projet';
 import { DisplayAuteur } from '@/components/atoms/demande/DisplayAuteur';
 import { FormattedDate } from '@/components/atoms/FormattedDate';
 import { Heading1, Heading2 } from '@/components/atoms/headings';
+import { ButtonWithConfirmation } from '@/components/organisms/ButtonWithConfirmation';
 import { StatutDemandeBadge } from '@/components/organisms/demande/StatutDemandeBadge';
 import { Timeline, type TimelineItemProps } from '@/components/organisms/timeline';
 import { ActionsList } from '@/components/templates/ActionsList.template';
 import { ColumnPageTemplate } from '@/components/templates/ColumnPage.template';
 import { AccorderRecours } from './accorder/AccorderRecours.form';
 import { AnnulerRecours } from './annuler/AnnulerRecours.form';
-import { PasserRecoursEnInstruction } from './passerEnInstruction/PasserRecoursEnInstruction.form';
+import { passerRecoursEnInstructionAction } from './passerEnInstruction/passerRecoursEnInstruction.action';
 import { RejeterRecours } from './rejeter/RejeterRecours.form';
 
 export type AvailableRecoursAction =
@@ -92,10 +93,22 @@ const mapToActionComponents = ({
   date,
 }: MapToActionsComponentsProps) => (
   <ActionsList actionsListLength={actions.length}>
-    {(actions.includes('passer-en-instruction') || actions.includes('reprendre-instruction')) && (
-      <PasserRecoursEnInstruction
-        identifiantProjet={identifiantProjet}
-        estUneReprise={actions.includes('reprendre-instruction')}
+    {actions.includes('passer-en-instruction') && (
+      <ButtonWithConfirmation
+        action={passerRecoursEnInstructionAction}
+        buttonLabel="Instruire"
+        modalTitle="Passer le recours en instruction"
+        confirmationText="Êtes-vous sûr de vouloir passer ce recours en instruction ?"
+        formValues={{ identifiantProjet }}
+      />
+    )}
+    {actions.includes('reprendre-instruction') && (
+      <ButtonWithConfirmation
+        action={passerRecoursEnInstructionAction}
+        buttonLabel="Reprendre l'instruction"
+        modalTitle="Reprendre l'instruction du recours"
+        confirmationText="Êtes-vous sûr de vouloir reprendre l'instruction du recours ?"
+        formValues={{ identifiantProjet }}
       />
     )}
     {actions.includes('accorder') && (
