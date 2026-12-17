@@ -21,7 +21,7 @@ const action: FormAction<FormState, typeof schema> = async (
   { identifiantProjet, domaine, date },
 ) =>
   withUtilisateur(async (utilisateur) => {
-    await mediator.send<Notification.MarquerLueUseCase>({
+    await mediator.send<Notification.MarquerNotificationLueUseCase>({
       type: 'Notification.UseCase.MarquerLue',
       data: {
         domaineValue: domaine,

@@ -5,8 +5,8 @@ import {
   type ConsulterNombreNotificationsQueryDependencies,
   registerConsulterNombreNotificationsQuery,
 } from './consulter-nombre/consulterNombreNotifications.query.js';
-import { registerMarquerLueCommand } from './lire/marquerLue.command.js';
-import { registerMarquerLueUseCase } from './lire/marquerLue.usecase.js';
+import { registerMarquerNotificationLueCommand } from './lire/marquerLue.command.js';
+import { registerMarquerNotificationLueUseCase } from './lire/marquerLue.usecase.js';
 import {
   type ListerNotificationsDependencies,
   registerListerNotificationsQuery,
@@ -20,8 +20,8 @@ type NotificationQueriesDependencies = ListerNotificationsDependencies &
 export const registerNotificationUseCases = ({
   loadAggregate,
 }: NotificationCommandDependencies) => {
-  registerMarquerLueUseCase();
-  registerMarquerLueCommand(loadAggregate);
+  registerMarquerNotificationLueUseCase();
+  registerMarquerNotificationLueCommand(loadAggregate);
 
   registerAjouterNotificationCommand(loadAggregate);
 };
