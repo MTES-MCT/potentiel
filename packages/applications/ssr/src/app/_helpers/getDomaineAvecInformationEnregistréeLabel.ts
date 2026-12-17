@@ -9,7 +9,7 @@ export const getDomaineAvecInformationEnregistréeLabel = (domaine: string) =>
     .with('producteur', () => 'Producteur')
     .with('nature-de-l-exploitation', () => 'Nature de l’exploitation')
     .with('installateur', () => 'Installateur')
-    .with('lauréat', () => 'Nom du projet')
+    .with('nom-projet', () => 'Nom du projet')
     .with('dispositif-de-stockage', () => 'Dispositif de stockage')
     .otherwise(() => '!!!DOMAINE INCONNU!!!');
 
@@ -22,6 +22,6 @@ export const getDomaineAvecInformationEnregistréeTitleLabel = (domaine: string)
     .with('producteur', () => 'Changement de producteur du projet')
     .with('nature-de-l-exploitation', () => 'Changement de nature de l’exploitation du projet')
     .with('installateur', () => `Changement d'installateur du projet`)
-    .with('lauréat', () => 'Changement de nom du projet')
+    .with('nom-projet', () => 'Changement de nom du projet')
     .with('dispositif-de-stockage', () => 'Changement de dispositif de stockage du projet')
     .otherwise(() => '!!!CHANGEMENT INCONNU!!!');
