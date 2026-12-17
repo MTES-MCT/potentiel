@@ -5,6 +5,8 @@ import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import type { ConsulterNombreDemandesÀInstruireQuery } from '@potentiel-domain/projet';
 import type { UserFiltersType } from '@potentiel-domain/utilisateur';
 
+import { getAppelOffresParCycle } from './getAppelOffresParCycle';
+
 export type NombreDemandesÀInstruire = {
   domain: AppelOffre.DomainesConcernésParMiseÀJourAvecInstruction;
   total: number;
@@ -17,12 +19,18 @@ export const getNombreDemandesÀInstruire = cache(
     rôle: 'dreal' | 'dgec',
     filtres?: UserFiltersType,
   ): Promise<Array<NombreDemandesÀInstruire>> => {
+    const appelOffresRegroupés = await getAppelOffresParCycle();
+    const appelOffresFiltrésParCycle = filtres?.cycle
+      ? filtres.cycle.flatMap((c) => appelOffresRegroupés[c])
+      : undefined;
+
     const demandes = await mediator.send<ConsulterNombreDemandesÀInstruireQuery>({
       type: 'Projet.Query.ConsulterNombreDemandesÀInstruire',
       data: {
         utilisateur,
         autoritéCompétente: rôle,
         filtres,
+        appelOffre: appelOffresFiltrésParCycle,
       },
     });
 

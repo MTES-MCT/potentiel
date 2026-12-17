@@ -1,6 +1,6 @@
 import { join } from 'node:path';
 
-import { extension } from 'mime-types';
+import { extension, lookup } from 'mime-types';
 
 import { DateTime } from '@potentiel-domain/common';
 import { InvalidOperationError, type PlainType } from '@potentiel-domain/core';
@@ -51,18 +51,31 @@ export const bind = ({
   };
 };
 
-export const convertirEnValueType = (
-  identifiantProjet: string,
-  typeDocument: string,
-  dateCréation: string,
-  format: string,
-): ValueType => {
-  return bind({
+export const convertirEnValueType = (path: string): ValueType => {
+  const res = /^([^/]+)\/(.+)\/([^/]+)\.([^/]+)$/.exec(path);
+  if (!res) {
+    throw new InvalidOperationError(`Le chemin du document est invalide`);
+  }
+  const [, identifiantProjet, typeDocument, dateCréation, extensionFichier] = res;
+
+  const format = lookup(extensionFichier);
+
+  if (!identifiantProjet || !typeDocument || !dateCréation || !format) {
+    throw new InvalidOperationError(`Le chemin du document est invalide`);
+  }
+
+  const value = bind({
     identifiantProjet,
     typeDocument,
     dateCréation,
     format,
   });
+
+  if (value.formatter() !== path) {
+    throw new InvalidOperationError(`Le chemin du document est invalide`);
+  }
+
+  return value;
 };
 
 function estUneExtensionFichierValide(value: string | false): asserts value is string {

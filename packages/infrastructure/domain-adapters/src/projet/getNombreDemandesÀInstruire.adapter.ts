@@ -28,10 +28,10 @@ export const getNombreDemandesÀInstruireAdapter: GetNombreDemandesÀInstruire =
   date,
   régions,
   userFilters,
+  appelOffre,
 ) => {
   const domaines = rôle === 'dreal' ? domainesDreal : domainesDgec;
   const technologies = userFilters ? userFilters.technologie : undefined;
-  const cycle = userFilters ? userFilters.cycle : undefined;
 
   const params: (string | string[])[] = [rôle, date, domaines];
 
@@ -70,10 +70,10 @@ export const getNombreDemandesÀInstruireAdapter: GetNombreDemandesÀInstruire =
       })()
     : '';
 
-  const cycleFilter = cycle?.length
+  const appelOffreFilter = appelOffre?.length
     ? (() => {
-        params.push(cycle.map((cycle) => `${cycle}%`));
-        return `AND cand.value->>'appelOffre' LIKE ANY($${paramIndex++})`;
+        params.push(appelOffre);
+        return `AND cand.value->>'appelOffre' = ANY($${paramIndex++})`;
       })()
     : '';
 
@@ -95,7 +95,7 @@ export const getNombreDemandesÀInstruireAdapter: GetNombreDemandesÀInstruire =
       AND p.value->>'autoritéCompétente' = $1
       ${régionFilter}
       ${
-        technologieFilter || cycleFilter
+        technologieFilter || appelOffreFilter
           ? `
             AND EXISTS (
               SELECT 1
@@ -103,7 +103,7 @@ export const getNombreDemandesÀInstruireAdapter: GetNombreDemandesÀInstruire =
               WHERE cand.key LIKE 'candidature|%'
                 AND cand.value->>'identifiantProjet' = p.value->>'identifiantProjet'
                 ${technologieFilter}
-                ${cycleFilter}
+                ${appelOffreFilter}
             )
           `
           : ''

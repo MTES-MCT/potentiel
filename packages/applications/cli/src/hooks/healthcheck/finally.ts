@@ -11,7 +11,7 @@ export type CommandWithHealthcheckClient = { _healthcheckClient?: HealthcheckCli
  */
 const healthcheckFinallyHook: Hook.Finally = async ({ Command, error }) => {
   if (error) {
-    getLogger().error(error);
+    getLogger().error(error.message);
   }
   const command = (await Command?.load()) as CommandWithHealthcheckClient | undefined;
   if (command?._healthcheckClient) {
