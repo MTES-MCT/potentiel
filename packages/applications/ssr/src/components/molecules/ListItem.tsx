@@ -1,3 +1,4 @@
+import clsx from 'clsx';
 import type React from 'react';
 
 import type { DateTime } from '@potentiel-domain/common';
@@ -8,6 +9,7 @@ type ListItemProps = {
   heading: React.ReactNode;
   children: React.ReactNode;
   actions: React.ReactNode;
+  className?: string;
 } & (
   | { miseÀJourLe: DateTime.RawType; subtext?: never }
   | { miseÀJourLe?: never; subtext?: React.ReactNode }
@@ -19,8 +21,9 @@ export const ListItem: React.FC<ListItemProps> = ({
   children,
   miseÀJourLe,
   subtext,
+  className,
 }) => (
-  <div className="flex flex-1 flex-col w-full relative">
+  <div className={clsx('flex flex-1 flex-col w-full relative', className)}>
     <div className="flex flex-col gap-4 w-full md:flex-row md:items-start md:justify-between">
       <div className="flex flex-1 min-w-0 gap-4 items-start break-words">{heading}</div>
       <div className="flex flex-col gap-2 shrink-0">{actions}</div>

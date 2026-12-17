@@ -79,6 +79,7 @@ export const NotificationListItem: FC<NotificationListItemProps> = ({
         </div>
       }
       subtext={<span className="text-sm">En date du {<FormattedDate date={date.date} />}</span>}
+      className={estLue ? 'opacity-75' : undefined}
     >
       <div className="flex gap-2">
         <StatutDemandeBadge statut="information-enregistrée" small />
