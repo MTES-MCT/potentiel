@@ -15,13 +15,16 @@ import { getLogger } from '@potentiel-libraries/monitoring';
 
 import { dbSchema, s3Schema, stageSchema, throwIfStageProduction } from '#helpers';
 import {
+  désactiverNotificationsEmail,
   getCandidature,
   getEmailPorteur,
   getProjetsAvecVariantes,
   getScénariosProjet,
-  type ScénarioProjet,
+  type ProjetJeuDeTest,
+  réactiverNotificationsEmail,
 } from '#helpers/ajouter-projets-api';
 import { générerFauxDocumentPdf } from '#helpers/files';
+import { attendreProjections, vérifierSubscribersDémarrés } from '#helpers/process';
 
 const envSchema = z.object({
   ...stageSchema.shape,
@@ -67,12 +70,28 @@ export class AjouterProjetsApiAchèvementCommand extends Command {
 
   public vérifierProjetPasEnErreur(
     erreurs: Array<ErreurProjet>,
-    identifiantProjet: ScénarioProjet['identifiantProjet'],
+    identifiantProjet: ProjetJeuDeTest['identifiantProjet'],
   ) {
     return !erreurs?.some((e) => e.identifiantProjet === identifiantProjet);
   }
 
   async run() {
+    await vérifierSubscribersDémarrés();
+
+    console.log(
+      `🔕 Mails désactivés : ne pas redémarrer les subscribers pendant l'exécution. En cas d'interruption, les redémarrer pour réactiver les mails.`,
+    );
+    const subscribers = await désactiverNotificationsEmail();
+
+    try {
+      await this.ajouterProjets();
+    } finally {
+      await réactiverNotificationsEmail({ subscribers });
+      console.log('🔔 Mails réactivés');
+    }
+  }
+
+  private async ajouterProjets() {
     const logger = getLogger();
 
     const { scénarios, dateImport, dateNotification } = getScénariosProjet();
@@ -121,12 +140,12 @@ export class AjouterProjetsApiAchèvementCommand extends Command {
       this.vérifierProjetPasEnErreur(erreurs, p.identifiantProjet),
     );
 
-    const projetsParPériode: Map<Période.IdentifiantPériode.RawType, ScénarioProjet[]> =
+    const projetsParPériode: Map<Période.IdentifiantPériode.RawType, ProjetJeuDeTest[]> =
       Map.groupBy(projetsImportés, ({ appelOffre, période }) =>
         Période.IdentifiantPériode.convertirEnValueType(`${appelOffre}#${période}`).formatter(),
       );
 
-    const projetsNotifiés: Array<ScénarioProjet> = [];
+    const projetsNotifiés: Array<ProjetJeuDeTest> = [];
 
     for (const [identifiantPériode, projetsDeLaPériode] of projetsParPériode) {
       console.log(`📣 Notification de la période ${identifiantPériode}`);
@@ -188,6 +207,7 @@ export class AjouterProjetsApiAchèvementCommand extends Command {
 
         for (const { référence, dateDemandeComplète, dateMiseEnService } of projet.raccordements ??
           []) {
+          await attendreProjections({ identifiantProjet });
           await mediator.send<Lauréat.Raccordement.TransmettreDemandeComplèteRaccordementUseCase>({
             type: 'Lauréat.Raccordement.UseCase.TransmettreDemandeComplèteRaccordement',
             data: {
@@ -203,6 +223,7 @@ export class AjouterProjetsApiAchèvementCommand extends Command {
           });
 
           if (dateMiseEnService) {
+            await attendreProjections({ identifiantProjet });
             await mediator.send<Lauréat.Raccordement.TransmettreDateMiseEnServiceUseCase>({
               type: 'Lauréat.Raccordement.UseCase.TransmettreDateMiseEnService',
               data: {
@@ -218,6 +239,7 @@ export class AjouterProjetsApiAchèvementCommand extends Command {
 
         if (projet.puissanceModifiée !== undefined) {
           const puissanceValue = projet.puissanceModifiée;
+          await attendreProjections({ identifiantProjet });
           await mediator.send<Lauréat.Puissance.ModifierPuissanceUseCase>({
             type: 'Lauréat.Puissance.UseCase.ModifierPuissance',
             data: {
@@ -232,6 +254,7 @@ export class AjouterProjetsApiAchèvementCommand extends Command {
 
         if (projet.typeReprésentantLégal) {
           const typeReprésentantLégalValue = projet.typeReprésentantLégal;
+          await attendreProjections({ identifiantProjet });
           await mediator.send<Lauréat.ReprésentantLégal.ModifierReprésentantLégalUseCase>({
             type: 'Lauréat.ReprésentantLégal.UseCase.ModifierReprésentantLégal',
             data: {
@@ -247,6 +270,7 @@ export class AjouterProjetsApiAchèvementCommand extends Command {
 
         if (projet.achèvement) {
           const { initiéLe } = projet.achèvement;
+          await attendreProjections({ identifiantProjet });
           await mediator.send<Lauréat.Achèvement.InitierAchèvementUseCase>({
             type: 'Lauréat.Achèvement.UseCase.InitierAchèvement',
             data: {
@@ -258,6 +282,7 @@ export class AjouterProjetsApiAchèvementCommand extends Command {
         }
 
         if (projet.abandon) {
+          await attendreProjections({ identifiantProjet });
           await mediator.send<Lauréat.Abandon.DemanderAbandonUseCase>({
             type: 'Lauréat.Abandon.UseCase.DemanderAbandon',
             data: {
@@ -273,6 +298,7 @@ export class AjouterProjetsApiAchèvementCommand extends Command {
           });
 
           if (projet.abandon === 'accordé') {
+            await attendreProjections({ identifiantProjet });
             await mediator.send<Lauréat.Abandon.AccorderAbandonUseCase>({
               type: 'Lauréat.Abandon.UseCase.AccorderAbandon',
               data: {
@@ -291,6 +317,7 @@ export class AjouterProjetsApiAchèvementCommand extends Command {
 
         if (projet.achèvement?.dateAchèvement) {
           const dateAchèvementValue = projet.achèvement.dateAchèvement;
+          await attendreProjections({ identifiantProjet });
           await mediator.send<Lauréat.Achèvement.TransmettreDateAchèvementUseCase>({
             type: 'Lauréat.Achèvement.UseCase.TransmettreDateAchèvement',
             data: {

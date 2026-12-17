@@ -2,14 +2,14 @@ import { appelsOffreData } from '@potentiel-domain/inmemory-referential';
 import type { Candidature } from '@potentiel-domain/projet';
 
 import { getEmailPorteur } from './getEmailPorteur.js';
-import type { ScénarioProjet } from './getScénariosProjet.js';
+import type { ProjetJeuDeTest } from './getProjetsAvecVariantes.js';
 
 export type CandidatureJeuDeTest = Omit<
   Candidature.ImporterCandidatureUseCase['data'],
   'importéLe' | 'importéPar'
 >;
 
-export const getCandidature = (projet: ScénarioProjet): CandidatureJeuDeTest => {
+export const getCandidature = (projet: ProjetJeuDeTest): CandidatureJeuDeTest => {
   const appelOffreData = appelsOffreData.find(({ id }) => id === projet.appelOffre);
   const périodeData = appelOffreData?.periodes.find(({ id }) => id === projet.période);
 

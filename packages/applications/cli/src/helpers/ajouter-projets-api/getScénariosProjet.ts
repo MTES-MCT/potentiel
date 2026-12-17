@@ -21,7 +21,8 @@ export type ScénarioProjet = {
     'inconnu'
   >;
   raccordements: Array<{
-    référence: string;
+    /** Doit respecter le format du gestionnaire de réseau de la commune (ex: SDO-RP-2024 pour Enedis) */
+    préfixeRéférence: string;
     dateDemandeComplète: DateTime.RawType;
     dateMiseEnService?: DateTime.RawType;
   }>;
@@ -33,6 +34,11 @@ export type ScénarioProjet = {
   abandon?: 'demandé' | 'accordé';
 };
 
+/**
+ * Les communes doivent avoir un code postal unique et ne pas avoir d'arrondissements :
+ * les autres (ex: Bordeaux, Lyon, Paris) ne sont pas trouvées par `récupérerGRDParVille`,
+ * et le raccordement serait attribué à un gestionnaire de réseau inconnu.
+ */
 export const getScénariosProjet = () => {
   const scénarios: Array<ScénarioProjet> = [
     {
@@ -44,15 +50,15 @@ export const getScénariosProjet = () => {
         'En attente - 1 dossier (DCR + MES), SIRET, coordonnées, trackers, coefficient K choisi',
       dépôt: {
         localité: {
-          commune: 'Bordeaux',
-          codePostal: '33000',
+          commune: 'Mérignac',
+          codePostal: '33700',
           adresse1: '1 rue du test',
           adresse2: '',
           département: 'Gironde',
           région: 'Nouvelle-Aquitaine',
         },
         numéroIdentification: { siret: '12345678200010' },
-        coordonnées: { latitude: 44.8378, longitude: -0.5792 },
+        coordonnées: { latitude: 44.8386, longitude: -0.6436 },
         coefficientKChoisi: true,
         actionnariat: 'financement-collectif',
         typologieInstallation: [{ typologie: 'sol.non-précisé' }],
@@ -61,7 +67,7 @@ export const getScénariosProjet = () => {
       typeReprésentantLégal: 'personne-morale',
       raccordements: [
         {
-          référence: 'BDX-RP-2024-000001',
+          préfixeRéférence: 'SDO-RP-2024',
           dateDemandeComplète: getDateAvecSoustraction({ mois: 20 }),
           dateMiseEnService: getDateAvecSoustraction({ mois: 3 }),
         },
@@ -77,8 +83,8 @@ export const getScénariosProjet = () => {
         'En attente - 2 dossiers (dont 1 sans MES), SIREN seul, sans coordonnées, puissance modifiée, coefficient K non choisi',
       dépôt: {
         localité: {
-          commune: 'Lyon',
-          codePostal: '69003',
+          commune: 'Villeurbanne',
+          codePostal: '69100',
           adresse1: '1 rue du test',
           adresse2: '',
           département: 'Rhône',
@@ -92,12 +98,12 @@ export const getScénariosProjet = () => {
       typeReprésentantLégal: 'personne-morale',
       raccordements: [
         {
-          référence: 'LYO-RP-2024-000002',
+          préfixeRéférence: 'RAB-RP-2024',
           dateDemandeComplète: getDateAvecSoustraction({ mois: 20 }),
           dateMiseEnService: getDateAvecSoustraction({ mois: 2 }),
         },
         {
-          référence: 'LYO-RP-2024-000003',
+          préfixeRéférence: 'RAB-RP-2024',
           dateDemandeComplète: getDateAvecSoustraction({ mois: 10 }),
         },
       ],
@@ -112,8 +118,8 @@ export const getScénariosProjet = () => {
       casCouvert: 'En attente - aucun dossier de raccordement, terrain cas mixte',
       dépôt: {
         localité: {
-          commune: 'Toulouse',
-          codePostal: '31000',
+          commune: 'Colomiers',
+          codePostal: '31770',
           adresse1: '1 rue du test',
           adresse2: '',
           département: 'Haute-Garonne',
@@ -133,8 +139,8 @@ export const getScénariosProjet = () => {
       casCouvert: 'En attente - autre période (filtre periode), 1 dossier sans MES',
       dépôt: {
         localité: {
-          commune: 'Rennes',
-          codePostal: '35000',
+          commune: 'Saint-Malo',
+          codePostal: '35400',
           adresse1: '1 rue du test',
           adresse2: '',
           département: 'Ille-et-Vilaine',
@@ -145,7 +151,7 @@ export const getScénariosProjet = () => {
       typeReprésentantLégal: 'personne-morale',
       raccordements: [
         {
-          référence: 'REN-RP-2024-000004',
+          préfixeRéférence: 'OUE-RP-2024',
           dateDemandeComplète: getDateAvecSoustraction({ mois: 18 }),
         },
       ],
@@ -159,8 +165,8 @@ export const getScénariosProjet = () => {
       casCouvert: 'Achevé - date d’achèvement transmise, absent de la liste en attente',
       dépôt: {
         localité: {
-          commune: 'Lille',
-          codePostal: '59000',
+          commune: 'Roubaix',
+          codePostal: '59100',
           adresse1: '1 rue du test',
           adresse2: '',
           département: 'Nord',
@@ -171,7 +177,7 @@ export const getScénariosProjet = () => {
       typeReprésentantLégal: 'personne-morale',
       raccordements: [
         {
-          référence: 'LIL-RP-2024-000005',
+          préfixeRéférence: 'MMN-RP-2024',
           dateDemandeComplète: getDateAvecSoustraction({ mois: 20 }),
           dateMiseEnService: getDateAvecSoustraction({ mois: 4 }),
         },
@@ -189,8 +195,8 @@ export const getScénariosProjet = () => {
       casCouvert: 'Actif - achèvement non initié, absent de la liste en attente',
       dépôt: {
         localité: {
-          commune: 'Nantes',
-          codePostal: '44000',
+          commune: 'Saint-Nazaire',
+          codePostal: '44600',
           adresse1: '1 rue du test',
           adresse2: '',
           département: 'Loire-Atlantique',
@@ -231,8 +237,8 @@ export const getScénariosProjet = () => {
         'Abandonné - achèvement initié puis abandon accordé (listé en attente avec statut abandonné)',
       dépôt: {
         localité: {
-          commune: 'Strasbourg',
-          codePostal: '67000',
+          commune: 'Schiltigheim',
+          codePostal: '67300',
           adresse1: '1 rue du test',
           adresse2: '',
           département: 'Bas-Rhin',
@@ -253,8 +259,8 @@ export const getScénariosProjet = () => {
       casCouvert: 'En attente - éolien (MW), vente avec injection en totalité, collectivité',
       dépôt: {
         localité: {
-          commune: 'Orléans',
-          codePostal: '45000',
+          commune: 'Montargis',
+          codePostal: '45200',
           adresse1: '1 rue du test',
           adresse2: '',
           département: 'Loiret',
@@ -266,7 +272,7 @@ export const getScénariosProjet = () => {
       typeReprésentantLégal: 'collectivité',
       raccordements: [
         {
-          référence: 'ORL-RP-2024-000009',
+          préfixeRéférence: 'GCE-RP-2024',
           dateDemandeComplète: getDateAvecSoustraction({ mois: 20 }),
           dateMiseEnService: getDateAvecSoustraction({ mois: 1 }),
         },
@@ -308,12 +314,12 @@ export const getScénariosProjet = () => {
       casCouvert: 'En attente - hydraulique (MW), GRD hors Enedis, gouvernance partagée',
       dépôt: {
         localité: {
-          commune: 'Grenoble',
-          codePostal: '38000',
+          commune: 'Colmar',
+          codePostal: '68000',
           adresse1: '1 rue du test',
           adresse2: '',
-          département: 'Isère',
-          région: 'Auvergne-Rhône-Alpes',
+          département: 'Haut-Rhin',
+          région: 'Grand Est',
         },
         technologie: 'hydroélectrique',
         actionnariat: 'gouvernance-partagée',
@@ -330,8 +336,8 @@ export const getScénariosProjet = () => {
       casCouvert: 'En attente - AO neutre, technologie pv',
       dépôt: {
         localité: {
-          commune: 'Marseille',
-          codePostal: '13001',
+          commune: 'Aubagne',
+          codePostal: '13400',
           adresse1: '1 rue du test',
           adresse2: '',
           département: 'Bouches-du-Rhône',
@@ -342,7 +348,7 @@ export const getScénariosProjet = () => {
       typeReprésentantLégal: 'personne-morale',
       raccordements: [
         {
-          référence: 'MRS-RP-2024-000012',
+          préfixeRéférence: 'MED-RP-2024',
           dateDemandeComplète: getDateAvecSoustraction({ mois: 15 }),
           dateMiseEnService: getDateAvecSoustraction({ mois: 2 }),
         },
@@ -357,11 +363,11 @@ export const getScénariosProjet = () => {
       casCouvert: 'En attente - AO autoconsommation, typologie bâtiment neuf',
       dépôt: {
         localité: {
-          commune: 'Paris',
-          codePostal: '75011',
+          commune: 'Montreuil',
+          codePostal: '93100',
           adresse1: '1 rue du test',
           adresse2: '',
-          département: 'Paris',
+          département: 'Seine-Saint-Denis',
           région: 'Île-de-France',
         },
         technologie: 'pv',
@@ -400,8 +406,8 @@ export const getScénariosProjet = () => {
       casCouvert: 'En attente - achèvement initié puis demande d’abandon en cours (statut actif)',
       dépôt: {
         localité: {
-          commune: 'Bordeaux',
-          codePostal: '33000',
+          commune: 'Mérignac',
+          codePostal: '33700',
           adresse1: '1 rue du test',
           adresse2: '',
           département: 'Gironde',

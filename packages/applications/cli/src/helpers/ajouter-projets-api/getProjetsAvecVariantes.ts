@@ -2,6 +2,12 @@ import type { ScénarioProjet } from './getScénariosProjet.js';
 
 const NOMBRE_DE_VARIANTES = 10;
 
+export type ProjetJeuDeTest = Omit<ScénarioProjet, 'raccordements'> & {
+  raccordements: Array<
+    Omit<ScénarioProjet['raccordements'][number], 'préfixeRéférence'> & { référence: string }
+  >;
+};
+
 type GetProjetsAvecVariantesProps = {
   scénarios: Array<ScénarioProjet>;
 };
@@ -9,8 +15,15 @@ type GetProjetsAvecVariantesProps = {
 /** Duplique chaque scénario, en changeant uniquement l'identifiant, le numéro CRE et les références de raccordement */
 export const getProjetsAvecVariantes = ({
   scénarios,
-}: GetProjetsAvecVariantesProps): Array<ScénarioProjet> => {
-  const projets: Array<ScénarioProjet> = [];
+}: GetProjetsAvecVariantesProps): Array<ProjetJeuDeTest> => {
+  const projets: Array<ProjetJeuDeTest> = [];
+  let numéroDossier = 0;
+
+  // SDO-RP-2024 => SDO-RP-2024-000001
+  const getRéférenceDossier = (préfixe: string) => {
+    numéroDossier++;
+    return `${préfixe}-${numéroDossier.toString().padStart(6, '0')}`;
+  };
 
   for (const scénario of scénarios) {
     for (let variante = 1; variante <= NOMBRE_DE_VARIANTES; variante++) {
@@ -18,10 +31,9 @@ export const getProjetsAvecVariantes = ({
         ...scénario,
         identifiantProjet: `${scénario.identifiantProjet}-${variante}`,
         numéroCRE: `${scénario.numéroCRE}-${variante}`,
-        raccordements: scénario.raccordements.map((raccordement) => ({
+        raccordements: scénario.raccordements.map(({ préfixeRéférence, ...raccordement }) => ({
           ...raccordement,
-          // BDX-RP-2024-000001 => BDX-RP-2024-000001-2
-          référence: `${raccordement.référence}-${variante}`,
+          référence: getRéférenceDossier(préfixeRéférence),
         })),
       });
     }
