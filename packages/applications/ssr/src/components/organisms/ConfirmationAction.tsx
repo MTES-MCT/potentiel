@@ -17,7 +17,8 @@ export type ConfirmationActionProps = {
     description: React.ReactNode;
   };
   buttonProps?: ButtonProps.Common &
-    (Omit<ButtonProps.WithIcon, 'children'> | Omit<ButtonProps.WithoutIcon, 'children'>);
+    (Omit<ButtonProps.WithIcon, 'children'> | Omit<ButtonProps.WithoutIcon, 'children'>) &
+    ButtonProps.AsButton;
 };
 
 export const ConfirmationAction = ({
@@ -35,7 +36,7 @@ export const ConfirmationAction = ({
       <Button
         {...buttonProps}
         onClick={() => setIsOpen(true)}
-        className={clsx('block align-center shrink-0', buttonProps?.className)}
+        className={clsx('align-center shrink-0', buttonProps?.className)}
       >
         {label}
       </Button>

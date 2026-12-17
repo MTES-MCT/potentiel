@@ -6,12 +6,13 @@ import type { PlainType } from '@potentiel-domain/core';
 import { IdentifiantProjet, Lauréat } from '@potentiel-domain/projet';
 
 import { Heading2 } from '@/components/atoms/headings';
+import { ConfirmationAction } from '@/components/organisms/ConfirmationAction';
 import { TitrePageDemande } from '@/components/organisms/demande/TitrePageDemande';
 import { Timeline, type TimelineItemProps } from '@/components/organisms/timeline';
 import { ActionsList } from '@/components/templates/ActionsList.template';
 import { ColumnPageTemplate } from '@/components/templates/ColumnPage.template';
 import { AccorderChangementActionnaireForm } from './accorder/AccorderChangementActionnaire.form';
-import { AnnulerChangementActionnaireForm } from './annuler/AnnulerChangementActionnaire.form';
+import { annulerChangementActionnaireAction } from './annuler/annulerChangementActionnaire.action';
 import { DétailsChangementActionnaire } from './DétailsChangementActionnaire';
 import { InfoBoxDemandeEnCours } from './InfoBoxDemandeEnCours';
 import { RejeterChangementActionnaireForm } from './rejeter/RejeterChangementActionnaire.form';
@@ -105,7 +106,16 @@ const mapToActionComponents = ({ actions, identifiantProjet }: MapToActionsCompo
       </Button>
     )}
     {actions.includes('annuler') && (
-      <AnnulerChangementActionnaireForm identifiantProjet={identifiantProjet} />
+      <ConfirmationAction
+        action={annulerChangementActionnaireAction}
+        label="Annuler"
+        buttonProps={{ priority: 'secondary' }}
+        confirmation={{
+          title: 'Annuler',
+          description: "Êtes-vous sûr de vouloir annuler ce changement d'actionnaire(s) ?",
+        }}
+        formValues={{ identifiantProjet }}
+      />
     )}
   </ActionsList>
 );
