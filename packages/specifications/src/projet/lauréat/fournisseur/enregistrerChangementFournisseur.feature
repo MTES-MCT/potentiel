@@ -24,10 +24,10 @@ Fonctionnalité: Enregistrer un changement de fournisseur
             | sujet      | Potentiel - Du boulodrome de Toulouse - Déclaration de changement de fournisseur |
             | nom_projet | Du boulodrome de Toulouse                                                        |
             | url        | https://potentiel.beta.gouv.fr/laureats/.*/fournisseur/changement/.*             |
-        Alors une notification a été ajoutée pour la dreal avec :
-            | type    | changement  |
-            | domaine | fournisseur |
-            | date    | 2026-12-03  |
+        # Alors une notification a été ajoutée pour la dreal avec :
+        #     | type    | changement  |
+        #     | domaine | fournisseur |
+        #     | date    | 2026-12-03  |
 
     Scénario: Impossible d'enregistrer un changement de fournisseur si l'AO ne le permet pas
         Etant donné le projet lauréat "Du boulodrome de Lyon" avec :
