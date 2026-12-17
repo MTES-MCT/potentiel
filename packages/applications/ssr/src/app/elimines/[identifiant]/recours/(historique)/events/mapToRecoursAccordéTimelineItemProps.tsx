@@ -23,7 +23,7 @@ export const mapToRecoursAccordéTimelineItemProps = ({
       }),
 
       label: 'Télécharger la réponse signée',
-      ariaLabel: `Télécharger la réponse signée de la demande de recours accordée le ${formatDateToText(date)}`,
+      ariaLabel: `Télécharger la réponse signée de la demande de recours accordée le ${formatDateToText({ date, formatLong: true })}`,
     },
   };
 };

@@ -18,7 +18,7 @@ export const mapToMainlevéeGarantiesFinancièresAccordéeTimelineItemsProps = (
     file: {
       document: réponseSignée,
       label: 'Télécharger la réponse signée',
-      ariaLabel: `Télécharger la réponse signée de la mainlevée des garanties financières accordée le ${formatDateToText(accordéLe)}`,
+      ariaLabel: `Télécharger la réponse signée de la mainlevée des garanties financières accordée le ${formatDateToText({ date: accordéLe, formatLong: true })}`,
     },
     reason: getMotifMainlevéeLabel(motif),
   };

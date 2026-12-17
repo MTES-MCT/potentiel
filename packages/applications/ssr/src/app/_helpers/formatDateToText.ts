@@ -1,4 +1,12 @@
 import type { DateTime } from '@potentiel-domain/common';
 
-export const formatDateToText = (date: DateTime.RawType) =>
-  Intl.DateTimeFormat('fr').format(new Date(date));
+type FormatDateToTextProps = { date: DateTime.RawType; formatLong: boolean };
+
+const OPTIONS_FORMAT_LONG: Intl.DateTimeFormatOptions = {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+};
+
+export const formatDateToText = ({ date, formatLong }: FormatDateToTextProps) =>
+  Intl.DateTimeFormat('fr', formatLong ? OPTIONS_FORMAT_LONG : undefined).format(new Date(date));

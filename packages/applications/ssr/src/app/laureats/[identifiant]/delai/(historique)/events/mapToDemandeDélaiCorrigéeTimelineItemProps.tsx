@@ -33,7 +33,7 @@ export const mapToDemandeDélaiCorrigéeTimelineItemProps = (
         demandéLe: dateDemande,
         pièceJustificative,
       }),
-      ariaLabel: `Télécharger le justificatif de la demande de délai corrigée le ${formatDateToText(corrigéeLe)}`,
+      ariaLabel: `Télécharger le document joint à la demande de délai corrigée le ${formatDateToText({ date: corrigéeLe, formatLong: true })}`,
     },
     details: (
       <div className="flex flex-col gap-2">

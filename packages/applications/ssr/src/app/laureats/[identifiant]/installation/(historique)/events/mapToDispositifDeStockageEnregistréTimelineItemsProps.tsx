@@ -30,7 +30,7 @@ export const mapToDispositifDeStockageEnregistréTimelineItemsProps = (
             format: pièceJustificative.format,
           },
         }),
-        ariaLabel: `Télécharger le justificatif du changement de dispositif de stockage enregistré le ${formatDateToText(enregistréLe)}`,
+        ariaLabel: `Télécharger le document joint au changement de dispositif de stockage enregistré le ${formatDateToText({ date: enregistréLe, formatLong: true })}`,
       }
     : undefined,
   details: <DétailsDispositifDeStockage dispositifDeStockage={dispositifDeStockage} />,
@@ -42,7 +42,7 @@ export const mapToDispositifDeStockageEnregistréTimelineItemsProps = (
           enregistréLe,
         ),
         label: 'Détail du changement',
-        ariaLabel: `Voir le détail du changement de dispositif de stockage enregistré le ${formatDateToText(enregistréLe)}`,
+        ariaLabel: `Détail du changement de dispositif de stockage enregistré le ${formatDateToText({ date: enregistréLe, formatLong: true })}`,
       }
     : undefined,
 });

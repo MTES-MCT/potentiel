@@ -29,7 +29,7 @@ export const mapToChangementPuissanceEnregistréTimelineItemProps = (
         demandéLe: enregistréLe,
         pièceJustificative,
       }),
-      ariaLabel: `Télécharger le justificatif du changement de puissance en date du ${formatDateToText(enregistréLe)}`,
+      ariaLabel: `Télécharger le document joint au changement de puissance en date du ${formatDateToText({ date: enregistréLe, formatLong: true })}`,
     },
     details: (
       <div className="flex flex-col gap-2">
@@ -54,7 +54,7 @@ export const mapToChangementPuissanceEnregistréTimelineItemProps = (
       ? {
           url: Routes.Puissance.changement.détails(identifiantProjet, enregistréLe),
           label: 'Détail du changement',
-          ariaLabel: `Voir le détail du changement de puissance enregistré le ${formatDateToText(enregistréLe)}`,
+          ariaLabel: `Détail du changement de puissance enregistré le ${formatDateToText({ date: enregistréLe, formatLong: true })}`,
         }
       : undefined,
   };

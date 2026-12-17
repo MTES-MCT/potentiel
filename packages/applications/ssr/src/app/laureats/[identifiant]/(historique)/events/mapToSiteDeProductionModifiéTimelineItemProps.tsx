@@ -15,7 +15,7 @@ export const mapToSiteDeProductionModifiéTimelineItemProps = (
     actor: modifiéPar,
     file: pièceJustificative && {
       document: Lauréat.DocumentSiteDeProduction.pièceJustificative(event.payload),
-      ariaLabel: `Télécharger le justificatif de la modification de site de production enregistrée le ${formatDateToText(modifiéLe)}`,
+      ariaLabel: `Télécharger le document joint à la modification de site de production enregistrée le ${formatDateToText({ date: modifiéLe, formatLong: true })}`,
     },
     details: (
       <>

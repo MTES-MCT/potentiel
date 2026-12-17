@@ -94,13 +94,13 @@ const getAlertesRaccordement = ({
 }): RaccordementDétailsProps['alertes'] => {
   const labelAlerte = dateLimiteDCRSurPotentiel
     ? `
-    Vous devez déposer une demande complète de raccordement avant le ${formatDateToText(dateLimiteDCRAuprèsGRD)} auprès de votre gestionnaire de réseau (sous peine de risque de prélèvement des garanties financières ou à défaut une sanction pécuniaire au titre de l'article L311-15 du code de l'énergie). 
+    Vous devez déposer une demande complète de raccordement avant le ${formatDateToText({ date: dateLimiteDCRAuprèsGRD, formatLong: true })} auprès de votre gestionnaire de réseau (sous peine de risque de prélèvement des garanties financières ou à défaut une sanction pécuniaire au titre de l'article L311-15 du code de l'énergie). 
     
-    Vous devez déposer cette demande complète de raccordement avant le ${formatDateToText(dateLimiteDCRSurPotentiel)} sur Potentiel afin de permettre la contractualisation du projet.
+    Vous devez déposer cette demande complète de raccordement avant le ${formatDateToText({ date: dateLimiteDCRSurPotentiel, formatLong: true })} sur Potentiel afin de permettre la contractualisation du projet.
     
     L'accusé de réception de cette demande ainsi que les documents complémentaires (proposition technique et financière, convention de raccordement directe…) transmis sur Potentiel faciliteront vos démarches administratives avec les différents acteurs connectés à Potentiel (DGEC, services de l'Etat en région, Cocontractant, etc.).`
     : `
-    Vous devez déposer une demande de raccordement auprès de votre gestionnaire de réseau avant le ${formatDateToText(dateLimiteDCRAuprèsGRD)}. 
+    Vous devez déposer une demande de raccordement auprès de votre gestionnaire de réseau avant le ${formatDateToText({ date: dateLimiteDCRAuprèsGRD, formatLong: true })}. 
     
     L'accusé de réception de cette demande ainsi que les documents complémentaires (proposition technique et financière, convention de raccordement directe…) transmis sur Potentiel faciliteront vos démarches administratives avec les différents acteurs connectés à Potentiel (DGEC, services de l'Etat en région, Cocontractant, etc.).`;
 

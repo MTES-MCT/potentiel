@@ -28,13 +28,13 @@ export const mapToChangementPuissanceDemandéTimelineItemProps = ({
     actor: demandéPar,
     file: pièceJustificative && {
       document: Lauréat.Puissance.DocumentPuissance.pièceJustificative(event.payload),
-      ariaLabel: `Télécharger le justificatif de la demande de changement de puissance en date du ${formatDateToText(demandéLe)}`,
+      ariaLabel: `Télécharger le document joint à la demande de changement de puissance en date du ${formatDateToText({ date: demandéLe, formatLong: true })}`,
     },
     link: permissionConsulterChangement
       ? {
           url: Routes.Puissance.changement.détails(identifiantProjet, demandéLe),
           label: 'Détail de la demande',
-          ariaLabel: `Voir le détail de la demande de changement de puissance en date du ${formatDateToText(demandéLe)}`,
+          ariaLabel: `Voir le détail de la demande de changement de puissance en date du ${formatDateToText({ date: demandéLe, formatLong: true })}`,
         }
       : undefined,
     details: (

@@ -27,12 +27,12 @@ export const mapToRecoursDemandéTimelineItemProps = (
           format,
         },
       }),
-      ariaLabel: `Télécharger le justificatif de la demande de recours en date du ${formatDateToText(demandéLe)}`,
+      ariaLabel: `Télécharger le document joint à la demande de recours en date du ${formatDateToText({ date: demandéLe, formatLong: true })}`,
     },
     link: permissionConsulterChangement
       ? {
           label: 'Détail de la demande',
-          ariaLabel: `Aller sur la page du détail du recours déposé le ${formatDateToText(demandéLe)}`,
+          ariaLabel: `Détail du recours déposé le ${formatDateToText({ date: demandéLe, formatLong: true })}`,
           url: Routes.Recours.détail(identifiantProjet, demandéLe),
         }
       : undefined,

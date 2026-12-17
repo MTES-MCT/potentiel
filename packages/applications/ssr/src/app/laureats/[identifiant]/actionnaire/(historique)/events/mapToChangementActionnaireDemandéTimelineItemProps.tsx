@@ -29,12 +29,12 @@ export const mapToChangementActionnaireDemandéTimelineItemProps = (
         },
       }),
       label: 'Télécharger le justificatif de la demande',
-      ariaLabel: `Télécharger le justificatif de la demande de changement d'actionnaire en date du ${formatDateToText(demandéLe)}`,
+      ariaLabel: `Télécharger le justificatif de la demande de changement d'actionnaire en date du ${formatDateToText({ date: demandéLe, formatLong: true })}`,
     },
     link: permissionConsulterChangement
       ? {
           url: Routes.Actionnaire.changement.détails(identifiantProjet, demandéLe),
-          ariaLabel: `Voir le détail de la demande de changement d'actionnaire en date du ${formatDateToText(demandéLe)}`,
+          ariaLabel: `Détail de la demande de changement d'actionnaire en date du ${formatDateToText({ date: demandéLe, formatLong: true })}`,
           label: 'Détail de la demande',
         }
       : undefined,

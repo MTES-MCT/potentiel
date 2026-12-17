@@ -19,7 +19,7 @@ export const mapToDemandeMainlevéeGarantiesFinancièresAccordéeTimelineItemsPr
     file: {
       document: réponseSignée,
       label: 'Télécharger la réponse signée',
-      ariaLabel: `Télécharger la réponse signée de la demande de mainlevée des garanties financières accordée le ${formatDateToText(accordéLe)}`,
+      ariaLabel: `Télécharger la réponse signée de la demande de mainlevée des garanties financières accordée le ${formatDateToText({ date: accordéLe, formatLong: true })}`,
     },
   };
 };

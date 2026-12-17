@@ -19,7 +19,7 @@ export const mapToChangementReprésentantLégalDemandéTimelineItemProps = (
     link: permissionConsulterChangement
       ? {
           url: Routes.ReprésentantLégal.changement.détails(identifiantProjet, demandéLe),
-          ariaLabel: `Voir le détail de la demande de changement de représentant légal en date du ${formatDateToText(demandéLe)}`,
+          ariaLabel: `Détail de la demande de changement de représentant légal en date du ${formatDateToText({ date: demandéLe, formatLong: true })}`,
           label: 'Détail de la demande',
         }
       : undefined,

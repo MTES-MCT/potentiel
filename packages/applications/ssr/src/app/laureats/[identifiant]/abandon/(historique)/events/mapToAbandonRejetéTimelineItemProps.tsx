@@ -15,7 +15,7 @@ export const mapToAbandonRejetéTimelineItemProps = (
     file: {
       document: Lauréat.Abandon.DocumentAbandon.abandonRejeté(event.payload),
       label: 'Télécharger la réponse signée',
-      ariaLabel: `Télécharger la réponse signée de l'abandon rejeté le ${formatDateToText(rejetéLe)}`,
+      ariaLabel: `Télécharger la réponse signée de l'abandon rejeté le ${formatDateToText({ date: rejetéLe, formatLong: true })}`,
     },
   };
 };

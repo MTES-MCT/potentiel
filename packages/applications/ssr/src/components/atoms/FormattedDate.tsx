@@ -10,5 +10,10 @@ export type FormattedDateProps = {
 };
 
 export const FormattedDate: FC<FormattedDateProps> = ({ className = '', date }) => (
-  <span className={className}>{formatDateToText(date)}</span>
+  <time dateTime={date}>
+    <span className={className} aria-hidden="true">
+      {formatDateToText({ date, formatLong: false })}
+    </span>
+    <span className="sr-only">{formatDateToText({ date, formatLong: true })}</span>
+  </time>
 );

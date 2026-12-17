@@ -28,7 +28,7 @@ export const mapToChangementNomProjetEnregistréTimelineItemProps = (
         enregistréLe,
         pièceJustificative,
       }),
-      ariaLabel: `Télécharger le justificatif de la modification du nom du projet en date du ${formatDateToText(enregistréLe)}`,
+      ariaLabel: `Télécharger le document joint à la modification du nom du projet en date du ${formatDateToText({ date: enregistréLe, formatLong: true })}`,
     },
     details: (
       <div className="flex flex-col gap-2">
@@ -45,7 +45,7 @@ export const mapToChangementNomProjetEnregistréTimelineItemProps = (
       ? {
           url: Routes.Lauréat.changement.nomProjet.détails(identifiantProjet, enregistréLe),
           label: 'Détail du changement',
-          ariaLabel: `Voir le détail du changement de nom du projet enregistré le ${formatDateToText(enregistréLe)}`,
+          ariaLabel: `Détail du changement de nom du projet enregistré le ${formatDateToText({ date: enregistréLe, formatLong: true })}`,
         }
       : undefined,
   };

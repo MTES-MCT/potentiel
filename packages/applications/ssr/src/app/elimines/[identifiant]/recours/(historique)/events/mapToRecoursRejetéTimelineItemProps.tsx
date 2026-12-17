@@ -26,7 +26,7 @@ export const mapToRecoursRejetéTimelineItemProps = (
         },
       }),
       label: 'Télécharger la réponse signée',
-      ariaLabel: `Télécharger la réponse du signée du recours rejeté le ${formatDateToText(rejetéLe)}`,
+      ariaLabel: `Télécharger la réponse du signée du recours rejeté le ${formatDateToText({ date: rejetéLe, formatLong: true })}`,
     },
   };
 };

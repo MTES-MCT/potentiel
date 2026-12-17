@@ -34,13 +34,13 @@ export const mapToAttestationConformitéModifiéeTimelineItemProps = (
         <TimelineItemFile
           label="Télécharger l'attestation de conformité"
           document={attestation}
-          ariaLabel={`Télécharger l'attestation de conformité modifiée le ${formatDateToText(modifiéeLe)}`}
+          ariaLabel={`Télécharger l'attestation de conformité modifiée le ${formatDateToText({ date: modifiéeLe, formatLong: true })}`}
         />
         {rapportAssocié && (
           <TimelineItemFile
             label="Télécharger le rapport associé"
             document={rapportAssocié}
-            ariaLabel={`Télécharger le rapport associé modifié le ${formatDateToText(modifiéeLe)}`}
+            ariaLabel={`Télécharger le rapport associé modifié le ${formatDateToText({ date: modifiéeLe, formatLong: true })}`}
           />
         )}
       </div>

@@ -20,7 +20,7 @@ export const mapToDemandeDélaiRejetéeTimelineItemProps = (
     file: {
       document: Lauréat.Délai.DocumentDélai.demandeRejetée(event.payload),
       label: 'Télécharger la réponse signée',
-      ariaLabel: `Télécharger la réponse signée de la demande de délai rejetée le ${formatDateToText(rejetéeLe)}`,
+      ariaLabel: `Télécharger la réponse signée de la demande de délai rejetée le ${formatDateToText({ date: rejetéeLe, formatLong: true })}`,
     },
     details: (
       <div>

@@ -24,12 +24,12 @@ export const mapToDélaiDemandéTimelineItemProps = (
     actor: demandéPar,
     file: pièceJustificative && {
       document: Lauréat.Délai.DocumentDélai.pièceJustificative(event.payload),
-      ariaLabel: `Télécharger le justificatif de la demande de ${motifLabel.toLowerCase()} en date du ${formatDateToText(demandéLe)}`,
+      ariaLabel: `Télécharger le document joint à la demande de ${motifLabel.toLowerCase()} en date du ${formatDateToText({ date: demandéLe, formatLong: true })}`,
     },
     link: permissionConsulterChangement
       ? {
           url: Routes.Délai.détail(identifiantProjet, demandéLe),
-          ariaLabel: `Voir le détail de la demande de ${motifLabel} en date du ${formatDateToText(demandéLe)}`,
+          ariaLabel: `Détail de la demande de ${motifLabel} en date du ${formatDateToText({ date: demandéLe, formatLong: true })}`,
           label: 'Détail de la demande',
         }
       : undefined,

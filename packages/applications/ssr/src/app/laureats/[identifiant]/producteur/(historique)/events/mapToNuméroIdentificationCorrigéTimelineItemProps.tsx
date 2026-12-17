@@ -14,7 +14,7 @@ export const mapToNuméroIdentificationCorrigéTimelineItemProps = (
     actor: corrigéPar,
     file: {
       document: Lauréat.Producteur.DocumentProducteur.numéroIdentificationCorrigé(event.payload),
-      ariaLabel: `Télécharger le justificatif de la correction effectuée le ${formatDateToText(corrigéLe)}`,
+      ariaLabel: `Télécharger le document joint à la correction de numéro d'identification effectuée le ${formatDateToText({ date: corrigéLe, formatLong: true })}`,
     },
     details: (
       <div>

@@ -31,7 +31,7 @@ export const mapToChangementFournisseurEnregistréTimelineItemProps = (
           format: pièceJustificative.format,
         },
       }),
-      ariaLabel: `Télécharger le justificatif du changement de fournisseur en date du ${formatDateToText(enregistréLe)}`,
+      ariaLabel: `Télécharger le document joint au changement de fournisseur en date du ${formatDateToText({ date: enregistréLe, formatLong: true })}`,
     },
     details: (
       <div className="flex flex-col gap-2">
@@ -56,7 +56,7 @@ export const mapToChangementFournisseurEnregistréTimelineItemProps = (
       ? {
           url: Routes.Fournisseur.changement.détails(identifiantProjet, enregistréLe),
           label: 'Détail du changement',
-          ariaLabel: `Voir le détail du changement de fournisseur enregistré le ${formatDateToText(enregistréLe)}`,
+          ariaLabel: `Détail du changement de fournisseur enregistré le ${formatDateToText({ date: enregistréLe, formatLong: true })}`,
         }
       : undefined,
   };

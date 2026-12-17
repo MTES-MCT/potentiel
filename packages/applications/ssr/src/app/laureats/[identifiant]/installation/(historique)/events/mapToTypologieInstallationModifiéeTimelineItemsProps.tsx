@@ -26,7 +26,7 @@ export const mapToTypologieInstallationModifiéeTimelineItemsProps = (
         modifiéeLe,
         pièceJustificative,
       }),
-      ariaLabel: `Télécharger le justificatif de la modification de typologie du projet en date du ${formatDateToText(modifiéeLe)}`,
+      ariaLabel: `Télécharger le document joint à la modification de typologie du projet en date du ${formatDateToText({ date: modifiéeLe, formatLong: true })}`,
     },
     details: (
       <div className="flex flex-col gap-2">

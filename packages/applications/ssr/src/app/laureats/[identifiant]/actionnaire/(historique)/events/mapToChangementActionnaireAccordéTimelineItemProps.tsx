@@ -27,7 +27,7 @@ export const mapToChangementActionnaireAccordéTimelineItemProps = (
         },
       }),
       label: 'Télécharger la réponse signée',
-      ariaLabel: `Télécharger la réponse signée de la demande de changement d'actionnaire accordée le ${formatDateToText(accordéLe)}`,
+      ariaLabel: `Télécharger la réponse signée de la demande de changement d'actionnaire accordée le ${formatDateToText({ date: accordéLe, formatLong: true })}`,
     },
     details: (
       <div className="flex flex-col gap-2">

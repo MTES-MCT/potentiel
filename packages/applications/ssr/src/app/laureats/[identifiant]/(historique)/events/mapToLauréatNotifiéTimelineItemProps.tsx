@@ -19,7 +19,8 @@ export const mapToLauréatNotifiéTimelineItemProps = (
             généréeLe: notifiéLe,
             attestation,
           }),
-          ariaLabel: `Télécharger l'attestation de désignation pour la candidature notifiée le ${formatDateToText(notifiéLe)}`,
+          label: "Télécharger l'attestation de désignation",
+          ariaLabel: `Télécharger l'attesTélécharger l'attestation de désignationtation de désignation pour la candidature notifiée le ${formatDateToText({ date: notifiéLe, formatLong: true })}`,
         }
       : undefined,
   };
