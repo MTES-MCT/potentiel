@@ -42,7 +42,10 @@ export const registerTransmettreDemandeComplèteRaccordementUseCase = () => {
         dateQualification: dateQualificationValue,
         accuséRéception: accuséRéceptionValue,
       });
-
+      /**
+       * Pour ce cas précis on veut vérifier que le document n'est pas déjà existant, ce qui
+       * revient à vérifier que le dossier n'existe pas avant d'écraser de faire l'upload.
+       */
       const documentExistant = await mediator.send<Document.ConsulterDocumentProjetQuery>({
         type: 'Document.Query.ConsulterDocumentProjet',
         data: {
