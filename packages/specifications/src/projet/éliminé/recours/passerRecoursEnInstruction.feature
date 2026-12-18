@@ -9,7 +9,7 @@ Fonctionnalité: Passer la demande de recours d'un projet éliminé en instructi
     Scénario: la dgec passe le recours d'un projet éliminé en instruction
         Etant donné une demande de recours en cours pour le projet éliminé
         Quand la dgec passe en instruction le recours pour le projet éliminé
-        Alors la demande de recours du projet éliminé devrait être en instruction
+        Alors le recours du projet éliminé devrait être en instruction
         Et un email a été envoyé au porteur avec :
             | sujet      | Potentiel - Du boulodrome de Marseille - Recours passé en instruction |
             | nom_projet | Du boulodrome de Marseille                                            |
@@ -18,7 +18,7 @@ Fonctionnalité: Passer la demande de recours d'un projet éliminé en instructi
     Scénario: la dgec reprend l'instruction du recours du projet éliminé
         Etant donné une demande de recours en instruction pour le projet éliminé
         Quand un nouvel utilisateur dgec passe en instruction le recours pour le projet éliminé
-        Alors la demande de recours du projet éliminé devrait être en instruction
+        Alors le recours du projet éliminé devrait être en instruction
 
     Scénario: Impossible de passer le recours d'un projet éliminé en instruction si le recours a déjà été accordé
         Etant donné une demande de recours accordée pour le projet éliminé
@@ -48,4 +48,4 @@ Fonctionnalité: Passer la demande de recours d'un projet éliminé en instructi
         Etant donné une demande de recours archivée pour le projet éliminé
         Quand un nouvel utilisateur dgec passe en instruction le recours pour le projet éliminé
         Alors la dgec devrait être informé que "La demande de recours est archivée"
-        Et la demande de recours a le statut archivé
+        Et le recours du projet éliminé devrait être archivé

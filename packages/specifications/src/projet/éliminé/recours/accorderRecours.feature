@@ -113,5 +113,5 @@ Fonctionnalité: Accorder la demande de recours d'un projet éliminé
         Etant donné une demande de recours archivée pour le projet éliminé
         Quand la dgec accorde le recours pour le projet éliminé
         Alors la dgec devrait être informé que "La demande de recours est archivée"
-        Et la demande de recours a le statut archivé
+        Et le recours du projet éliminé devrait être archivé
 
