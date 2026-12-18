@@ -107,13 +107,13 @@ const mapToActions = (props: MapToActionsProps): AvailableRecoursAction[] => {
     .with(
       {
         statut: 'en-instruction',
+        utilisateurEstInstructeur: true,
       },
       () => ['accorder', 'rejeter', 'annuler', 'archiver'],
     )
     .with(
       {
         statut: 'en-instruction',
-        utilisateurEstInstructeur: true,
       },
       () => ['accorder', 'rejeter', 'annuler', 'archiver', 'reprendre-instruction'],
     )
