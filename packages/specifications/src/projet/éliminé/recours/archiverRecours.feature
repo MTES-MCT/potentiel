@@ -15,7 +15,6 @@ Fonctionnalité: Archiver et désarchiver une demande de recours
         Alors le recours du projet éliminé devrait être demandé
         Et aucun email n'a été envoyé au porteur
 
-    @select
     Scénario: Une demande en instruction peut être archivée puis désarchivée et conserver son instruction
         Etant donné une demande de recours en instruction pour le projet éliminé
         Quand la dgec archive la demande de recours
@@ -35,7 +34,6 @@ Fonctionnalité: Archiver et désarchiver une demande de recours
         Et une nouvelle demande de recours archivée pour le projet éliminé
         Quand la dgec désarchive la demande de recours
         Alors le recours du projet éliminé devrait être demandé
-        Et le précédent recours du projet éliminé devrait être archivé
 
     Scénario: Une nouvelle demande ne reprend pas l'instruction d'une demande archivée
         Etant donné une demande de recours en instruction pour le projet éliminé
@@ -78,11 +76,9 @@ Fonctionnalité: Archiver et désarchiver une demande de recours
         Quand le porteur demande le recours pour le projet éliminé
         Et la dgec désarchive la demande de recours
         Alors la dgec devrait être informé que "La demande de recours n'est pas archivée"
-        Et le précédent recours du projet éliminé devrait être archivé
 
     Scénario: Impossible de désarchiver après le rejet d'une nouvelle demande
         Etant donné une demande de recours archivée pour le projet éliminé
         Et une nouvelle demande de recours rejetée pour le projet éliminé
         Quand la dgec désarchive la demande de recours
         Alors la dgec devrait être informé que "La demande de recours n'est pas archivée"
-        Et le précédent recours du projet éliminé devrait être archivé

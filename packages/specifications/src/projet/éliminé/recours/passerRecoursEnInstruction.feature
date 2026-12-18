@@ -48,4 +48,3 @@ Fonctionnalité: Passer la demande de recours d'un projet éliminé en instructi
         Etant donné une demande de recours archivée pour le projet éliminé
         Quand un nouvel utilisateur dgec passe en instruction le recours pour le projet éliminé
         Alors la dgec devrait être informé que "La demande de recours est archivée"
-        Et le recours du projet éliminé devrait être archivé

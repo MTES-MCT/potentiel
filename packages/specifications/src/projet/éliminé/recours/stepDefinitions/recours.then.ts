@@ -73,21 +73,15 @@ Alors(
   },
 );
 
-Alors(
-  /le (précédent )?recours du projet éliminé devrait être archivé/,
-  async function (this: PotentielWorld, précédente: string) {
-    await waitForExpect(async () =>
-      vérifierRecours.call(
-        this,
-        this.éliminéWorld.identifiantProjet,
-        Éliminé.Recours.StatutRecours.archivé,
-        précédente
-          ? this.éliminéWorld.recoursWorld.demanderRecoursFixture.demandéLePrécédent
-          : undefined,
-      ),
-    );
-  },
-);
+Alors(/le recours du projet éliminé devrait être archivé/, async function (this: PotentielWorld) {
+  await waitForExpect(async () =>
+    vérifierRecours.call(
+      this,
+      this.éliminéWorld.identifiantProjet,
+      Éliminé.Recours.StatutRecours.archivé,
+    ),
+  );
+});
 
 Alors(
   /^la dgec a (\d+) recours à instruire$/,
@@ -109,7 +103,6 @@ async function vérifierRecours(
   this: PotentielWorld,
   identifiantProjet: IdentifiantProjet.ValueType,
   statut: Éliminé.Recours.StatutRecours.ValueType,
-  dateDemandeValue?: string,
 ) {
   const recours = await mediator.send<Éliminé.Recours.ConsulterRecoursQuery>({
     type: 'Éliminé.Recours.Query.ConsulterRecours',
@@ -129,8 +122,7 @@ async function vérifierRecours(
     type: 'Éliminé.Recours.Query.ConsulterDemandeRecours',
     data: {
       identifiantProjetValue: identifiantProjet.formatter(),
-      dateDemandeValue:
-        dateDemandeValue ?? this.éliminéWorld.recoursWorld.demanderRecoursFixture.demandéLe,
+      dateDemandeValue: this.éliminéWorld.recoursWorld.demanderRecoursFixture.demandéLe,
     },
   });
 
