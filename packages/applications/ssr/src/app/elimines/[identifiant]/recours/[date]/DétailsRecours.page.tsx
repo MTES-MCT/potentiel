@@ -7,7 +7,6 @@ import type { Éliminé } from '@potentiel-domain/projet';
 import { DisplayAuteur } from '@/components/atoms/demande/DisplayAuteur';
 import { FormattedDate } from '@/components/atoms/FormattedDate';
 import { Heading1, Heading2 } from '@/components/atoms/headings';
-import { ButtonWithConfirmation } from '@/components/organisms/ButtonWithConfirmation';
 import { ConfirmationAction } from '@/components/organisms/ConfirmationAction';
 import { StatutDemandeBadge } from '@/components/organisms/demande/StatutDemandeBadge';
 import { Timeline, type TimelineItemProps } from '@/components/organisms/timeline';
@@ -139,12 +138,12 @@ const mapToActionComponents = ({
       />
     )}
     {actions.includes('archiver') && (
-      <ButtonWithConfirmation
-        identifiantProjet={identifiantProjet}
-        demandéLe={date.date}
-        buttonLabel="Archiver"
-        confirmationText="Êtes-vous sûr de vouloir archiver cette demande ?"
-        title="Archiver la demande"
+      <ConfirmationAction
+        label="Archiver"
+        confirmation={{
+          title: 'Archiver la demande',
+          description: 'Êtes-vous sûr de vouloir archiver cette demande ?',
+        }}
         action={archiverRecoursAction}
         formValues={{
           identifiantProjet,
@@ -153,12 +152,12 @@ const mapToActionComponents = ({
       />
     )}
     {actions.includes('désarchiver') && (
-      <ButtonWithConfirmation
-        identifiantProjet={identifiantProjet}
-        demandéLe={date.date}
-        buttonLabel="Désarchiver"
-        confirmationText="Êtes-vous sûr de vouloir désarchiver cette demande ?"
-        title="Désarchiver la demande"
+      <ConfirmationAction
+        label="Désarchiver"
+        confirmation={{
+          title: 'Désarchiver la demande',
+          description: 'Êtes-vous sûr de vouloir désarchiver cette demande ?',
+        }}
         action={désarchiverRecoursAction}
         formValues={{
           identifiantProjet,
