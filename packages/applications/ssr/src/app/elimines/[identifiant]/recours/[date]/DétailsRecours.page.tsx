@@ -140,6 +140,7 @@ const mapToActionComponents = ({
     {actions.includes('archiver') && (
       <ConfirmationAction
         label="Archiver"
+        buttonProps={{ priority: 'secondary' }}
         confirmation={{
           title: 'Archiver la demande',
           description: 'Êtes-vous sûr de vouloir archiver cette demande ?',
@@ -154,6 +155,7 @@ const mapToActionComponents = ({
     {actions.includes('désarchiver') && (
       <ConfirmationAction
         label="Désarchiver"
+        buttonProps={{ priority: 'secondary' }}
         confirmation={{
           title: 'Désarchiver la demande',
           description: 'Êtes-vous sûr de vouloir désarchiver cette demande ?',
