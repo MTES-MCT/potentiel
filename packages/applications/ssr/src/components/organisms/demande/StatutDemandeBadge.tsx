@@ -25,7 +25,7 @@ const convertStatutDemandeToBadgeSeverityAndLabel: Record<
   accordé: { badgeSeverity: 'success', label: 'Accordé' },
   rejeté: { badgeSeverity: 'warning', label: 'Rejeté' },
   annulé: { badgeSeverity: 'warning', label: 'Annulé' },
-  archivé: { badgeSeverity: undefined, label: 'Classé sans suite' },
+  archivé: { badgeSeverity: undefined, label: 'Archivé' },
   'confirmation-demandée': { badgeSeverity: 'info', label: 'Confirmation demandée' },
   'en-instruction': { badgeSeverity: 'info', label: 'En instruction' },
   'information-enregistrée': { badgeSeverity: 'success', label: 'Information enregistrée' },

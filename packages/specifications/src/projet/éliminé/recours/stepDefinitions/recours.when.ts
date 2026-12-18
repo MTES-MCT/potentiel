@@ -8,9 +8,12 @@ import { convertFixtureFileToReadableStream } from '#helpers';
 import type { PotentielWorld } from '../../../../potentiel.world.js';
 
 Quand(
-  `le porteur demande le recours pour le projet {lauréat-éliminé}`,
-  async function (this: PotentielWorld, statutProjet: 'lauréat' | 'éliminé') {
+  /le porteur demande (le|un nouveau) recours pour le projet (lauréat|éliminé)/,
+  async function (this: PotentielWorld, etat: string, statutProjet: 'lauréat' | 'éliminé') {
     try {
+      if (etat === 'un nouveau') {
+        this.éliminéWorld.recoursWorld.reinitialiserEnDemande();
+      }
       const { identifiantProjet } =
         statutProjet === 'éliminé' ? this.éliminéWorld : this.lauréatWorld;
 

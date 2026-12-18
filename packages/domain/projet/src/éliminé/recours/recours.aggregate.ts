@@ -24,7 +24,7 @@ import {
   DateRecoursDansLeFuturError,
   DateRéponseSignéeAntérieureÀDateDemandeRecours,
   RecoursDéjàEnInstructionAvecLeMêmeUtilisateurDgecError,
-  RecoursPasArchivéError,
+  RecoursNonArchivéError,
   ÉliminéInexistantError,
 } from './recours.error.js';
 import type { RecoursEvent } from './recours.event.js';
@@ -224,7 +224,7 @@ export class RecoursAggregate extends AbstractAggregate<RecoursEvent, 'recours',
     identifiantUtilisateur: Email.ValueType;
   }) {
     if (!this.#statut.estArchivé()) {
-      throw new RecoursPasArchivéError();
+      throw new RecoursNonArchivéError();
     }
     const event: RecoursDésarchivéEvent = {
       type: 'RecoursDésarchivé-V1',

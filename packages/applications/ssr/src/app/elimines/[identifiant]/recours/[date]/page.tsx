@@ -91,7 +91,7 @@ const mapToActions = ({
   estDernièreDemande,
 }: MapToActionsProps): ReadonlyArray<AvailableRecoursAction> => {
   const actions = match({ role: rôle.nom, statut: statut })
-    .returnType<ReadonlyArray<AvailableRecoursAction>>()
+    .returnType<AvailableRecoursAction[]>()
     .with(
       {
         role: 'dgec',
@@ -128,10 +128,10 @@ const mapToActions = ({
     .otherwise(() => []);
 
   if (statut === 'archivé' && estDernièreDemande && rôle.aLaPermission('recours.désarchiver')) {
-    return [...actions, 'désarchiver'];
+    actions.push('désarchiver');
   }
   if (rôle.aLaPermission('recours.archiver') && ['demandé', 'en-instruction'].includes(statut)) {
-    return [...actions, 'archiver'];
+    actions.push('archiver');
   }
   return actions;
 };
