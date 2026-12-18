@@ -57,7 +57,7 @@ export const GET = async (
 
       const garantieFinanciereEnMoisNumber =
         famille &&
-        famille?.garantiesFinancières.soumisAuxGarantiesFinancieres === 'après candidature'
+        famille?.garantiesFinancières?.soumisAuxGarantiesFinancieres === 'après candidature'
           ? famille.garantiesFinancières.garantieFinanciereEnMois
           : appelOffres.garantiesFinancières.soumisAuxGarantiesFinancieres === 'après candidature'
             ? appelOffres.garantiesFinancières.garantieFinanciereEnMois
