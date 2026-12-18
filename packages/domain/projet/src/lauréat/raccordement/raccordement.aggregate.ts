@@ -82,10 +82,7 @@ import type {
 import type { SupprimerDateMiseEnServiceOptions } from './supprimer/dateMiseEnService/supprimerDateMiseEnService.options.js';
 import type { SupprimerDossierDuRaccordementOptions } from './supprimer/dossier/supprimerDossierDuRaccordement.options.js';
 import type { TransmettreDateMiseEnServiceOptions } from './transmettre/dateMiseEnService/transmettreDateMiseEnService.options.js';
-import type {
-  TransmettreDemandeOptions,
-  VérifierQueLaDemandeComplètePeutÊtreTransmiseProps,
-} from './transmettre/demandeComplèteDeRaccordement/transmettreDemandeComplèteRaccordement.options.js';
+import type { TransmettreDemandeOptions } from './transmettre/demandeComplèteDeRaccordement/transmettreDemandeComplèteRaccordement.options.js';
 
 type DocumentRaccordementDossier = {
   dateSignature: DateTime.ValueType;
@@ -1003,10 +1000,13 @@ export class RaccordementAggregate extends AbstractAggregate<
   //#endregion Document Raccordement
 
   //#region DCR
-  vérifierQueLaDemandeComplètePeutÊtreTransmise({
+  async transmettreDemandeComplèteDeRaccordement({
     dateQualification,
     référenceDossier,
-  }: VérifierQueLaDemandeComplètePeutÊtreTransmiseProps) {
+    formatAccuséRéception,
+    transmisePar,
+    transmiseLe,
+  }: TransmettreDemandeOptions) {
     this.lauréat.vérifierQueLeLauréatExiste();
     this.vérifierStatutDuLauréat();
 
@@ -1021,16 +1021,6 @@ export class RaccordementAggregate extends AbstractAggregate<
     if (dateQualification.estDansLeFutur()) {
       throw new DateDansLeFuturError();
     }
-  }
-
-  async transmettreDemandeComplèteDeRaccordement({
-    dateQualification,
-    référenceDossier,
-    formatAccuséRéception,
-    transmisePar,
-    transmiseLe,
-  }: TransmettreDemandeOptions) {
-    this.vérifierQueLaDemandeComplètePeutÊtreTransmise({ dateQualification, référenceDossier });
 
     const event: DemandeComplèteRaccordementTransmiseEvent = {
       type: 'DemandeComplèteDeRaccordementTransmise-V3',

@@ -1,10 +1,12 @@
 import { type Message, type MessageHandler, mediator } from 'mediateur';
 
 import { DateTime, Email } from '@potentiel-domain/common';
+import { Option } from '@potentiel-libraries/monads';
 
 import type { EnregistrerDocumentProjetCommand } from '#document-projet';
 import { DocumentRaccordement, RéférenceDossierRaccordement } from '#lauréat/raccordement';
-import { type GetProjetAggregateRoot, IdentifiantProjet } from '#projet';
+import { type Document, IdentifiantProjet } from '#projet';
+import { RéférenceDossierRaccordementDéjàExistantePourLeProjetError } from '../../raccordement.error.js';
 import type { TransmettreDemandeComplèteRaccordementCommand } from './transmettreDemandeComplèteRaccordement.command.js';
 
 export type TransmettreDemandeComplèteRaccordementUseCase = Message<
@@ -21,9 +23,7 @@ export type TransmettreDemandeComplèteRaccordementUseCase = Message<
   }
 >;
 
-export const registerTransmettreDemandeComplèteRaccordementUseCase = (
-  getProjetAggregateRoot: GetProjetAggregateRoot,
-) => {
+export const registerTransmettreDemandeComplèteRaccordementUseCase = () => {
   const runner: MessageHandler<TransmettreDemandeComplèteRaccordementUseCase> = async ({
     dateQualificationValue,
     identifiantProjetValue,
@@ -33,16 +33,7 @@ export const registerTransmettreDemandeComplèteRaccordementUseCase = (
   }) => {
     const identifiantProjet = IdentifiantProjet.convertirEnValueType(identifiantProjetValue);
     const dateQualification = DateTime.convertirEnValueType(dateQualificationValue);
-    const référenceDossier =
-      RéférenceDossierRaccordement.convertirEnValueType(référenceDossierValue);
     const transmisePar = Email.convertirEnValueType(transmiseParValue);
-
-    const projet = await getProjetAggregateRoot(identifiantProjet);
-
-    projet.lauréat.raccordement.vérifierQueLaDemandeComplètePeutÊtreTransmise({
-      dateQualification,
-      référenceDossier,
-    });
 
     if (accuséRéceptionValue) {
       const accuséRéception = DocumentRaccordement.accuséRéception({
@@ -51,6 +42,17 @@ export const registerTransmettreDemandeComplèteRaccordementUseCase = (
         dateQualification: dateQualificationValue,
         accuséRéception: accuséRéceptionValue,
       });
+
+      const documentExistant = await mediator.send<Document.ConsulterDocumentProjetQuery>({
+        type: 'Document.Query.ConsulterDocumentProjet',
+        data: {
+          documentKey: accuséRéception.formatter(),
+        },
+      });
+
+      if (Option.isSome(documentExistant)) {
+        throw new RéférenceDossierRaccordementDéjàExistantePourLeProjetError();
+      }
 
       await mediator.send<EnregistrerDocumentProjetCommand>({
         type: 'Document.Command.EnregistrerDocumentProjet',
@@ -66,7 +68,7 @@ export const registerTransmettreDemandeComplèteRaccordementUseCase = (
       data: {
         identifiantProjet,
         dateQualification,
-        référenceDossier,
+        référenceDossier: RéférenceDossierRaccordement.convertirEnValueType(référenceDossierValue),
         formatAccuséRéception: accuséRéceptionValue?.format ?? undefined,
         transmisePar,
       },
