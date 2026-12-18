@@ -34,3 +34,9 @@ export class DateRéponseSignéeAntérieureÀDateDemandeRecours extends InvalidO
     super(`La date d'accord du recours ne peut pas être antérieure à la date de la demande`);
   }
 }
+
+export class RecoursNonArchivéError extends InvalidOperationError {
+  constructor() {
+    super("La demande de recours n'est pas archivée");
+  }
+}

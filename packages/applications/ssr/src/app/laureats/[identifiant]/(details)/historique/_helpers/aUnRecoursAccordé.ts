@@ -16,6 +16,8 @@ export const aUnRecoursAccordé = (items: ReadonlyArray<Lauréat.HistoriqueListI
               'RecoursAnnulé-V1',
               'RecoursPasséEnInstruction-V1',
               'RecoursRejeté-V1',
+              'RecoursArchivé-V1',
+              'RecoursDésarchivé-V1',
             ),
           },
           () => false,

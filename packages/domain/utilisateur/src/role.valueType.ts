@@ -571,6 +571,8 @@ const référencielPermissions = {
         accorder: 'Éliminé.Recours.UseCase.AccorderRecours',
         rejeter: 'Éliminé.Recours.UseCase.RejeterRecours',
         passerEnInstruction: 'Éliminé.Recours.UseCase.PasserRecoursEnInstruction',
+        archiver: 'Éliminé.Recours.UseCase.ArchiverRecours',
+        désarchiver: 'Éliminé.Recours.UseCase.DésarchiverRecours',
       },
       command: {
         annuler: 'Éliminé.Recours.Command.AnnulerRecours',
@@ -578,6 +580,8 @@ const référencielPermissions = {
         accorder: 'Éliminé.Recours.Command.AccorderRecours',
         rejeter: 'Éliminé.Recours.Command.RejeterRecours',
         passerEnInstruction: 'Éliminé.Recours.Command.PasserRecoursEnInstruction',
+        archiver: 'Éliminé.Recours.Command.ArchiverRecours',
+        désarchiver: 'Éliminé.Recours.Command.DésarchiverRecours',
       },
     },
   },
@@ -861,6 +865,14 @@ const policies = {
     'passer-en-instruction': [
       référencielPermissions.éliminé.recours.usecase.passerEnInstruction,
       référencielPermissions.éliminé.recours.command.passerEnInstruction,
+    ],
+    archiver: [
+      référencielPermissions.éliminé.recours.usecase.archiver,
+      référencielPermissions.éliminé.recours.command.archiver,
+    ],
+    désarchiver: [
+      référencielPermissions.éliminé.recours.usecase.désarchiver,
+      référencielPermissions.éliminé.recours.command.désarchiver,
     ],
   },
   tâche: {
@@ -1906,6 +1918,8 @@ const dgecPolicies: ReadonlyArray<Policy> = [
   'recours.accorder',
   'recours.rejeter',
   'recours.passer-en-instruction',
+  'recours.archiver',
+  'recours.désarchiver',
 
   // Raccordement
   'raccordement.date-mise-en-service.transmettre',

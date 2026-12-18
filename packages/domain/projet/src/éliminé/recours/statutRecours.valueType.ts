@@ -10,6 +10,7 @@ export const statuts = [
   'demandé',
   'rejeté',
   'en-instruction',
+  'archivé',
   'inconnu',
 ] as const;
 
@@ -26,6 +27,7 @@ export type ValueType<Type extends RawType = RawType> = ReadonlyValueType<{
   estDemandé: () => boolean;
   estEnCours: () => boolean;
   estEnInstruction: () => boolean;
+  estArchivé: () => boolean;
   vérifierQueLeChangementDeStatutEstPossibleEn: (nouveauStatut: ValueType) => void;
 }>;
 
@@ -55,6 +57,9 @@ export const bind = <Type extends RawType = RawType>({
     estEnInstruction() {
       return this.statut === 'en-instruction';
     },
+    estArchivé() {
+      return this.statut === 'archivé';
+    },
     estEnCours() {
       return statutsEnCours.includes(this.statut);
     },
@@ -69,9 +74,11 @@ export const bind = <Type extends RawType = RawType>({
         if (this.estAnnulé()) {
           throw new RecoursDéjàAnnuléError();
         }
-
         if (this.estRejeté()) {
           throw new RecoursDéjàRejetéError();
+        }
+        if (this.estArchivé()) {
+          throw new RecoursArchivéError();
         }
       } else if (nouveauStatut.estAnnulé()) {
         if (this.estAnnulé()) {
@@ -82,6 +89,9 @@ export const bind = <Type extends RawType = RawType>({
         }
         if (this.estRejeté()) {
           throw new RecoursDéjàRejetéError();
+        }
+        if (this.estArchivé()) {
+          throw new RecoursArchivéError();
         }
       } else if (nouveauStatut.estDemandé()) {
         if (this.estAccordé()) {
@@ -103,6 +113,9 @@ export const bind = <Type extends RawType = RawType>({
         if (this.estAnnulé()) {
           throw new RecoursDéjàAnnuléError();
         }
+        if (this.estArchivé()) {
+          throw new RecoursArchivéError();
+        }
       } else if (nouveauStatut.estEnInstruction()) {
         if (this.estAccordé()) {
           throw new RecoursDéjàAccordéError();
@@ -114,6 +127,16 @@ export const bind = <Type extends RawType = RawType>({
 
         if (this.estAnnulé()) {
           throw new RecoursDéjàAnnuléError();
+        }
+        if (this.estArchivé()) {
+          throw new RecoursArchivéError();
+        }
+      } else if (nouveauStatut.estArchivé()) {
+        if (this.estArchivé()) {
+          throw new RecoursDéjàArchivéError();
+        }
+        if (!this.estEnCours()) {
+          throw new RecoursPasEnCoursError();
         }
       }
     },
@@ -140,6 +163,7 @@ export const annulé = convertirEnValueType<'annulé'>('annulé');
 export const demandé = convertirEnValueType<'demandé'>('demandé');
 export const rejeté = convertirEnValueType<'rejeté'>('rejeté');
 export const enInstruction = convertirEnValueType<'en-instruction'>('en-instruction');
+export const archivé = convertirEnValueType<'archivé'>('archivé');
 export const inconnu = convertirEnValueType<'inconnu'>('inconnu');
 
 class StatutRecoursInvalideError extends InvalidOperationError {
@@ -171,5 +195,23 @@ class RecoursEnCoursErreur extends InvalidOperationError {
 class RecoursDéjàAnnuléError extends InvalidOperationError {
   constructor() {
     super(`Le recours a déjà été annulé`);
+  }
+}
+
+class RecoursArchivéError extends InvalidOperationError {
+  constructor() {
+    super('La demande de recours est archivée');
+  }
+}
+
+class RecoursPasEnCoursError extends InvalidOperationError {
+  constructor() {
+    super("La demande de recours n'est pas en cours");
+  }
+}
+
+export class RecoursDéjàArchivéError extends InvalidOperationError {
+  constructor() {
+    super('La demande de recours est déjà archivée');
   }
 }

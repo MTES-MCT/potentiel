@@ -1,6 +1,8 @@
 import { DateTime, Email } from '@potentiel-domain/common';
 import { type IdentifiantProjet, Éliminé } from '@potentiel-domain/projet';
 
+import { ArchiverDemandeFixture } from '../../fixtures/archiverDemande.fixture.js';
+import { DésarchiverDemandeFixture } from '../../fixtures/désarchiverDemande.fixture.js';
 import { AccorderRecoursFixture } from './fixtures/accorderRecours.fixture.js';
 import { AnnulerRecoursFixture } from './fixtures/annulerRecours.fixture.js';
 import { DemanderRecoursFixture } from './fixtures/demanderRecours.fixture.js';
@@ -38,11 +40,26 @@ export class RecoursWord {
     return this.#passerRecoursEnInstructionFixture;
   }
 
+  #archiverDemandeFixture: ArchiverDemandeFixture;
+  get archiverDemandeFixture() {
+    return this.#archiverDemandeFixture;
+  }
+  #désarchiverDemandeFixture: DésarchiverDemandeFixture;
+  get désarchiverDemandeFixture() {
+    return this.#désarchiverDemandeFixture;
+  }
+
+  get estArchivé() {
+    return this.#archiverDemandeFixture.aÉtéCréé && !this.#désarchiverDemandeFixture.aÉtéCréé;
+  }
+
   reinitialiserEnDemande() {
     this.#accorderRecoursFixture = new AccorderRecoursFixture();
     this.#annulerRecoursFixture = new AnnulerRecoursFixture();
     this.#rejeterRecoursFixture = new RejeterRecoursFixture();
     this.#passerRecoursEnInstructionFixture = new PasserRecoursEnInstructionFixture();
+    this.#archiverDemandeFixture = new ArchiverDemandeFixture();
+    this.#désarchiverDemandeFixture = new DésarchiverDemandeFixture();
   }
 
   constructor() {
@@ -51,6 +68,8 @@ export class RecoursWord {
     this.#rejeterRecoursFixture = new RejeterRecoursFixture();
     this.#demanderRecoursFixture = new DemanderRecoursFixture();
     this.#passerRecoursEnInstructionFixture = new PasserRecoursEnInstructionFixture();
+    this.#archiverDemandeFixture = new ArchiverDemandeFixture();
+    this.#désarchiverDemandeFixture = new DésarchiverDemandeFixture();
   }
 
   mapToDemandeRecoursExpected(
@@ -92,7 +111,7 @@ export class RecoursWord {
     }
 
     // Accord
-    if (this.#accorderRecoursFixture.aÉtéCréé) {
+    if (this.#accorderRecoursFixture.aÉtéCréé && !this.#archiverDemandeFixture.aÉtéCréé) {
       expected.demande.accord = {
         accordéLe: DateTime.convertirEnValueType(this.#accorderRecoursFixture.accordéLe),
         accordéPar: Email.convertirEnValueType(this.#accorderRecoursFixture.accordéPar),
@@ -107,7 +126,7 @@ export class RecoursWord {
     }
 
     // Rejet ->
-    if (this.#rejeterRecoursFixture.aÉtéCréé) {
+    if (this.#rejeterRecoursFixture.aÉtéCréé && !this.#archiverDemandeFixture.aÉtéCréé) {
       expected.demande.rejet = {
         rejetéLe: DateTime.convertirEnValueType(this.#rejeterRecoursFixture.rejetéLe),
         rejetéPar: Email.convertirEnValueType(this.#rejeterRecoursFixture.rejetéPar),
@@ -134,19 +153,20 @@ export class RecoursWord {
       statut,
       identifiantProjet,
       dateDemande: DateTime.convertirEnValueType(this.#demanderRecoursFixture.demandéLe),
-      accord: this.#accorderRecoursFixture.aÉtéCréé
-        ? {
-            date: DateTime.convertirEnValueType(this.#accorderRecoursFixture.accordéLe),
-            réponseSignée: Éliminé.Recours.DocumentRecours.recoursAccordé({
-              identifiantProjet: identifiantProjet.formatter(),
-              dateRéponseSignée: this.#accorderRecoursFixture.dateAccord,
-              réponseSignée: this.#accorderRecoursFixture.réponseSignée,
-            }),
-            dateRéponseSignée: DateTime.convertirEnValueType(
-              this.#accorderRecoursFixture.dateAccord,
-            ),
-          }
-        : undefined,
+      accord:
+        this.#accorderRecoursFixture.aÉtéCréé && !this.estArchivé
+          ? {
+              date: DateTime.convertirEnValueType(this.#accorderRecoursFixture.accordéLe),
+              réponseSignée: Éliminé.Recours.DocumentRecours.recoursAccordé({
+                identifiantProjet: identifiantProjet.formatter(),
+                dateRéponseSignée: this.#accorderRecoursFixture.dateAccord,
+                réponseSignée: this.#accorderRecoursFixture.réponseSignée,
+              }),
+              dateRéponseSignée: DateTime.convertirEnValueType(
+                this.#accorderRecoursFixture.dateAccord,
+              ),
+            }
+          : undefined,
     };
 
     return expected;

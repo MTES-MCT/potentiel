@@ -9,8 +9,11 @@ import type { PotentielWorld } from '../../../../potentiel.world.js';
 import { accorderRecours } from './recours.when.js';
 
 EtantDonné(
-  /une demande de recours en cours pour le projet éliminé$/,
-  async function (this: PotentielWorld) {
+  /une (nouvelle )?demande de recours en cours pour le projet éliminé$/,
+  async function (this: PotentielWorld, nouvelle: string | undefined) {
+    if (nouvelle) {
+      this.éliminéWorld.recoursWorld.reinitialiserEnDemande();
+    }
     await créerDemandeRecours.call(this);
   },
 );
@@ -37,8 +40,11 @@ EtantDonné(
 );
 
 EtantDonné(
-  /une demande de recours rejetée pour le projet éliminé/,
-  async function (this: PotentielWorld) {
+  /une (nouvelle )?demande de recours rejetée pour le projet éliminé$/,
+  async function (this: PotentielWorld, nouvelle: string | undefined) {
+    if (nouvelle) {
+      this.éliminéWorld.recoursWorld.reinitialiserEnDemande();
+    }
     await créerDemandeRecours.call(this);
     await créerRejetDemandeRecours.call(this);
   },
@@ -60,6 +66,17 @@ EtantDonné(
   },
 );
 
+EtantDonné(
+  /une (nouvelle )?demande de recours archivée pour le projet éliminé$/,
+  async function (this: PotentielWorld, nouvelle: string | undefined) {
+    if (nouvelle) {
+      this.éliminéWorld.recoursWorld.reinitialiserEnDemande();
+    }
+    await créerDemandeRecours.call(this);
+    await archiverDemandeRecours.call(this);
+  },
+);
+
 async function créerDemandeRecours(this: PotentielWorld, dateDemande?: DateTime.RawType) {
   const identifiantProjet = this.éliminéWorld.identifiantProjet.formatter();
 
@@ -77,6 +94,20 @@ async function créerDemandeRecours(this: PotentielWorld, dateDemande?: DateTime
       raisonValue: raison,
       dateDemandeValue: demandéLe,
       identifiantUtilisateurValue: demandéPar,
+    },
+  });
+}
+
+async function archiverDemandeRecours(this: PotentielWorld) {
+  const fixture = this.éliminéWorld.recoursWorld.archiverDemandeFixture.créer({
+    archivéPar: this.utilisateurWorld.dgecFixture.email,
+  });
+  await mediator.send<Éliminé.Recours.ArchiverRecoursUseCase>({
+    type: 'Éliminé.Recours.UseCase.ArchiverRecours',
+    data: {
+      identifiantProjetValue: this.éliminéWorld.identifiantProjet.formatter(),
+      dateArchivageValue: fixture.archivéLe,
+      identifiantUtilisateurValue: fixture.archivéPar,
     },
   });
 }

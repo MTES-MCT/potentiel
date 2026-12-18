@@ -16,6 +16,8 @@ export const setupRecours = () => {
       'RecoursAnnulé-V1',
       'RecoursRejeté-V1',
       'RecoursPasséEnInstruction-V1',
+      'RecoursArchivé-V1',
+      'RecoursDésarchivé-V1',
       'RebuildTriggered',
     ],
     messageType: 'System.Projector.Eliminé.Recours',

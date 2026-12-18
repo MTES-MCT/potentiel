@@ -14,6 +14,8 @@ import { ActionsList } from '@/components/templates/ActionsList.template';
 import { ColumnPageTemplate } from '@/components/templates/ColumnPage.template';
 import { AccorderRecours } from './accorder/AccorderRecours.form';
 import { annulerRecoursAction } from './annuler/annulerRecours.action';
+import { archiverRecoursAction } from './archiver/archiverRecours.action';
+import { désarchiverRecoursAction } from './archiver/désarchiverRecours.action';
 import { passerRecoursEnInstructionAction } from './passerEnInstruction/passerRecoursEnInstruction.action';
 import { RejeterRecours } from './rejeter/RejeterRecours.form';
 
@@ -21,6 +23,8 @@ export type AvailableRecoursAction =
   | 'accorder'
   | 'rejeter'
   | 'annuler'
+  | 'archiver'
+  | 'désarchiver'
   | 'passer-en-instruction'
   | 'reprendre-instruction';
 
@@ -41,7 +45,7 @@ export const DétailsRecoursPage: FC<DétailsRecoursPageProps> = ({
     heading={<Heading1>Demande de recours</Heading1>}
     leftColumn={
       <>
-        <div className="flex flex-row gap-4">
+        <div className="flex flex-row gap-4 items-center">
           <Heading2>Détails</Heading2>
           <StatutDemandeBadge statut={recours.statut.statut} />
         </div>
@@ -131,6 +135,44 @@ const mapToActionComponents = ({
           description: 'Êtes-vous sûr de vouloir annuler ce recours ?',
         }}
         formValues={{ identifiantProjet }}
+      />
+    )}
+    {actions.includes('archiver') && (
+      <ConfirmationAction
+        label="Archiver"
+        buttonProps={{ priority: 'secondary' }}
+        confirmation={{
+          title: 'Archiver la demande',
+          description: (
+            <p className="flex flex-col gap-2">
+              <span>
+                L'archivage rend cette demande inactive.
+                <br /> Aucune notification ne sera envoyée.
+              </span>
+              <span>Êtes-vous sûr de vouloir archiver cette demande ?</span>
+            </p>
+          ),
+        }}
+        action={archiverRecoursAction}
+        formValues={{
+          identifiantProjet,
+          demandéLe: date.date,
+        }}
+      />
+    )}
+    {actions.includes('désarchiver') && (
+      <ConfirmationAction
+        label="Désarchiver"
+        buttonProps={{ priority: 'secondary' }}
+        confirmation={{
+          title: 'Désarchiver la demande',
+          description: 'Êtes-vous sûr de vouloir désarchiver cette demande ?',
+        }}
+        action={désarchiverRecoursAction}
+        formValues={{
+          identifiantProjet,
+          demandéLe: date.date,
+        }}
       />
     )}
   </ActionsList>

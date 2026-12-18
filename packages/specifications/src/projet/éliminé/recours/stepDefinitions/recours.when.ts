@@ -8,9 +8,12 @@ import { convertFixtureFileToReadableStream } from '#helpers';
 import type { PotentielWorld } from '../../../../potentiel.world.js';
 
 Quand(
-  `le porteur demande le recours pour le projet {lauréat-éliminé}`,
-  async function (this: PotentielWorld, statutProjet: 'lauréat' | 'éliminé') {
+  /le porteur demande (le|un nouveau) recours pour le projet (lauréat|éliminé)/,
+  async function (this: PotentielWorld, etat: string, statutProjet: 'lauréat' | 'éliminé') {
     try {
+      if (etat === 'un nouveau') {
+        this.éliminéWorld.recoursWorld.reinitialiserEnDemande();
+      }
       const { identifiantProjet } =
         statutProjet === 'éliminé' ? this.éliminéWorld : this.lauréatWorld;
 
@@ -125,6 +128,48 @@ Quand(
           identifiantProjetValue: this.éliminéWorld.identifiantProjet.formatter(),
           dateInstructionValue: passéEnInstructionLe,
           identifiantUtilisateurValue: passéEnInstructionPar,
+        },
+      });
+    } catch (error) {
+      this.error = error as Error;
+    }
+  },
+);
+
+Quand(
+  /^la (dgec|dreal) archive (une autre|la) demande de recours$/,
+  async function (this: PotentielWorld, rôle: 'dgec' | 'dreal', _: string) {
+    try {
+      const fixture = this.éliminéWorld.recoursWorld.archiverDemandeFixture.créer({
+        archivéPar: this.utilisateurWorld.récupérerEmailSelonRôle(rôle),
+      });
+      await mediator.send<Éliminé.Recours.ArchiverRecoursUseCase>({
+        type: 'Éliminé.Recours.UseCase.ArchiverRecours',
+        data: {
+          identifiantProjetValue: this.éliminéWorld.identifiantProjet.formatter(),
+          identifiantUtilisateurValue: fixture.archivéPar,
+          dateArchivageValue: fixture.archivéLe,
+        },
+      });
+    } catch (error) {
+      this.error = error as Error;
+    }
+  },
+);
+
+Quand(
+  /^la (dgec|dreal) désarchive la demande de recours$/,
+  async function (this: PotentielWorld, rôle: 'dgec' | 'dreal') {
+    try {
+      const fixture = this.éliminéWorld.recoursWorld.désarchiverDemandeFixture.créer({
+        désarchivéPar: this.utilisateurWorld.récupérerEmailSelonRôle(rôle),
+      });
+      await mediator.send<Éliminé.Recours.DésarchiverRecoursUseCase>({
+        type: 'Éliminé.Recours.UseCase.DésarchiverRecours',
+        data: {
+          identifiantProjetValue: this.éliminéWorld.identifiantProjet.formatter(),
+          identifiantUtilisateurValue: fixture.désarchivéPar,
+          dateDésarchivageValue: fixture.désarchivéLe,
         },
       });
     } catch (error) {

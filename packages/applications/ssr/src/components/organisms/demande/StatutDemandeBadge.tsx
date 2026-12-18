@@ -8,6 +8,7 @@ export type StatutDemandeBadgeProps = {
     | 'accordé'
     | 'rejeté'
     | 'annulé'
+    | 'archivé'
     | 'en-instruction'
     | 'inconnu'
     | 'information-enregistrée'
@@ -24,6 +25,7 @@ const convertStatutDemandeToBadgeSeverityAndLabel: Record<
   accordé: { badgeSeverity: 'success', label: 'Accordé' },
   rejeté: { badgeSeverity: 'warning', label: 'Rejeté' },
   annulé: { badgeSeverity: 'warning', label: 'Annulé' },
+  archivé: { badgeSeverity: undefined, label: 'Archivé' },
   'confirmation-demandée': { badgeSeverity: 'info', label: 'Confirmation demandée' },
   'en-instruction': { badgeSeverity: 'info', label: 'En instruction' },
   'information-enregistrée': { badgeSeverity: 'success', label: 'Information enregistrée' },

@@ -2,6 +2,8 @@
 
 import type { AccorderRecoursUseCase } from './accorder/accorderRecours.usecase.js';
 import type { AnnulerRecoursUseCase } from './annuler/annulerRecours.usecase.js';
+import type { ArchiverRecoursUseCase } from './archiver/archiverRecours.usecase.js';
+import type { DésarchiverRecoursUseCase } from './archiver/désarchiverRecours.usecase.js';
 import type {
   ConsulterDemandeRecoursQuery,
   ConsulterDemandeRecoursReadModel,
@@ -47,12 +49,16 @@ export type {
 export type RecoursUseCase =
   | AccorderRecoursUseCase
   | AnnulerRecoursUseCase
+  | ArchiverRecoursUseCase
+  | DésarchiverRecoursUseCase
   | DemanderRecoursUseCase
   | RejeterRecoursUseCase
   | PasserEnInstructionRecoursUseCase;
 export type {
   AccorderRecoursUseCase,
   AnnulerRecoursUseCase,
+  ArchiverRecoursUseCase,
+  DésarchiverRecoursUseCase,
   DemanderRecoursUseCase,
   PasserEnInstructionRecoursUseCase,
   RejeterRecoursUseCase,
@@ -68,6 +74,8 @@ export type {
   RecoursAccordéV1Event,
 } from './accorder/recoursAccordé.event.js';
 export type { RecoursAnnuléEvent } from './annuler/annulerRecours.event.js';
+export type { RecoursArchivéEvent } from './archiver/recoursArchivé.event.js';
+export type { RecoursDésarchivéEvent } from './archiver/recoursDésarchivé.event.js';
 export type { RecoursDemandéEvent } from './demander/demanderRecours.event.js';
 export type { RecoursPasséEnInstructionEvent } from './instruire/passerRecoursEnInstruction.event.js';
 export type { RecoursEvent } from './recours.event.js';

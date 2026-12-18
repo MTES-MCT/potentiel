@@ -3,7 +3,11 @@ import { assert } from 'chai';
 import { mediator } from 'mediateur';
 
 import { mapToPlainObject } from '@potentiel-domain/core';
-import { type IdentifiantProjet, Éliminé } from '@potentiel-domain/projet';
+import {
+  type ConsulterNombreDemandesÀInstruireQuery,
+  type IdentifiantProjet,
+  Éliminé,
+} from '@potentiel-domain/projet';
 import { Option } from '@potentiel-libraries/monads';
 
 import { expectFileContent, waitForExpect } from '#helpers';
@@ -57,7 +61,7 @@ Alors(`le recours du projet éliminé devrait être accordé`, async function (t
 });
 
 Alors(
-  `la demande de recours du projet éliminé devrait être en instruction`,
+  `le recours du projet éliminé devrait être en instruction`,
   async function (this: PotentielWorld) {
     await waitForExpect(async () =>
       vérifierRecours.call(
@@ -66,6 +70,32 @@ Alors(
         Éliminé.Recours.StatutRecours.enInstruction,
       ),
     );
+  },
+);
+
+Alors(/le recours du projet éliminé devrait être archivé/, async function (this: PotentielWorld) {
+  await waitForExpect(async () =>
+    vérifierRecours.call(
+      this,
+      this.éliminéWorld.identifiantProjet,
+      Éliminé.Recours.StatutRecours.archivé,
+    ),
+  );
+});
+
+Alors(
+  /^la dgec a (\d+) recours à instruire$/,
+  async function (this: PotentielWorld, nombre: string) {
+    await waitForExpect(async () => {
+      const résultat = await mediator.send<ConsulterNombreDemandesÀInstruireQuery>({
+        type: 'Projet.Query.ConsulterNombreDemandesÀInstruire',
+        data: { utilisateur: this.utilisateurWorld.dgecFixture.email, autoritéCompétente: 'dgec' },
+      });
+      const recours = résultat.find((item) => item.domain === 'recours');
+      assert.exists(recours);
+      assert.equal(Number(recours.total), Number(nombre));
+      assert.equal(Number(recours.new), Number(nombre));
+    });
   },
 );
 
@@ -109,6 +139,10 @@ async function vérifierRecours(
     demandeRecours.demande.pièceJustificative,
     this.éliminéWorld.recoursWorld.demanderRecoursFixture.pièceJustificative,
   );
+
+  if (this.éliminéWorld.recoursWorld.estArchivé) {
+    return;
+  }
 
   if (this.éliminéWorld.recoursWorld.accorderRecoursFixture.aÉtéCréé) {
     assert(demandeRecours.demande.accord, `L'accord de recours est absent`);
