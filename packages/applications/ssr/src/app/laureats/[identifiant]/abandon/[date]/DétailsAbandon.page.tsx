@@ -11,6 +11,7 @@ import { FormattedDate } from '@/components/atoms/FormattedDate';
 import { DownloadDocument } from '@/components/atoms/form/document';
 import { Heading2 } from '@/components/atoms/headings';
 import { DisplayRaisonChangement } from '@/components/atoms/historique/DisplayRaisonChangement';
+import { ConfirmationAction } from '@/components/organisms/ConfirmationAction';
 import { TitrePageDemande } from '@/components/organisms/demande/TitrePageDemande';
 import { Timeline, type TimelineItemProps } from '@/components/organisms/timeline';
 import { ActionsList } from '@/components/templates/ActionsList.template';
@@ -20,13 +21,13 @@ import {
   TransmettrePreuveRecandidatureForm,
   type TransmettrePreuveRecandidatureFormProps,
 } from '../transmettre-preuve-recandidature/TransmettrePreuveRecandidature.form';
+import { AlerteAnnulationPPA } from './AlerteAnnulationPPA';
 import { AccorderAbandonAvecRecandidatureForm } from './accorder/AccorderAbandonAvecRecandidature.form';
 import { AccorderAbandonSansRecandidatureForm } from './accorder/AccorderAbandonSansRecandidature.form';
-import { AnnulerAbandonForm } from './annuler/AnnulerAbandon.form';
-import { ConfirmerAbandonForm } from './confirmer/ConfirmerAbandon.form';
-import { DemanderConfirmationAbandonForm } from './demanderConfirmation/DemanderConfirmationAbandon.form';
+import { annulerAbandonAction } from './annuler/annulerAbandon.action';
+import { confirmerAbandonAction } from './confirmer/confirmerAbandon.action';
 import { InfoBoxMainlevéeSiAbandonAccordé } from './InfoBoxMainlevéeSiAbandonAccordé';
-import { PasserAbandonEnInstructionForm } from './passerEnInstruction/PasserAbandonEnInstruction.form';
+import { passerAbandonEnInstructionAction } from './passerEnInstruction/passerAbandonEnInstruction.action';
 import { RejeterAbandonForm } from './rejeter/RejeterAbandon.form';
 
 type AvailableActions = Array<
@@ -169,15 +170,31 @@ const mapToActionComponents = ({
 
   return (
     <ActionsList actionsListLength={actions.length}>
-      {(actions.includes('passer-en-instruction') || actions.includes('reprendre-instruction')) && (
-        <PasserAbandonEnInstructionForm
-          identifiantProjet={identifiantProjet}
-          estUneReprise={actions.includes('reprendre-instruction')}
+      {actions.includes('passer-en-instruction') && (
+        <ConfirmationAction
+          action={passerAbandonEnInstructionAction}
+          label="Instruire"
+          buttonProps={{ priority: 'secondary' }}
+          confirmation={{
+            title: "Passer l'abandon en instruction",
+            description: 'Êtes-vous sûr de vouloir passer cet abandon en instruction ?',
+          }}
+          formValues={{ identifiantProjet }}
         />
       )}
-      {actions.includes('demander-confirmation') && (
-        <DemanderConfirmationAbandonForm identifiantProjet={identifiantProjet} />
+      {actions.includes('reprendre-instruction') && (
+        <ConfirmationAction
+          action={passerAbandonEnInstructionAction}
+          label="Reprendre l'instruction"
+          buttonProps={{ priority: 'secondary' }}
+          confirmation={{
+            title: "Reprendre l'instruction de l'abandon",
+            description: "Êtes-vous sûr de vouloir reprendre l'instruction de l'abandon ?",
+          }}
+          formValues={{ identifiantProjet }}
+        />
       )}
+
       {actions.includes('accorder-avec-recandidature') && (
         <AccorderAbandonAvecRecandidatureForm
           identifiantProjet={identifiantProjet}
@@ -203,7 +220,16 @@ const mapToActionComponents = ({
         />
       )}
       {actions.includes('confirmer') && (
-        <ConfirmerAbandonForm identifiantProjet={identifiantProjet} />
+        <ConfirmationAction
+          action={confirmerAbandonAction}
+          label="Confirmer"
+          buttonProps={{ priority: 'secondary' }}
+          confirmation={{
+            title: "Confirmer l'abandon",
+            description: 'Êtes-vous sûr de vouloir confirmer cet abandon ?',
+          }}
+          formValues={{ identifiantProjet }}
+        />
       )}
       {actions.includes('transmettre-preuve-recandidature') && (
         <TransmettrePreuveRecandidatureForm
@@ -212,9 +238,20 @@ const mapToActionComponents = ({
         />
       )}
       {actions.includes('annuler') && (
-        <AnnulerAbandonForm
-          identifiantProjet={identifiantProjet}
-          ppaSignaléLorsDeLaDemandeEtToujoursActif={ppaSignaléLorsDeLaDemandeEtToujoursActif}
+        <ConfirmationAction
+          action={annulerAbandonAction}
+          label="Annuler"
+          buttonProps={{ priority: 'secondary' }}
+          confirmation={{
+            title: "Annuler l'abandon",
+            description: (
+              <>
+                <p className="mt-3">Êtes-vous sûr de vouloir annuler cet abandon ?</p>
+                {ppaSignaléLorsDeLaDemandeEtToujoursActif && <AlerteAnnulationPPA />}
+              </>
+            ),
+          }}
+          formValues={{ identifiantProjet }}
         />
       )}
     </ActionsList>

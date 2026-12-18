@@ -10,7 +10,8 @@ import { FormattedDate } from '@/components/atoms/FormattedDate';
 import { DownloadDocument } from '@/components/atoms/form/document/DownloadDocument';
 import { TertiaryLink } from '@/components/atoms/form/TertiaryLink';
 import { Heading3 } from '@/components/atoms/headings';
-import { SupprimerDossierDuRaccordement } from '../(supprimer)/SupprimerDossierDuRaccordement';
+import { ConfirmationAction } from '@/components/organisms/ConfirmationAction';
+import { supprimerDossierDuRaccordementAction } from '../(supprimer)/supprimerDossierDuRaccordement.action';
 import { SupprimerDocumentForm } from '../[reference]/document/[type]/supprimer/SupprimerDocument.form';
 import { BadgeDossierRaccordement } from './BadgeDossierRaccordement';
 import { FormatFichierInvalide } from './FormatFichierInvalide';
@@ -77,9 +78,15 @@ export const DossierRaccordement: FC<DossierProps> = ({
       </ul>
       {peutSupprimerDossier && (
         <div className="mt-auto">
-          <SupprimerDossierDuRaccordement
-            identifiantProjet={identifiantProjet}
-            référenceDossier={référence}
+          <ConfirmationAction
+            action={supprimerDossierDuRaccordementAction}
+            label="Supprimer le dossier"
+            buttonProps={{ priority: 'tertiary', className: 'mt-4' }}
+            confirmation={{
+              title: `Supprimer le dossier ${référence} du raccordement`,
+              description: `Êtes-vous sûr de vouloir supprimer le dossier ${référence} du raccordement ?`,
+            }}
+            formValues={{ identifiantProjet, referenceDossier: référence }}
           />
         </div>
       )}

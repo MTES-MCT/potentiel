@@ -1,11 +1,11 @@
 import { Button } from '@codegouvfr/react-dsfr/Button';
 import Notice from '@codegouvfr/react-dsfr/Notice';
-import { type FC, useState } from 'react';
+import type { FC } from 'react';
 
 import { Routes } from '@potentiel-applications/routes';
 import { Période } from '@potentiel-domain/periode';
 
-import { ModalWithForm } from '@/components/molecules/ModalWithForm';
+import { ConfirmationAction } from '@/components/organisms/ConfirmationAction';
 import { notifierPériodeAction } from '../notifierPériode.action';
 
 export type DétailPériodeActionsProps = {
@@ -38,7 +38,6 @@ export const DétailPériodeActions = ({
     <div className="absolute bottom-0 md:relative md:flex ml-auto flex-col gap-4">
       {peutÊtreNotifiée && (
         <NotifyButton
-          identifiantPériode={identifiantPériode}
           appelOffres={appelOffre}
           période={période}
           nombreDeCandidatsRestantÀNotifier={nombreDeCandidatsRestantÀNotifier}
@@ -94,7 +93,6 @@ export const DétailPériodeActions = ({
 };
 
 type NotifyButtonProps = {
-  identifiantPériode: string;
   appelOffres: string;
   période: string;
   nombreDeCandidatsRestantÀNotifier?: number;
@@ -102,56 +100,46 @@ type NotifyButtonProps = {
 };
 
 const NotifyButton: FC<NotifyButtonProps> = ({
-  identifiantPériode,
   nombreDeCandidatsRestantÀNotifier,
   nombreDeProjetsEnErreur,
   appelOffres,
   période,
 }) => {
-  const [isOpen, setIsOpen] = useState(false);
   return (
-    <>
-      <Button priority="primary" onClick={() => setIsOpen(true)}>
-        {nombreDeCandidatsRestantÀNotifier
+    <ConfirmationAction
+      action={notifierPériodeAction}
+      buttonProps={{ priority: 'primary' }}
+      label={
+        nombreDeCandidatsRestantÀNotifier
           ? nombreDeCandidatsRestantÀNotifier === 1
             ? `Notifier le candidat restant`
             : `Notifier les ${nombreDeCandidatsRestantÀNotifier} candidats restants`
           : nombreDeProjetsEnErreur
             ? 'Notifier les candidats importés'
-            : 'Notifier tous les candidats'}
-      </Button>
-
-      <ModalWithForm
-        id={`notifier-période-${identifiantPériode}`}
-        title="Notifier la période"
-        isOpen={isOpen}
-        onClose={() => setIsOpen(false)}
-        form={{
-          id: 'notifier-periode-form',
-          action: notifierPériodeAction,
-          omitMandatoryFieldsLegend: true,
-          children: (
-            <>
-              {!!nombreDeProjetsEnErreur && (
-                <Notice
-                  title={
-                    nombreDeProjetsEnErreur === 1
-                      ? "Une candidature n'a pas pu être importée."
-                      : `${nombreDeProjetsEnErreur} candidatures n'ont pas pu être importées.`
-                  }
-                  severity="warning"
-                ></Notice>
-              )}
-              <p className="mt-3">
-                Êtes-vous sûr de vouloir notifier la période {période} de l'appel d'offres{' '}
-                {appelOffres} ?
-              </p>
-              <input type={'hidden'} value={appelOffres} name="appelOffre" />
-              <input type={'hidden'} value={période} name="periode" />
-            </>
-          ),
-        }}
-      />
-    </>
+            : 'Notifier tous les candidats'
+      }
+      confirmation={{
+        title: 'Notifier la période',
+        description: (
+          <>
+            {!!nombreDeProjetsEnErreur && (
+              <Notice
+                title={
+                  nombreDeProjetsEnErreur === 1
+                    ? "Une candidature n'a pas pu être importée."
+                    : `${nombreDeProjetsEnErreur} candidatures n'ont pas pu être importées.`
+                }
+                severity="warning"
+              ></Notice>
+            )}
+            <p className="mt-3">
+              Êtes-vous sûr de vouloir notifier la période {période} de l'appel d'offres{' '}
+              {appelOffres} ?
+            </p>
+          </>
+        ),
+      }}
+      formValues={{ appelOffre: appelOffres, periode: période }}
+    />
   );
 };
