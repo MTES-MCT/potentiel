@@ -143,7 +143,15 @@ const mapToActionComponents = ({
         buttonProps={{ priority: 'secondary' }}
         confirmation={{
           title: 'Archiver la demande',
-          description: 'Êtes-vous sûr de vouloir archiver cette demande ?',
+          description: (
+            <p className="flex flex-col gap-2">
+              <span>
+                L'archivage rend cette demande inactive.
+                <br /> Aucune notification ne sera envoyée.
+              </span>
+              <span>Êtes-vous sûr de vouloir archiver cette demande ?</span>
+            </p>
+          ),
         }}
         action={archiverRecoursAction}
         formValues={{
