@@ -42,6 +42,8 @@ export default async function Page(props: PageProps) {
         return notFound();
       }
 
+      // on a besoin du recours actuel uniquement si le recours est archivé,
+      // afin de vérifier si c'est la dernière demande
       const recoursActuel = recours.statut.estArchivé()
         ? await mediator.send<Éliminé.Recours.ConsulterRecoursQuery>({
             type: 'Éliminé.Recours.Query.ConsulterRecours',
