@@ -1,7 +1,7 @@
 import { mediator } from 'mediateur';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { match, P } from 'ts-pattern';
+import { match } from 'ts-pattern';
 
 import { mapToPlainObject } from '@potentiel-domain/core';
 import { IdentifiantProjet, type Éliminé } from '@potentiel-domain/projet';
@@ -49,11 +49,6 @@ export default async function Page(props: PageProps) {
         },
       });
 
-      const utilisateurEstInstructeur =
-        recours.demande.instruction?.passéEnInstructionPar.estÉgaleÀ(
-          utilisateur.identifiantUtilisateur,
-        );
-
       return (
         <DétailsRecoursPage
           recours={mapToPlainObject(recours)}
@@ -61,7 +56,6 @@ export default async function Page(props: PageProps) {
           actions={mapToActions({
             role: utilisateur.rôle.nom,
             statut: recours.statut.statut,
-            utilisateurEstInstructeur,
           })}
           historique={historique.items.map((item) =>
             mapToRecoursTimelineItemProps(
@@ -78,7 +72,6 @@ export default async function Page(props: PageProps) {
 type MapToActionsProps = {
   role: Role.RawType;
   statut: Éliminé.Recours.StatutRecours.RawType;
-  utilisateurEstInstructeur?: boolean;
 };
 
 const mapToActions = (props: MapToActionsProps) =>
@@ -86,22 +79,22 @@ const mapToActions = (props: MapToActionsProps) =>
     .returnType<ReadonlyArray<AvailableRecoursAction>>()
     .with(
       {
-        role: P.union('dgec', 'dgec-validateur'),
+        role: 'dgec',
+        statut: 'demandé',
+      },
+      {
+        role: 'dgec-validateur',
         statut: 'demandé',
       },
       () => ['accorder', 'rejeter', 'passer-en-instruction'],
     )
     .with(
       {
-        role: P.union('dgec', 'dgec-validateur'),
+        role: 'dgec',
         statut: 'en-instruction',
-        utilisateurEstInstructeur: true,
       },
-      () => ['accorder', 'rejeter'],
-    )
-    .with(
       {
-        role: P.union('dgec', 'dgec-validateur'),
+        role: 'dgec-validateur',
         statut: 'en-instruction',
       },
       () => ['accorder', 'rejeter', 'reprendre-instruction'],
@@ -109,7 +102,11 @@ const mapToActions = (props: MapToActionsProps) =>
     .with(
       {
         role: 'porteur-projet',
-        statut: P.union('demandé', 'en-instruction'),
+        statut: 'demandé',
+      },
+      {
+        role: 'porteur-projet',
+        statut: 'en-instruction',
       },
       () => ['annuler'],
     )
