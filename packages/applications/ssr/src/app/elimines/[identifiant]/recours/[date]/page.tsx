@@ -58,6 +58,11 @@ export default async function Page(props: PageProps) {
         },
       });
 
+      const utilisateurEstInstructeur =
+        recours.demande.instruction?.passéEnInstructionPar.estÉgaleÀ(
+          utilisateur.identifiantUtilisateur,
+        );
+
       return (
         <DétailsRecoursPage
           recours={mapToPlainObject(recours)}
@@ -68,6 +73,7 @@ export default async function Page(props: PageProps) {
             estDernièreDemande:
               Option.isSome(recoursActuel) &&
               recoursActuel.dateDemande.estÉgaleÀ(recours.demande.demandéLe),
+            utilisateurEstInstructeur,
           })}
           historique={historique.items.map((item) =>
             mapToRecoursTimelineItemProps(
@@ -85,55 +91,38 @@ type MapToActionsProps = {
   rôle: Role.ValueType;
   statut: Éliminé.Recours.StatutRecours.RawType;
   estDernièreDemande: boolean;
+  utilisateurEstInstructeur?: boolean;
 };
 
-const mapToActions = ({
-  rôle,
-  statut,
-  estDernièreDemande,
-}: MapToActionsProps): ReadonlyArray<AvailableRecoursAction> => {
-  const actions = match({ role: rôle.nom, statut: statut })
+const mapToActions = (props: MapToActionsProps): AvailableRecoursAction[] => {
+  const actions = match(props)
     .returnType<AvailableRecoursAction[]>()
+    .with({ statut: 'demandé' }, () => [
+      'accorder',
+      'rejeter',
+      'passer-en-instruction',
+      'annuler',
+      'archiver',
+    ])
     .with(
       {
-        role: 'dgec',
-        statut: 'demandé',
+        statut: 'en-instruction',
       },
-      {
-        role: 'dgec-validateur',
-        statut: 'demandé',
-      },
-      () => ['accorder', 'rejeter', 'passer-en-instruction'],
+      () => ['accorder', 'rejeter', 'annuler', 'archiver'],
     )
     .with(
       {
-        role: 'dgec',
         statut: 'en-instruction',
+        utilisateurEstInstructeur: true,
       },
-      {
-        role: 'dgec-validateur',
-        statut: 'en-instruction',
-      },
-      () => ['accorder', 'rejeter', 'reprendre-instruction'],
+      () => ['accorder', 'rejeter', 'annuler', 'archiver', 'reprendre-instruction'],
     )
-    .with(
-      {
-        role: 'porteur-projet',
-        statut: 'demandé',
-      },
-      {
-        role: 'porteur-projet',
-        statut: 'en-instruction',
-      },
-      () => ['annuler'],
-    )
+    .with({ statut: 'archivé', estDernièreDemande: true }, () => ['désarchiver'])
     .otherwise(() => []);
 
-  if (statut === 'archivé' && estDernièreDemande && rôle.aLaPermission('recours.désarchiver')) {
-    actions.push('désarchiver');
-  }
-  if (rôle.aLaPermission('recours.archiver') && ['demandé', 'en-instruction'].includes(statut)) {
-    actions.push('archiver');
-  }
-  return actions;
+  return actions.filter((action) =>
+    props.rôle.aLaPermission(
+      action === 'reprendre-instruction' ? 'recours.passer-en-instruction' : `recours.${action}`,
+    ),
+  );
 };
