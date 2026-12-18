@@ -7,15 +7,16 @@ import { mapToPlainObject, type PlainType } from '@potentiel-domain/core';
 import { IdentifiantProjet, Lauréat } from '@potentiel-domain/projet';
 
 import { Heading2 } from '@/components/atoms/headings';
+import { ConfirmationAction } from '@/components/organisms/ConfirmationAction';
 import { TitrePageDemande } from '@/components/organisms/demande/TitrePageDemande';
 import { Timeline, type TimelineItemProps } from '@/components/organisms/timeline';
 import { ActionsList } from '@/components/templates/ActionsList.template';
 import { ColumnPageTemplate } from '@/components/templates/ColumnPage.template';
 import { InfoBoxDemandeDélai } from '../InfoBoxDemandeDélai';
 import { AccorderDemandeDélaiForm } from './accorder/AccorderDemandeDélai.form';
-import { AnnulerDemandeDélaiForm } from './annuler/AnnulerDemandeDélai.form';
+import { annulerDemandeDélaiAction } from './annuler/annulerDemandeDélai.action';
 import { DétailsDemandeDélai } from './DétailsDemandeDélai';
-import { PasserEnInstructionDemandeDélaiForm } from './passer-en-instruction/PasserEnInstructionDemandeDélai.form';
+import { passerEnInstructionDemandeDélaiAction } from './passer-en-instruction/passerEnInstructionDemandeDélai.action';
 import { RejeterDemandeDélaiForm } from './rejeter/RejeterDemandeDélai.form';
 
 export type DemandeDélaiActions =
@@ -99,11 +100,34 @@ const mapToActionComponents = ({
   motifsDisponibles,
 }: MapToActionsComponentsProps) => (
   <ActionsList actionsListLength={actions.length}>
-    {(actions.includes('passer-en-instruction') || actions.includes('reprendre-instruction')) && (
-      <PasserEnInstructionDemandeDélaiForm
-        identifiantProjet={identifiantProjet.formatter()}
-        estUneReprise={actions.includes('reprendre-instruction')}
-        dateDemande={dateDemande.formatter()}
+    {actions.includes('passer-en-instruction') && (
+      <ConfirmationAction
+        action={passerEnInstructionDemandeDélaiAction}
+        label="Instruire"
+        buttonProps={{ priority: 'secondary' }}
+        confirmation={{
+          title: 'Passer la demande de délai en instruction',
+          description: 'Êtes-vous sûr de vouloir passer la demande de délai en instruction ?',
+        }}
+        formValues={{
+          identifiantProjet: identifiantProjet.formatter(),
+          dateDemande: dateDemande.formatter(),
+        }}
+      />
+    )}
+    {actions.includes('reprendre-instruction') && (
+      <ConfirmationAction
+        action={passerEnInstructionDemandeDélaiAction}
+        label="Reprendre l'instruction"
+        buttonProps={{ priority: 'secondary' }}
+        confirmation={{
+          title: "Reprendre l'instruction de la demande de délai",
+          description: "Êtes-vous sûr de vouloir reprendre l'instruction de la demande de délai ?",
+        }}
+        formValues={{
+          identifiantProjet: identifiantProjet.formatter(),
+          dateDemande: dateDemande.formatter(),
+        }}
       />
     )}
     {actions.includes('accorder') && (
@@ -123,7 +147,6 @@ const mapToActionComponents = ({
         motif={motif.motif}
       />
     )}
-
     {actions.includes('corriger') && (
       <Button
         linkProps={{
@@ -135,9 +158,18 @@ const mapToActionComponents = ({
       </Button>
     )}
     {actions.includes('annuler') && (
-      <AnnulerDemandeDélaiForm
-        identifiantProjet={identifiantProjet.formatter()}
-        dateDemande={dateDemande.formatter()}
+      <ConfirmationAction
+        action={annulerDemandeDélaiAction}
+        label="Annuler"
+        buttonProps={{ priority: 'secondary' }}
+        confirmation={{
+          title: 'Annuler la demande de délai',
+          description: 'Êtes-vous sûr de vouloir annuler la demande de délai ?',
+        }}
+        formValues={{
+          identifiantProjet: identifiantProjet.formatter(),
+          dateDemande: dateDemande.formatter(),
+        }}
       />
     )}
   </ActionsList>
