@@ -76,11 +76,6 @@ Alors(
 Alors(
   /le (précédent )?recours du projet éliminé devrait être archivé/,
   async function (this: PotentielWorld, précédente: string) {
-    console.log(
-      'Précédente',
-      précédente,
-      this.éliminéWorld.recoursWorld.demanderRecoursFixture.demandéLePrécédent,
-    );
     await waitForExpect(async () =>
       vérifierRecours.call(
         this,
