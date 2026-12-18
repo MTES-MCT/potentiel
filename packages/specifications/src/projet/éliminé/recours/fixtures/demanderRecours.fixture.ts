@@ -26,12 +26,6 @@ export class DemanderRecoursFixture
     return this.#demandéLe;
   }
 
-  #demandéLePrécédent?: string;
-
-  get demandéLePrécédent(): string | undefined {
-    return this.#demandéLePrécédent;
-  }
-
   #demandéPar!: string;
 
   get demandéPar(): string {
@@ -53,7 +47,6 @@ export class DemanderRecoursFixture
       ...partialData,
     };
 
-    this.#demandéLePrécédent = this.aÉtéCréé ? this.#demandéLe : undefined;
     this.#demandéLe = fixture.demandéLe;
     this.#demandéPar = fixture.demandéPar;
     this.#raison = fixture.raison;
