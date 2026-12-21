@@ -5,13 +5,14 @@ import type { LoadAggregate } from '@potentiel-domain/core';
 import type { IdentifiantProjet } from '@potentiel-domain/projet';
 
 import { NotificationAggregate } from '../notification.aggregate.js';
+import type { NotificationEventType } from '../saga/notification.saga.js';
 
 export type AjouterNotificationCommand = Message<
   'Notification.Command.Ajouter',
   {
     identifiantUtilisateur: Email.ValueType;
     domaine: string;
-    eventType: string;
+    eventType: NotificationEventType;
     identifiantProjet: IdentifiantProjet.ValueType;
     date: DateTime.ValueType;
   }

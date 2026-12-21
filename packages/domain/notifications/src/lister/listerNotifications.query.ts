@@ -5,6 +5,7 @@ import { type Joined, type List, type RangeOptions, Where } from '@potentiel-dom
 import { IdentifiantProjet, type Lauréat } from '@potentiel-domain/projet';
 
 import type { NotificationEntity } from '../notification.entity.js';
+import type { NotificationEventType } from '../saga/notification.saga.js';
 
 export type ListerNotificationsItemReadModel = {
   identifiantUtilisateur: Email.ValueType;
@@ -27,7 +28,7 @@ export type ListerNotificationsQuery = Message<
   'Notification.Query.ListerNotifications',
   {
     identifiantUtilisateur: Email.RawType;
-    eventType?: Array<string>;
+    eventType?: Array<NotificationEventType>;
     appelOffre?: Array<string>;
     nomProjet?: string;
     estLue?: boolean;
@@ -56,7 +57,7 @@ export const registerListerNotificationsQuery = ({ list }: ListerNotificationsDe
     } = await list<NotificationEntity, Lauréat.LauréatEntity>('notification', {
       where: {
         identifiantUtilisateur: Where.equal(identifiantUtilisateur),
-        domaine: eventType?.length ? Where.matchAny(eventType) : undefined,
+        eventType: eventType?.length ? Where.matchAny(eventType) : undefined,
         estLue:
           estLue === true ? Where.equal(true) : estLue === false ? Where.equalNull() : undefined,
       },

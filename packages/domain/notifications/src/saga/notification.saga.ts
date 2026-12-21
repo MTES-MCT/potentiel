@@ -32,6 +32,8 @@ export const subscriptionEventTypes = [
   'ChangementInstallateurEnregistré-V1',
 ] as const satisfies ReadonlyArray<SubscriptionEvent['type']>;
 
+export type NotificationEventType = (typeof subscriptionEventTypes)[number];
+
 export type Execute = Message<'System.Notification.Saga.Execute', SubscriptionEvent>;
 
 const notificationAjoutéeHandler = async ({

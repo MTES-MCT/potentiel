@@ -9,9 +9,10 @@ import type { NotificationMarquéeLueEvent } from './lire/marquerNotificationLue
 import type { MarquerNotificationLueOptions } from './lire/marquerNotificationLue.options.js';
 import { NotificationDéjàLueError, NotificationInexistanteError } from './notification.error.js';
 import type { NotificationEvent } from './notification.event.js';
+import type { NotificationEventType } from './saga/notification.saga.js';
 
 export class NotificationAggregate extends AbstractAggregate<NotificationEvent, 'notification'> {
-  #notifications = new Map<string, { lue: boolean; eventType: string }>();
+  #notifications = new Map<string, { lue: boolean; eventType: NotificationEventType }>();
 
   get identifiantUtilisateur() {
     return Email.convertirEnValueType(this.aggregateId.split('|')[1]);
