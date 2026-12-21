@@ -4,38 +4,24 @@ import type { Role } from '@potentiel-domain/utilisateur';
 
 import type { DossierEtapeAction } from '../../../(dossier-de-raccordement)/components/DossierRaccordement';
 
-type GetDemandeComplèteDeRaccordementActionsProps = {
+type ÉtatDossierProps = {
+  dossierAvecDCRComplète: boolean;
+  dossierEnService: boolean;
+  projetAchevé: boolean;
+};
+
+export type GetDemandeComplèteDeRaccordementActionsProps = ÉtatDossierProps & {
   rôle: Role.ValueType;
   dossier: Lauréat.Raccordement.ConsulterDossierRaccordementReadModel;
-  estProjetAchevé: boolean;
 };
-
-type État = 'enCours' | 'enService' | 'projetAchevé';
-
-const getÉtatDossier = (dossierEstEnService: boolean, projetEstAchevé: boolean): État =>
-  projetEstAchevé ? 'projetAchevé' : dossierEstEnService ? 'enService' : 'enCours';
-
-const permissionModifierRéférenceDossierParÉtat: Record<État, Role.Policy> = {
-  enCours: 'raccordement.référence-dossier.modifier',
-  enService: 'raccordement.référence-dossier.modifier-après-mise-en-service',
-  projetAchevé: 'raccordement.référence-dossier.modifier-après-achèvement',
-};
-
-const permissionModifierDCRParÉtat: Record<État, Role.Policy> = {
-  enCours: 'raccordement.demande-complète-raccordement.modifier',
-  enService: 'raccordement.demande-complète-raccordement.modifier-après-mise-en-service',
-  projetAchevé: 'raccordement.demande-complète-raccordement.modifier-après-achèvement',
-};
-
 export const getDemandeComplèteDeRaccordementActions = ({
   rôle,
   dossier,
-  estProjetAchevé,
+  ...étatDossier
 }: GetDemandeComplèteDeRaccordementActionsProps): Array<DossierEtapeAction> => {
-  const état = getÉtatDossier(!!dossier.dateMiseEnService, estProjetAchevé);
   const actions: Array<DossierEtapeAction> = [];
 
-  if (rôle.aLaPermission(permissionModifierRéférenceDossierParÉtat[état])) {
+  if (aToutesLesPermissions(rôle, getPermissionsModifierRéférence(étatDossier))) {
     actions.push({
       label: 'Corriger la référence du dossier',
       href: Routes.Raccordement.corrigerRéférenceDossier(
@@ -45,7 +31,7 @@ export const getDemandeComplèteDeRaccordementActions = ({
     });
   }
 
-  if (rôle.aLaPermission(permissionModifierDCRParÉtat[état])) {
+  if (aToutesLesPermissions(rôle, getPermissionsModifierDCR(étatDossier))) {
     actions.push({
       href: Routes.Raccordement.modifierDemandeComplèteRaccordement(
         dossier.identifiantProjet.formatter(),
@@ -57,3 +43,34 @@ export const getDemandeComplèteDeRaccordementActions = ({
 
   return actions;
 };
+
+// cf. modifierRéférenceDemandeComplèteDeRaccordement.feature
+const getPermissionsModifierRéférence = ({
+  dossierEnService,
+  projetAchevé,
+}: ÉtatDossierProps): Array<Role.Policy> => [
+  'raccordement.référence-dossier.modifier',
+  ...(dossierEnService
+    ? (['raccordement.référence-dossier.modifier-après-mise-en-service'] as const)
+    : []),
+  ...(projetAchevé ? (['raccordement.référence-dossier.modifier-après-achèvement'] as const) : []),
+];
+
+// les restrictions après mise en service / achèvement ne s'appliquent qu'à une DCR complète
+// cf. modifierDemandeComplèteDeRaccordement.feature
+const getPermissionsModifierDCR = ({
+  dossierAvecDCRComplète,
+  dossierEnService,
+  projetAchevé,
+}: ÉtatDossierProps): Array<Role.Policy> => [
+  'raccordement.demande-complète-raccordement.modifier',
+  ...(dossierAvecDCRComplète && dossierEnService
+    ? (['raccordement.demande-complète-raccordement.modifier-après-mise-en-service'] as const)
+    : []),
+  ...(dossierAvecDCRComplète && projetAchevé
+    ? (['raccordement.demande-complète-raccordement.modifier-après-achèvement'] as const)
+    : []),
+];
+
+const aToutesLesPermissions = (rôle: Role.ValueType, permissions: Array<Role.Policy>) =>
+  permissions.every((permission) => rôle.aLaPermission(permission));

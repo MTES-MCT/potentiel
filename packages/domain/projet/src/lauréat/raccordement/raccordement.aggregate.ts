@@ -1177,22 +1177,22 @@ export class RaccordementAggregate extends AbstractAggregate<
       throw new AucuneModificationApportéeError();
     }
 
-    if (
-      dossierEnService &&
-      dcrComplète &&
-      !rôle.aLaPermission(
-        'raccordement.demande-complète-raccordement.modifier-après-mise-en-service',
-      )
-    ) {
-      throw new DemandeComplèteRaccordementNonModifiableCarDossierMisEnServiceError();
-    }
+    if (dcrComplète) {
+      if (
+        dossierEnService &&
+        !rôle.aLaPermission(
+          'raccordement.demande-complète-raccordement.modifier-après-mise-en-service',
+        )
+      ) {
+        throw new DemandeComplèteRaccordementNonModifiableCarDossierMisEnServiceError();
+      }
 
-    if (
-      dcrComplète &&
-      this.lauréat.statut.estAchevé() &&
-      !rôle.aLaPermission('raccordement.demande-complète-raccordement.modifier-après-achèvement')
-    ) {
-      throw new ChangementImpossibleCarProjetAchevéError();
+      if (
+        this.lauréat.statut.estAchevé() &&
+        !rôle.aLaPermission('raccordement.demande-complète-raccordement.modifier-après-achèvement')
+      ) {
+        throw new ChangementImpossibleCarProjetAchevéError();
+      }
     }
 
     const demandeComplèteRaccordementModifiée: DemandeComplèteRaccordementModifiéeEvent = {
