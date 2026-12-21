@@ -7,13 +7,14 @@ import { AppelOffre } from '@potentiel-domain/appel-offre';
 import { DateTime } from '@potentiel-domain/common';
 import type { DéfinirFiltresUtilisateurUseCase } from '@potentiel-domain/utilisateur';
 
+import { parseToArray } from '@/app/_helpers/optionalStringArray';
 import { transformToEnumArray } from '@/app/_helpers/transformToEnumArray';
 import { type FormAction, type FormState, formAction } from '@/utils/formAction';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 
 const schema = zod.object({
   technologie: transformToEnumArray(zod.enum(AppelOffre.technologies)),
-  cycle: transformToEnumArray(zod.enum(AppelOffre.cycles)),
+  appelOffre: zod.preprocess(parseToArray, zod.array(zod.string())),
 });
 
 export type DéfinirFiltresFormKeys = keyof zod.infer<typeof schema>;

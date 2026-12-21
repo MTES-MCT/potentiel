@@ -2,6 +2,7 @@ import { faker } from '@faker-js/faker';
 
 import { AppelOffre } from '@potentiel-domain/appel-offre';
 import { DateTime } from '@potentiel-domain/common';
+import { appelsOffreData } from '@potentiel-domain/inmemory-referential';
 import type { UserFiltersType } from '@potentiel-domain/utilisateur';
 
 import type { Fixture } from '../../fixture.js';
@@ -43,7 +44,7 @@ export class DéfinirFiltresUtilisateurFixture
       email: faker.internet.email(),
       filtres: {
         technologie: [faker.helpers.arrayElement(AppelOffre.technologies)],
-        cycle: [faker.helpers.arrayElement(AppelOffre.cycles)],
+        appelOffre: [faker.helpers.arrayElement(appelsOffreData).id],
       },
       définisLe: DateTime.now().formatter(),
       ...partialFixture,

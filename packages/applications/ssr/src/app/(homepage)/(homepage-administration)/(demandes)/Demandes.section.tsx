@@ -2,6 +2,7 @@ import Contract from '@codegouvfr/react-dsfr/picto/Contract';
 
 import { AppelOffre } from '@potentiel-domain/appel-offre';
 
+import { getAppelOffresIdParCycle } from '@/app/_helpers/getAppelOffresIdParCycle';
 import { isFeatureEnabled } from '@/app/_helpers/getFeatureFlag';
 import {
   getNombreDemandesÀInstruire,
@@ -20,25 +21,27 @@ export const DemandesSection = () =>
     withUtilisateur(async (utilisateur) => {
       const autorité = utilisateur.estDreal() ? 'dreal' : 'dgec';
 
-      const [nombreDemandesÀInstruire, nombreGarantiesFinancièresÀInstruire] = await Promise.all([
-        getNombreDemandesÀInstruire(
-          utilisateur.identifiantUtilisateur.email,
-          autorité,
-          utilisateur.filtres,
-        ),
-        utilisateur.estDreal()
-          ? getNombreDeGarantiesFinancièresÀInstruire(
-              utilisateur.identifiantUtilisateur.email,
-              utilisateur.filtres,
-            )
-          : undefined,
-      ]);
+      const [nombreDemandesÀInstruire, nombreGarantiesFinancièresÀInstruire, appelOffresRegroupés] =
+        await Promise.all([
+          getNombreDemandesÀInstruire(
+            utilisateur.identifiantUtilisateur.email,
+            autorité,
+            utilisateur.filtres,
+          ),
+          utilisateur.estDreal()
+            ? getNombreDeGarantiesFinancièresÀInstruire(
+                utilisateur.identifiantUtilisateur.email,
+                utilisateur.filtres,
+              )
+            : undefined,
+          getAppelOffresIdParCycle(),
+        ]);
 
       const demandes = mapDemandesToDemandesDétails(nombreDemandesÀInstruire);
 
       const allFilters = {
         technologie: AppelOffre.technologies.map((t) => t),
-        cycle: AppelOffre.cycles.map((t) => t),
+        appelOffre: appelOffresRegroupés.total,
       };
 
       const showFilter = isFeatureEnabled('filtres');
@@ -52,6 +55,7 @@ export const DemandesSection = () =>
             showFilter
               ? {
                   userFilters: utilisateur.filtres ?? allFilters,
+                  appelOffres: appelOffresRegroupés.total,
                 }
               : undefined
           }
