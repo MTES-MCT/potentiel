@@ -174,7 +174,6 @@ const mapToActionComponents = ({
         <ConfirmationAction
           action={passerAbandonEnInstructionAction}
           label="Instruire"
-          buttonProps={{ priority: 'secondary' }}
           confirmation={{
             title: "Passer l'abandon en instruction",
             description: 'Êtes-vous sûr de vouloir passer cet abandon en instruction ?',
