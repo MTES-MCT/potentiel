@@ -72,7 +72,7 @@ services:
     profiles: ['init']
   auth:
     container_name: potentiel_auth
-    image: keycloak/keycloak:26.7.4
+    image: keycloak/keycloak:26.8.3
     restart: always
     ports:
       - 8080:8080
