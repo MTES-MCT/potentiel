@@ -1,4 +1,4 @@
-import { mediator, type Message, type MessageHandler } from 'mediateur';
+import { type Message, type MessageHandler, mediator } from 'mediateur';
 import { match, P } from 'ts-pattern';
 
 import { DateTime, Email } from '@potentiel-domain/common';

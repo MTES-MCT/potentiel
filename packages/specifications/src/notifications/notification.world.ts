@@ -38,7 +38,7 @@ const mapDomaineLabelToDomaineEtEventType: Record<string, DomaineEtEventType> = 
     eventType: 'ChangementPuissanceEnregistré-V1',
   },
   'changement du nom du projet': {
-    domaine: 'nom-projet',
+    domaine: 'lauréat',
     eventType: 'ChangementNomProjetEnregistré-V1',
   },
   "changement d'actionnaire": {
@@ -54,11 +54,11 @@ const mapDomaineLabelToDomaineEtEventType: Record<string, DomaineEtEventType> = 
     eventType: 'ChangementProducteurEnregistré-V1',
   },
   'changement de dispositif de stockage': {
-    domaine: 'dispositif-de-stockage',
+    domaine: 'installation',
     eventType: 'ChangementDispositifDeStockageEnregistré-V1',
   },
   "changement d'installateur": {
-    domaine: 'installateur',
+    domaine: 'installation',
     eventType: 'ChangementInstallateurEnregistré-V1',
   },
   'changement de représentant légal': {
