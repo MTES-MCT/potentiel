@@ -5,12 +5,12 @@ import type { z } from 'zod';
 import { mapToPlainObject } from '@potentiel-domain/core';
 import type { Lauréat } from '@potentiel-domain/projet';
 
+import { commonParamsSchema, getPageFilters } from '@/app/_helpers';
 import { getAppelOffresIdFiltrés } from '@/app/_helpers/getAppelOffresIdFiltrés';
-import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
 import { getGarantiesFinancièresTypeLabel } from '@/app/laureats/[identifiant]/(details)/garanties-financieres/_helpers/getGarantiesFinancièresTypeLabel';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
-import { mapToPagination, mapToRangeOptions, paginationSchema } from '@/utils/pagination';
+import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import {
   ListDépôtsGarantiesFinancièresPage,
@@ -21,8 +21,10 @@ type PageProps = {
   searchParams?: Promise<Record<SearchParams, string>>;
 };
 
-const searchParamsSchema = commonParamsSchema.pick({ appelOffre: true, technologie: true }).extend({
-  page: paginationSchema,
+const searchParamsSchema = commonParamsSchema.pick({
+  page: true,
+  appelOffre: true,
+  technologie: true,
 });
 
 type SearchParams = keyof z.infer<typeof searchParamsSchema>;

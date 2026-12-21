@@ -5,21 +5,21 @@ import { z } from 'zod';
 import { mapToPlainObject } from '@potentiel-domain/core';
 import { Lauréat } from '@potentiel-domain/projet';
 
-import { transformToOptionalEnumArray } from '@/app/_helpers';
-import { getAppelOffresIdFiltrés } from '@/app/_helpers/getAppelOffresIdFiltrés';
 import {
   commonParamsSchema,
   getMotifDemandeFilter,
   getPageFilters,
   getStatutDemandeFilter,
-} from '@/app/_helpers/getPageFilters';
+  transformToOptionalEnumArray,
+} from '@/app/_helpers';
+import { getAppelOffresIdFiltrés } from '@/app/_helpers/getAppelOffresIdFiltrés';
 import {
   DemandeDélaiListPage,
   type DemandeDélaiListPageProps,
 } from '@/app/laureats/changements/delai/DemandeDélaiList.page';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
-import { mapToPagination, mapToRangeOptions, paginationSchema } from '@/utils/pagination';
+import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import { getMotifDemandeDélaiLabel } from '../../[identifiant]/delai/_helpers/getMotifDemandeDélaiLabel';
 
@@ -29,17 +29,12 @@ type PageProps = {
 
 export const metadata: Metadata = { title: 'Demandes de délai' };
 
-const motifEnum = Lauréat.Délai.MotifDemandeDélai.motifs;
-
-const statutEnum = Lauréat.Délai.StatutDemandeDélai.statuts;
-
 const paramsSchema = commonParamsSchema
-  .pick({ appelOffre: true, technologie: true, autorite: true })
+  .pick({ page: true, appelOffre: true, technologie: true, autorite: true })
   .extend({
-    page: paginationSchema,
     nomProjet: z.string().optional(),
-    statut: transformToOptionalEnumArray(z.enum(statutEnum)),
-    motif: z.enum(motifEnum).optional(),
+    statut: transformToOptionalEnumArray(z.enum(Lauréat.Délai.StatutDemandeDélai.statuts)),
+    motif: z.enum(Lauréat.Délai.MotifDemandeDélai.motifs).optional(),
   });
 
 type SearchParams = keyof z.infer<typeof paramsSchema>;
@@ -80,9 +75,12 @@ export default async function Page(props: PageProps) {
         appelOffre,
       });
 
-      const statutFilter = getStatutDemandeFilter(statutEnum);
+      const statutFilter = getStatutDemandeFilter(Lauréat.Délai.StatutDemandeDélai.statuts);
 
-      const motifFilter = getMotifDemandeFilter(motifEnum, getMotifDemandeDélaiLabel);
+      const motifFilter = getMotifDemandeFilter(
+        Lauréat.Délai.MotifDemandeDélai.motifs,
+        getMotifDemandeDélaiLabel,
+      );
 
       const filters: ListFilterItem<SearchParams>[] = [
         statutFilter,

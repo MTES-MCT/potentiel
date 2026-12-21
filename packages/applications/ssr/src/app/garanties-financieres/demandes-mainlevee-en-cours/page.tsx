@@ -4,18 +4,18 @@ import z from 'zod';
 
 import { Lauréat } from '@potentiel-domain/projet';
 
-import { transformToOptionalEnumArray } from '@/app/_helpers';
-import { getAppelOffresIdFiltrés } from '@/app/_helpers/getAppelOffresIdFiltrés';
 import {
   commonParamsSchema,
   getMotifDemandeFilter,
   getPageFilters,
   getStatutDemandeFilter,
-} from '@/app/_helpers/getPageFilters';
+  transformToOptionalEnumArray,
+} from '@/app/_helpers';
+import { getAppelOffresIdFiltrés } from '@/app/_helpers/getAppelOffresIdFiltrés';
 import { getMotifMainlevéeLabel } from '@/app/laureats/[identifiant]/(details)/garanties-financieres/_helpers/getMotifMainlevéeLabel';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
-import { mapToPagination, mapToRangeOptions, paginationSchema } from '@/utils/pagination';
+import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import {
   ListeDemandeMainlevéePage,
@@ -30,15 +30,16 @@ export const metadata: Metadata = {
   title: 'Demandes de mainlevée des garanties financières',
 };
 
-const motifEnum = Lauréat.GarantiesFinancières.MotifMainlevéeGarantiesFinancières.motifs;
-
-const statutEnum = Lauréat.GarantiesFinancières.StatutMainlevéeGarantiesFinancières.statuts;
-
-const paramsSchema = commonParamsSchema.pick({ appelOffre: true, technologie: true }).extend({
-  page: paginationSchema,
-  statut: transformToOptionalEnumArray(z.enum(statutEnum)),
-  motif: z.enum(motifEnum).optional(),
-});
+const paramsSchema = commonParamsSchema
+  .pick({ page: true, appelOffre: true, technologie: true })
+  .extend({
+    statut: transformToOptionalEnumArray(
+      z.enum(Lauréat.GarantiesFinancières.StatutMainlevéeGarantiesFinancières.statuts),
+    ),
+    motif: z
+      .enum(Lauréat.GarantiesFinancières.MotifMainlevéeGarantiesFinancières.motifs)
+      .optional(),
+  });
 
 type SearchParams = keyof z.infer<typeof paramsSchema>;
 
@@ -83,9 +84,14 @@ export default async function Page(props: PageProps) {
         },
       );
 
-      const statutFilter = getStatutDemandeFilter(statutEnum);
+      const statutFilter = getStatutDemandeFilter(
+        Lauréat.GarantiesFinancières.StatutMainlevéeGarantiesFinancières.statuts,
+      );
 
-      const motifFilter = getMotifDemandeFilter(motifEnum, getMotifMainlevéeLabel);
+      const motifFilter = getMotifDemandeFilter(
+        Lauréat.GarantiesFinancières.MotifMainlevéeGarantiesFinancières.motifs,
+        getMotifMainlevéeLabel,
+      );
 
       const filters: ListFilterItem<SearchParams>[] = [
         statutFilter,

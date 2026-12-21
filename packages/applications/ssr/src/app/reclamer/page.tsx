@@ -5,11 +5,10 @@ import z from 'zod';
 
 import type { Accès } from '@potentiel-domain/projet';
 
+import { commonParamsSchema, getPageFilters } from '@/app/_helpers';
 import { getAppelOffresIdFiltrés } from '@/app/_helpers/getAppelOffresIdFiltrés';
-import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
 import { Link } from '@/components/atoms/LinkNoPrefetch';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
-import { paginationSchema } from '@/utils/pagination';
 import { PageWithErrorHandling } from '../../utils/PageWithErrorHandling';
 import { mapToRangeOptions } from '../../utils/pagination';
 import { withUtilisateur } from '../../utils/withUtilisateur';
@@ -17,10 +16,11 @@ import { chiffrerIdentifiantProjet, generateIV } from './_helpers/chiffrement';
 import { RéclamerProjetsListPage } from './RéclamerProjetList.page';
 import type { RéclamerProjetsListItemProps } from './RéclamerProjetsListItem';
 
-const searchParamsSchema = commonParamsSchema.pick({ appelOffre: true, periode: true }).extend({
-  page: paginationSchema,
-  nomProjet: z.string().optional(),
-});
+const searchParamsSchema = commonParamsSchema
+  .pick({ page: true, appelOffre: true, periode: true })
+  .extend({
+    nomProjet: z.string().optional(),
+  });
 
 type SearchParams = keyof z.infer<typeof searchParamsSchema>;
 

@@ -6,12 +6,12 @@ import { Routes } from '@potentiel-applications/routes';
 import { mapToPlainObject } from '@potentiel-domain/core';
 import type { Lauréat } from '@potentiel-domain/projet';
 
+import { commonParamsSchema, getPageFilters } from '@/app/_helpers';
 import { getAppelOffresIdFiltrés } from '@/app/_helpers/getAppelOffresIdFiltrés';
-import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { projectListLegendSymbols } from '@/components/molecules/projet/liste/ProjectListLegendAndSymbols';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
-import { mapToPagination, mapToRangeOptions, paginationSchema } from '@/utils/pagination';
+import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import { LauréatListPage, type LauréatListPageProps } from './LauréatList.page';
 
@@ -23,6 +23,7 @@ export const metadata: Metadata = { title: 'Projets lauréats' };
 
 const paramsSchema = commonParamsSchema
   .pick({
+    page: true,
     appelOffre: true,
     statutProjet: true,
     PPA: true,
@@ -31,7 +32,6 @@ const paramsSchema = commonParamsSchema
     periode: true,
   })
   .extend({
-    page: paginationSchema,
     search: z.string().optional(),
   });
 

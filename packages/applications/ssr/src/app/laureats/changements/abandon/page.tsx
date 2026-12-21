@@ -4,16 +4,16 @@ import { z } from 'zod';
 
 import { Lauréat } from '@potentiel-domain/projet';
 
-import { transformToOptionalEnumArray } from '@/app/_helpers';
-import { getAppelOffresIdFiltrés } from '@/app/_helpers/getAppelOffresIdFiltrés';
 import {
   commonParamsSchema,
   getPageFilters,
   getStatutDemandeFilter,
-} from '@/app/_helpers/getPageFilters';
+  transformToOptionalEnumArray,
+} from '@/app/_helpers';
+import { getAppelOffresIdFiltrés } from '@/app/_helpers/getAppelOffresIdFiltrés';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
-import { mapToPagination, mapToRangeOptions, paginationSchema } from '@/utils/pagination';
+import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import { AbandonListPage, type AbandonListPageProps } from './AbandonList.page';
 
@@ -26,9 +26,8 @@ export const metadata: Metadata = { title: "Demandes d'abandon" };
 const statutEnum = Lauréat.Abandon.StatutAbandon.statuts;
 
 const paramsSchema = commonParamsSchema
-  .pick({ appelOffre: true, technologie: true, autorite: true, PPA: true })
+  .pick({ page: true, appelOffre: true, technologie: true, autorite: true, PPA: true })
   .extend({
-    page: paginationSchema,
     recandidature: z
       .string()
       .optional()

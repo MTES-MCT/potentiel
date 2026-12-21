@@ -6,11 +6,11 @@ import { mapToPlainObject } from '@potentiel-domain/core';
 import type { Lauréat } from '@potentiel-domain/projet';
 import type { GestionnaireRéseau } from '@potentiel-domain/reseau';
 
+import { commonParamsSchema, getPageFilters } from '@/app/_helpers';
 import { getAppelOffresIdFiltrés } from '@/app/_helpers/getAppelOffresIdFiltrés';
-import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
-import { mapToRangeOptions, paginationSchema } from '@/utils/pagination';
+import { mapToRangeOptions } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import { DossierRaccordementListPage } from './DossierRaccordementList.page';
 
@@ -21,9 +21,8 @@ type PageProps = {
 export const metadata: Metadata = { title: 'Dossiers de raccordement' };
 
 const searchParamsSchema = commonParamsSchema
-  .pick({ appelOffre: true, statutProjet: true, PPA: true })
+  .pick({ page: true, appelOffre: true, statutProjet: true, PPA: true })
   .extend({
-    page: paginationSchema,
     referenceDossier: z.string().optional(),
     identifiantGestionnaireReseau: z.string().optional(),
     avecDateMiseEnService: z.stringbool().optional(),

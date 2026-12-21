@@ -5,16 +5,16 @@ import { z } from 'zod';
 import { mapToPlainObject } from '@potentiel-domain/core';
 import { Lauréat } from '@potentiel-domain/projet';
 
-import { transformToOptionalEnumArray } from '@/app/_helpers';
-import { getAppelOffresIdFiltrés } from '@/app/_helpers/getAppelOffresIdFiltrés';
 import {
   commonParamsSchema,
   getPageFilters,
   getStatutDemandeFilter,
-} from '@/app/_helpers/getPageFilters';
+  transformToOptionalEnumArray,
+} from '@/app/_helpers';
+import { getAppelOffresIdFiltrés } from '@/app/_helpers/getAppelOffresIdFiltrés';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
-import { mapToPagination, mapToRangeOptions, paginationSchema } from '@/utils/pagination';
+import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import {
   ChangementActionnaireListPage,
@@ -29,11 +29,12 @@ export const metadata: Metadata = { title: "Changements d'actionnaire" };
 
 const statutEnum = Lauréat.Actionnaire.StatutChangementActionnaire.statuts;
 
-const paramsSchema = commonParamsSchema.pick({ appelOffre: true, technologie: true }).extend({
-  page: paginationSchema,
-  nomProjet: z.string().optional(),
-  statut: transformToOptionalEnumArray(z.enum(statutEnum)),
-});
+const paramsSchema = commonParamsSchema
+  .pick({ page: true, appelOffre: true, technologie: true })
+  .extend({
+    nomProjet: z.string().optional(),
+    statut: transformToOptionalEnumArray(z.enum(statutEnum)),
+  });
 
 type SearchParams = keyof z.infer<typeof paramsSchema>;
 

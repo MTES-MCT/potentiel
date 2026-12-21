@@ -3,8 +3,8 @@ import type * as z from 'zod';
 
 import { Routes } from '@potentiel-applications/routes';
 
+import { commonParamsSchema, getPageFilters } from '@/app/_helpers';
 import { getAppelOffresIdFiltrés } from '@/app/_helpers/getAppelOffresIdFiltrés';
-import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
 import type { PotentielUtilisateur } from '@/auth/utilisateur';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';

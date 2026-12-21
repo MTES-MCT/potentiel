@@ -5,12 +5,12 @@ import z from 'zod';
 import { mapToPlainObject } from '@potentiel-domain/core';
 import { Candidature } from '@potentiel-domain/projet';
 
+import { commonParamsSchema, getCandidatureStatutLabel, getPageFilters } from '@/app/_helpers';
 import { getAppelOffresIdFiltrés } from '@/app/_helpers/getAppelOffresIdFiltrés';
-import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
 import { candidatureListLegendSymbols } from '@/components/molecules/candidature/CandidatureListLegendAndSymbols';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
-import { mapToPagination, mapToRangeOptions, paginationSchema } from '@/utils/pagination';
+import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
 import { CandidatureListPage } from './CandidatureList.page';
 
 type PageProps = {
@@ -19,19 +19,17 @@ type PageProps = {
 
 export const metadata: Metadata = { title: 'Candidatures' };
 
-const candidatureEnum = Candidature.StatutCandidature.statuts;
-
 const paramsSchema = commonParamsSchema
   .pick({
+    page: true,
     appelOffre: true,
     typeActionnariat: true,
     periode: true,
     famille: true,
   })
   .extend({
-    page: paginationSchema,
     search: z.string().optional(),
-    statut: z.enum(candidatureEnum).optional(),
+    statut: z.enum(Candidature.StatutCandidature.statuts).optional(),
     notifie: z
       .enum(['notifie', 'a-notifier'])
       .transform((val) => (val === 'notifie' ? true : val === 'a-notifier' ? false : undefined))
@@ -76,8 +74,8 @@ export default async function Page(props: PageProps) {
       {
         label: 'Statut de la candidature',
         searchParamKey: 'statut',
-        options: candidatureEnum.map((statut) => ({
-          label: statut.toLocaleUpperCase(),
+        options: Candidature.StatutCandidature.statuts.map((statut) => ({
+          label: getCandidatureStatutLabel(statut),
           value: statut,
         })),
       },

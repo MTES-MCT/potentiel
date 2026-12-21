@@ -5,12 +5,12 @@ import { z } from 'zod';
 import { mapToPlainObject } from '@potentiel-domain/core';
 import type { Éliminé } from '@potentiel-domain/projet';
 
+import { commonParamsSchema, getPageFilters } from '@/app/_helpers';
 import { getAppelOffresIdFiltrés } from '@/app/_helpers/getAppelOffresIdFiltrés';
-import { commonParamsSchema, getPageFilters } from '@/app/_helpers/getPageFilters';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { projectListLegendSymbols } from '@/components/molecules/projet/liste/ProjectListLegendAndSymbols';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
-import { mapToPagination, mapToRangeOptions, paginationSchema } from '@/utils/pagination';
+import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import { ÉliminéListPage } from './ÉliminéList.page';
 
@@ -22,13 +22,13 @@ export const metadata: Metadata = { title: 'Projets éliminés' };
 
 const paramsSchema = commonParamsSchema
   .pick({
+    page: true,
     appelOffre: true,
     typeActionnariat: true,
     periode: true,
     famille: true,
   })
   .extend({
-    page: paginationSchema,
     search: z.string().optional(),
   });
 

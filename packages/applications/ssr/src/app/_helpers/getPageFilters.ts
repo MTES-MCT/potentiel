@@ -6,6 +6,7 @@ import { Candidature, Lauréat } from '@potentiel-domain/projet';
 import { Option } from '@potentiel-libraries/monads';
 
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
+import { paginationSchema } from '@/utils/pagination';
 import { getTypeActionnariatFilterOptions } from './filters/getTypeActionnariatFilterOptions';
 import { getAppelOffresIdParCycle } from './getAppelOffresIdParCycle';
 import { autoritésCompétentes, getAutoritéCompétenteLabel } from './getAutoritéCompétenteLabel';
@@ -19,6 +20,7 @@ type GetPageFilters<TKey extends string = string> = {
 };
 
 export const commonParamsSchema = z.object({
+  page: paginationSchema,
   appelOffre: optionalStringArray,
   technologie: transformToOptionalEnumArray(z.enum(AppelOffre.technologies)),
   autorite: z.enum(autoritésCompétentes).optional(),
@@ -29,8 +31,8 @@ export const commonParamsSchema = z.object({
   famille: z.string().optional(),
 });
 
-type keys = keyof z.infer<typeof commonParamsSchema>;
-type GetPageFiltersReturn = GetPageFilters<keys>;
+type CommonParamsKeys = Exclude<keyof z.infer<typeof commonParamsSchema>, 'page'>;
+type GetPageFiltersReturn = GetPageFilters<CommonParamsKeys>;
 
 type Props = { appelOffre?: string[]; periode?: string };
 
@@ -66,7 +68,7 @@ export const getPageFilters = async (props: Props): Promise<GetPageFiltersReturn
         label: ao,
         value: ao,
       })),
-      multiple: { search: true, selectAll: true },
+      multiple: { search: true },
       affects: ['periode', 'famille'],
     },
     technologie: {

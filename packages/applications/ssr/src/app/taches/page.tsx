@@ -5,17 +5,16 @@ import { z } from 'zod';
 import { mapToPlainObject } from '@potentiel-domain/core';
 import type { Lauréat } from '@potentiel-domain/projet';
 
+import { commonParamsSchema, getPageFilters } from '@/app/_helpers';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import type { IdentifiantParameter } from '@/utils/identifiantParameter';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
-import { mapToRangeOptions, paginationSchema } from '@/utils/pagination';
+import { mapToRangeOptions } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import { getAppelOffresIdFiltrés } from '../_helpers/getAppelOffresIdFiltrés';
-import { commonParamsSchema, getPageFilters } from '../_helpers/getPageFilters';
 import { TâcheListPage } from './TâcheList.page';
 
-const searchParamsSchema = commonParamsSchema.pick({ appelOffre: true }).extend({
-  page: paginationSchema,
+const searchParamsSchema = commonParamsSchema.pick({ page: true, appelOffre: true }).extend({
   catégorieTâche: z.string().optional(),
   nomProjet: z.string().optional(),
 });
