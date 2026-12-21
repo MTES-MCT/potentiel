@@ -48,15 +48,6 @@ export class NotificationAggregate extends AbstractAggregate<NotificationEvent, 
       },
     };
 
-    console.log('viovio', this.#notifications);
-    console.log('payload', {
-      typeNotification: 'information-enregistrée',
-      domaine,
-      identifiantProjet: identifiantProjet.formatter(),
-      date: date.formatter(),
-      identifiantUtilisateur: this.identifiantUtilisateur.formatter(),
-    });
-
     if (!this.#notificationExiste(event.payload)) {
       throw new NotificationInexistanteError();
     }

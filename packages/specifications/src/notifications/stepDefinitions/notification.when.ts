@@ -15,8 +15,6 @@ Quand('la dreal marque la notification comme lue', async function (this: Potenti
       throw new Error('Aucune notification  trouvée');
     }
 
-    console.log('viovio coucou', notifications);
-
     const { domaine, identifiantProjet, date, identifiantUtilisateur } = notifications[0];
 
     await mediator.send<Notification.MarquerNotificationLueUseCase>({

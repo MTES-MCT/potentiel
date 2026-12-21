@@ -5,8 +5,8 @@ import {
   type ConsulterNombreNotificationsQueryDependencies,
   registerConsulterNombreNotificationsQuery,
 } from './consulter-nombre/consulterNombreNotifications.query.js';
-import { registerMarquerNotificationLueUseCase } from './lire/marquerNotificationLue.usecase.js';
 import { registerMarquerNotificationLueCommand } from './lire/marquerNotificationLue.command.js';
+import { registerMarquerNotificationLueUseCase } from './lire/marquerNotificationLue.usecase.js';
 import {
   type ListerNotificationsDependencies,
   registerListerNotificationsQuery,

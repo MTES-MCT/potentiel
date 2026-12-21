@@ -24,6 +24,7 @@ export type Execute = Message<'System.Notification.Saga.Execute', SubscriptionEv
 
 const notificationAjoutéeHandler = async ({
   type,
+  stream_id,
   payload: { identifiantProjet, enregistréLe },
 }: SubscriptionEvent & Event) => {
   const isEnabled = process.env.FEATURES?.includes('notifications');
@@ -56,7 +57,7 @@ const notificationAjoutéeHandler = async ({
     return;
   }
 
-  const domaine = type.split('|')[0];
+  const domaine = stream_id.split('|')[0];
 
   for (const dreal of dreals.items) {
     await mediator.send<AjouterNotificationCommand>({

@@ -3,7 +3,6 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 import { DateTime, Email } from '@potentiel-domain/common';
 import { IdentifiantProjet } from '@potentiel-domain/projet';
 
-import type { NotificationMarquéeLueEvent } from './marquerNotificationLue.event.js';
 import type { MarquerNotificationLueCommand } from './marquerNotificationLue.command.js';
 
 export type MarquerNotificationLueUseCase = Message<
@@ -12,7 +11,7 @@ export type MarquerNotificationLueUseCase = Message<
     identifiantUtilisateurValue: string;
     identifiantProjetValue: string;
     dateValue: string;
-    domaineValue: NotificationMarquéeLueEvent['payload']['domaine'];
+    domaineValue: string;
   }
 >;
 

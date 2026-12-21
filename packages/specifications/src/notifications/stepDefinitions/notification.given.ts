@@ -34,7 +34,7 @@ Alors('une notification lue pour le projet lauréat', async function (this: Pote
   await mediator.send<Notification.MarquerNotificationLueUseCase>({
     type: 'Notification.UseCase.MarquerNotificationLue',
     data: {
-      domaineValue: 'représentantLégal',
+      domaineValue: 'représentant-légal',
       identifiantProjetValue: this.lauréatWorld.identifiantProjet.formatter(),
       identifiantUtilisateurValue: this.utilisateurWorld.drealFixture.email,
       dateValue: fixture.demandéLe,
