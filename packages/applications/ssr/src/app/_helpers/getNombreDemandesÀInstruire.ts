@@ -5,7 +5,7 @@ import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import type { ConsulterNombreDemandesÀInstruireQuery } from '@potentiel-domain/projet';
 import type { UserFiltersType } from '@potentiel-domain/utilisateur';
 
-import { getAppelOffresParCycle } from './getAppelOffresParCycle';
+import { getAppelOffresIdParCycle } from './getAppelOffresIdParCycle';
 
 export type NombreDemandesÀInstruire = {
   domain: AppelOffre.DomainesConcernésParMiseÀJourAvecInstruction;
@@ -19,7 +19,7 @@ export const getNombreDemandesÀInstruire = cache(
     rôle: 'dreal' | 'dgec',
     filtres?: UserFiltersType,
   ): Promise<Array<NombreDemandesÀInstruire>> => {
-    const appelOffresRegroupés = await getAppelOffresParCycle();
+    const appelOffresRegroupés = await getAppelOffresIdParCycle();
     const appelOffresFiltrésParCycle = filtres?.cycle
       ? filtres.cycle.flatMap((c) => appelOffresRegroupés[c])
       : undefined;

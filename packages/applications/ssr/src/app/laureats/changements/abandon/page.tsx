@@ -23,8 +23,6 @@ type PageProps = {
 
 export const metadata: Metadata = { title: "Demandes d'abandon" };
 
-const statutEnum = Lauréat.Abandon.StatutAbandon.statuts;
-
 const paramsSchema = commonParamsSchema
   .pick({ page: true, appelOffre: true, technologie: true, autorite: true, PPA: true })
   .extend({
@@ -33,7 +31,7 @@ const paramsSchema = commonParamsSchema
       .optional()
       .transform((v) => (v === 'true' ? true : v === 'false' ? false : undefined)),
     nomProjet: z.string().optional(),
-    statut: transformToOptionalEnumArray(z.enum(statutEnum)),
+    statut: transformToOptionalEnumArray(z.enum(Lauréat.Abandon.StatutAbandon.statuts)),
     preuveRecandidatureStatut: z.enum(Lauréat.Abandon.StatutPreuveRecandidature.statuts).optional(),
   });
 
@@ -87,7 +85,7 @@ export default async function Page(props: PageProps) {
         appelOffre,
       });
 
-      const statutFilter = getStatutDemandeFilter(statutEnum);
+      const statutFilter = getStatutDemandeFilter(Lauréat.Abandon.StatutAbandon.statuts);
 
       const filters: ListFilterItem<SearchParams>[] = [
         statutFilter,
