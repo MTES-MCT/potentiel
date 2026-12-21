@@ -31,6 +31,8 @@ export const setupSubscribers = ({ dependencies }: SetupSubscribersProps) => {
   const utilisateur = setupUtilisateur();
   const période = setupPériode({
     récupérerCandidaturesÀImporter: allDependencies.récupérerCandidaturesÀImporter,
+    récupererConstitutionGarantiesFinancières:
+      allDependencies.récupererConstitutionGarantiesFinancières,
   });
   const réseau = setupRéseau();
   const notification = setupNotification();

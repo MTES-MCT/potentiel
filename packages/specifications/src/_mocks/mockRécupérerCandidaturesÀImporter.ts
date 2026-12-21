@@ -16,6 +16,7 @@ export async function mockRécupérerCandidaturesÀImporter(
         Object.entries(candidat.dépôt).map(([key, value]) => [key, String(value)]),
       ),
       numéroDN: Number(IdentifiantProjet.convertirEnValueType(candidat.identifiant).numéroCRE),
+      fichiers: { garantiesFinancières: [] },
     })),
     démarcheId: String(faker.number.int()),
   };

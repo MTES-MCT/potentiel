@@ -1,51 +1,34 @@
 import { extension } from 'mime-types';
 import PizZip from 'pizzip';
 
-import type { DateTime } from '@potentiel-domain/common';
 import { Option } from '@potentiel-libraries/monads';
 import { getLogger } from '@potentiel-libraries/monitoring';
 import { mergeDocuments } from '@potentiel-libraries/pdf';
 
-import { getDossier } from './getDossier.js';
+type getAttestationGarantiesFinancièresProps = {
+  dossierNumber: number;
+  fichiers: {
+    url: string;
+    contentType: string;
+  }[];
+};
 
-export const getAttestationGarantiesFinancières = async (dossierNumber: number) => {
+export const getAttestationGarantiesFinancières = async ({
+  fichiers,
+  dossierNumber,
+}: getAttestationGarantiesFinancièresProps) => {
   const logger = getLogger('dn-api-client');
   logger.debug(
     `Récupération de l'attestation de garanties financières du dossier ${dossierNumber}`,
   );
   try {
-    const dossier = await getDossier(dossierNumber);
-
-    if (Option.isNone(dossier)) {
-      logger.warn(`Dossier ${dossierNumber} introuvable`);
-      return Option.none;
-    }
-
-    const {
-      dépôt: { dateConstitutionGf: dateConstitution },
-    } = dossier;
-
-    if (!dateConstitution) {
-      logger.warn(
-        `Aucune date de constitution de garanties financières pour le dossier ${dossierNumber}`,
-      );
-      return Option.none;
-    }
-
-    if (dossier.fichiers.garantiesFinancières.length === 0) {
-      logger.warn(`Aucun fichier de garanties financières trouvé pour le dossier ${dossierNumber}`);
-      return Option.none;
-    }
-
     const { attestation } = await récupérerAttestationGarantiesFinancières({
       dossierNumber,
-      dateConstitution,
-      attestations: dossier.fichiers.garantiesFinancières,
+      attestations: fichiers,
     });
 
     return {
       attestation,
-      dateConstitution,
     };
   } catch (e) {
     logger.warn(
@@ -61,14 +44,12 @@ export const getAttestationGarantiesFinancières = async (dossierNumber: number)
 };
 
 type RécupérerAttestationGarantiesFinancièresProps = {
-  dateConstitution: DateTime.RawType;
   dossierNumber: number;
   attestations: Array<{ url: string; contentType: string }>;
 };
 
 const récupérerAttestationGarantiesFinancières = async ({
   dossierNumber,
-  dateConstitution,
   attestations,
 }: RécupérerAttestationGarantiesFinancièresProps) => {
   if (attestations.length === 1) {
@@ -76,7 +57,6 @@ const récupérerAttestationGarantiesFinancières = async ({
     const fichier = await récupérerFichier({ attestation: attestationFile, dossierNumber });
 
     return {
-      dateConstitution,
       attestation: {
         content: (await fichier.blob()).stream(),
         format: attestationFile.contentType,
@@ -110,7 +90,6 @@ const récupérerAttestationGarantiesFinancières = async ({
       };
 
   return {
-    dateConstitution,
     attestation,
   };
 };

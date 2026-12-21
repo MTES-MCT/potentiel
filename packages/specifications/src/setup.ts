@@ -21,7 +21,6 @@ import { executeQuery, killPool } from '@potentiel-libraries/pg-helpers';
 import { waitForExpect } from '#helpers';
 import {
   createSendEmailTestAdapter,
-  mockRécupererGarantiesFinancières,
   mockRécupérerCandidaturesÀImporter,
   mockRécupérerGRDParVilleAdapter,
 } from './_mocks/index.js';
@@ -86,7 +85,6 @@ Before<PotentielWorld>(async function (this: PotentielWorld, { pickle }) {
   unsetup = await startSubscribers({
     dependencies: {
       récupérerGRDParVille: mockRécupérerGRDParVilleAdapter.bind(this),
-      récupererConstitutionGarantiesFinancières: mockRécupererGarantiesFinancières.bind(this),
       récupérerCandidaturesÀImporter: mockRécupérerCandidaturesÀImporter.bind(this),
     },
   });
