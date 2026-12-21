@@ -11,18 +11,19 @@ import { NotificationDéjàLueError, NotificationInexistanteError } from './noti
 import type { NotificationEvent } from './notification.event.js';
 
 export class NotificationAggregate extends AbstractAggregate<NotificationEvent, 'notification'> {
-  #notifications = new Map<string, { lue: boolean }>();
+  #notifications = new Map<string, { lue: boolean; eventType: string }>();
 
   get identifiantUtilisateur() {
     return Email.convertirEnValueType(this.aggregateId.split('|')[1]);
   }
 
-  async ajouter({ domaine, identifiantProjet, date }: AjouterNotificationOptions) {
+  async ajouter({ domaine, eventType, identifiantProjet, date }: AjouterNotificationOptions) {
     const event: NotificationAjoutéeEvent = {
       type: 'NotificationAjoutée-V1',
       payload: {
         typeNotification: 'information-enregistrée',
         domaine,
+        eventType,
         identifiantProjet: identifiantProjet.formatter(),
         date: date.formatter(),
         identifiantUtilisateur: this.identifiantUtilisateur.formatter(),
@@ -37,34 +38,37 @@ export class NotificationAggregate extends AbstractAggregate<NotificationEvent, 
   }
 
   async marquerLue({ domaine, identifiantProjet, date }: MarquerNotificationLueOptions) {
-    const event: NotificationMarquéeLueEvent = {
-      type: 'NotificationMarquéeLue-V1',
-      payload: {
-        typeNotification: 'information-enregistrée',
-        domaine,
-        identifiantProjet: identifiantProjet.formatter(),
-        date: date.formatter(),
-        identifiantUtilisateur: this.identifiantUtilisateur.formatter(),
-      },
+    const clé: FormatterCléNotificationProps = {
+      typeNotification: 'information-enregistrée',
+      domaine,
+      identifiantProjet: identifiantProjet.formatter(),
+      date: date.formatter(),
     };
 
-    if (!this.#notificationExiste(event.payload)) {
+    const notification = this.#notifications.get(formatterCléNotification(clé));
+
+    if (!notification) {
       throw new NotificationInexistanteError();
     }
 
-    if (this.#notificationLue(event.payload)) {
+    if (notification.lue) {
       throw new NotificationDéjàLueError();
     }
+
+    const event: NotificationMarquéeLueEvent = {
+      type: 'NotificationMarquéeLue-V1',
+      payload: {
+        ...clé,
+        eventType: notification.eventType,
+        identifiantUtilisateur: this.identifiantUtilisateur.formatter(),
+      },
+    };
 
     await this.publish(event);
   }
 
   #notificationExiste(props: FormatterCléNotificationProps) {
     return this.#notifications.has(formatterCléNotification(props));
-  }
-
-  #notificationLue(props: FormatterCléNotificationProps) {
-    return this.#notifications.get(formatterCléNotification(props))?.lue ?? false;
   }
 
   apply(event: NotificationEvent) {
@@ -75,10 +79,16 @@ export class NotificationAggregate extends AbstractAggregate<NotificationEvent, 
   }
 
   applyNotificationAjoutée({ payload }: NotificationAjoutéeEvent) {
-    this.#notifications.set(formatterCléNotification(payload), { lue: false });
+    this.#notifications.set(formatterCléNotification(payload), {
+      lue: false,
+      eventType: payload.eventType,
+    });
   }
   applyNotificationMarquéeLue({ payload }: NotificationMarquéeLueEvent) {
-    this.#notifications.set(formatterCléNotification(payload), { lue: true });
+    this.#notifications.set(formatterCléNotification(payload), {
+      lue: true,
+      eventType: payload.eventType,
+    });
   }
 }
 

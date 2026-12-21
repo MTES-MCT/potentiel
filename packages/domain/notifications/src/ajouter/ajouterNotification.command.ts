@@ -11,6 +11,7 @@ export type AjouterNotificationCommand = Message<
   {
     identifiantUtilisateur: Email.ValueType;
     domaine: string;
+    eventType: string;
     identifiantProjet: IdentifiantProjet.ValueType;
     date: DateTime.ValueType;
   }
@@ -20,6 +21,7 @@ export const registerAjouterNotificationCommand = (loadAggregate: LoadAggregate)
   const handler: MessageHandler<AjouterNotificationCommand> = async ({
     identifiantUtilisateur,
     domaine,
+    eventType,
     identifiantProjet,
     date,
   }) => {
@@ -31,6 +33,7 @@ export const registerAjouterNotificationCommand = (loadAggregate: LoadAggregate)
 
     await notification.ajouter({
       domaine,
+      eventType,
       identifiantProjet,
       date,
     });

@@ -64,6 +64,7 @@ const notificationAjoutéeHandler = async ({
       type: 'Notification.Command.Ajouter',
       data: {
         domaine,
+        eventType: type,
         identifiantProjet: IdentifiantProjet.convertirEnValueType(identifiantProjet),
         identifiantUtilisateur: Email.convertirEnValueType(dreal.email),
         date: DateTime.convertirEnValueType(enregistréLe),
@@ -95,10 +96,6 @@ export const register = () => {
   };
   mediator.register('System.Notification.Saga.Execute', handler);
 };
-
-// catégorie
-// type à créer
-// domaine
 
 export const eventTypeToDomaineMapper = {
   'ChangementReprésentantLégalEnregistré-V1': 'représentant-légal',

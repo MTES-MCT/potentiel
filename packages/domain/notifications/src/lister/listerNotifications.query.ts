@@ -12,6 +12,7 @@ export type ListerNotificationsItemReadModel = {
   date: DateTime.ValueType;
   typeNotification: NotificationEntity['typeNotification'];
   domaine: NotificationEntity['domaine'];
+  eventType: NotificationEntity['eventType'];
   nomProjet: string;
   estLue?: true;
 };
@@ -88,6 +89,7 @@ const mapToReadModel = ({
   identifiantProjet,
   typeNotification,
   domaine,
+  eventType,
   date,
   estLue,
   lauréat: { nomProjet },
@@ -96,6 +98,7 @@ const mapToReadModel = ({
   identifiantProjet: IdentifiantProjet.convertirEnValueType(identifiantProjet),
   typeNotification,
   domaine,
+  eventType,
   date: DateTime.convertirEnValueType(date),
   nomProjet,
   estLue,

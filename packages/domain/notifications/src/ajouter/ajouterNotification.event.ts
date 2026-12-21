@@ -7,6 +7,7 @@ export type NotificationAjoutéeEvent = DomainEvent<
   {
     typeNotification: 'information-enregistrée';
     domaine: string;
+    eventType: string;
     identifiantProjet: IdentifiantProjet.RawType;
     date: DateTime.RawType;
     identifiantUtilisateur: Email.RawType;

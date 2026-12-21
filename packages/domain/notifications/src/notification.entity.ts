@@ -7,6 +7,7 @@ export type NotificationEntity = Entity<
   {
     typeNotification: 'information-enregistrée';
     domaine: string;
+    eventType: string;
     identifiantUtilisateur: Email.RawType;
     identifiantProjet: IdentifiantProjet.RawType;
     date: DateTime.RawType;
