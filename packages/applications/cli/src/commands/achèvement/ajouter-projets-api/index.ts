@@ -1,5 +1,3 @@
-import { writeFile } from 'node:fs/promises';
-
 import { Command } from '@oclif/core';
 import { mediator } from 'mediateur';
 import z from 'zod';
@@ -8,9 +6,7 @@ import { bootstrap } from '@potentiel-applications/bootstrap';
 import { DateTime, Email } from '@potentiel-domain/common';
 import { Période } from '@potentiel-domain/periode';
 import type { Candidature, Lauréat } from '@potentiel-domain/projet';
-import { ExportCSV } from '@potentiel-libraries/csv';
 import { Option } from '@potentiel-libraries/monads';
-import { getLogger } from '@potentiel-libraries/monitoring';
 
 import { dbSchema, s3Schema, stageSchema, throwIfStageProduction } from '#helpers';
 import {
@@ -35,12 +31,6 @@ const envSchema = z.object({
   ...s3Schema.shape,
 });
 
-type ErreurProjet = {
-  identifiantProjet?: string;
-  identifiantPériode?: string;
-  message: string;
-};
-
 const getMessageErreur = (error: unknown) =>
   error instanceof Error ? error.message : String(error);
 
@@ -48,11 +38,6 @@ type TraiterLotProps = {
   lot: ReadonlyArray<ProjetJeuDeTest>;
   dateImport: DateTime.RawType;
   dateNotification: DateTime.RawType;
-};
-
-type RésultatLot = {
-  nombreDeSuccès: number;
-  erreurs: Array<ErreurProjet>;
 };
 
 type GénérerPièceJointeProps = {
@@ -68,9 +53,6 @@ const générerPièceJointe = async ({ titre, identifiantProjet }: GénérerPiè
   format: 'application/pdf',
 });
 
-const getErrorMessage = (error: unknown) =>
-  error instanceof Error ? error.message : String(error);
-
 export class AjouterProjetsApiAchèvementCommand extends Command {
   static override description =
     "Génère sur un environnement de test les projets du jeu de test de l'API achèvement V2 pour EDF OA (à lancer sur une base vide, subscribers démarrés)";
@@ -80,13 +62,6 @@ export class AjouterProjetsApiAchèvementCommand extends Command {
     envSchema.parse(process.env);
 
     await bootstrap({ middlewares: [] });
-  }
-
-  public vérifierProjetPasEnErreur(
-    erreurs: Array<ErreurProjet>,
-    identifiantProjet: ProjetJeuDeTest['identifiantProjet'],
-  ) {
-    return !erreurs?.some((e) => e.identifiantProjet === identifiantProjet);
   }
 
   async run() {
@@ -109,7 +84,6 @@ export class AjouterProjetsApiAchèvementCommand extends Command {
     const { scénarios, dateImport, dateNotification } = getScénariosProjet();
     const projets = getProjetsAvecVariantes({ scénarios });
 
-    const erreurs: Array<ErreurProjet> = [];
     let nombreDeSuccès = 0;
 
     // Chaque lot contient une variante de chaque scénario
@@ -125,8 +99,7 @@ export class AjouterProjetsApiAchèvementCommand extends Command {
         dateNotification,
       });
 
-      nombreDeSuccès += résultat.nombreDeSuccès;
-      erreurs.push(...résultat.erreurs);
+      nombreDeSuccès += résultat;
     }
 
     /**
@@ -135,33 +108,9 @@ export class AjouterProjetsApiAchèvementCommand extends Command {
     console.log('\n📊 Résultat :');
     console.log(`   📋 ${projets.length} projets à traiter`);
     console.log(`   ✅ ${nombreDeSuccès} succès`);
-    console.log(`   ❌ ${projets.length - nombreDeSuccès} en erreur`);
-
-    if (erreurs.length) {
-      const csv = await ExportCSV.toCSV({
-        data: erreurs,
-        fields: ['identifiantProjet', 'identifiantPériode', 'message'],
-      });
-
-      await writeFile('erreurs-ajout-projets-api.csv', csv);
-      console.log('\n📄 Détail des erreurs dans le fichier erreurs-ajout-projets-api.csv');
-    }
   }
 
-  private async traiterLot({
-    lot,
-    dateImport,
-    dateNotification,
-  }: TraiterLotProps): Promise<RésultatLot> {
-    const logger = getLogger();
-
-    const erreurs: Array<ErreurProjet> = [];
-
-    const ajouterErreur = ({ identifiantProjet, message }: ErreurProjet) => {
-      this.warn(`❌ ${identifiantProjet} : ${message}`);
-      erreurs.push({ identifiantProjet, message });
-    };
-
+  private async traiterLot({ lot, dateImport, dateNotification }: TraiterLotProps) {
     /**
      * 1 - Notifier les candidatures
      */
@@ -179,32 +128,23 @@ export class AjouterProjetsApiAchèvementCommand extends Command {
           },
         });
       } catch (error) {
-        const message = getErrorMessage(error);
-
-        logger.error(
-          `❌ Impossible d'importer la candidature ${candidature.identifiantProjetValue} : ${message}`,
+        throw new Error(
+          `Impossible d'importer la candidature ${candidature.identifiantProjetValue} : ${getMessageErreur(error)}`,
         );
-        erreurs.push({
-          identifiantProjet: candidature.identifiantProjetValue,
-          message,
-        });
       }
     }
 
     /**
      * 1 - Notifier les périodes
      */
-    const projetsImportés = lot.filter((p) =>
-      this.vérifierProjetPasEnErreur(erreurs, p.identifiantProjet),
-    );
 
     // Les sagas déclenchées par la notification consultent la projection de la candidature
-    for (const { identifiantProjet } of projetsImportés) {
+    for (const { identifiantProjet } of lot) {
       await attendreProjections({ identifiantProjet });
     }
 
     const projetsParPériode: Map<Période.IdentifiantPériode.RawType, ProjetJeuDeTest[]> =
-      Map.groupBy(projetsImportés, ({ appelOffre, période }) =>
+      Map.groupBy(lot, ({ appelOffre, période }) =>
         Période.IdentifiantPériode.convertirEnValueType(`${appelOffre}#${période}`).formatter(),
       );
 
@@ -227,13 +167,9 @@ export class AjouterProjetsApiAchèvementCommand extends Command {
         });
         projetsNotifiés.push(...projetsDeLaPériode);
       } catch (error) {
-        const message = getErrorMessage(error);
-
-        logger.error(`❌ Impossible de notifier la période ${identifiantPériode} : ${message}`);
-        erreurs.push({
-          identifiantPériode,
-          message,
-        });
+        throw new Error(
+          `Impossible de notifier la période ${identifiantPériode} : ${getMessageErreur(error)}`,
+        );
       }
     }
 
@@ -396,10 +332,12 @@ export class AjouterProjetsApiAchèvementCommand extends Command {
 
         nombreDeSuccès++;
       } catch (error) {
-        ajouterErreur({ identifiantProjet, message: getMessageErreur(error) });
+        throw new Error(
+          `Une erreur est survenue pendant l'application des différents usecases pour le projet ${projet.identifiantProjet} : ${getMessageErreur(error)}`,
+        );
       }
     }
 
-    return { nombreDeSuccès, erreurs };
+    return nombreDeSuccès;
   }
 }
