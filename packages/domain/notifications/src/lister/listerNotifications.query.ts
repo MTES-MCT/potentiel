@@ -27,7 +27,7 @@ export type ListerNotificationsQuery = Message<
   'Notification.Query.ListerNotifications',
   {
     identifiantUtilisateur: Email.RawType;
-    domaine?: Array<NotificationEntity['domaine']>;
+    eventType?: Array<string>;
     appelOffre?: Array<string>;
     nomProjet?: string;
     estLue?: boolean;
@@ -43,7 +43,7 @@ export type ListerNotificationsDependencies = {
 export const registerListerNotificationsQuery = ({ list }: ListerNotificationsDependencies) => {
   const handler: MessageHandler<ListerNotificationsQuery> = async ({
     identifiantUtilisateur,
-    domaine,
+    eventType,
     appelOffre,
     nomProjet,
     range,
@@ -56,7 +56,7 @@ export const registerListerNotificationsQuery = ({ list }: ListerNotificationsDe
     } = await list<NotificationEntity, Lauréat.LauréatEntity>('notification', {
       where: {
         identifiantUtilisateur: Where.equal(identifiantUtilisateur),
-        domaine: domaine?.length ? Where.matchAny(domaine) : undefined,
+        domaine: eventType?.length ? Where.matchAny(eventType) : undefined,
         estLue:
           estLue === true ? Where.equal(true) : estLue === false ? Where.equalNull() : undefined,
       },

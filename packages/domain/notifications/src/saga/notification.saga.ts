@@ -1,4 +1,4 @@
-import { type Message, type MessageHandler, mediator } from 'mediateur';
+import { mediator, type Message, type MessageHandler } from 'mediateur';
 import { match, P } from 'ts-pattern';
 
 import { DateTime, Email } from '@potentiel-domain/common';
@@ -19,6 +19,18 @@ export type SubscriptionEvent =
   | Lauréat.ChangementNomProjetEnregistréEvent
   | Lauréat.Installation.ChangementDispositifDeStockageEnregistréEvent
   | Lauréat.Installation.ChangementInstallateurEnregistréEvent;
+
+export const subscriptionEventTypes = [
+  'ChangementReprésentantLégalEnregistré-V1',
+  'ChangementActionnaireEnregistré-V1',
+  'ChangementPuissanceEnregistré-V1',
+  'ChangementFournisseurEnregistré-V1',
+  'ChangementProducteurEnregistré-V1',
+  'ChangementNatureDeLExploitationEnregistré-V1',
+  'ChangementNomProjetEnregistré-V1',
+  'ChangementDispositifDeStockageEnregistré-V1',
+  'ChangementInstallateurEnregistré-V1',
+] as const satisfies ReadonlyArray<SubscriptionEvent['type']>;
 
 export type Execute = Message<'System.Notification.Saga.Execute', SubscriptionEvent>;
 
@@ -96,17 +108,3 @@ export const register = () => {
   };
   mediator.register('System.Notification.Saga.Execute', handler);
 };
-
-export const eventTypeToDomaineMapper = {
-  'ChangementReprésentantLégalEnregistré-V1': 'représentant-légal',
-  'ChangementActionnaireEnregistré-V1': 'actionnaire',
-  'ChangementPuissanceEnregistré-V1': 'puissance',
-  'ChangementFournisseurEnregistré-V1': 'fournisseur',
-  'ChangementProducteurEnregistré-V1': 'producteur',
-  'ChangementNatureDeLExploitationEnregistré-V1': 'nature-de-l-exploitation',
-  'ChangementNomProjetEnregistré-V1': 'nom-projet',
-  'ChangementDispositifDeStockageEnregistré-V1': 'dispositif-de-stockage',
-  'ChangementInstallateurEnregistré-V1': 'installateur',
-} as const satisfies Record<SubscriptionEvent['type'], string>;
-
-export const notificationsDomaines = Object.values(eventTypeToDomaineMapper);

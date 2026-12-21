@@ -14,14 +14,14 @@ import { withUtilisateur } from '@/utils/withUtilisateur';
 import { transformToOptionalEnumArray } from '../_helpers';
 import { getAppelOffresFiltrés } from '../_helpers/getAppelOffresFiltrés';
 import { getAppelOffresParCycle } from '../_helpers/getAppelOffresParCycle';
-import { getDomaineAvecInformationEnregistréeLabel } from '../_helpers/getDomaineAvecInformationEnregistréeLabel';
+import { getLabelFromNotificationEventType } from '../_helpers/getListItemDataFromNotificationEventType';
 import { optionalStringArray } from '../_helpers/optionalStringArray';
 import { NotificationsListPage } from './NotificationsList.page';
 
 const searchParamsSchema = z.object({
   page: z.coerce.number().default(1),
   appelOffre: optionalStringArray,
-  domaine: transformToOptionalEnumArray(z.enum(Notification.Saga.notificationsDomaines)),
+  eventType: transformToOptionalEnumArray(z.enum(Notification.Saga.subscriptionEventTypes)),
   nomProjet: z.string().optional(),
   estLue: z.stringbool().optional(),
 });
@@ -40,7 +40,7 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
   const searchParams = await props.searchParams;
   return PageWithErrorHandling(async () =>
     withUtilisateur(async (utilisateur) => {
-      const { page, appelOffre, domaine, nomProjet, estLue } =
+      const { page, appelOffre, eventType, nomProjet, estLue } =
         searchParamsSchema.parse(searchParams);
 
       const appelOffresRegroupés = await getAppelOffresParCycle();
@@ -53,7 +53,7 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
           identifiantUtilisateur: utilisateur.identifiantUtilisateur.email,
           appelOffre: appelOffresFiltrés,
           nomProjet,
-          domaine,
+          eventType,
           estLue,
           range: mapToRangeOptions({
             currentPage: page,
@@ -74,10 +74,10 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
         },
         {
           label: 'Type de modification',
-          searchParamKey: 'domaine',
-          options: Notification.Saga.notificationsDomaines.map((domaine) => ({
-            label: getDomaineAvecInformationEnregistréeLabel(domaine),
-            value: domaine,
+          searchParamKey: 'eventType',
+          options: Notification.Saga.subscriptionEventTypes.map((type) => ({
+            label: getLabelFromNotificationEventType(type),
+            value: type,
           })),
           multiple: true,
         },
