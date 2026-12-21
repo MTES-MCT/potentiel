@@ -49,9 +49,9 @@ export default async function Page(props: PageProps) {
         },
       });
 
-      const { appelOffre: appelOffreFilter } = await getPageFilters({ appelOffre });
-
-      const filters: ListFilterItem<SearchParams>[] = [appelOffreFilter];
+      const filters: ListFilterItem<SearchParams>[] = await getPageFilters({ appelOffre }, [
+        'appelOffre',
+      ]);
 
       return <ChangementNomProjetListPage list={mapToListProps(changements)} filters={filters} />;
     }),

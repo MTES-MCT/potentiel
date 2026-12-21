@@ -57,25 +57,18 @@ export default async function Page(props: PageProps) {
           },
         });
 
-      const {
-        statutProjet: statutProjetFilter,
-        technologie: technologieFilter,
-        appelOffre: appelOffreFilter,
-      } = await getPageFilters({
-        appelOffre,
-      });
+      const standardFilters = await getPageFilters({ appelOffre }, [
+        'statutProjet',
+        'appelOffre',
+        'technologie',
+      ]);
 
       const motifFilter = getMotifDemandeFilter(
         Lauréat.GarantiesFinancières.MotifDemandeGarantiesFinancières.motifs,
         getGarantiesFinancièresMotifLabel,
       );
 
-      const filters: ListFilterItem<SearchParams>[] = [
-        statutProjetFilter,
-        appelOffreFilter,
-        motifFilter,
-        technologieFilter,
-      ];
+      const filters: ListFilterItem<SearchParams>[] = [...standardFilters, motifFilter];
 
       return (
         <ListerProjetsAvecGarantiesFinancièresEnAttentePage

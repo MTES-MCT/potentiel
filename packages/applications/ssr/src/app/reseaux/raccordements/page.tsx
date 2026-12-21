@@ -70,17 +70,14 @@ export default async function Page(props: PageProps) {
             })
           ).items;
 
-      const {
-        statutProjet: statutProjetFilter,
-        appelOffre: appelOffreFilter,
-        PPA: PPAFilter,
-      } = await getPageFilters({
-        appelOffre,
-      });
+      const standardFilters = await getPageFilters({ appelOffre }, [
+        'appelOffre',
+        'statutProjet',
+        'PPA',
+      ]);
 
       const filters: ListFilterItem<SearchParams>[] = [
-        statutProjetFilter,
-        appelOffreFilter,
+        ...standardFilters,
         {
           label: 'Gestionnaires réseaux',
           searchParamKey: 'identifiantGestionnaireReseau',
@@ -105,7 +102,6 @@ export default async function Page(props: PageProps) {
             },
           ],
         },
-        PPAFilter,
       ];
 
       const filteredFilters = filters.filter((filter) => filter.options.length);

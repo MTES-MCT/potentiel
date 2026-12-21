@@ -52,13 +52,10 @@ export default async function Page(props: PageProps) {
           },
         });
 
-      const { appelOffre: appelOffreFilter, technologie: technologieFilter } = await getPageFilters(
-        {
-          appelOffre,
-        },
-      );
-
-      const filters: ListFilterItem<SearchParams>[] = [appelOffreFilter, technologieFilter];
+      const filters: ListFilterItem<SearchParams>[] = await getPageFilters({ appelOffre }, [
+        'appelOffre',
+        'technologie',
+      ]);
 
       return (
         <ListDépôtsGarantiesFinancièresPage

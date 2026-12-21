@@ -68,13 +68,11 @@ export default async function Page(props: PageProps) {
         },
       });
 
-      const {
-        appelOffre: appelOffreFilter,
-        technologie: technologieFilter,
-        autorite: autoriteFilter,
-      } = await getPageFilters({
-        appelOffre,
-      });
+      const standardFilters = await getPageFilters({ appelOffre }, [
+        'appelOffre',
+        'autorite',
+        'technologie',
+      ]);
 
       const statutFilter = getStatutDemandeFilter(
         Lauréat.Délai.StatutDemandeDélai.statuts,
@@ -88,10 +86,8 @@ export default async function Page(props: PageProps) {
 
       const filters: ListFilterItem<SearchParams>[] = [
         statutFilter,
-        appelOffreFilter,
-        autoriteFilter,
+        ...standardFilters,
         motifFilter,
-        technologieFilter,
       ];
 
       return <DemandeDélaiListPage list={mapToListProps(changements)} filters={filters} />;

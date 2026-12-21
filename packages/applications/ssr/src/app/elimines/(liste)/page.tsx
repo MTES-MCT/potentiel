@@ -59,19 +59,10 @@ export default async function Page(props: PageProps) {
         },
       });
 
-      const {
-        appelOffre: appelOffreFilter,
-        periode: périodeFilter,
-        famille: familleFilter,
-        typeActionnariat: typeActionnariatFilter,
-      } = await getPageFilters({ appelOffre, periode });
-
-      const filters: ListFilterItem<SearchParams>[] = [
-        appelOffreFilter,
-        périodeFilter,
-        familleFilter,
-        typeActionnariatFilter,
-      ];
+      const filters: ListFilterItem<SearchParams>[] = await getPageFilters(
+        { appelOffre, periode },
+        ['appelOffre', 'periode', 'famille', 'typeActionnariat'],
+      );
 
       return (
         <ÉliminéListPage

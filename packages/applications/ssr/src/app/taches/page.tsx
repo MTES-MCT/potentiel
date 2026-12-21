@@ -58,10 +58,10 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
         },
       });
 
-      const { appelOffre: appelOffreFilter } = await getPageFilters({ appelOffre });
+      const standardFilters = await getPageFilters({ appelOffre }, ['appelOffre']);
 
       const filters: ListFilterItem<SearchParams>[] = [
-        appelOffreFilter,
+        ...standardFilters,
         {
           label: `Catégorie`,
           searchParamKey: 'catégorieTâche',

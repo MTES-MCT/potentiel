@@ -56,13 +56,13 @@ export default async function Page(props0: PageProps) {
         },
       });
 
-      const { appelOffre: appelOffreFilter } = await getPageFilters({ appelOffre });
+      const standardFilters = await getPageFilters({ appelOffre }, ['appelOffre']);
       const statutFilter = getStatutDemandeFilter(
         Période.StatutPériode.statuts,
         getStatutPériodeLabel,
       );
 
-      const filters: ListFilterItem<SearchParams>[] = [appelOffreFilter, statutFilter];
+      const filters: ListFilterItem<SearchParams>[] = [statutFilter, ...standardFilters];
 
       const props = await mapToProps({
         périodes: [...périodes.items],

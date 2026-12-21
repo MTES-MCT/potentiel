@@ -6,7 +6,6 @@ import { Routes } from '@potentiel-applications/routes';
 import { commonParamsSchema, getPageFilters } from '@/app/_helpers';
 import { getAppelOffresIdFiltrés } from '@/app/_helpers/getAppelOffresIdFiltrés';
 import type { PotentielUtilisateur } from '@/auth/utilisateur';
-import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 import { ExportPage, type ExportPageProps } from './export.page';
@@ -39,23 +38,14 @@ export default async function Page(props: PageProps) {
 
       const appelOffresFiltrés = await getAppelOffresIdFiltrés(appelOffre);
 
-      const {
-        statutProjet: statutProjetFilter,
-        PPA: PPAFilter,
-        typeActionnariat: typeActionnariatFilter,
-        appelOffre: appelOffreFilter,
-        periode: périodeFilter,
-        famille: familleFilter,
-      } = await getPageFilters({ appelOffre, periode });
-
-      const filters: ListFilterItem<SearchParams>[] = [
-        statutProjetFilter,
-        appelOffreFilter,
-        périodeFilter,
-        familleFilter,
-        typeActionnariatFilter,
-        PPAFilter,
-      ];
+      const filters = await getPageFilters<SearchParams>({ appelOffre, periode }, [
+        'statutProjet',
+        'appelOffre',
+        'periode',
+        'famille',
+        'typeActionnariat',
+        'PPA',
+      ]);
 
       return (
         <ExportPage

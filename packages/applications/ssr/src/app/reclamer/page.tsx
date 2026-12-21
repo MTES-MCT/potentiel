@@ -62,11 +62,9 @@ export default async function Page(props: PageProps) {
         },
       });
 
-      const { appelOffre: appelOffreFilter, periode: périodeFilter } = await getPageFilters({
-        appelOffre,
-      });
+      const standardFilters = await getPageFilters({ appelOffre }, ['appelOffre', 'periode']);
 
-      const filters: ListFilterItem<SearchParams>[] = [appelOffreFilter, périodeFilter];
+      const filters: ListFilterItem<SearchParams>[] = [...standardFilters];
 
       const iv = generateIV();
 

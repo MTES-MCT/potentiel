@@ -1,4 +1,5 @@
 import { mediator } from 'mediateur';
+import { cache } from 'react';
 import z from 'zod';
 
 import { AppelOffre } from '@potentiel-domain/appel-offre';
@@ -15,10 +16,6 @@ import { getTechnologieTypeLabel } from './getTechnologieTypeLabel';
 import { optionalStringArray } from './optionalStringArray';
 import { transformToOptionalEnumArray } from './transformToOptionalEnumArray';
 
-type GetPageFilters<TKey extends string = string> = {
-  [K in TKey]: ListFilterItem<K>;
-};
-
 export const commonParamsSchema = z.object({
   page: paginationSchema,
   appelOffre: optionalStringArray,
@@ -32,11 +29,14 @@ export const commonParamsSchema = z.object({
 });
 
 type CommonParamsKeys = Exclude<keyof z.infer<typeof commonParamsSchema>, 'page'>;
-type GetPageFiltersReturn = GetPageFilters<CommonParamsKeys>;
 
-type Props = { appelOffre?: string[]; periode?: string };
+type FilterValues = { appelOffre?: string[]; periode?: string };
 
-export const getPageFilters = async (props: Props): Promise<GetPageFiltersReturn> => {
+export const getPageFilters = async <TKeys extends CommonParamsKeys>(
+  props: FilterValues,
+  /** List of filters to include in the page filters, in the order they should appear */
+  filters: Array<TKeys>,
+): Promise<Array<ListFilterItem<TKeys>>> => {
   const appelOffresRegroupés = await getAppelOffresIdParCycle();
 
   const appelOffreFiltrés =
@@ -60,7 +60,7 @@ export const getPageFilters = async (props: Props): Promise<GetPageFiltersReturn
 
   const appelOffresOptions = [...AppelOffre.cycles, ...appelOffresRegroupés.total];
 
-  return {
+  const pageFilters: Record<CommonParamsKeys, ListFilterItem<CommonParamsKeys>> = {
     appelOffre: {
       label: `Appel d'offres`,
       searchParamKey: 'appelOffre',
@@ -123,6 +123,8 @@ export const getPageFilters = async (props: Props): Promise<GetPageFiltersReturn
       options: familleOptions,
     },
   };
+
+  return filters.map((filter) => pageFilters[filter] as ListFilterItem<TKeys>);
 };
 
 export const getStatutDemandeFilter = <TStatut extends string>(
@@ -157,17 +159,17 @@ export const getMotifDemandeFilter = <TMotif extends string>(
 
 type AppelOffreParCycle = { id: string; périodes: AppelOffre.Periode[] };
 
-export const getSingleAppelOffresComplet = async (
-  appelOffreSearchParams: string,
-): Promise<AppelOffreParCycle | undefined> => {
-  const appelOffre = await mediator.send<AppelOffre.ConsulterAppelOffreQuery>({
-    type: 'AppelOffre.Query.ConsulterAppelOffre',
-    data: { identifiantAppelOffre: appelOffreSearchParams },
-  });
+export const getSingleAppelOffresComplet = cache(
+  async (identifiantAppelOffre: string): Promise<AppelOffreParCycle | undefined> => {
+    const appelOffre = await mediator.send<AppelOffre.ConsulterAppelOffreQuery>({
+      type: 'AppelOffre.Query.ConsulterAppelOffre',
+      data: { identifiantAppelOffre },
+    });
 
-  if (Option.isNone(appelOffre)) {
-    return undefined;
-  }
+    if (Option.isNone(appelOffre)) {
+      return undefined;
+    }
 
-  return { id: appelOffre.id, périodes: appelOffre.periodes };
-};
+    return { id: appelOffre.id, périodes: appelOffre.periodes };
+  },
+);

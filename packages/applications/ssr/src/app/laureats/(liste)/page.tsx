@@ -64,23 +64,10 @@ export default async function Page(props: PageProps) {
         },
       });
 
-      const {
-        statutProjet: statutProjetFilter,
-        PPA: PPAFilter,
-        typeActionnariat: typeActionnariatFilter,
-        periode: périodeFilter,
-        famille: familleFilter,
-        appelOffre: appelOffreFilter,
-      } = await getPageFilters({ appelOffre, periode });
-
-      const filters: ListFilterItem<SearchParams>[] = [
-        statutProjetFilter,
-        appelOffreFilter,
-        périodeFilter,
-        familleFilter,
-        typeActionnariatFilter,
-        PPAFilter,
-      ];
+      const filters: ListFilterItem<SearchParams>[] = await getPageFilters(
+        { appelOffre, periode },
+        ['statutProjet', 'appelOffre', 'periode', 'famille', 'typeActionnariat', 'PPA'],
+      );
 
       const actions: LauréatListPageProps['actions'] =
         utilisateur.rôle.aLaPermission('période.consulterSynthèse') &&

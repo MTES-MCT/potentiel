@@ -63,12 +63,12 @@ export default async function Page(props: PageProps) {
       },
     });
 
-    const {
-      appelOffre: appelOffreFilter,
-      periode: périodeFilter,
-      famille: familleFilter,
-      typeActionnariat: typeActionnariatFilter,
-    } = await getPageFilters({ appelOffre, periode });
+    const standardFilters = await getPageFilters({ appelOffre, periode }, [
+      'appelOffre',
+      'periode',
+      'famille',
+      'typeActionnariat',
+    ]);
 
     const filters: ListFilterItem<SearchParams>[] = [
       {
@@ -87,10 +87,7 @@ export default async function Page(props: PageProps) {
           { label: 'À notifier', value: 'a-notifier' },
         ],
       },
-      appelOffreFilter,
-      périodeFilter,
-      familleFilter,
-      typeActionnariatFilter,
+      ...standardFilters,
     ];
 
     return (

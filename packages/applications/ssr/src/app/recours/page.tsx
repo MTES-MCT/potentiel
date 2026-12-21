@@ -62,18 +62,10 @@ export default async function Page(props: PageProps) {
           },
         });
 
-      const { appelOffre: appelOffreFilter, technologie: technologieFilter } = await getPageFilters(
-        {
-          appelOffre,
-        },
-      );
+      const standardFilters = await getPageFilters({ appelOffre }, ['appelOffre', 'technologie']);
       const statutFilter = getStatutDemandeFilter(statutEnum, getStatutDemandeLabel);
 
-      const filters: ListFilterItem<SearchParams>[] = [
-        statutFilter,
-        appelOffreFilter,
-        technologieFilter,
-      ];
+      const filters: ListFilterItem<SearchParams>[] = [statutFilter, ...standardFilters];
 
       return (
         <RecoursListPage

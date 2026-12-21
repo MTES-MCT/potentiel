@@ -19,7 +19,7 @@ export type ListFilterItem<TSearchParamKey = string> = {
    *  - the affected filter will be disabled unless current has a value
    *  - the affected filter will be removed when current changes
    **/
-  affects?: string[];
+  affects?: TSearchParamKey[];
   /** The other filter(s) will be disabled if the current has a value  */
   mutuallyExclusiveWith?: TSearchParamKey[];
 };

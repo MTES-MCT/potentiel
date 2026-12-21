@@ -77,14 +77,12 @@ export default async function Page(props: PageProps) {
         },
       });
 
-      const {
-        appelOffre: appelOffreFilter,
-        technologie: technologieFilter,
-        autorite: autoriteFilter,
-        PPA: PPAFilter,
-      } = await getPageFilters({
-        appelOffre,
-      });
+      const [appelOffreFilter, technologieFilter, autoriteFilter, PPAFilter] = await getPageFilters(
+        {
+          appelOffre,
+        },
+        ['appelOffre', 'technologie', 'autorite', 'PPA'],
+      );
 
       const statutFilter = getStatutDemandeFilter(
         Lauréat.Abandon.StatutAbandon.statuts,
