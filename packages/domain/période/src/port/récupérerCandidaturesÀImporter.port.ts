@@ -12,5 +12,6 @@ export type RécupérerCandidaturesÀImporterPort = (param: {
     numéroDN: number;
     dépôt: Candidature.Dépôt.DeepPartial<Candidature.Dépôt.RawType>;
     détails: Record<string, string>;
+    famille?: string;
   }>;
 }>;

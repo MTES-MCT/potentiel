@@ -2,7 +2,6 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 
 import type { DateTime, Email } from '@potentiel-domain/common';
 import type { LoadAggregate } from '@potentiel-domain/core';
-import type { IdentifiantProjet } from '@potentiel-domain/projet';
 
 import type * as IdentifiantPériode from '../identifiantPériode.valueType.js';
 import { PériodeAggregate } from '../période.aggregate.js';
@@ -13,7 +12,7 @@ export type ImporterPériodeCommand = Message<
     identifiantPériode: IdentifiantPériode.ValueType;
     importéLe: DateTime.ValueType;
     importéPar: Email.ValueType;
-    projetsEnErreur: Array<{ identifiantProjet: IdentifiantProjet.ValueType; motif: string }>;
+    projetsEnErreur: Array<{ numéroCRE: string; motif: string }>;
   }
 >;
 

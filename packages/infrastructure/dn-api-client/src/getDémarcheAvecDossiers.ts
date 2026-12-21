@@ -2,6 +2,7 @@ import { Option } from '@potentiel-libraries/monads';
 import { getLogger } from '@potentiel-libraries/monitoring';
 
 import { mapApiResponseToDépôt, mapApiResponseToDétails } from './_helpers/index.js';
+import { getOptionalFamille } from './_helpers/mappers/getOptionalFamille.js';
 import { getDémarcheNumériqueApiClient } from './graphql/index.js';
 
 const fetchAllDossiers = async (démarcheId: number) => {
@@ -44,6 +45,7 @@ export const getDémarcheAvecDossiers = async (démarcheId: number) => {
           numéroDN: dossier.number,
           dépôt: mapApiResponseToDépôt({ champs }),
           détails: mapApiResponseToDétails({ champs }),
+          famille: getOptionalFamille({ champs }),
         };
       });
   } catch (e) {

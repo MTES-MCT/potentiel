@@ -52,7 +52,7 @@ export const mapToReadModel = (période: PériodeEntity): ConsulterPériodeReadM
   importéePar: période.importéePar ? Email.convertirEnValueType(période.importéePar) : undefined,
   notifiéeLe: période.notifiéeLe ? DateTime.convertirEnValueType(période.notifiéeLe) : undefined,
   notifiéePar: période.notifiéePar ? Email.convertirEnValueType(période.notifiéePar) : undefined,
-  projetsEnErreur: période.projetsEnErreur.map((p) => p.identifiantProjet),
+  projetsEnErreur: période.projetsEnErreur.map((p) => p.numéroCRE),
   importInitiéPar: période.importInitiéPar
     ? Email.convertirEnValueType(période.importInitiéPar)
     : undefined,

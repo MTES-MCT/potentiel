@@ -158,23 +158,6 @@ export const templateVérificationDétailCandidature: Template<Candidature.Déta
       ],
       mapper: mapToNumber,
     },
-    installationRenouvelée: {
-      label: [
-        [
-          { appelOffre: 'PPE2 - Eolien', typeImport: 'csv' },
-          'Installation renouvellée (AO éolien)',
-        ],
-        [
-          { appelOffre: 'PPE2 - Neutre', typeImport: 'csv' },
-          'Installation renouvellée (AO éolien)',
-        ],
-        [
-          { appelOffre: 'PPE2 - Eolien', typeImport: 'démarche-numérique' },
-          "L'installation est-elle renouvelée ?",
-        ],
-      ],
-      mapper: mapToBoolean,
-    },
   },
   innovation: {
     note: {
@@ -247,5 +230,13 @@ export const templateVérificationDétailCandidature: Template<Candidature.Déta
       [{ appelOffre: 'PPE2 - Innovation', typeImport: 'csv' }, 'Note prix'],
     ],
     mapper: mapToNumber,
+  },
+  installationRenouvelée: {
+    label: [
+      [{ appelOffre: 'PPE2 - Eolien', typeImport: 'csv' }, 'Installation renouvellée (AO éolien)'],
+      [{ appelOffre: 'PPE2 - Neutre', typeImport: 'csv' }, 'Installation renouvellée (AO éolien)'],
+      [{ typeImport: 'démarche-numérique' }, "L'installation est-elle renouvelée ?"],
+    ],
+    mapper: mapToBoolean,
   },
 };

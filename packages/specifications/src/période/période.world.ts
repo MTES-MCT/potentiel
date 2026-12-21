@@ -1,5 +1,6 @@
 import { DateTime, Email } from '@potentiel-domain/common';
 import { Période } from '@potentiel-domain/periode';
+import { IdentifiantProjet } from '@potentiel-domain/projet';
 
 import { ImporterPériodeFixture } from './fixtures/importerPériode.fixture.js';
 import { NotifierPériodeFixture } from './fixtures/notifierPériode.fixture.js';
@@ -53,7 +54,9 @@ export class PériodeWorld {
         importInitiéPar: Email.convertirEnValueType(this.#importerPériodeFixture.importéePar),
         importéeLe: DateTime.convertirEnValueType(this.#importerPériodeFixture.importéeLe),
       }),
-      projetsEnErreur: this.#importerPériodeFixture.candidatsInvalides.map((c) => c.identifiant),
+      projetsEnErreur: this.#importerPériodeFixture.candidatsInvalides.map(
+        (c) => IdentifiantProjet.convertirEnValueType(c.identifiant).numéroCRE,
+      ),
     };
 
     return expected;
