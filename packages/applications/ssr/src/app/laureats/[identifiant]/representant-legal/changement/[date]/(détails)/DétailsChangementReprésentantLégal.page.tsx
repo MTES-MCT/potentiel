@@ -8,12 +8,13 @@ import { IdentifiantProjet, Lauréat } from '@potentiel-domain/projet';
 import type { Role } from '@potentiel-domain/utilisateur';
 
 import { Heading2 } from '@/components/atoms/headings';
+import { ConfirmationAction } from '@/components/organisms/ConfirmationAction';
 import { TitrePageDemande } from '@/components/organisms/demande/TitrePageDemande';
 import { Timeline, type TimelineItemProps } from '@/components/organisms/timeline';
 import { ActionsList } from '@/components/templates/ActionsList.template';
 import { ColumnPageTemplate } from '@/components/templates/ColumnPage.template';
 import { AccorderChangementReprésentantLégalForm } from './accorder/AccorderChangementReprésentantLégal.form';
-import { AnnulerChangementReprésentantLégalForm } from './annuler/AnnulerChangementReprésentantLégal.form';
+import { annulerChangementReprésentantLégalAction } from './annuler/annulerChangementReprésentantLégal.action';
 import { DétailsChangementReprésentantLégal } from './DétailsChangementReprésentantLégal';
 import { InfoBoxDemandeEnCours } from './InfoBoxDemandeEnCours';
 import { RejeterChangementReprésentantLégalForm } from './rejeter/RejeterChangementReprésentantLégal.form';
@@ -150,7 +151,17 @@ const mapToActionComponents = ({
       </Button>
     )}
     {actions.includes('annuler') && (
-      <AnnulerChangementReprésentantLégalForm identifiantProjet={identifiantProjet} />
+      <ConfirmationAction
+        action={annulerChangementReprésentantLégalAction}
+        label="Annuler"
+        buttonProps={{ priority: 'secondary', className: 'block text-center shrink-0' }}
+        confirmation={{
+          title: 'Annuler le changement de représentant légal',
+          description:
+            'Êtes-vous sûr de vouloir annuler cette demande de changement de représentant légal ?',
+        }}
+        formValues={{ identifiantProjet }}
+      />
     )}
   </ActionsList>
 );

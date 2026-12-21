@@ -12,7 +12,7 @@ import { Option } from '@potentiel-libraries/monads';
 import { FormattedDate } from '@/components/atoms/FormattedDate';
 import { DownloadDocument } from '@/components/atoms/form/document/DownloadDocument';
 import { Link } from '@/components/atoms/LinkNoPrefetch';
-import { ConfirmationAction } from '@/components/molecules/ConfirmationAction';
+import { ConfirmationAction } from '@/components/organisms/ConfirmationAction';
 import { StatutDemandeBadge } from '@/components/organisms/demande/StatutDemandeBadge';
 import { type ActionMap, ActionsPageTemplate } from '@/components/templates/ActionsPage.template';
 import { getStatutMainlevéeLabel } from '../_helpers/statutMainlevéeLabels';
@@ -60,7 +60,6 @@ export const DétailsMainlevéePage: FC<DétailsMainlevéePageProps> = ({
             'Êtes-vous sûr de vouloir annuler votre demande de mainlevée de vos garanties financières ?',
         }}
         formValues={{ identifiantProjet }}
-        id="annuler-demande-mainlevée-gf"
       />
     ),
     'garantiesFinancières.mainlevée.démarrerInstruction': () => (
@@ -82,7 +81,6 @@ export const DétailsMainlevéePage: FC<DétailsMainlevéePageProps> = ({
           ),
         }}
         formValues={{ identifiantProjet }}
-        id="démarrer-instruction-demande-mainlevée-gf"
       />
     ),
     'garantiesFinancières.mainlevée.accorder': () => (

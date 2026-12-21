@@ -6,8 +6,8 @@ import { Routes } from '@potentiel-applications/routes';
 import type { PlainType } from '@potentiel-domain/core';
 import { Lauréat } from '@potentiel-domain/projet';
 
-import { ConfirmationAction } from '@/components/molecules/ConfirmationAction';
 import { LinkAction } from '@/components/molecules/LinkAction';
+import { ConfirmationAction } from '@/components/organisms/ConfirmationAction';
 import {
   type ActionMap,
   type Actions,
@@ -39,7 +39,6 @@ export const DétailsDépôtGarantiesFinancièresPage: FC<
       <ConfirmationAction
         label="Valider"
         action={validerDépôtGarantiesFinancièresAction}
-        id="valider-dépôt-garanties-financières"
         confirmation={{
           title: 'Valider les garanties financières',
           description: 'Êtes-vous sûr de vouloir valider ces garanties financières ?',
@@ -64,7 +63,6 @@ export const DétailsDépôtGarantiesFinancièresPage: FC<
       <ConfirmationAction
         action={supprimerDépôtGarantiesFinancièresAction}
         label="Supprimer"
-        id="supprimer-dépôt-garanties-financières"
         confirmation={{
           title: 'Supprimer les garanties financières en attente de validation',
           description: 'Êtes-vous sûr de vouloir supprimer ces garanties financières ?',
