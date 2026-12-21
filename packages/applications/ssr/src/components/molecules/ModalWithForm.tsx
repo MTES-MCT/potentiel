@@ -1,5 +1,6 @@
 'use client';
 
+import { fr } from '@codegouvfr/react-dsfr';
 import { createModal } from '@codegouvfr/react-dsfr/Modal';
 import { useIsModalOpen } from '@codegouvfr/react-dsfr/Modal/useIsModalOpen';
 import { type FC, useState } from 'react';
@@ -30,13 +31,9 @@ export const ModalWithForm: FC<ModalWithFormProps> = ({ id, form, isOpen, onClos
     modal.close();
   };
 
-  const handleRejectClick = async () => {
-    closeModal();
-  };
-
   // close modal if inside "fermer" button is triggered
   useIsModalOpen(modal, {
-    onConceal: () => closeModal(),
+    onConceal: closeModal,
   });
 
   if (isOpen) {
@@ -56,8 +53,9 @@ export const ModalWithForm: FC<ModalWithFormProps> = ({ id, form, isOpen, onClos
           submitLabel: form.submitLabel ?? 'Confirmer',
           secondaryAction: {
             type: 'cancel',
-            onClick: handleRejectClick,
+            onClick: closeModal,
           },
+          className: fr.cx('fr-btns-group--right'),
         }}
       >
         {form.children}

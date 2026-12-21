@@ -8,9 +8,9 @@ import { useFormStatus } from 'react-dom';
 export type SubmitButtonProps = {
   disabled?: boolean;
   children: Required<ButtonProps['children']>;
-  classname?: string;
+  className?: string;
 };
-export const SubmitButton: FC<SubmitButtonProps> = ({ disabled, children, classname }) => {
+export const SubmitButton: FC<SubmitButtonProps> = ({ disabled, children, className }) => {
   const { pending } = useFormStatus();
   const isDisabled = pending || disabled || false;
 
@@ -19,7 +19,7 @@ export const SubmitButton: FC<SubmitButtonProps> = ({ disabled, children, classn
       type="submit"
       priority="primary"
       disabled={isDisabled}
-      className={clsx(`text-theme-white bg-theme-blueFrance`, classname)}
+      className={clsx(`text-theme-white bg-theme-blueFrance`, className)}
       nativeButtonProps={{
         'aria-disabled': isDisabled,
       }}
