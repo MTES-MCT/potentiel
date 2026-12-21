@@ -66,7 +66,7 @@ export const exporter = withFilters<{
   appelOffre?: string[];
   periode?: string;
   famille?: string;
-  statut?: string[];
+  statutProjet?: string[];
   typeActionnariat?: string[];
   PPA?: boolean;
 }>(`/reseaux/raccordements/exporter`);

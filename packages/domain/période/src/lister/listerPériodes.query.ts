@@ -22,7 +22,7 @@ export type ListerPériodesReadModel = {
 export type ListerPériodesQuery = Message<
   'Période.Query.ListerPériodes',
   {
-    appelOffre?: string;
+    appelOffre?: Array<string>;
     statut?: Array<Période.StatutPériode.RawType>;
     range?: RangeOptions;
     identifiantsPériodes?: Array<IdentifiantPériode.RawType>;
@@ -49,7 +49,7 @@ export const registerListerPériodesQuery = ({ list }: ListerPériodesDependenci
       },
       where: {
         identifiantPériode: Where.matchAny(identifiantsPériodes),
-        appelOffre: Where.equal(appelOffre),
+        appelOffre: appelOffre?.length ? Where.matchAny(appelOffre) : undefined,
         statut: statut?.length ? Where.matchAny(statut) : undefined,
       },
       orderBy: {

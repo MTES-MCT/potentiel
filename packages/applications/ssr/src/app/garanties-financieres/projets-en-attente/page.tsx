@@ -2,17 +2,13 @@ import { mediator } from 'mediateur';
 import type { Metadata } from 'next';
 import { z } from 'zod';
 
-import { AppelOffre } from '@potentiel-domain/appel-offre';
 import { DateTime } from '@potentiel-domain/common';
 import { mapToPlainObject } from '@potentiel-domain/core';
 import { Lauréat } from '@potentiel-domain/projet';
 import type { Role } from '@potentiel-domain/utilisateur';
 
-import { getTechnologieTypeLabel, transformToOptionalEnumArray } from '@/app/_helpers';
-import { getAppelOffresFiltrés } from '@/app/_helpers/getAppelOffresFiltrés';
-import { getAppelOffresParCycle } from '@/app/_helpers/getAppelOffresParCycle';
-import { getStatutLauréatLabel } from '@/app/_helpers/getStatutLauréatLabel';
-import { optionalStringArray } from '@/app/_helpers/optionalStringArray';
+import { commonParamsSchema, getMotifDemandeFilter, getPageFilters } from '@/app/_helpers';
+import { getAppelOffresIdFiltrés } from '@/app/_helpers/getAppelOffresIdFiltrés';
 import { getGarantiesFinancièresMotifLabel } from '@/app/laureats/[identifiant]/(details)/garanties-financieres/_helpers/getGarantiesFinancièresMotifLabel';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
@@ -24,13 +20,11 @@ import {
 } from './ListerProjetsAvecGarantiesFinancièresEnAttente.page';
 import type { ListItemProjetAvecGarantiesFinancièresEnAttenteActions } from './ListItemProjetAvecGarantiesFinancièresEnAttente';
 
-const searchParamsSchema = z.object({
-  page: z.coerce.number().default(1),
-  appelOffre: optionalStringArray,
-  motif: z.enum(Lauréat.GarantiesFinancières.MotifDemandeGarantiesFinancières.motifs).optional(),
-  statut: z.enum(Lauréat.StatutLauréat.statuts).optional(),
-  technologie: transformToOptionalEnumArray(z.enum(AppelOffre.technologies)),
-});
+const searchParamsSchema = commonParamsSchema
+  .pick({ page: true, appelOffre: true, technologie: true, statutProjet: true })
+  .extend({
+    motif: z.enum(Lauréat.GarantiesFinancières.MotifDemandeGarantiesFinancières.motifs).optional(),
+  });
 
 type SearchParams = keyof z.infer<typeof searchParamsSchema>;
 
@@ -46,14 +40,9 @@ export default async function Page(props: PageProps) {
   const searchParams = await props.searchParams;
   return PageWithErrorHandling(async () =>
     withUtilisateur(async (utilisateur) => {
-      const { page, appelOffre, motif, statut, technologie } =
+      const { page, appelOffre, motif, statutProjet, technologie } =
         searchParamsSchema.parse(searchParams);
-
-      const appelOffresRegroupés = await getAppelOffresParCycle();
-
-      const appelOffresFiltrés = getAppelOffresFiltrés(appelOffresRegroupés, appelOffre);
-
-      const appelOffresOptions = [...AppelOffre.cycles, ...appelOffresRegroupés.total];
+      const appelOffresFiltrés = await getAppelOffresIdFiltrés(appelOffre);
 
       const projetsAvecGarantiesFinancièresEnAttente =
         await mediator.send<Lauréat.GarantiesFinancières.ListerGarantiesFinancièresEnAttenteQuery>({
@@ -62,50 +51,24 @@ export default async function Page(props: PageProps) {
             identifiantUtilisateur: utilisateur.identifiantUtilisateur.email,
             appelOffre: appelOffresFiltrés,
             motif,
-            statut,
+            statut: statutProjet,
             technologie,
             range: mapToRangeOptions({ currentPage: page, itemsPerPage: 10 }),
           },
         });
 
-      const filters: ListFilterItem<SearchParams>[] = [
-        {
-          label: 'Statut du projet',
-          searchParamKey: 'statut',
-          options: Lauréat.StatutLauréat.statuts.map((value) => ({
-            label: getStatutLauréatLabel(value),
-            value,
-          })),
-        },
-        {
-          label: `Appel d'offres`,
-          searchParamKey: 'appelOffre',
-          options: appelOffresOptions.map((appelOffre) => ({
-            label: appelOffre,
-            value: appelOffre,
-          })),
-          multiple: { search: true, selectAll: true },
-        },
-        {
-          label: 'Motif',
-          searchParamKey: 'motif',
-          options: Lauréat.GarantiesFinancières.MotifDemandeGarantiesFinancières.motifs.map(
-            (motif) => ({
-              label: getGarantiesFinancièresMotifLabel(motif),
-              value: motif,
-            }),
-          ),
-        },
-        {
-          label: 'Technologie',
-          searchParamKey: 'technologie',
-          options: AppelOffre.technologies.map((technologie) => ({
-            label: getTechnologieTypeLabel(technologie),
-            value: technologie,
-          })),
-          multiple: true,
-        },
-      ];
+      const standardFilters = await getPageFilters({ appelOffre }, [
+        'statutProjet',
+        'appelOffre',
+        'technologie',
+      ]);
+
+      const motifFilter = getMotifDemandeFilter(
+        Lauréat.GarantiesFinancières.MotifDemandeGarantiesFinancières.motifs,
+        getGarantiesFinancièresMotifLabel,
+      );
+
+      const filters: ListFilterItem<SearchParams>[] = [...standardFilters, motifFilter];
 
       return (
         <ListerProjetsAvecGarantiesFinancièresEnAttentePage

@@ -2,23 +2,23 @@ import { mediator } from 'mediateur';
 import type { Metadata } from 'next';
 import { z } from 'zod';
 
-import { AppelOffre } from '@potentiel-domain/appel-offre';
 import { mapToPlainObject } from '@potentiel-domain/core';
 import { Lauréat } from '@potentiel-domain/projet';
 
 import {
-  getAutoritéCompétenteLabel,
-  getTechnologieTypeLabel,
-  optionalStringArray,
+  commonParamsSchema,
+  getMotifDemandeFilter,
+  getPageFilters,
+  getStatutDemandeFilter,
   transformToOptionalEnumArray,
 } from '@/app/_helpers';
-import { getAppelOffresFiltrés } from '@/app/_helpers/getAppelOffresFiltrés';
-import { getAppelOffresParCycle } from '@/app/_helpers/getAppelOffresParCycle';
+import { getAppelOffresIdFiltrés } from '@/app/_helpers/getAppelOffresIdFiltrés';
 import {
   DemandeDélaiListPage,
   type DemandeDélaiListPageProps,
 } from '@/app/laureats/changements/delai/DemandeDélaiList.page';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
+import { getStatutDemandeLabel } from '@/components/organisms/demande/StatutDemandeBadge';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
@@ -30,15 +30,13 @@ type PageProps = {
 
 export const metadata: Metadata = { title: 'Demandes de délai' };
 
-const paramsSchema = z.object({
-  page: z.coerce.number().int().optional().default(1),
-  nomProjet: z.string().optional(),
-  appelOffre: optionalStringArray,
-  statut: transformToOptionalEnumArray(z.enum(Lauréat.Délai.StatutDemandeDélai.statuts)),
-  autorite: z.enum(Lauréat.Délai.AutoritéCompétente.autoritésCompétentes).optional(),
-  motif: z.enum(Lauréat.Délai.MotifDemandeDélai.motifs).optional(),
-  technologie: transformToOptionalEnumArray(z.enum(AppelOffre.technologies)),
-});
+const paramsSchema = commonParamsSchema
+  .pick({ page: true, appelOffre: true, technologie: true, autorite: true })
+  .extend({
+    nomProjet: z.string().optional(),
+    statut: transformToOptionalEnumArray(z.enum(Lauréat.Délai.StatutDemandeDélai.statuts)),
+    motif: z.enum(Lauréat.Délai.MotifDemandeDélai.motifs).optional(),
+  });
 
 type SearchParams = keyof z.infer<typeof paramsSchema>;
 
@@ -49,11 +47,7 @@ export default async function Page(props: PageProps) {
       const { page, nomProjet, appelOffre, statut, autorite, motif, technologie } =
         paramsSchema.parse(searchParams);
 
-      const appelOffresRegroupés = await getAppelOffresParCycle();
-
-      const appelOffresFiltrés = getAppelOffresFiltrés(appelOffresRegroupés, appelOffre);
-
-      const appelOffresOptions = [...AppelOffre.cycles, ...appelOffresRegroupés.total];
+      const appelOffresFiltrés = await getAppelOffresIdFiltrés(appelOffre);
 
       const changements = await mediator.send<Lauréat.Délai.ListerDemandeDélaiQuery>({
         type: 'Lauréat.Délai.Query.ListerDemandeDélai',
@@ -74,51 +68,26 @@ export default async function Page(props: PageProps) {
         },
       });
 
+      const standardFilters = await getPageFilters({ appelOffre }, [
+        'appelOffre',
+        'autorite',
+        'technologie',
+      ]);
+
+      const statutFilter = getStatutDemandeFilter(
+        Lauréat.Délai.StatutDemandeDélai.statuts,
+        getStatutDemandeLabel,
+      );
+
+      const motifFilter = getMotifDemandeFilter(
+        Lauréat.Délai.MotifDemandeDélai.motifs,
+        getMotifDemandeDélaiLabel,
+      );
+
       const filters: ListFilterItem<SearchParams>[] = [
-        {
-          label: 'Statut',
-          searchParamKey: 'statut',
-          options: Lauréat.Délai.StatutDemandeDélai.statuts
-            .toSorted((a, b) => a.localeCompare(b))
-            .map((statut) => ({
-              label: statut.replace('-', ' ').toLocaleLowerCase(),
-              value: statut,
-            })),
-        },
-        {
-          label: `Appel d'offres`,
-          searchParamKey: 'appelOffre',
-          options: appelOffresOptions.map((appelOffre) => ({
-            label: appelOffre,
-            value: appelOffre,
-          })),
-          multiple: { search: true, selectAll: true },
-        },
-        {
-          label: 'Autorité compétente',
-          searchParamKey: 'autorite',
-          options: Lauréat.Délai.AutoritéCompétente.autoritésCompétentes.map((autorité) => ({
-            label: getAutoritéCompétenteLabel(autorité),
-            value: autorité,
-          })),
-        },
-        {
-          label: 'Motif de la demande',
-          searchParamKey: 'motif',
-          options: Lauréat.Délai.MotifDemandeDélai.motifs.map((motif) => ({
-            label: getMotifDemandeDélaiLabel(motif),
-            value: motif,
-          })),
-        },
-        {
-          label: 'Technologie',
-          searchParamKey: 'technologie',
-          options: AppelOffre.technologies.map((technologie) => ({
-            label: getTechnologieTypeLabel(technologie),
-            value: technologie,
-          })),
-          multiple: true,
-        },
+        statutFilter,
+        ...standardFilters,
+        motifFilter,
       ];
 
       return <DemandeDélaiListPage list={mapToListProps(changements)} filters={filters} />;

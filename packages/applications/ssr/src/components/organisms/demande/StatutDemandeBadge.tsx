@@ -30,12 +30,15 @@ const convertStatutDemandeToBadgeSeverityAndLabel: Record<
   inconnu: { badgeSeverity: undefined, label: 'Inconnu' },
 };
 
+export const getStatutDemandeLabel = (statut: StatutDemandeBadgeProps['statut']): string =>
+  convertStatutDemandeToBadgeSeverityAndLabel[statut].label;
+
 export const StatutDemandeBadge: FC<StatutDemandeBadgeProps> = ({ statut, small }) => (
   <Badge
     noIcon
     severity={convertStatutDemandeToBadgeSeverityAndLabel[statut].badgeSeverity}
     small={small}
   >
-    {convertStatutDemandeToBadgeSeverityAndLabel[statut].label}
+    {getStatutDemandeLabel(statut)}
   </Badge>
 );

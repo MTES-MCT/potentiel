@@ -2,18 +2,18 @@ import { mediator } from 'mediateur';
 import type { Metadata } from 'next';
 import { z } from 'zod';
 
-import { AppelOffre } from '@potentiel-domain/appel-offre';
 import { mapToPlainObject } from '@potentiel-domain/core';
 import { Lauréat } from '@potentiel-domain/projet';
 
 import {
-  getTechnologieTypeLabel,
-  optionalStringArray,
+  commonParamsSchema,
+  getPageFilters,
+  getStatutDemandeFilter,
   transformToOptionalEnumArray,
 } from '@/app/_helpers';
-import { getAppelOffresFiltrés } from '@/app/_helpers/getAppelOffresFiltrés';
-import { getAppelOffresParCycle } from '@/app/_helpers/getAppelOffresParCycle';
+import { getAppelOffresIdFiltrés } from '@/app/_helpers/getAppelOffresIdFiltrés';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
+import { getStatutDemandeLabel } from '@/components/organisms/demande/StatutDemandeBadge';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
@@ -28,15 +28,14 @@ type PageProps = {
 
 export const metadata: Metadata = { title: 'Changements de représentant légal' };
 
-const paramsSchema = z.object({
-  page: z.coerce.number().int().optional().default(1),
-  nomProjet: z.string().optional(),
-  appelOffre: optionalStringArray,
-  statut: transformToOptionalEnumArray(
-    z.enum(Lauréat.ReprésentantLégal.StatutChangementReprésentantLégal.statuts),
-  ),
-  technologie: transformToOptionalEnumArray(z.enum(AppelOffre.technologies)),
-});
+const statutEnum = Lauréat.ReprésentantLégal.StatutChangementReprésentantLégal.statuts;
+
+const paramsSchema = commonParamsSchema
+  .pick({ page: true, appelOffre: true, technologie: true })
+  .extend({
+    nomProjet: z.string().optional(),
+    statut: transformToOptionalEnumArray(z.enum(statutEnum)),
+  });
 
 type SearchParams = keyof z.infer<typeof paramsSchema>;
 
@@ -46,11 +45,7 @@ export default async function Page(props: PageProps) {
     withUtilisateur(async (utilisateur) => {
       const { page, nomProjet, appelOffre, statut, technologie } = paramsSchema.parse(searchParams);
 
-      const appelOffresRegroupés = await getAppelOffresParCycle();
-
-      const appelOffresFiltrés = getAppelOffresFiltrés(appelOffresRegroupés, appelOffre);
-
-      const appelOffresOptions = [...AppelOffre.cycles, ...appelOffresRegroupés.total];
+      const appelOffresFiltrés = await getAppelOffresIdFiltrés(appelOffre);
 
       const changements =
         await mediator.send<Lauréat.ReprésentantLégal.ListerChangementReprésentantLégalQuery>({
@@ -75,36 +70,11 @@ export default async function Page(props: PageProps) {
           },
         });
 
-      const filters: ListFilterItem<SearchParams>[] = [
-        {
-          label: 'Statut',
-          searchParamKey: 'statut',
-          options: Lauréat.ReprésentantLégal.StatutChangementReprésentantLégal.statuts
-            .toSorted((a, b) => a.localeCompare(b))
-            .map((statut) => ({
-              label: statut.replace('-', ' ').toLocaleLowerCase(),
-              value: statut,
-            })),
-        },
-        {
-          label: `Appel d'offres`,
-          searchParamKey: 'appelOffre',
-          options: appelOffresOptions.map((appelOffre) => ({
-            label: appelOffre,
-            value: appelOffre,
-          })),
-          multiple: { search: true, selectAll: true },
-        },
-        {
-          label: 'Technologie',
-          searchParamKey: 'technologie',
-          options: AppelOffre.technologies.map((technologie) => ({
-            label: getTechnologieTypeLabel(technologie),
-            value: technologie,
-          })),
-          multiple: true,
-        },
-      ];
+      const standardFilters = await getPageFilters({ appelOffre }, ['appelOffre', 'technologie']);
+
+      const statutFilter = getStatutDemandeFilter(statutEnum, getStatutDemandeLabel);
+
+      const filters: ListFilterItem<SearchParams>[] = [statutFilter, ...standardFilters];
 
       return (
         <ChangementReprésentantLégalListPage list={mapToListProps(changements)} filters={filters} />

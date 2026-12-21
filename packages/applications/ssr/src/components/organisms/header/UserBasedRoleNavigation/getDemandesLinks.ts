@@ -19,7 +19,10 @@ type GetDemandesLinksProps = {
 export type DemandeMenuItem = MenuItem &
   (
     | { domaine: AppelOffre.DomainesConcernésParMiseÀJour }
-    | { domaine: 'garanties-financières'; type: TypeDeGarantiesFinancièresÀInstruire }
+    | {
+        domaine: 'garanties-financières';
+        type: TypeDeGarantiesFinancièresÀInstruire;
+      }
   );
 
 export const getDemandesLinks = ({
@@ -135,7 +138,7 @@ export const getDemandesLinks = ({
       type: 'projetEnAttente',
       label: 'Projets sans garanties financières',
       url: Routes.GarantiesFinancières.enAttente.lister({
-        statut: 'actif',
+        statutProjet: 'actif',
         appelOffre: userFilters?.cycle,
         technologie: userFilters?.technologie,
       }),

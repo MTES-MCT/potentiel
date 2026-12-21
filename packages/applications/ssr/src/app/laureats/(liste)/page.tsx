@@ -3,14 +3,11 @@ import type { Metadata } from 'next';
 import { z } from 'zod';
 
 import { Routes } from '@potentiel-applications/routes';
-import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { mapToPlainObject } from '@potentiel-domain/core';
-import { Candidature, Lauréat } from '@potentiel-domain/projet';
+import type { Lauréat } from '@potentiel-domain/projet';
 
-import { transformToOptionalEnumArray } from '@/app/_helpers';
-import { getTypeActionnariatFilterOptions } from '@/app/_helpers/filters/getTypeActionnariatFilterOptions';
-import { getStatutLauréatLabel } from '@/app/_helpers/getStatutLauréatLabel';
-import { optionalStringArray } from '@/app/_helpers/optionalStringArray';
+import { commonParamsSchema, getPageFilters } from '@/app/_helpers';
+import { getAppelOffresIdFiltrés } from '@/app/_helpers/getAppelOffresIdFiltrés';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { projectListLegendSymbols } from '@/components/molecules/projet/liste/ProjectListLegendAndSymbols';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
@@ -24,16 +21,19 @@ type PageProps = {
 
 export const metadata: Metadata = { title: 'Projets lauréats' };
 
-const paramsSchema = z.object({
-  page: z.coerce.number().int().optional().default(1),
-  search: z.string().optional(),
-  statut: transformToOptionalEnumArray(z.enum(Lauréat.StatutLauréat.statuts)),
-  appelOffre: optionalStringArray,
-  periode: z.string().optional(),
-  famille: z.string().optional(),
-  typeActionnariat: transformToOptionalEnumArray(z.enum(Candidature.TypeActionnariat.types)),
-  PPA: z.stringbool().optional(),
-});
+const paramsSchema = commonParamsSchema
+  .pick({
+    page: true,
+    appelOffre: true,
+    statutProjet: true,
+    PPA: true,
+    typeActionnariat: true,
+    famille: true,
+    periode: true,
+  })
+  .extend({
+    search: z.string().optional(),
+  });
 
 type SearchParams = keyof z.infer<typeof paramsSchema>;
 
@@ -41,18 +41,20 @@ export default async function Page(props: PageProps) {
   const searchParams = await props.searchParams;
   return PageWithErrorHandling(async () =>
     withUtilisateur(async (utilisateur) => {
-      const { page, search, appelOffre, periode, famille, statut, typeActionnariat, PPA } =
+      const { page, search, appelOffre, periode, famille, statutProjet, typeActionnariat, PPA } =
         paramsSchema.parse(searchParams);
+
+      const appelOffresFiltrés = await getAppelOffresIdFiltrés(appelOffre);
 
       const lauréats = await mediator.send<Lauréat.ListerLauréatQuery>({
         type: 'Lauréat.Query.ListerLauréat',
         data: {
           utilisateur: utilisateur.identifiantUtilisateur.email,
           search,
-          appelOffre,
+          appelOffre: appelOffresFiltrés,
           periode,
           famille,
-          statut,
+          statut: statutProjet,
           typeActionnariat,
           estPartiEnPPA: PPA,
           range: mapToRangeOptions({
@@ -62,67 +64,10 @@ export default async function Page(props: PageProps) {
         },
       });
 
-      const appelOffres = await mediator.send<AppelOffre.ListerAppelOffreQuery>({
-        type: 'AppelOffre.Query.ListerAppelOffre',
-        data: {},
-      });
-
-      const appelOffresFiltré = appelOffres.items.find((a) => appelOffre?.includes(a.id));
-
-      const périodeFiltrée = appelOffresFiltré?.periodes.find((p) => p.id === periode);
-
-      const périodeOptions =
-        appelOffresFiltré?.periodes.map(({ title, id }) => ({ label: title, value: id })) ?? [];
-
-      const familleOptions =
-        périodeFiltrée?.familles.map(({ title, id }) => ({ label: title, value: id })) ?? [];
-
-      const filters: ListFilterItem<SearchParams>[] = [
-        {
-          label: 'Statut du projet',
-          searchParamKey: 'statut',
-          options: Lauréat.StatutLauréat.statuts.map((value) => ({
-            label: getStatutLauréatLabel(value),
-            value,
-          })),
-          multiple: true,
-        },
-        {
-          label: `Appel d'offres`,
-          searchParamKey: 'appelOffre',
-          options: appelOffres.items.map((appelOffre) => ({
-            label: appelOffre.id,
-            value: appelOffre.id,
-          })),
-          multiple: true,
-          affects: ['periode', 'famille'],
-        },
-        {
-          label: 'Période',
-          searchParamKey: 'periode',
-          options: périodeOptions,
-          affects: ['famille'],
-        },
-        {
-          label: 'Famille',
-          searchParamKey: 'famille',
-          options: familleOptions,
-        },
-        {
-          label: "Type d'actionnariat",
-          searchParamKey: 'typeActionnariat',
-          options: getTypeActionnariatFilterOptions(appelOffresFiltré?.cycleAppelOffre),
-          multiple: true,
-        },
-        {
-          label: 'PPA',
-          searchParamKey: 'PPA',
-          options: [
-            { label: 'Oui', value: 'true' },
-            { label: 'Non', value: 'false' },
-          ],
-        },
-      ];
+      const filters: ListFilterItem<SearchParams>[] = await getPageFilters(
+        { appelOffre, periode },
+        ['statutProjet', 'appelOffre', 'periode', 'famille', 'typeActionnariat', 'PPA'],
+      );
 
       const actions: LauréatListPageProps['actions'] =
         utilisateur.rôle.aLaPermission('période.consulterSynthèse') &&

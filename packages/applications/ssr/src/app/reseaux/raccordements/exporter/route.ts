@@ -43,7 +43,7 @@ export const GET = async (request: Request) =>
         );
       }
 
-      const { appelOffre, periode, famille, typeActionnariat, statut, estPartiEnPPA } =
+      const { appelOffre, periode, famille, typeActionnariat, statutProjet, estPartiEnPPA } =
         getSearchParamsValues({
           searchParams: new URL(request.url).searchParams,
           config: {
@@ -52,7 +52,7 @@ export const GET = async (request: Request) =>
             famille: 'single',
             typeActionnariat: 'multiple',
             identifiantProjet: 'single',
-            statut: 'multiple',
+            statutProjet: 'multiple',
             estPartiEnPPA: 'single',
           },
         });
@@ -64,8 +64,10 @@ export const GET = async (request: Request) =>
           appelOffre,
           famille,
           periode,
-          statutProjet: statut?.length
-            ? statut.map((value) => Lauréat.StatutLauréat.convertirEnValueType(value).formatter())
+          statutProjet: statutProjet?.length
+            ? statutProjet.map((value) =>
+                Lauréat.StatutLauréat.convertirEnValueType(value).formatter(),
+              )
             : undefined,
           typeActionnariat: typeActionnariat?.length
             ? typeActionnariat.map((value) =>
@@ -87,7 +89,10 @@ export const GET = async (request: Request) =>
         { label: 'PPA', value: 'PPA' },
         { label: 'Nom projet', value: 'nomProjet' },
         { label: 'Référence dossier', value: 'referenceDossier' },
-        { label: 'Date demande complète raccordement', value: 'dateDemandeCompleteRaccordement' },
+        {
+          label: 'Date demande complète raccordement',
+          value: 'dateDemandeCompleteRaccordement',
+        },
         { label: 'Date mise en service', value: 'dateMiseEnService' },
         { label: 'Gestionnaire réseau', value: 'gestionnaireReseau' },
         { label: 'Site de production', value: 'siteProduction' },
@@ -162,7 +167,7 @@ export const GET = async (request: Request) =>
               appelOffre,
               periode,
               famille,
-              statut,
+              statutProjet,
               typeActionnariat,
               estPartiEnPPA,
             }),

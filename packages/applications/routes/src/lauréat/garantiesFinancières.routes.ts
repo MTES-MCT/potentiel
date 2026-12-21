@@ -16,7 +16,7 @@ type ListerDépôtsFilters = {
 };
 
 type ListerEnAttenteFilters = {
-  statut?: Lauréat.StatutLauréat.RawType;
+  statutProjet?: Lauréat.StatutLauréat.RawType;
   appelOffre?: Array<string>;
   technologie?: Array<AppelOffre.Technologie>;
 };

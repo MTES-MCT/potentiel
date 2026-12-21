@@ -1,9 +1,13 @@
+import { z } from 'zod';
+
 import type { RangeOptions } from '@potentiel-domain/entity';
 
 export type Pagination = {
   currentPage: number;
   itemsPerPage: number;
 };
+
+export const paginationSchema = z.coerce.number().int().optional().default(1);
 
 export const mapToPagination = (
   { startPosition }: RangeOptions,

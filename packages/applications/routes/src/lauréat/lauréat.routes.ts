@@ -36,7 +36,7 @@ export const exporter = withFilters<{
   appelOffre?: string[];
   periode?: string;
   famille?: string;
-  statut?: string[];
+  statutProjet?: string[];
   identifiantProjet?: string;
   typeActionnariat?: string[];
   PPA?: boolean;

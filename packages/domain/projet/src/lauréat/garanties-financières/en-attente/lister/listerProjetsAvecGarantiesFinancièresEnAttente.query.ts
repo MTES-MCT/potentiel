@@ -45,7 +45,7 @@ export type ListerGarantiesFinancièresEnAttenteQuery = Message<
     appelOffre?: Array<string>;
     technologie?: Array<AppelOffre.Technologie>;
     motif?: MotifDemandeGarantiesFinancières.RawType;
-    statut?: StatutLauréat.RawType;
+    statut?: Array<StatutLauréat.RawType>;
     identifiantUtilisateur: string;
     range?: RangeOptions;
   },
@@ -103,7 +103,7 @@ export const registerListerGarantiesFinancièresEnAttenteQuery = ({
             localité: {
               région: Where.matchAny(scope.régions),
             },
-            statut: Where.equal(statut),
+            statut: statut?.length ? Where.matchAny(statut) : undefined,
           },
         },
         {
