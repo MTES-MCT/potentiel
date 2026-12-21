@@ -38,6 +38,14 @@ export const registerRejeterChangementPuissanceUseCase = () => {
       réponseSignée: { format },
     });
 
+    await mediator.send<EnregistrerDocumentProjetCommand>({
+      type: 'Document.Command.EnregistrerDocumentProjet',
+      data: {
+        content,
+        documentProjet: réponseSignée,
+      },
+    });
+
     await mediator.send<RejeterChangementPuissanceCommand>({
       type: 'Lauréat.Puissance.Command.RejeterDemandeChangement',
       data: {
@@ -46,14 +54,6 @@ export const registerRejeterChangementPuissanceUseCase = () => {
         identifiantProjet,
         réponseSignée,
         estUneDécisionDEtat: estUneDécisionDEtatValue,
-      },
-    });
-
-    await mediator.send<EnregistrerDocumentProjetCommand>({
-      type: 'Document.Command.EnregistrerDocumentProjet',
-      data: {
-        content,
-        documentProjet: réponseSignée,
       },
     });
   };

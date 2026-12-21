@@ -49,20 +49,20 @@ export const registerEnregistrerChangementReprésentantLégalUseCase = () => {
       pièceJustificative: { format: pièceJustificativeValue.format },
     });
 
+    await mediator.send<EnregistrerDocumentProjetCommand>({
+      type: 'Document.Command.EnregistrerDocumentProjet',
+      data: {
+        content: pièceJustificativeValue.content,
+        documentProjet: pièceJustificative,
+      },
+    });
+
     await mediator.send<SupprimerDocumentProjetSensibleCommand>({
       type: 'Lauréat.ReprésentantLégal.Command.SupprimerDocumentProjetSensible',
       data: {
         identifiantProjet,
         raison:
           'Pièce justificative supprimée automatiquement car un nouveau changement a été déclaré',
-      },
-    });
-
-    await mediator.send<EnregistrerDocumentProjetCommand>({
-      type: 'Document.Command.EnregistrerDocumentProjet',
-      data: {
-        content: pièceJustificativeValue.content,
-        documentProjet: pièceJustificative,
       },
     });
 

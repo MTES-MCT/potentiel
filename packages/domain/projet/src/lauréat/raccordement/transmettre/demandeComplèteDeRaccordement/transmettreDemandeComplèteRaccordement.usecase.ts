@@ -1,10 +1,12 @@
 import { type Message, type MessageHandler, mediator } from 'mediateur';
 
 import { DateTime, Email } from '@potentiel-domain/common';
+import { Option } from '@potentiel-libraries/monads';
 
 import type { EnregistrerDocumentProjetCommand } from '#document-projet';
 import { DocumentRaccordement, RéférenceDossierRaccordement } from '#lauréat/raccordement';
-import { IdentifiantProjet } from '#projet';
+import { type Document, IdentifiantProjet } from '#projet';
+import { RéférenceDossierRaccordementDéjàExistantePourLeProjetError } from '../../raccordement.error.js';
 import type { TransmettreDemandeComplèteRaccordementCommand } from './transmettreDemandeComplèteRaccordement.command.js';
 
 export type TransmettreDemandeComplèteRaccordementUseCase = Message<
@@ -33,9 +35,37 @@ export const registerTransmettreDemandeComplèteRaccordementUseCase = () => {
     const dateQualification = DateTime.convertirEnValueType(dateQualificationValue);
     const transmisePar = Email.convertirEnValueType(transmiseParValue);
 
-    /**
-     * Merci de laisser la commande transmettre en première puisqu'elle fait des vérifications (notamment sur l'abandon du projet)
-     */
+    if (accuséRéceptionValue) {
+      const accuséRéception = DocumentRaccordement.accuséRéception({
+        identifiantProjet: identifiantProjetValue,
+        référenceDossierRaccordement: référenceDossierValue,
+        dateQualification: dateQualificationValue,
+        accuséRéception: accuséRéceptionValue,
+      });
+      /**
+       * Pour ce cas précis on veut vérifier que le document n'est pas déjà existant, ce qui
+       * revient à vérifier que le dossier n'existe pas avant d'écraser de faire l'upload.
+       */
+      const documentExistant = await mediator.send<Document.ConsulterDocumentProjetQuery>({
+        type: 'Document.Query.ConsulterDocumentProjet',
+        data: {
+          documentKey: accuséRéception.formatter(),
+        },
+      });
+
+      if (Option.isSome(documentExistant)) {
+        throw new RéférenceDossierRaccordementDéjàExistantePourLeProjetError();
+      }
+
+      await mediator.send<EnregistrerDocumentProjetCommand>({
+        type: 'Document.Command.EnregistrerDocumentProjet',
+        data: {
+          content: accuséRéceptionValue.content,
+          documentProjet: accuséRéception,
+        },
+      });
+    }
+
     await mediator.send<TransmettreDemandeComplèteRaccordementCommand>({
       type: 'Lauréat.Raccordement.Command.TransmettreDemandeComplèteRaccordement',
       data: {
@@ -46,23 +76,6 @@ export const registerTransmettreDemandeComplèteRaccordementUseCase = () => {
         transmisePar,
       },
     });
-
-    if (accuséRéceptionValue) {
-      const accuséRéception = DocumentRaccordement.accuséRéception({
-        identifiantProjet: identifiantProjetValue,
-        référenceDossierRaccordement: référenceDossierValue,
-        dateQualification: dateQualificationValue,
-        accuséRéception: accuséRéceptionValue,
-      });
-
-      await mediator.send<EnregistrerDocumentProjetCommand>({
-        type: 'Document.Command.EnregistrerDocumentProjet',
-        data: {
-          content: accuséRéceptionValue.content,
-          documentProjet: accuséRéception,
-        },
-      });
-    }
   };
 
   mediator.register('Lauréat.Raccordement.UseCase.TransmettreDemandeComplèteRaccordement', runner);
