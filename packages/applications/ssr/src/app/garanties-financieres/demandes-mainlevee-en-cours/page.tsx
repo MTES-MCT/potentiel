@@ -13,6 +13,7 @@ import {
 } from '@/app/_helpers';
 import { getAppelOffresIdFiltrés } from '@/app/_helpers/getAppelOffresIdFiltrés';
 import { getMotifMainlevéeLabel } from '@/app/laureats/[identifiant]/(details)/garanties-financieres/_helpers/getMotifMainlevéeLabel';
+import { getStatutMainlevéeLabel } from '@/app/laureats/[identifiant]/(details)/garanties-financieres/_helpers/statutMainlevéeLabels';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
@@ -86,6 +87,7 @@ export default async function Page(props: PageProps) {
 
       const statutFilter = getStatutDemandeFilter(
         Lauréat.GarantiesFinancières.StatutMainlevéeGarantiesFinancières.statuts,
+        getStatutMainlevéeLabel,
       );
 
       const motifFilter = getMotifDemandeFilter(

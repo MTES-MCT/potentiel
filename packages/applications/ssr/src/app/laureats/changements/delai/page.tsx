@@ -18,6 +18,7 @@ import {
   type DemandeDélaiListPageProps,
 } from '@/app/laureats/changements/delai/DemandeDélaiList.page';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
+import { getStatutDemandeLabel } from '@/components/organisms/demande/StatutDemandeBadge';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
@@ -75,7 +76,10 @@ export default async function Page(props: PageProps) {
         appelOffre,
       });
 
-      const statutFilter = getStatutDemandeFilter(Lauréat.Délai.StatutDemandeDélai.statuts);
+      const statutFilter = getStatutDemandeFilter(
+        Lauréat.Délai.StatutDemandeDélai.statuts,
+        getStatutDemandeLabel,
+      );
 
       const motifFilter = getMotifDemandeFilter(
         Lauréat.Délai.MotifDemandeDélai.motifs,

@@ -125,14 +125,9 @@ export const getPageFilters = async (props: Props): Promise<GetPageFiltersReturn
   };
 };
 
-const commonGetStatutLabel = (statut: string) => {
-  const label = statut.replaceAll('-', ' ').toLocaleLowerCase();
-  return label.charAt(0).toLocaleUpperCase() + label.slice(1);
-};
-
 export const getStatutDemandeFilter = <TStatut extends string>(
   statuts: ReadonlyArray<TStatut>,
-  getLabel?: (statut: TStatut) => string,
+  getLabel: (statut: TStatut) => string,
 ): ListFilterItem<'statut'> => ({
   label: 'Statut',
   searchParamKey: 'statut',
@@ -141,7 +136,7 @@ export const getStatutDemandeFilter = <TStatut extends string>(
     .toSorted((a, b) => a.localeCompare(b))
     .map((statut) => {
       return {
-        label: getLabel ? getLabel(statut) : commonGetStatutLabel(statut),
+        label: getLabel(statut),
         value: statut,
       };
     }),

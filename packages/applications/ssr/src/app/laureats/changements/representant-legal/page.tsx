@@ -13,6 +13,7 @@ import {
 } from '@/app/_helpers';
 import { getAppelOffresIdFiltrés } from '@/app/_helpers/getAppelOffresIdFiltrés';
 import type { ListFilterItem } from '@/components/molecules/ListFilters';
+import { getStatutDemandeLabel } from '@/components/organisms/demande/StatutDemandeBadge';
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
@@ -75,7 +76,7 @@ export default async function Page(props: PageProps) {
         },
       );
 
-      const statutFilter = getStatutDemandeFilter(statutEnum);
+      const statutFilter = getStatutDemandeFilter(statutEnum, getStatutDemandeLabel);
 
       const filters: ListFilterItem<SearchParams>[] = [
         statutFilter,
