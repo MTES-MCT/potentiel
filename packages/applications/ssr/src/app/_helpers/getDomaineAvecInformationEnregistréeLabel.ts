@@ -1,5 +1,7 @@
 import { match } from 'ts-pattern';
 
+// lister event
+// otherwise => en dev je throw, sinon j'affiche "" ou R
 export const getDomaineAvecInformationEnregistréeLabel = (domaine: string) =>
   match(domaine)
     .with('actionnaire', () => 'Actionnaire')

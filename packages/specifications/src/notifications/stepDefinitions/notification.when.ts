@@ -15,10 +15,12 @@ Quand('la dreal marque la notification comme lue', async function (this: Potenti
       throw new Error('Aucune notification  trouvée');
     }
 
+    console.log('viovio coucou', notifications);
+
     const { domaine, identifiantProjet, date, identifiantUtilisateur } = notifications[0];
 
     await mediator.send<Notification.MarquerNotificationLueUseCase>({
-      type: 'Notification.UseCase.MarquerLue',
+      type: 'Notification.UseCase.MarquerNotificationLue',
       data: {
         domaineValue: domaine,
         identifiantProjetValue: identifiantProjet.formatter(),
@@ -36,7 +38,7 @@ Quand(
   async function (this: PotentielWorld) {
     try {
       await mediator.send<Notification.MarquerNotificationLueUseCase>({
-        type: 'Notification.UseCase.MarquerLue',
+        type: 'Notification.UseCase.MarquerNotificationLue',
         data: {
           domaineValue: 'représentantLégal',
           identifiantProjetValue: this.lauréatWorld.identifiantProjet.formatter(),

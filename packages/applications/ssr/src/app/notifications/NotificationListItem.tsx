@@ -20,7 +20,7 @@ import {
   getDomaineAvecInformationEnregistréeLabel,
   getDomaineAvecInformationEnregistréeTitleLabel,
 } from '../_helpers/getDomaineAvecInformationEnregistréeLabel';
-import { marquerNotificationLueAction } from './marquerLue.action';
+import { marquerNotificationLueAction } from './marquerNotificationLue.action';
 
 export type NotificationListItemProps = PlainType<
   Notification.ListerNotificationsReadModel['items'][number]

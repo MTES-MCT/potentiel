@@ -5,3 +5,9 @@ export class NotificationInexistanteError extends InvalidOperationError {
     super("La notification n'existe pas");
   }
 }
+
+export class NotificationDéjàLueError extends InvalidOperationError {
+  constructor() {
+    super('La notification a déjà été lue');
+  }
+}

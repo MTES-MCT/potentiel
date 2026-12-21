@@ -1,4 +1,4 @@
-import { type Message, type MessageHandler, mediator } from 'mediateur';
+import { mediator, type Message, type MessageHandler } from 'mediateur';
 import { match, P } from 'ts-pattern';
 
 import { DateTime, Email } from '@potentiel-domain/common';
@@ -56,7 +56,7 @@ const notificationAjoutéeHandler = async ({
     return;
   }
 
-  const domaine = eventTypeToDomaineMapper[type];
+  const domaine = type.split('|')[0];
 
   for (const dreal of dreals.items) {
     await mediator.send<AjouterNotificationCommand>({
@@ -94,6 +94,10 @@ export const register = () => {
   };
   mediator.register('System.Notification.Saga.Execute', handler);
 };
+
+// catégorie
+// type à créer
+// domaine
 
 export const eventTypeToDomaineMapper = {
   'ChangementReprésentantLégalEnregistré-V1': 'représentant-légal',

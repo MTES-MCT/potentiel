@@ -3,11 +3,11 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 import { DateTime, Email } from '@potentiel-domain/common';
 import { IdentifiantProjet } from '@potentiel-domain/projet';
 
-import type { MarquerNotificationLueCommand } from './marquerLue.command.js';
-import type { NotificationMarquéeLueEvent } from './marquerLue.event.js';
+import type { NotificationMarquéeLueEvent } from './marquerNotificationLue.event.js';
+import type { MarquerNotificationLueCommand } from './marquerNotificationLue.command.js';
 
 export type MarquerNotificationLueUseCase = Message<
-  'Notification.UseCase.MarquerLue',
+  'Notification.UseCase.MarquerNotificationLue',
   {
     identifiantUtilisateurValue: string;
     identifiantProjetValue: string;
@@ -28,7 +28,7 @@ export const registerMarquerNotificationLueUseCase = () => {
     const date = DateTime.convertirEnValueType(dateValue);
 
     await mediator.send<MarquerNotificationLueCommand>({
-      type: 'Notification.Command.MarquerLue',
+      type: 'Notification.Command.MarquerNotificationLue',
       data: {
         domaine: domaineValue,
         identifiantProjet,
@@ -37,5 +37,5 @@ export const registerMarquerNotificationLueUseCase = () => {
       },
     });
   };
-  mediator.register('Notification.UseCase.MarquerLue', runner);
+  mediator.register('Notification.UseCase.MarquerNotificationLue', runner);
 };

@@ -5,10 +5,10 @@ import type { LoadAggregate } from '@potentiel-domain/core';
 import type { IdentifiantProjet } from '@potentiel-domain/projet';
 
 import { NotificationAggregate } from '../notification.aggregate.js';
-import type { NotificationMarquéeLueEvent } from './marquerLue.event.js';
+import type { NotificationMarquéeLueEvent } from './marquerNotificationLue.event.js';
 
 export type MarquerNotificationLueCommand = Message<
-  'Notification.Command.MarquerLue',
+  'Notification.Command.MarquerNotificationLue',
   {
     identifiantUtilisateur: Email.ValueType;
     domaine: NotificationMarquéeLueEvent['payload']['domaine'];
@@ -30,12 +30,12 @@ export const registerMarquerNotificationLueCommand = (loadAggregate: LoadAggrega
       undefined,
     );
 
-    await notification.supprimer({
+    await notification.marquerLue({
       domaine,
       identifiantProjet,
       date,
     });
   };
 
-  mediator.register('Notification.Command.MarquerLue', handler);
+  mediator.register('Notification.Command.MarquerNotificationLue', handler);
 };

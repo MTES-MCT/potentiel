@@ -12,6 +12,12 @@ Fonctionnalité: Marquer une notification comme lue
     Quand la dreal marque la notification comme lue
     Alors une notification "changement de représentant légal" en date du "2024-10-24" est marquée comme lue
 
+  @select
+  Scénario: Impossible de marquer comme lue une notification déjà lue
+    Etant donné une notification lue pour le projet lauréat
+    Quand la dreal marque la notification comme lue
+    Alors l'utilisateur devrait être informé que "La notification a déjà été lue"
+
   Scénario: Impossible de marquer comme lue une notification inexistante
     Quand la dreal marque une notification inexistante comme lue
     Alors l'utilisateur devrait être informé que "La notification n'existe pas"
