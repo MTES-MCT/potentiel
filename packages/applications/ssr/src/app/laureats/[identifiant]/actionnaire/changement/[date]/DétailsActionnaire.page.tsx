@@ -111,7 +111,7 @@ const mapToActionComponents = ({ actions, identifiantProjet }: MapToActionsCompo
         label="Annuler"
         buttonProps={{ priority: 'secondary' }}
         confirmation={{
-          title: 'Annuler',
+          title: "Annuler la demande de changement d'actionnaire(s)",
           description: "Êtes-vous sûr de vouloir annuler ce changement d'actionnaire(s) ?",
         }}
         formValues={{ identifiantProjet }}
