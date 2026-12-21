@@ -73,15 +73,6 @@ export const setupLauréat: SetupProjet = (dependencies) => {
     messageType: 'System.Lauréat.Raccordement.Saga.Execute',
   });
 
-  lauréat.addSubscription<
-    Lauréat.GarantiesFinancières.GarantiesFinancièresSaga.SubscriptionEvent,
-    Lauréat.GarantiesFinancières.GarantiesFinancièresSaga.Execute
-  >({
-    name: 'garanties-financieres-laureat-saga',
-    eventType: ['LauréatNotifié-V2'],
-    messageType: 'System.Lauréat.GarantiesFinancières.Saga.Execute',
-  });
-
   lauréat.addSubscription<Notification.Saga.SubscriptionEvent, Notification.Saga.Execute>({
     name: 'nom-projet-notif-saga',
     eventType: ['ChangementNomProjetEnregistré-V1'],

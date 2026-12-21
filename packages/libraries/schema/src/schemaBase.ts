@@ -58,6 +58,12 @@ export const ouiNonSchema = z.stringbool({
   falsy: ['false', 'non'],
 });
 
+export const optionalFichierSchema = z
+  .object({
+    format: z.string(),
+  })
+  .optional();
+
 export const booleanSchema = z.union([z.boolean(), ouiNonSchema], {
   message: 'La valeur doit être un booléen ou "oui" / "non"',
 });

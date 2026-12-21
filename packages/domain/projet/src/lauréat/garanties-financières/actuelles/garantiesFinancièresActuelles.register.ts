@@ -7,7 +7,6 @@ import { registerEnregistrerGarantiesFinancièresCommand } from './enregistrer/e
 import { registerEnregistrerGarantiesFinancièresUseCase } from './enregistrer/enregistrerGarantiesFinancières.usecase.js';
 import { registerEnregistrerAttestationGarantiesFinancièresCommand } from './enregistrerAttestation/enregistrerAttestationGarantiesFinancières.command.js';
 import { registerEnregistrerAttestationGarantiesFinancièresUseCase } from './enregistrerAttestation/enregistrerAttestationGarantiesFinancières.usecase.js';
-import { registerImporterGarantiesFinancièresCommand } from './importer/importerGarantiesFinancières.command.js';
 import { registerModifierGarantiesFinancièresCommand } from './modifier/modifierGarantiesFinancières.command.js';
 import { registerModifierGarantiesFinancièresUseCase } from './modifier/modifierGarantiesFinancières.usecase.js';
 import { registerÉchoirGarantiesFinancièresCommand } from './échoir/échoirGarantiesFinancières.command.js';
@@ -23,8 +22,6 @@ export type GarantiesFinancièresActuellesUseCasesDependencies = {
 export const registerGarantiesFinancièresActuellesUseCases = ({
   getProjetAggregateRoot,
 }: GarantiesFinancièresActuellesUseCasesDependencies) => {
-  registerImporterGarantiesFinancièresCommand(getProjetAggregateRoot);
-
   registerModifierGarantiesFinancièresCommand(getProjetAggregateRoot);
   registerModifierGarantiesFinancièresUseCase();
 

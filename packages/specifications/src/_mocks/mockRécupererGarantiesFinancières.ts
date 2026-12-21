@@ -1,4 +1,3 @@
-import type { DateTime } from '@potentiel-domain/common';
 import type { IdentifiantProjet, Lauréat } from '@potentiel-domain/projet';
 
 import { convertFixtureFileToReadableStream } from '#helpers';
@@ -15,7 +14,5 @@ export async function mockRécupererGarantiesFinancières(
     attestation: convertFixtureFileToReadableStream(
       this.lauréatWorld.garantiesFinancièresWorld.actuelles.importer.attestation,
     ),
-    dateConstitution: this.lauréatWorld.garantiesFinancièresWorld.actuelles.importer
-      .dateConstitution as DateTime.RawType,
   };
 }

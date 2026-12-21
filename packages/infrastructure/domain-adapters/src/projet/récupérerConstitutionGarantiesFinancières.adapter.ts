@@ -6,7 +6,7 @@ import { getLogger } from '@potentiel-libraries/monitoring';
 import { loadAppelOffreAggregateAdapter } from '../appel-offre/loadAppelOffreAggregate.adapter.js';
 
 export const récupererConstitutionGarantiesFinancièresAdapter: Lauréat.GarantiesFinancières.RécupererConstitutionGarantiesFinancièresPort =
-  async (identifiantProjet) => {
+  async ({ identifiantProjet, fichiers }) => {
     const ao = await loadAppelOffreAggregateAdapter(identifiantProjet.appelOffre);
     const logger = getLogger('récupererConstitutionGarantiesFinancièresAdapter');
 
@@ -25,9 +25,10 @@ export const récupererConstitutionGarantiesFinancièresAdapter: Lauréat.Garant
       return undefined;
     }
 
-    const attestationEtDateConstitution = await getAttestationGarantiesFinancières(
-      Number(identifiantProjet.numéroCRE),
-    );
+    const attestationEtDateConstitution = await getAttestationGarantiesFinancières({
+      dossierNumber: Number(identifiantProjet.numéroCRE),
+      fichiers,
+    });
 
     if (Option.isNone(attestationEtDateConstitution)) {
       logger.warn('Aucune garantie financière trouvée pour ce projet');
@@ -35,7 +36,6 @@ export const récupererConstitutionGarantiesFinancièresAdapter: Lauréat.Garant
     }
 
     return {
-      dateConstitution: attestationEtDateConstitution.dateConstitution,
       attestation: {
         format: attestationEtDateConstitution.attestation.format,
         content: attestationEtDateConstitution.attestation.content,

@@ -284,7 +284,13 @@ export const validerEtConvertirEnValueType = (raw: DeepPartial<RawType>) => {
           GarantiesFinancières.GarantiesFinancières.convertirEnValueType({
             type: result.data.typeGarantiesFinancières,
             dateÉchéance: result.data.dateÉchéanceGf,
-            constitution: undefined,
+            ...(result.data.dateConstitutionGf &&
+              result.data.attestationConstitutionGf && {
+                constitution: {
+                  attestation: result.data.attestationConstitutionGf,
+                  date: result.data.dateConstitutionGf,
+                },
+              }),
           }),
         )
       : undefined,

@@ -13,5 +13,11 @@ export type RécupérerCandidaturesÀImporterPort = (param: {
     dépôt: Candidature.Dépôt.DeepPartial<Candidature.Dépôt.RawType>;
     détails: Record<string, string>;
     famille?: string;
+    fichiers: {
+      garantiesFinancières: {
+        url: string;
+        contentType: string;
+      }[];
+    };
   }>;
 }>;

@@ -8,13 +8,9 @@ import { Lauréat } from '@potentiel-domain/projet';
 import { createSubscriptionSetup } from '../../createSubscriptionSetup.js';
 import type { SetupProjet } from '../setup.js';
 
-export const setupGarantiesFinancières: SetupProjet = ({
-  récupererConstitutionGarantiesFinancières,
-}) => {
+export const setupGarantiesFinancières: SetupProjet = () => {
   const garantiesFinancières = createSubscriptionSetup('garanties-financieres');
-  Lauréat.GarantiesFinancières.GarantiesFinancièresSaga.register({
-    récupererConstitutionGarantiesFinancières,
-  });
+  Lauréat.GarantiesFinancières.GarantiesFinancièresSaga.register();
 
   GarantiesFinancièreProjector.register();
   garantiesFinancières.addSubscription<

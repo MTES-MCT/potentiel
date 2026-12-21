@@ -1,12 +1,13 @@
-import type { DateTime } from '@potentiel-domain/common';
-
 import type { IdentifiantProjet } from '#projet';
 
-export type RécupererConstitutionGarantiesFinancièresPort = (
-  identifiantProjet: IdentifiantProjet.ValueType,
-) => Promise<
+export type RécupererConstitutionGarantiesFinancièresPort = (props: {
+  identifiantProjet: IdentifiantProjet.ValueType;
+  fichiers: {
+    url: string;
+    contentType: string;
+  }[];
+}) => Promise<
   | {
-      dateConstitution: DateTime.RawType;
       attestation: {
         content: ReadableStream;
         format: string;
