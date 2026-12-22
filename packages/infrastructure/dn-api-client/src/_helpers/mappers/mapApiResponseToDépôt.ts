@@ -54,7 +54,7 @@ type MapApiResponseToDépôt = {
 export const mapApiResponseToDépôt = ({
   champs,
 }: MapApiResponseToDépôt): DeepPartial<Candidature.Dépôt.RawType> & {
-  attestationConstitutionGf: { format: string; content: ReadableStream };
+  attestationConstitutionGf?: { format: string; content: ReadableStream };
 } => {
   const accessor = createDossierAccessor(champs, colonnes);
   const accessorAutorisation = createDossierAccessor(champs, {
