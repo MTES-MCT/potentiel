@@ -3,22 +3,21 @@ import { type Message, type MessageHandler, mediator } from 'mediateur';
 import { DateTime, Email } from '@potentiel-domain/common';
 import { IdentifiantProjet } from '@potentiel-domain/projet';
 
-import type { SupprimerNotificationCommand } from './supprimerNotification.command.js';
-import type { NotificationSuppriméeEvent } from './supprimerNotification.event.js';
+import type { MarquerNotificationLueCommand } from './marquerNotificationLue.command.js';
 
-export type SupprimerNotificationUseCase = Message<
-  'Notification.UseCase.Supprimer',
+export type MarquerNotificationLueUseCase = Message<
+  'Notification.UseCase.MarquerNotificationLue',
   {
     identifiantUtilisateurValue: string;
     identifiantProjetValue: string;
     dateValue: string;
-    domaine: NotificationSuppriméeEvent['payload']['domaine'];
+    domaineValue: string;
   }
 >;
 
-export const registerSupprimerNotificationUseCase = () => {
-  const runner: MessageHandler<SupprimerNotificationUseCase> = async ({
-    domaine,
+export const registerMarquerNotificationLueUseCase = () => {
+  const runner: MessageHandler<MarquerNotificationLueUseCase> = async ({
+    domaineValue,
     identifiantProjetValue,
     identifiantUtilisateurValue,
     dateValue,
@@ -27,15 +26,15 @@ export const registerSupprimerNotificationUseCase = () => {
     const identifiantUtilisateur = Email.convertirEnValueType(identifiantUtilisateurValue);
     const date = DateTime.convertirEnValueType(dateValue);
 
-    await mediator.send<SupprimerNotificationCommand>({
-      type: 'Notification.Command.Supprimer',
+    await mediator.send<MarquerNotificationLueCommand>({
+      type: 'Notification.Command.MarquerNotificationLue',
       data: {
-        domaine,
+        domaine: domaineValue,
         identifiantProjet,
         identifiantUtilisateur,
         date,
       },
     });
   };
-  mediator.register('Notification.UseCase.Supprimer', runner);
+  mediator.register('Notification.UseCase.MarquerNotificationLue', runner);
 };

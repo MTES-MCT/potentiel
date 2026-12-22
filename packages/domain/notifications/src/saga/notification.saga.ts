@@ -20,18 +20,27 @@ export type SubscriptionEvent =
   | Lauréat.Installation.ChangementDispositifDeStockageEnregistréEvent
   | Lauréat.Installation.ChangementInstallateurEnregistréEvent;
 
+export const subscriptionEventTypes = [
+  'ChangementReprésentantLégalEnregistré-V1',
+  'ChangementActionnaireEnregistré-V1',
+  'ChangementPuissanceEnregistré-V1',
+  'ChangementFournisseurEnregistré-V1',
+  'ChangementProducteurEnregistré-V1',
+  'ChangementNatureDeLExploitationEnregistré-V1',
+  'ChangementNomProjetEnregistré-V1',
+  'ChangementDispositifDeStockageEnregistré-V1',
+  'ChangementInstallateurEnregistré-V1',
+] as const satisfies ReadonlyArray<SubscriptionEvent['type']>;
+
+export type NotificationEventType = (typeof subscriptionEventTypes)[number];
+
 export type Execute = Message<'System.Notification.Saga.Execute', SubscriptionEvent>;
 
 const notificationAjoutéeHandler = async ({
+  type,
   stream_id,
   payload: { identifiantProjet, enregistréLe },
 }: SubscriptionEvent & Event) => {
-  const isEnabled = process.env.FEATURES?.includes('notifications');
-
-  if (!isEnabled) {
-    return;
-  }
-
   const projet = await mediator.send<Lauréat.ConsulterLauréatQuery>({
     type: 'Lauréat.Query.ConsulterLauréat',
     data: {
@@ -63,6 +72,7 @@ const notificationAjoutéeHandler = async ({
       type: 'Notification.Command.Ajouter',
       data: {
         domaine,
+        eventType: type,
         identifiantProjet: IdentifiantProjet.convertirEnValueType(identifiantProjet),
         identifiantUtilisateur: Email.convertirEnValueType(dreal.email),
         date: DateTime.convertirEnValueType(enregistréLe),

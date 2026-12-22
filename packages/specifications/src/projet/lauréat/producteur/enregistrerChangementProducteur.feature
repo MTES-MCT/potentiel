@@ -28,10 +28,7 @@ Fonctionnalité: Enregistrer un changement de producteur d'un projet lauréat
             | sujet      | Potentiel - Du boulodrome de Nice - Déclaration de changement de producteur |
             | nom_projet | Du boulodrome de Nice                                                       |
             | url        | https://potentiel.beta.gouv.fr/laureats/.*/producteur/changement/.*         |
-        Et une notification a été ajoutée pour la dreal avec :
-            | type    | changement |
-            | domaine | producteur |
-            | date    | 2026-01-01 |
+        Et une notification "changement de producteur" en date du "2026-01-01" est consultable par la dreal
         Et une tâche "rappel des garanties financières à transmettre" est planifiée à la date du "2026-02-01" pour le projet lauréat
 
     Scénario: Enregistrer un changement de producteur d'un projet lauréat pour un projet avec GF avec date d'échéance
