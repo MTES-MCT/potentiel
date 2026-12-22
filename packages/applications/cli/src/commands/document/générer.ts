@@ -6,8 +6,12 @@ import type { Faker } from '@faker-js/faker';
 import { Command, Flags } from '@oclif/core';
 import { match } from 'ts-pattern';
 
-import { ModèleRéponseSignée } from '@potentiel-applications/document-builder';
+import {
+  getLabelAutoritéInstructrice,
+  ModèleRéponseSignée,
+} from '@potentiel-applications/document-builder';
 import { appelsOffreData } from '@potentiel-domain/inmemory-referential';
+import type { Région } from '@potentiel-domain/utilisateur';
 
 const types = [
   'abandon',
@@ -74,10 +78,12 @@ function getData(
   faker: Faker,
 ): ModèleRéponseSignée.ModèleRéponseParType {
   const appelOffre = faker.helpers.arrayElement(appelsOffreData);
+
   const common = {
     suiviPar: faker.person.fullName(), // user qui édite le document
     suiviParEmail: faker.internet.email(),
     dreal: dreal ?? '',
+    labelAutoriteInstructrice: getLabelAutoritéInstructrice(dreal as Région.RawType),
     refPotentiel: faker.commerce.isbn(),
     nomRepresentantLegal: faker.person.fullName(),
     nomCandidat: faker.person.fullName(),

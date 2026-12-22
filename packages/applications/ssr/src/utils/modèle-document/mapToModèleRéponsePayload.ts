@@ -1,5 +1,6 @@
 import {
   formatDateForDocument,
+  getLabelAutoritéInstructrice,
   type ModèleRéponseSignée,
 } from '@potentiel-applications/document-builder';
 import type { AppelOffre } from '@potentiel-domain/appel-offre';
@@ -65,6 +66,7 @@ const mapToModèleRéponsePayload = ({
 
       dateNotification: notifiéLe ? formatDateForDocument(notifiéLe.date) : '',
       dreal: régionDreal ?? '',
+      labelAutoriteInstructrice: getLabelAutoritéInstructrice(régionDreal),
       email: emailContact.formatter(),
       familles: formatBoolean(!!famille),
       nomCandidat,
