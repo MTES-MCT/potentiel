@@ -34,7 +34,7 @@ export const NotificationsListPage: FC<NotificationsListPageProps> = ({
           IdentifiantProjet.bind(notification.identifiantProjet).formatter() +
           notification.date.date,
         itemClassName: notification.estLue
-          ? 'border-b-dsfr-background-alt-grey-default'
+          ? 'border-b-dsfr-background-contrast-grey-default'
           : undefined,
       }))}
       currentPage={currentPage}

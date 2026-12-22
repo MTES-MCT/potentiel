@@ -23,7 +23,12 @@ export const List = <TItem,>({
     <ul>
       {items.map(({ key, itemClassName, ...item }) => (
         <li className="mb-6" key={key}>
-          <Tile className={clsx(itemClassName, 'flex flex-col md:flex-row md:justify-between')}>
+          <Tile
+            className={clsx(
+              itemClassName,
+              'flex flex-col md:flex-row md:justify-between',
+            )}
+          >
             <ItemComponent {...item} />
           </Tile>
         </li>
