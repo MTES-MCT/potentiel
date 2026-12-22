@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 
-import { ListPageActions, type ListPageActionsProps } from '@/components/molecules/ListPageActions';
+import type { ListPageActionsProps } from '@/components/molecules/ListPageActions';
 import {
   ListPageTemplate,
   type ListPageTemplateProps,
@@ -25,7 +25,7 @@ export const UtilisateurListPage: FC<UtilisateurListPageProps> = ({
 }) => (
   <ListPageTemplate
     heading="Utilisateurs"
-    actions={actions.length ? <ListPageActions actions={actions} /> : undefined}
+    actions={actions}
     items={items.map((utilisateur) => ({
       ...utilisateur,
       key: utilisateur.utilisateur.identifiantUtilisateur.email,

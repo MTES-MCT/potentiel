@@ -2,7 +2,7 @@ import type { FC } from 'react';
 
 import { IdentifiantProjet } from '@potentiel-domain/projet';
 
-import { ListPageActions, type ListPageActionsProps } from '@/components/molecules/ListPageActions';
+import type { ListPageActionsProps } from '@/components/molecules/ListPageActions';
 import type { ProjectListItem } from '@/components/molecules/projet/liste/ProjectListItem';
 import {
   ListPageTemplate,
@@ -33,7 +33,7 @@ export const LauréatListPage: FC<LauréatListPageProps> = ({
     currentPage={currentPage}
     itemsPerPage={itemsPerPage}
     filters={filters}
-    actions={actions.length ? <ListPageActions actions={actions} /> : undefined}
+    actions={actions}
     legend={legend}
     totalItems={totalItems}
     ItemComponent={LauréatListItem}

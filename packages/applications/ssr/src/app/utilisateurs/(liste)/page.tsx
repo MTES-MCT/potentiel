@@ -194,6 +194,7 @@ const getPageActions = async (
     {
       label: 'Inviter un utilisateur',
       href: Routes.Utilisateur.inviter,
+      type: 'link',
     },
   ];
 
@@ -207,6 +208,7 @@ const getPageActions = async (
       label: `Contacter ${utilisateursÀContacter.length} ${utilisateursÀContacter.length > 1 ? 'utilisateurs' : 'utilisateur'}`,
       href: `mailto:${utilisateursÀContacter.map((item) => item.identifiantUtilisateur.email).join(',')}`,
       iconId: 'fr-icon-mail-line',
+      type: 'link',
     });
   }
 
