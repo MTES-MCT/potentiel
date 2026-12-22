@@ -13,7 +13,7 @@ Alors(
   /l'abandon du projet lauréat devrait être(.*)demandé/,
   async function (this: PotentielWorld, etat: string) {
     if (etat.includes('de nouveau')) {
-      this.lauréatWorld.abandonWorld.reinitialiserEnDemande();
+      this.lauréatWorld.abandonWorld.réinitialiserEnDemande();
     }
 
     await waitForExpect(async () =>

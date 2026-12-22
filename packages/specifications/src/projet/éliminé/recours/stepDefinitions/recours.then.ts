@@ -17,7 +17,7 @@ Alors(
   /le recours du projet éliminé devrait être(.*)demandé/,
   async function (this: PotentielWorld, etat: string) {
     if (etat.includes('de nouveau')) {
-      this.éliminéWorld.recoursWorld.reinitialiserEnDemande();
+      this.éliminéWorld.recoursWorld.réinitialiserEnDemande();
     }
 
     await waitForExpect(async () =>

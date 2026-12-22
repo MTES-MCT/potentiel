@@ -12,7 +12,7 @@ Quand(
   async function (this: PotentielWorld, etat: string, statutProjet: 'lauréat' | 'éliminé') {
     try {
       if (etat === 'un nouveau') {
-        this.éliminéWorld.recoursWorld.reinitialiserEnDemande();
+        this.éliminéWorld.recoursWorld.réinitialiserEnDemande();
       }
       const { identifiantProjet } =
         statutProjet === 'éliminé' ? this.éliminéWorld : this.lauréatWorld;

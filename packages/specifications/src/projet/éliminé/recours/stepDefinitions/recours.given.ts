@@ -12,7 +12,7 @@ EtantDonné(
   /une (nouvelle )?demande de recours en cours pour le projet éliminé$/,
   async function (this: PotentielWorld, nouvelle: string | undefined) {
     if (nouvelle) {
-      this.éliminéWorld.recoursWorld.reinitialiserEnDemande();
+      this.éliminéWorld.recoursWorld.réinitialiserEnDemande();
     }
     await créerDemandeRecours.call(this);
   },
@@ -43,7 +43,7 @@ EtantDonné(
   /une (nouvelle )?demande de recours rejetée pour le projet éliminé$/,
   async function (this: PotentielWorld, nouvelle: string | undefined) {
     if (nouvelle) {
-      this.éliminéWorld.recoursWorld.reinitialiserEnDemande();
+      this.éliminéWorld.recoursWorld.réinitialiserEnDemande();
     }
     await créerDemandeRecours.call(this);
     await créerRejetDemandeRecours.call(this);
@@ -70,7 +70,7 @@ EtantDonné(
   /une (nouvelle )?demande de recours archivée pour le projet éliminé$/,
   async function (this: PotentielWorld, nouvelle: string | undefined) {
     if (nouvelle) {
-      this.éliminéWorld.recoursWorld.reinitialiserEnDemande();
+      this.éliminéWorld.recoursWorld.réinitialiserEnDemande();
     }
     await créerDemandeRecours.call(this);
     await archiverDemandeRecours.call(this);

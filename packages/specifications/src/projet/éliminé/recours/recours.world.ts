@@ -53,7 +53,7 @@ export class RecoursWord {
     return this.#archiverDemandeFixture.aÉtéCréé && !this.#désarchiverDemandeFixture.aÉtéCréé;
   }
 
-  reinitialiserEnDemande() {
+  réinitialiserEnDemande() {
     this.#accorderRecoursFixture = new AccorderRecoursFixture();
     this.#annulerRecoursFixture = new AnnulerRecoursFixture();
     this.#rejeterRecoursFixture = new RejeterRecoursFixture();
