@@ -2,7 +2,7 @@ import { type DataTable, When as Quand } from '@cucumber/cucumber';
 import { mediator } from 'mediateur';
 
 import { DateTime } from '@potentiel-domain/common';
-import type { Éliminé } from '@potentiel-domain/projet';
+import type { IdentifiantProjet, Éliminé } from '@potentiel-domain/projet';
 
 import { convertFixtureFileToReadableStream } from '#helpers';
 import type { PotentielWorld } from '../../../../potentiel.world.js';
@@ -17,21 +17,7 @@ Quand(
       const { identifiantProjet } =
         statutProjet === 'éliminé' ? this.éliminéWorld : this.lauréatWorld;
 
-      const { demandéLe, demandéPar, pièceJustificative, raison } =
-        this.éliminéWorld.recoursWorld.demanderRecoursFixture.créer({
-          demandéPar: this.utilisateurWorld.porteurFixture.email,
-        });
-
-      await mediator.send<Éliminé.Recours.DemanderRecoursUseCase>({
-        type: 'Éliminé.Recours.UseCase.DemanderRecours',
-        data: {
-          identifiantProjetValue: identifiantProjet.formatter(),
-          raisonValue: raison,
-          pièceJustificativeValue: convertFixtureFileToReadableStream(pièceJustificative),
-          dateDemandeValue: demandéLe,
-          identifiantUtilisateurValue: demandéPar,
-        },
-      });
+      await créerDemandeRecours.call(this, identifiantProjet.formatter());
     } catch (error) {
       this.error = error as Error;
     }
@@ -40,19 +26,7 @@ Quand(
 
 Quand(`le porteur annule le recours pour le projet éliminé`, async function (this: PotentielWorld) {
   try {
-    const { annuléLe: annuléeLe, annuléPar: annuléePar } =
-      this.éliminéWorld.recoursWorld.annulerRecoursFixture.créer({
-        annuléPar: this.utilisateurWorld.porteurFixture.email,
-      });
-
-    await mediator.send<Éliminé.Recours.AnnulerRecoursUseCase>({
-      type: 'Éliminé.Recours.UseCase.AnnulerRecours',
-      data: {
-        identifiantProjetValue: this.éliminéWorld.identifiantProjet.formatter(),
-        dateAnnulationValue: annuléeLe,
-        identifiantUtilisateurValue: annuléePar,
-      },
-    });
+    await annulerDemandeRecours.call(this);
   } catch (error) {
     this.error = error as Error;
   }
@@ -60,23 +34,7 @@ Quand(`le porteur annule le recours pour le projet éliminé`, async function (t
 
 Quand(`la dgec rejette le recours pour le projet éliminé`, async function (this: PotentielWorld) {
   try {
-    const {
-      rejetéLe: rejetéeLe,
-      rejetéPar: rejetéePar,
-      réponseSignée,
-    } = this.éliminéWorld.recoursWorld.rejeterRecoursFixture.créer({
-      rejetéPar: this.utilisateurWorld.validateurFixture.email,
-    });
-
-    await mediator.send<Éliminé.Recours.RejeterRecoursUseCase>({
-      type: 'Éliminé.Recours.UseCase.RejeterRecours',
-      data: {
-        identifiantProjetValue: this.éliminéWorld.identifiantProjet.formatter(),
-        dateRejetValue: rejetéeLe,
-        réponseSignéeValue: convertFixtureFileToReadableStream(réponseSignée),
-        identifiantUtilisateurValue: rejetéePar,
-      },
-    });
+    await rejeterDemandeRecours.call(this);
   } catch (error) {
     this.error = error as Error;
   }
@@ -117,19 +75,7 @@ Quand(
         this.utilisateurWorld.dgecFixture.créer();
       }
 
-      const { passéEnInstructionLe, passéEnInstructionPar } =
-        this.éliminéWorld.recoursWorld.passerRecoursEnInstructionFixture.créer({
-          passéEnInstructionPar: this.utilisateurWorld.dgecFixture.email,
-        });
-
-      await mediator.send<Éliminé.Recours.PasserEnInstructionRecoursUseCase>({
-        type: 'Éliminé.Recours.UseCase.PasserRecoursEnInstruction',
-        data: {
-          identifiantProjetValue: this.éliminéWorld.identifiantProjet.formatter(),
-          dateInstructionValue: passéEnInstructionLe,
-          identifiantUtilisateurValue: passéEnInstructionPar,
-        },
-      });
+      await passerDemandeRecoursEnInstruction.call(this);
     } catch (error) {
       this.error = error as Error;
     }
@@ -137,20 +83,10 @@ Quand(
 );
 
 Quand(
-  /^la (dgec|dreal) archive (une autre|la) demande de recours$/,
-  async function (this: PotentielWorld, rôle: 'dgec' | 'dreal', _: string) {
+  /^la dgec archive (une autre|la) demande de recours$/,
+  async function (this: PotentielWorld, _: string) {
     try {
-      const fixture = this.éliminéWorld.recoursWorld.archiverDemandeFixture.créer({
-        archivéPar: this.utilisateurWorld.récupérerEmailSelonRôle(rôle),
-      });
-      await mediator.send<Éliminé.Recours.ArchiverRecoursUseCase>({
-        type: 'Éliminé.Recours.UseCase.ArchiverRecours',
-        data: {
-          identifiantProjetValue: this.éliminéWorld.identifiantProjet.formatter(),
-          identifiantUtilisateurValue: fixture.archivéPar,
-          dateArchivageValue: fixture.archivéLe,
-        },
-      });
+      await archiverDemandeRecours.call(this);
     } catch (error) {
       this.error = error as Error;
     }
@@ -208,5 +144,98 @@ export async function accorderRecours(this: PotentielWorld, dateAccordSpécifiqu
     notifiéPar: accordéePar,
     localité: this.candidatureWorld.importerCandidature.dépôtValue.localité,
     nomProjet: this.candidatureWorld.importerCandidature.dépôtValue.nomProjet,
+  });
+}
+
+export async function créerDemandeRecours(
+  this: PotentielWorld,
+  identifiantProjet: IdentifiantProjet.RawType,
+  dateDemande?: DateTime.RawType,
+) {
+  const { raison, demandéLe, demandéPar, pièceJustificative } =
+    this.éliminéWorld.recoursWorld.demanderRecoursFixture.créer({
+      demandéPar: this.utilisateurWorld.porteurFixture.email,
+      ...(dateDemande && { demandéLe: dateDemande }),
+    });
+
+  await mediator.send<Éliminé.Recours.DemanderRecoursUseCase>({
+    type: 'Éliminé.Recours.UseCase.DemanderRecours',
+    data: {
+      identifiantProjetValue: identifiantProjet,
+      pièceJustificativeValue: convertFixtureFileToReadableStream(pièceJustificative),
+      raisonValue: raison,
+      dateDemandeValue: demandéLe,
+      identifiantUtilisateurValue: demandéPar,
+    },
+  });
+}
+
+export async function archiverDemandeRecours(this: PotentielWorld) {
+  const fixture = this.éliminéWorld.recoursWorld.archiverDemandeFixture.créer({
+    archivéPar: this.utilisateurWorld.dgecFixture.email,
+  });
+  await mediator.send<Éliminé.Recours.ArchiverRecoursUseCase>({
+    type: 'Éliminé.Recours.UseCase.ArchiverRecours',
+    data: {
+      identifiantProjetValue: this.éliminéWorld.identifiantProjet.formatter(),
+      dateArchivageValue: fixture.archivéLe,
+      identifiantUtilisateurValue: fixture.archivéPar,
+    },
+  });
+}
+
+export async function rejeterDemandeRecours(this: PotentielWorld) {
+  const identifiantProjet = this.éliminéWorld.identifiantProjet.formatter();
+  const {
+    rejetéLe: rejetéeLe,
+    rejetéPar: rejetéePar,
+    réponseSignée,
+  } = this.éliminéWorld.recoursWorld.rejeterRecoursFixture.créer({
+    rejetéPar: this.utilisateurWorld.validateurFixture.email,
+  });
+
+  await mediator.send<Éliminé.Recours.RejeterRecoursUseCase>({
+    type: 'Éliminé.Recours.UseCase.RejeterRecours',
+    data: {
+      identifiantProjetValue: identifiantProjet,
+      réponseSignéeValue: convertFixtureFileToReadableStream(réponseSignée),
+      dateRejetValue: rejetéeLe,
+      identifiantUtilisateurValue: rejetéePar,
+    },
+  });
+}
+
+export async function passerDemandeRecoursEnInstruction(this: PotentielWorld) {
+  const identifiantProjet = this.éliminéWorld.identifiantProjet.formatter();
+
+  const { passéEnInstructionLe, passéEnInstructionPar } =
+    this.éliminéWorld.recoursWorld.passerRecoursEnInstructionFixture.créer({
+      passéEnInstructionPar: this.utilisateurWorld.dgecFixture.email,
+    });
+
+  await mediator.send<Éliminé.Recours.PasserEnInstructionRecoursUseCase>({
+    type: 'Éliminé.Recours.UseCase.PasserRecoursEnInstruction',
+    data: {
+      identifiantProjetValue: identifiantProjet,
+      dateInstructionValue: passéEnInstructionLe,
+      identifiantUtilisateurValue: passéEnInstructionPar,
+    },
+  });
+}
+
+export async function annulerDemandeRecours(this: PotentielWorld) {
+  const identifiantProjet = this.éliminéWorld.identifiantProjet.formatter();
+
+  const { annuléLe, annuléPar } = this.éliminéWorld.recoursWorld.annulerRecoursFixture.créer({
+    annuléPar: this.utilisateurWorld.porteurFixture.email,
+  });
+
+  await mediator.send<Éliminé.Recours.AnnulerRecoursUseCase>({
+    type: 'Éliminé.Recours.UseCase.AnnulerRecours',
+    data: {
+      identifiantProjetValue: identifiantProjet,
+      dateAnnulationValue: annuléLe,
+      identifiantUtilisateurValue: annuléPar,
+    },
   });
 }

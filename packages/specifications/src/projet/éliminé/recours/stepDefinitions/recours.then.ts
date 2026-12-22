@@ -1,6 +1,7 @@
 import { Then as Alors } from '@cucumber/cucumber';
 import { assert } from 'chai';
 import { mediator } from 'mediateur';
+import { match } from 'ts-pattern';
 
 import { mapToPlainObject } from '@potentiel-domain/core';
 import {
@@ -30,58 +31,27 @@ Alors(
   },
 );
 
-Alors(`le recours du projet éliminé devrait être annulé`, async function (this: PotentielWorld) {
-  await waitForExpect(async () =>
-    vérifierRecours.call(
-      this,
-      this.éliminéWorld.identifiantProjet,
-      Éliminé.Recours.StatutRecours.annulé,
-    ),
-  );
-});
-
-Alors(`le recours du projet éliminé devrait être rejeté`, async function (this: PotentielWorld) {
-  await waitForExpect(async () =>
-    vérifierRecours.call(
-      this,
-      this.éliminéWorld.identifiantProjet,
-      Éliminé.Recours.StatutRecours.rejeté,
-    ),
-  );
-});
-
-Alors(`le recours du projet éliminé devrait être accordé`, async function (this: PotentielWorld) {
-  await waitForExpect(async () =>
-    vérifierRecours.call(
-      this,
-      this.éliminéWorld.identifiantProjet,
-      Éliminé.Recours.StatutRecours.accordé,
-    ),
-  );
-});
-
 Alors(
-  `le recours du projet éliminé devrait être en instruction`,
-  async function (this: PotentielWorld) {
+  /le recours du projet éliminé devrait être (annulé|rejeté|accordé|en instruction|archivé)$/,
+  async function (
+    this: PotentielWorld,
+    state: 'annulé' | 'rejeté' | 'accordé' | 'en instruction' | 'archivé',
+  ) {
     await waitForExpect(async () =>
       vérifierRecours.call(
         this,
         this.éliminéWorld.identifiantProjet,
-        Éliminé.Recours.StatutRecours.enInstruction,
+        match(state)
+          .with('annulé', () => Éliminé.Recours.StatutRecours.annulé)
+          .with('archivé', () => Éliminé.Recours.StatutRecours.archivé)
+          .with('en instruction', () => Éliminé.Recours.StatutRecours.enInstruction)
+          .with('accordé', () => Éliminé.Recours.StatutRecours.accordé)
+          .with('rejeté', () => Éliminé.Recours.StatutRecours.rejeté)
+          .exhaustive(),
       ),
     );
   },
 );
-
-Alors(/le recours du projet éliminé devrait être archivé/, async function (this: PotentielWorld) {
-  await waitForExpect(async () =>
-    vérifierRecours.call(
-      this,
-      this.éliminéWorld.identifiantProjet,
-      Éliminé.Recours.StatutRecours.archivé,
-    ),
-  );
-});
 
 Alors(
   /^la dgec a (\d+) recours à instruire$/,
