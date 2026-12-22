@@ -4,7 +4,13 @@ import type { FC } from 'react';
 import { Routes } from '@potentiel-applications/routes';
 import { DateTime } from '@potentiel-domain/common';
 import type { PlainType } from '@potentiel-domain/core';
-import { Candidature, Document, IdentifiantProjet, Lauréat } from '@potentiel-domain/projet';
+import {
+  Candidature,
+  Document,
+  DocumentProjet,
+  IdentifiantProjet,
+  Lauréat,
+} from '@potentiel-domain/projet';
 
 import { getActionnariatTypeLabel, getTechnologieTypeLabel } from '@/app/_helpers';
 import { getNatureDeLExploitationTypeLabel } from '@/app/_helpers/getNatureDeLExploitationTypeLabel';
@@ -12,6 +18,7 @@ import { getGarantiesFinancièresDateLabel } from '@/app/laureats/[identifiant]/
 import { getGarantiesFinancièresTypeLabel } from '@/app/laureats/[identifiant]/(details)/garanties-financieres/_helpers/getGarantiesFinancièresTypeLabel';
 import { FormattedDate } from '@/components/atoms/FormattedDate';
 import { FormattedSIREN, FormattedSIRET } from '@/components/atoms/FormattedNuméroIdentification';
+import { DownloadDocument } from '@/components/atoms/form/document';
 import { Heading1, Heading2 } from '@/components/atoms/headings';
 import { Link } from '@/components/atoms/LinkNoPrefetch';
 import { ActionsList } from '@/components/templates/ActionsList.template';
@@ -34,6 +41,7 @@ export const DétailsCandidaturePage: FC<DétailsCandidaturePageProps> = ({
     dépôt,
     instruction,
     notification,
+    attestationConstitutionGarantiesFinancières,
   },
   actions,
 }) => {
@@ -162,6 +170,19 @@ export const DétailsCandidaturePage: FC<DétailsCandidaturePageProps> = ({
                     {getGarantiesFinancièresDateLabel(garantiesFinancières.type.type)} :{' '}
                     <FormattedDate date={garantiesFinancières.constitution.date.formatter()} />
                   </span>
+                )}
+                {attestationConstitutionGarantiesFinancières && (
+                  <DownloadDocument
+                    format="pdf"
+                    label={
+                      garantiesFinancières.estExemption()
+                        ? 'Délibération approuvant le projet objet de l’offre'
+                        : 'Attestation de constitution des garanties financières'
+                    }
+                    url={Routes.Document.télécharger(
+                      DocumentProjet.bind(attestationConstitutionGarantiesFinancières).formatter(),
+                    )}
+                  />
                 )}
               </Field>
             )}
