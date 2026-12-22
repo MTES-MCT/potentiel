@@ -20,6 +20,18 @@ Fonctionnalité: Passer la demande de recours d'un projet éliminé en instructi
         Quand un nouvel utilisateur dgec passe en instruction le recours pour le projet éliminé
         Alors le recours du projet éliminé devrait être en instruction
 
+    Scénario: Une nouvelle demande ne reprend pas l'instruction d'une demande précédente
+        Etant donné une demande de recours en instruction pour le projet éliminé
+        Et <action> le recours pour le projet éliminé
+        Et une nouvelle demande de recours en cours pour le projet éliminé
+        Quand la dgec passe en instruction le recours pour le projet éliminé
+        Alors le recours du projet éliminé devrait être en instruction
+        Exemples:
+            | action            |
+            | la dgec rejette   |
+            | le porteur annule |
+            | la dgec archive   |
+
     Scénario: Impossible de passer le recours d'un projet éliminé en instruction si le recours a déjà été accordé
         Etant donné une demande de recours accordée pour le projet éliminé
         Quand la dgec passe en instruction le recours pour le projet éliminé

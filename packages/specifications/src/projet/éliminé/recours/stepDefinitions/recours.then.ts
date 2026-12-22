@@ -1,5 +1,5 @@
 import { Then as Alors } from '@cucumber/cucumber';
-import { assert } from 'chai';
+import { assert, expect } from 'chai';
 import { mediator } from 'mediateur';
 import { match } from 'ts-pattern';
 
@@ -65,6 +65,27 @@ Alors(
       assert.exists(recours);
       assert.equal(Number(recours.total), Number(nombre));
       assert.equal(Number(recours.new), Number(nombre));
+    });
+  },
+);
+
+Alors(
+  'la précédente demande de recours devrait rester archivée',
+  async function (this: PotentielWorld) {
+    await waitForExpect(async () => {
+      const résultat = await mediator.send<Éliminé.Recours.ListerDemandeRecoursQuery>({
+        type: 'Éliminé.Recours.Query.ListerDemandeRecours',
+        data: { utilisateur: this.utilisateurWorld.dgecFixture.email },
+      });
+      const résultatsPourProjet = résultat.items
+        .filter((item) => item.identifiantProjet.estÉgaleÀ(this.éliminéWorld.identifiantProjet))
+        .sort((a, b) => a.demandéLe.date.getTime() - b.demandéLe.date.getTime());
+
+      expect(résultatsPourProjet).to.have.length.greaterThan(1);
+      expect(résultatsPourProjet[résultatsPourProjet.length - 2].statut.estArchivé()).to.equal(
+        true,
+        'La dernière demande de recours devrait être archivée',
+      );
     });
   },
 );

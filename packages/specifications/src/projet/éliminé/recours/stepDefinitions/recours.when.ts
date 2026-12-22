@@ -1,4 +1,5 @@
 import { type DataTable, When as Quand } from '@cucumber/cucumber';
+import { faker } from '@faker-js/faker';
 import { mediator } from 'mediateur';
 
 import { DateTime } from '@potentiel-domain/common';
@@ -11,13 +12,21 @@ Quand(
   /le porteur demande (le|un nouveau) recours pour le projet (lauréat|éliminé)/,
   async function (this: PotentielWorld, etat: string, statutProjet: 'lauréat' | 'éliminé') {
     try {
+      let dateNouvelleDemande: DateTime.RawType | undefined;
+
       if (etat === 'un nouveau') {
+        dateNouvelleDemande = faker.date
+          .between({
+            from: new Date(this.éliminéWorld.recoursWorld.demanderRecoursFixture.demandéLe),
+            to: new Date(),
+          })
+          .toISOString() as DateTime.RawType;
         this.éliminéWorld.recoursWorld.réinitialiserEnDemande();
       }
       const { identifiantProjet } =
         statutProjet === 'éliminé' ? this.éliminéWorld : this.lauréatWorld;
 
-      await créerDemandeRecours.call(this, identifiantProjet.formatter());
+      await créerDemandeRecours.call(this, identifiantProjet.formatter(), dateNouvelleDemande);
     } catch (error) {
       this.error = error as Error;
     }
@@ -67,7 +76,7 @@ Quand(
 );
 
 Quand(
-  /(.*) dgec passe en instruction le recours pour le projet éliminé/,
+  /(.*) dgec passe en instruction le recours pour le projet éliminé$/,
   async function (this: PotentielWorld, estLeMêmeOuNouvelAdmin: string) {
     try {
       const estUnNouvelAdmin = estLeMêmeOuNouvelAdmin?.includes('un nouvel utilisateur');
@@ -82,16 +91,13 @@ Quand(
   },
 );
 
-Quand(
-  /^la dgec archive (une autre|la) demande de recours$/,
-  async function (this: PotentielWorld, _: string) {
-    try {
-      await archiverDemandeRecours.call(this);
-    } catch (error) {
-      this.error = error as Error;
-    }
-  },
-);
+Quand(/^la dgec archive le recours pour le projet éliminé$/, async function (this: PotentielWorld) {
+  try {
+    await archiverDemandeRecours.call(this);
+  } catch (error) {
+    this.error = error as Error;
+  }
+});
 
 Quand(
   /^la (dgec|dreal) désarchive la demande de recours$/,
