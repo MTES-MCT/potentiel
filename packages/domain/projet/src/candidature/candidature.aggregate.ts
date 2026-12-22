@@ -449,10 +449,7 @@ export class CandidatureAggregate extends AbstractAggregate<
       throw new ChampNonAttenduError('dispositif de stockage');
     }
 
-    if (
-      cdcActuel.estChampRequis('autorisation') &&
-      (!dépôt.autorisation?.date || !dépôt.autorisation?.numéro)
-    ) {
+    if (cdcActuel.estChampRequis('autorisation') && !dépôt.autorisation) {
       throw new AutorisationRequiseError();
     }
   }

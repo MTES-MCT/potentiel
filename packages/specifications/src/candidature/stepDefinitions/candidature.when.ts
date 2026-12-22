@@ -97,6 +97,10 @@ export async function corrigerCandidature(this: PotentielWorld, exemple?: Record
     changedValues.dépôt.autorisation.numéro ??
     this.candidatureWorld.importerCandidature.dépôtValue.autorisation?.numéro;
 
+  const typeDAutorisation =
+    changedValues.dépôt.autorisation.type ??
+    this.candidatureWorld.importerCandidature.dépôtValue.autorisation?.type;
+
   const attestationConstitutionGf = {
     ...this.candidatureWorld.importerCandidature.dépôtValue.attestationConstitutionGf,
     ...changedValues.dépôt.attestationConstitutionGf,
@@ -151,10 +155,11 @@ export async function corrigerCandidature(this: PotentielWorld, exemple?: Record
           ...changedValues.dépôt.localité,
         },
         autorisation:
-          dateDAutorisation && numéroDAutorisation
+          dateDAutorisation && numéroDAutorisation && typeDAutorisation
             ? {
                 date: dateDAutorisation,
                 numéro: numéroDAutorisation,
+                type: typeDAutorisation,
               }
             : undefined,
         fournisseurs: this.candidatureWorld.importerCandidature.dépôtValue.fournisseurs,

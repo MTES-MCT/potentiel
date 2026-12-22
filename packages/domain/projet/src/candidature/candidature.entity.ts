@@ -3,7 +3,7 @@ import type { DateTime, Email } from '@potentiel-domain/common';
 import type { PlainType } from '@potentiel-domain/core';
 import type { Entity } from '@potentiel-domain/entity';
 
-import type { TypeDeNatureDeLExploitation } from '#candidature';
+import type { TypeAutorisation, TypeDeNatureDeLExploitation } from '#candidature';
 import type { IdentifiantProjet } from '../index.js';
 import type { Fournisseur } from '../lauréat/fournisseur/index.js';
 import type { DispositifDeStockage } from '../lauréat/installation/index.js';
@@ -73,7 +73,7 @@ export type CandidatureEntity = Entity<
     typologieInstallation: Array<TypologieInstallation.RawType>;
     installateur?: string;
     obligationDeSolarisation?: boolean;
-    autorisation?: { numéro: string; date: DateTime.RawType };
+    autorisation?: { numéro: string; date: DateTime.RawType; type: TypeAutorisation.RawType };
     natureDeLExploitation?: {
       typeNatureDeLExploitation: TypeDeNatureDeLExploitation.RawType;
       tauxPrévisionnelACI?: number;

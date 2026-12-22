@@ -18,6 +18,7 @@ import {
 import type { Lauréat } from '../index.js';
 import { types as typesHistoriqueAbandon } from './historiqueAbandon.valueType.js';
 import { types as typesActionnariat } from './typeActionnariat.valueType.js';
+import { types as typesAutorisation } from './typeAutorisation.valueType.js';
 import { types as typesDeNatureDeLExploitation } from './typeDeNatureDeLExploitation.valueType.js';
 import { typesFournisseur } from './typeFournisseur.valueType.js';
 import { types as typesGarantiesFinancières } from './typeGarantiesFinancières.valueType.js';
@@ -26,6 +27,7 @@ import { typologies } from './typologieInstallation.valueType.js';
 
 export const dateDAutorisationSchema = optionalDateSchema;
 export const numéroDAutorisationSchema = optionalStringSchema;
+export const typeAutorisationSchema = optionalEnum(z.enum(typesAutorisation));
 
 const localitéSchema = z.object({
   adresse1: requiredStringSchema,
@@ -164,16 +166,21 @@ const autorisationSchema = z
   .object({
     date: dateDAutorisationSchema,
     numéro: numéroDAutorisationSchema,
+    type: typeAutorisationSchema,
   })
   .optional()
-  .refine((val) => (val?.date && val?.numéro) || (!val?.date && !val?.numéro), {
-    message: `La date et le numéro de l'autorisation doivent être tous les deux renseignés.`,
-  })
+  .refine(
+    (val) => (val?.date && val?.numéro && val?.type) || (!val?.date && !val?.numéro && !val?.type),
+    {
+      message: `Le type, la date et le numéro de l'autorisation doivent être tous les trois renseignés.`,
+    },
+  )
   .transform((val) =>
-    val?.date && val?.numéro
+    val?.date && val?.numéro && val?.type
       ? {
           date: val.date,
           numéro: val.numéro,
+          type: val.type,
         }
       : undefined,
   );

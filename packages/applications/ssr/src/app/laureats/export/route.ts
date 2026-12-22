@@ -13,6 +13,7 @@ import {
 } from '@/app/_helpers';
 import { getFiltresActifs } from '@/app/_helpers/getFiltresActifs';
 import { getSearchParamsValues } from '@/app/_helpers/searchParams';
+import { getTypeAutorisationLabel } from '@/app/candidatures/_helpers';
 import { apiAction } from '@/utils/apiAction';
 import { withUtilisateur } from '@/utils/withUtilisateur';
 
@@ -122,7 +123,11 @@ export const GET = async (request: Request) =>
           },
           {
             value: 'numéroAutorisation',
-            label: 'Autorisation',
+            label: 'Autorisation (numéro)',
+          },
+          {
+            value: 'typeAutorisation',
+            label: 'Autorisation (type)',
           },
           {
             value: 'installateur',
@@ -256,6 +261,9 @@ export const GET = async (request: Request) =>
           volumeRéservé: afficherBooleanValue(item.volumeRéservé),
           installationRenouvelée: afficherBooleanValue(item.installationRenouvelée),
           trackers: afficherBooleanValue(item.trackers),
+          typeAutorisation: item.typeAutorisation
+            ? getTypeAutorisationLabel(item.typeAutorisation)
+            : undefined,
         })),
       });
 

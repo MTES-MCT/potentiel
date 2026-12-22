@@ -39,6 +39,7 @@ const schema = dépôtBaseSchema
     noteTotale: instructionSchema.shape.noteTotale,
     dateDAutorisation: Candidature.DépôtSchema.dateDAutorisationSchema,
     numéroDAutorisation: Candidature.DépôtSchema.numéroDAutorisationSchema,
+    typeDAutorisation: Candidature.DépôtSchema.typeAutorisationSchema,
     coordonnées: zod
       .object({ latitude: zod.coerce.number(), longitude: zod.coerce.number() })
       .pipe(Candidature.DépôtSchema.coordonnéesSchema)
@@ -117,10 +118,11 @@ const mapBodyToUseCaseData = (
       coefficientKChoisi: data.coefficientKChoisi,
       puissanceDeSite: data.puissanceDeSite,
       autorisation:
-        data.numéroDAutorisation && data.dateDAutorisation
+        data.numéroDAutorisation && data.dateDAutorisation && data.typeDAutorisation
           ? {
               numéro: data.numéroDAutorisation,
               date: DateTime.convertirEnValueType(data.dateDAutorisation).formatter(),
+              type: data.typeDAutorisation,
             }
           : undefined,
       installateur: data.installateur,

@@ -163,6 +163,7 @@ describe('Schema candidature CSV', () => {
       'Typologie de bâtiment': 'Bâtiment existant avec rénovation de toiture',
       'Obligation de solarisation': 'Oui',
       "Date d'obtention de l'autorisation": '21/08/2025',
+      "Type d'autorisation": 'ICPE',
       "Numéro de l'autorisation": '123',
       "Identité de l'installateur": 'Installateur Inc.',
       'Installation couplée à un dispositif de stockage': 'oui',
@@ -211,7 +212,7 @@ describe('Schema candidature CSV', () => {
       },
       typeGarantiesFinancières: 'avec-date-échéance',
       actionnariat: 'gouvernance-partagée',
-      autorisation: { date: '2025-08-21T00:00:00.000Z', numéro: '123' },
+      autorisation: { date: '2025-08-21T00:00:00.000Z', numéro: '123', type: 'ICPE' },
       natureDeLExploitation: {
         typeNatureDeLExploitation: 'autoconsommation-individuelle',
         tauxPrévisionnelACI: 32,

@@ -9,6 +9,7 @@ import type { PlainType } from '@potentiel-domain/core';
 import { CahierDesCharges, Candidature, type Lauréat } from '@potentiel-domain/projet';
 
 import { getActionnariatTypeLabel, getTechnologieTypeLabel } from '@/app/_helpers';
+import { getTypeAutorisationLabel } from '@/app/candidatures/_helpers';
 import { Form } from '@/components/atoms/form/Form';
 import { FormAlertError } from '@/components/atoms/form/FormAlertError';
 import { FormRow } from '@/components/atoms/form/FormRow';
@@ -258,6 +259,19 @@ export const ModifierLauréatForm: React.FC<ModifierLauréatFormProps> = ({
                 <DateDAutorisationField
                   value={candidature.dateDAutorisation ?? ''}
                   validationErrors={validationErrors}
+                />
+              </FormRow>
+              <FormRow>
+                <CandidatureSelectField
+                  candidature={candidature.typeDAutorisation ?? ''}
+                  label="Type d'autorisation"
+                  name="typeDAutorisation"
+                  options={Candidature.TypeAutorisation.types.map((type) => ({
+                    label: getTypeAutorisationLabel(type),
+                    value: type,
+                  }))}
+                  validationErrors={validationErrors}
+                  required={cdcActuel.estChampRequis('autorisation')}
                 />
               </FormRow>
             </>

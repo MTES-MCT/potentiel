@@ -54,10 +54,6 @@ export const mapApiResponseToDépôt = ({
   champs,
 }: MapApiResponseToDépôt): DeepPartial<Candidature.Dépôt.RawType> => {
   const accessor = createDossierAccessor(champs, colonnes);
-  const accessorAutorisation = createDossierAccessor(champs, {
-    numéro: "Numéro de l'autorisation",
-    date: "Date d'obtention de l'autorisation",
-  } satisfies Record<keyof Candidature.Dépôt.RawType['autorisation'], string>);
 
   const accessorDispositifDeStockage = createDossierAccessor(champs, {
     installationAvecDispositifDeStockage:
@@ -155,11 +151,7 @@ export const mapApiResponseToDépôt = ({
       nomChampTauxPrévisionnelACC: 'tauxPrévisionnelACC',
     }),
 
-    autorisation: getAutorisation({
-      accessor: accessorAutorisation,
-      nomChampNuméro: 'numéro',
-      nomChampDate: 'date',
-    }),
+    autorisation: getAutorisation(champs),
 
     typologieInstallation: getTypologieInstallation(champs),
 

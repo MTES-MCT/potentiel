@@ -17,6 +17,7 @@ import { Link } from '@/components/atoms/LinkNoPrefetch';
 import { ActionsList } from '@/components/templates/ActionsList.template';
 import { ColumnPageTemplate } from '@/components/templates/ColumnPage.template';
 import { ListeFournisseurs } from '../../laureats/[identifiant]/fournisseur/changement/ListeFournisseurs';
+import { getTypeAutorisationLabel } from '../_helpers';
 
 type AvailableActions = Record<
   'corriger' | 'modifierLauréat' | 'prévisualiserAttestation' | 'téléchargerAttestation',
@@ -83,6 +84,7 @@ export const DétailsCandidaturePage: FC<DétailsCandidaturePageProps> = ({
             </Field>
             {dépôt.autorisation !== undefined && (
               <Field name="Autorisation">
+                <span>Type : {getTypeAutorisationLabel(dépôt.autorisation.type.type)}</span>
                 <span>Numéro : {dépôt.autorisation.numéro}</span>
                 <span>
                   Date d'obtention :{' '}

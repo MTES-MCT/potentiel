@@ -95,9 +95,11 @@ export const coordonnéesExempleMap: FieldToExempleMapper<
 export const autorisationExempleMap: FieldToExempleMapper<{
   numéro: string;
   date: DateTime.RawType;
+  type: Candidature.TypeAutorisation.RawType;
 }> = {
   date: [`date d'obtention de l'autorisation`, mapDateTime],
   numéro: [`numéro de l'autorisation`],
+  type: [`type d'autorisation`],
 };
 
 export const formatAttestationGFExempleMap: FieldToExempleMapper<{

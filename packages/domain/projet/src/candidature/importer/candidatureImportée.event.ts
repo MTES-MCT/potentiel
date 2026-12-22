@@ -1,7 +1,7 @@
 import type { DateTime, Email } from '@potentiel-domain/common';
 import type { DomainEvent } from '@potentiel-domain/core';
 
-import type { TypeDeNatureDeLExploitation } from '#candidature';
+import type { TypeAutorisation, TypeDeNatureDeLExploitation } from '#candidature';
 import type { Raccordement } from '#lauréat';
 import type { Fournisseur } from '#lauréat/fournisseur';
 import type { DispositifDeStockage } from '#lauréat/installation';
@@ -55,7 +55,7 @@ type CandidatureImportéeEventPayload = {
   typologieInstallation: Array<TypologieInstallation.RawType>;
   installateur?: string;
   obligationDeSolarisation?: boolean;
-  autorisation?: { numéro: string; date: DateTime.RawType };
+  autorisation?: { numéro: string; date: DateTime.RawType; type: TypeAutorisation.RawType };
   natureDeLExploitation?: {
     typeNatureDeLExploitation: TypeDeNatureDeLExploitation.RawType;
     tauxPrévisionnelACI?: number;

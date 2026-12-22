@@ -19,6 +19,7 @@ export const getCandidaturesStatsForPériode = async (
     lauréats: candidatures.items.filter((c) => !c.estNotifiée && c.statut.estClassé()).length,
     total: candidatures.items.filter((c) => !c.estNotifiée).length,
   };
+
   return {
     tous: {
       éliminés: candidatures.items.filter((c) => c.statut.estÉliminé()).length,

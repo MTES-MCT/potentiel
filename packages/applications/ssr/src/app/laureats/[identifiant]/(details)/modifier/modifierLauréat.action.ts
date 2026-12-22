@@ -237,6 +237,7 @@ const mapBodyToCandidatureUsecaseData = (
             date:
               data.dateDAutorisation ??
               DateTime.convertirEnValueType(previous.autorisation.date.date).formatter(),
+            type: data.typeDAutorisation ?? previous.autorisation.type.formatter(),
           }
         : undefined,
       installateur: data.installateur ?? previous.installateur,
