@@ -71,8 +71,8 @@ export default async function Page(props: IdentifiantParameter & PageProps) {
           label: 'Statut',
           searchParamKey: 'estLue',
           options: [
-            { label: 'Lues', value: 'true' },
-            { label: 'Non lues', value: 'false' },
+            { label: 'Lue', value: 'true' },
+            { label: 'Non lue', value: 'false' },
           ],
         },
       ];

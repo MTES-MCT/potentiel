@@ -133,7 +133,7 @@ async function InboxHeaderQuickAccessItem({ utilisateur }: { utilisateur: Utilis
         quickAccessItem={{
           iconId: nombreNotificationsNonLues === 0 ? 'ri-mail-check-line' : 'ri-mail-unread-line',
           linkProps: {
-            href: Routes.Notification.lister,
+            href: Routes.Notification.lister({ estLue: 'false' }),
             prefetch: false,
           },
           text: (
