@@ -1,4 +1,4 @@
-import { ProjetAdapter, PériodeAdapter } from '@potentiel-infrastructure/domain-adapters';
+import { PériodeAdapter } from '@potentiel-infrastructure/domain-adapters';
 import { récupérerGRDParVille } from '@potentiel-infrastructure/ore-client';
 
 import { mergeSubscriptionSetup } from './createSubscriptionSetup.js';
@@ -11,8 +11,6 @@ import { setupUtilisateur } from './setupUtilisateur.js';
 
 const defaultDependencies = {
   récupérerGRDParVille,
-  récupererConstitutionGarantiesFinancières:
-    ProjetAdapter.récupererConstitutionGarantiesFinancièresAdapter,
   récupérerCandidaturesÀImporter: PériodeAdapter.récupérerCandidaturesÀImporterAdapter,
 };
 
@@ -31,8 +29,6 @@ export const setupSubscribers = ({ dependencies }: SetupSubscribersProps) => {
   const utilisateur = setupUtilisateur();
   const période = setupPériode({
     récupérerCandidaturesÀImporter: allDependencies.récupérerCandidaturesÀImporter,
-    récupererConstitutionGarantiesFinancières:
-      allDependencies.récupererConstitutionGarantiesFinancières,
   });
   const réseau = setupRéseau();
   const notification = setupNotification();

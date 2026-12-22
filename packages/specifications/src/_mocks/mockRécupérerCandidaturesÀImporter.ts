@@ -11,12 +11,17 @@ export async function mockRécupérerCandidaturesÀImporter(
 ): ReturnType<Période.RécupérerCandidaturesÀImporterPort> {
   return {
     dossiers: this.périodeWorld.importerPériodeFixture.candidats.map((candidat) => ({
-      dépôt: candidat.dépôt,
+      dépôt: {
+        ...candidat.dépôt,
+        attestationConstitutionGf: {
+          format: 'application/pdf',
+          content: new ReadableStream(),
+        },
+      },
       détails: Object.fromEntries(
         Object.entries(candidat.dépôt).map(([key, value]) => [key, String(value)]),
       ),
       numéroDN: Number(IdentifiantProjet.convertirEnValueType(candidat.identifiant).numéroCRE),
-      fichiers: { garantiesFinancières: [] },
     })),
     démarcheId: String(faker.number.int()),
   };
