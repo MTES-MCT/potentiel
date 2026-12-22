@@ -1,3 +1,4 @@
+import Notice from '@codegouvfr/react-dsfr/Notice';
 import type { FC } from 'react';
 
 import { DateTime, Email } from '@potentiel-domain/common';
@@ -144,13 +145,15 @@ const mapToActionComponents = ({
         confirmation={{
           title: 'Archiver la demande',
           description: (
-            <p className="flex flex-col gap-2">
-              <span>
-                L'archivage rend cette demande inactive.
-                <br /> Aucune notification ne sera envoyée.
-              </span>
+            <div className="flex flex-col gap-2">
+              <Notice
+                description={
+                  <>L'archivage rend cette demande inactive. Aucune notification ne sera envoyée.</>
+                }
+                title=""
+              />
               <span>Êtes-vous sûr de vouloir archiver cette demande ?</span>
-            </p>
+            </div>
           ),
         }}
         action={archiverRecoursAction}
