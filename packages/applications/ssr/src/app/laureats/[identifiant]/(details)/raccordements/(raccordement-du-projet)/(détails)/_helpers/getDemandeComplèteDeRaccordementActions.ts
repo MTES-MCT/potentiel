@@ -44,7 +44,6 @@ export const getDemandeComplèteDeRaccordementActions = ({
   return actions;
 };
 
-// cf. modifierRéférenceDemandeComplèteDeRaccordement.feature
 const getPermissionsModifierRéférence = ({
   dossierEnService,
   projetAchevé,
@@ -56,8 +55,6 @@ const getPermissionsModifierRéférence = ({
   ...(projetAchevé ? (['raccordement.référence-dossier.modifier-après-achèvement'] as const) : []),
 ];
 
-// les restrictions après mise en service / achèvement ne s'appliquent qu'à une DCR complète
-// cf. modifierDemandeComplèteDeRaccordement.feature
 const getPermissionsModifierDCR = ({
   dossierAvecDCRComplète,
   dossierEnService,
