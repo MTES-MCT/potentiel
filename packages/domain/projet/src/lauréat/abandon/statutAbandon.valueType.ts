@@ -4,10 +4,13 @@ import {
   type ReadonlyValueType,
 } from '@potentiel-domain/core';
 
-import { AucunAbandonEnCours } from './abandon.error.js';
+import {
+  AucunAbandonEnCours,
+} from './abandon.error.js';
 
 export const statuts = [
   'accordé',
+  'archivé',
   'annulé',
   'confirmation-demandée',
   'confirmé',
@@ -30,6 +33,7 @@ export type ValueType<Type extends RawType = RawType> = ReadonlyValueType<{
   statut: Type;
   formatter: () => Type;
   estAccordé: () => boolean;
+  estArchivé: () => boolean;
   estRejeté: () => boolean;
   estEnAttenteConfirmation: () => boolean;
   estConfirmé: () => boolean;
@@ -54,6 +58,9 @@ export const bind = <Type extends RawType = RawType>({
     },
     estAccordé() {
       return this.statut === 'accordé';
+    },
+    estArchivé() {
+      return this.statut === 'archivé';
     },
     estEnCours() {
       return statutsEnCours.includes(statut);
@@ -85,6 +92,18 @@ export const bind = <Type extends RawType = RawType>({
     vérifierQueLeChangementDeStatutEstPossibleEn(nouveauStatut: ValueType) {
       if (this.statut === 'inconnu' && !nouveauStatut.estDemandé()) {
         throw new AucunAbandonEnCours();
+      }
+      if (nouveauStatut.estArchivé()) {
+        if (this.estArchivé()) {
+          throw new AbandonDéjàArchivéError();
+        }
+        if (!this.estEnCours()) {
+          throw new AbandonNonArchivableError();
+        }
+        return;
+      }
+      if (this.estArchivé() && !nouveauStatut.estDemandé()) {
+        throw new AbandonDéjàArchivéError();
       }
       if (nouveauStatut.estAccordé()) {
         if (this.estAnnulé()) {
@@ -207,6 +226,7 @@ function estValide(value: string): asserts value is RawType {
 }
 
 export const accordé = convertirEnValueType<'accordé'>('accordé');
+export const archivé = convertirEnValueType<'archivé'>('archivé');
 export const annulé = convertirEnValueType<'annulé'>('annulé');
 export const confirmationDemandée =
   convertirEnValueType<'confirmation-demandée'>('confirmation-demandée');
@@ -279,5 +299,18 @@ class AbandonConfirméInstructionError extends InvalidOperationError {
     super(
       `La demande d'abandon est déjà confirmée et ne peut donc pas être passée "en instruction"`,
     );
+  }
+}
+
+
+class AbandonDéjàArchivéError extends InvalidOperationError {
+  constructor() {
+    super("La demande d'abandon est déjà archivée");
+  }
+}
+
+class AbandonNonArchivableError extends InvalidOperationError {
+  constructor() {
+    super("La demande d'abandon ne peut pas être archivée");
   }
 }

@@ -7,6 +7,8 @@ import { registerAccorderAbandonCommand } from './demande/accorder/accorderAband
 import { registerAccorderAbandonUseCase } from './demande/accorder/accorderAbandon.usecase.js';
 import { registerAnnulerAbandonCommand } from './demande/annuler/annulerAbandon.command.js';
 import { registerAnnulerAbandonUseCase } from './demande/annuler/annulerAbandon.usecase.js';
+import { registerArchiverAbandonCommand } from './demande/archiver/archiverAbandon.command.js';
+import { registerArchiverAbandonUseCase } from './demande/archiver/archiverAbandon.usecase.js';
 import { registerConfirmerAbandonCommand } from './demande/confirmer/confirmerAbandon.command.js';
 import { registerConfirmerAbandonUseCase } from './demande/confirmer/confirmerAbandon.usecase.js';
 import {
@@ -17,6 +19,8 @@ import { registerDemanderAbandonCommand } from './demande/demander/demanderAband
 import { registerDemanderAbandonUseCase } from './demande/demander/demanderAbandon.usecase.js';
 import { registerDemanderConfirmationAbandonCommand } from './demande/demanderConfirmation/demanderConfirmationAbandon.command.js';
 import { registerDemanderConfirmationAbandonUseCase } from './demande/demanderConfirmation/demanderConfirmationAbandon.usecase.js';
+import { registerDésarchiverAbandonCommand } from './demande/désarchiver/désarchiverAbandon.command.js';
+import { registerDésarchiverAbandonUseCase } from './demande/désarchiver/désarchiverAbandon.usecase.js';
 import { registerPasserAbandonEnInstructionCommand } from './demande/instruire/passerAbandonEnInstruction.command.js';
 import { registerPasserEnInstructionAbandonUseCase } from './demande/instruire/passerAbandonEnInstruction.usecase.js';
 import {
@@ -72,6 +76,12 @@ export const registerAbandonUseCases = ({ getProjetAggregateRoot }: AbandonComma
 
   registerAnnulerAbandonCommand(getProjetAggregateRoot);
   registerAnnulerAbandonUseCase();
+
+  registerArchiverAbandonCommand(getProjetAggregateRoot);
+  registerArchiverAbandonUseCase();
+
+  registerDésarchiverAbandonCommand(getProjetAggregateRoot);
+  registerDésarchiverAbandonUseCase();
 
   registerRejeterAbandonCommand(getProjetAggregateRoot);
   registerRejeterAbandonUseCase();
