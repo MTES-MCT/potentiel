@@ -335,7 +335,10 @@ export class LauréatAggregate extends AbstractAggregate<
 
     await this.achèvement.calculerDateAchèvementPrévisionnel({ type: 'notification' });
 
-    if (this.projet.candidature.garantiesFinancières) {
+    if (
+      this.projet.candidature.statut.estClassé() &&
+      this.projet.candidature.garantiesFinancières
+    ) {
       await this.garantiesFinancières.importer({
         garantiesFinancières: GarantiesFinancières.convertirEnValueType({
           type: this.projet.candidature.garantiesFinancières.type.type,
