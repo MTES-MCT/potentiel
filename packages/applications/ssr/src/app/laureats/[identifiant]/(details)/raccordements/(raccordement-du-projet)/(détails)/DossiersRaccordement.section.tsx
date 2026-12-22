@@ -98,7 +98,15 @@ const mapToDossierData = ({ dossier, rôle, estProjetAchevé }: GetDossierData) 
       },
     }),
     fallbackText: 'À transmettre',
-    actions: getDemandeComplèteDeRaccordementActions({ rôle, estProjetAchevé, dossier }),
+    actions: getDemandeComplèteDeRaccordementActions({
+      rôle,
+      dossier,
+      projetAchevé: estProjetAchevé,
+      dossierEnService: !!dossier.dateMiseEnService,
+      dossierAvecDCRComplète:
+        !!dossier.demandeComplèteRaccordement.dateQualification &&
+        !!dossier.demandeComplèteRaccordement.accuséRéception,
+    }),
   });
 
   const {

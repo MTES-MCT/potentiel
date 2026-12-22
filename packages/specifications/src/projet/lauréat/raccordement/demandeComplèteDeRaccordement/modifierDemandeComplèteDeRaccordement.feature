@@ -22,19 +22,35 @@ Fonctionnalité: Modifier une DCR
             | la dreal   |
             | la dgec    |
 
-    Scénario: Modifier une DCR pour un projet abandonné avec PPA
+
+    Plan du Scénario: Modifier une DCR pour un projet abandonné avec PPA
         Etant donné une demande complète de raccordement pour le projet lauréat
         Et une demande d'abandon accordée avec déclaration de PPA
-        Quand la dgec modifie la demande complète de raccordement
+        Quand <role> modifie la demande complète de raccordement
         Alors le dossier est consultable dans la liste des dossiers de raccordement du projet lauréat
         Et la demande complète de raccordement devrait être consultable dans le dossier de raccordement du projet lauréat
 
-    Scénario: Modifier une DCR pour un projet en cours d'abandon avec PPA
+        Exemples:
+            | role       |
+            | le porteur |
+            | la dreal   |
+            | la dgec    |
+
+
+    Plan du Scénario: Modifier une DCR pour un projet en cours d'abandon avec PPA
         Etant donné une demande complète de raccordement pour le projet lauréat
         Et une demande d'abandon en cours avec signalement de PPA pour le projet lauréat
-        Quand la dgec modifie la demande complète de raccordement
+        Quand <role> modifie la demande complète de raccordement
         Alors le dossier est consultable dans la liste des dossiers de raccordement du projet lauréat
         Et la demande complète de raccordement devrait être consultable dans le dossier de raccordement du projet lauréat
+
+        Exemples:
+            | role       |
+            | le porteur |
+            | la dreal   |
+            | la dgec    |
+
+
 
     Scénario: la dgec modifie une DCR pour un projet en service
         Etant donné une demande complète de raccordement pour le projet lauréat
@@ -81,7 +97,19 @@ Fonctionnalité: Modifier une DCR
             | le porteur |
             | la dreal   |
 
-    Plan du scénario: Modifier seulement la date de qualification d'une DCR, mais pas l'accusé de réception
+    Plan du scénario: Ajouter l'accusé de réception à une DCR incomplète pour un projet achevé
+        Etant donné une demande complète de raccordement sans accusé de réception pour le projet lauréat
+        Et l'achèvement réel transmis pour le projet lauréat
+        Quand <role> modifie la demande complète de raccordement
+        Alors le dossier est consultable dans la liste des dossiers de raccordement du projet lauréat
+        Et la demande complète de raccordement devrait être consultable dans le dossier de raccordement du projet lauréat
+
+        Exemples:
+            | role       |
+            | le porteur |
+            | la dreal   |
+
+    Scénario: Modifier seulement la date de qualification d'une DCR, mais pas l'accusé de réception
         Etant donné une demande complète de raccordement pour le projet lauréat
         Quand le porteur modifie la demande complète de raccordement avec :
             | Le document a été modifié ? | non |
