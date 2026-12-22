@@ -42,6 +42,15 @@ export default async function Page(props: PageProps) {
         return notFound();
       }
 
+      // on a besoin du recours actuel uniquement si le recours est archivé,
+      // afin de vérifier si c'est la dernière demande
+      const recoursActuel = recours.statut.estArchivé()
+        ? await mediator.send<Éliminé.Recours.ConsulterRecoursQuery>({
+            type: 'Éliminé.Recours.Query.ConsulterRecours',
+            data: { identifiantProjetValue: identifiantProjet },
+          })
+        : Option.none;
+
       const historique = await mediator.send<Éliminé.Recours.ListerHistoriqueRecoursProjetQuery>({
         type: 'Éliminé.Query.ListerHistoriqueRecoursProjet',
         data: {
@@ -49,13 +58,22 @@ export default async function Page(props: PageProps) {
         },
       });
 
+      const utilisateurEstInstructeur =
+        recours.demande.instruction?.passéEnInstructionPar.estÉgaleÀ(
+          utilisateur.identifiantUtilisateur,
+        );
+
       return (
         <DétailsRecoursPage
           recours={mapToPlainObject(recours)}
           identifiantProjet={identifiantProjet}
           actions={mapToActions({
-            role: utilisateur.rôle.nom,
+            rôle: utilisateur.rôle,
             statut: recours.statut.statut,
+            estDernièreDemande:
+              Option.isSome(recoursActuel) &&
+              recoursActuel.dateDemande.estÉgaleÀ(recours.demande.demandéLe),
+            utilisateurEstInstructeur,
           })}
           historique={historique.items.map((item) =>
             mapToRecoursTimelineItemProps(
@@ -70,44 +88,41 @@ export default async function Page(props: PageProps) {
 }
 
 type MapToActionsProps = {
-  role: Role.RawType;
+  rôle: Role.ValueType;
   statut: Éliminé.Recours.StatutRecours.RawType;
+  estDernièreDemande: boolean;
+  utilisateurEstInstructeur?: boolean;
 };
 
-const mapToActions = (props: MapToActionsProps) =>
-  match(props)
-    .returnType<ReadonlyArray<AvailableRecoursAction>>()
+const mapToActions = (props: MapToActionsProps): AvailableRecoursAction[] => {
+  const actions = match(props)
+    .returnType<AvailableRecoursAction[]>()
+    .with({ statut: 'demandé' }, () => [
+      'accorder',
+      'rejeter',
+      'passer-en-instruction',
+      'annuler',
+      'archiver',
+    ])
     .with(
       {
-        role: 'dgec',
-        statut: 'demandé',
+        statut: 'en-instruction',
+        utilisateurEstInstructeur: true,
       },
-      {
-        role: 'dgec-validateur',
-        statut: 'demandé',
-      },
-      () => ['accorder', 'rejeter', 'passer-en-instruction'],
+      () => ['accorder', 'rejeter', 'annuler', 'archiver'],
     )
     .with(
       {
-        role: 'dgec',
         statut: 'en-instruction',
       },
-      {
-        role: 'dgec-validateur',
-        statut: 'en-instruction',
-      },
-      () => ['accorder', 'rejeter', 'reprendre-instruction'],
+      () => ['accorder', 'rejeter', 'annuler', 'archiver', 'reprendre-instruction'],
     )
-    .with(
-      {
-        role: 'porteur-projet',
-        statut: 'demandé',
-      },
-      {
-        role: 'porteur-projet',
-        statut: 'en-instruction',
-      },
-      () => ['annuler'],
-    )
+    .with({ statut: 'archivé', estDernièreDemande: true }, () => ['désarchiver'])
     .otherwise(() => []);
+
+  return actions.filter((action) =>
+    props.rôle.aLaPermission(
+      action === 'reprendre-instruction' ? 'recours.passer-en-instruction' : `recours.${action}`,
+    ),
+  );
+};

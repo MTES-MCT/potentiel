@@ -1,9 +1,14 @@
 import { Then as Alors } from '@cucumber/cucumber';
-import { assert } from 'chai';
+import { assert, expect } from 'chai';
 import { mediator } from 'mediateur';
+import { match } from 'ts-pattern';
 
 import { mapToPlainObject } from '@potentiel-domain/core';
-import { type IdentifiantProjet, Éliminé } from '@potentiel-domain/projet';
+import {
+  type ConsulterNombreDemandesÀInstruireQuery,
+  type IdentifiantProjet,
+  Éliminé,
+} from '@potentiel-domain/projet';
 import { Option } from '@potentiel-libraries/monads';
 
 import { expectFileContent, waitForExpect } from '#helpers';
@@ -13,7 +18,7 @@ Alors(
   /le recours du projet éliminé devrait être(.*)demandé/,
   async function (this: PotentielWorld, etat: string) {
     if (etat.includes('de nouveau')) {
-      this.éliminéWorld.recoursWorld.reinitialiserEnDemande();
+      this.éliminéWorld.recoursWorld.réinitialiserEnDemande();
     }
 
     await waitForExpect(async () =>
@@ -26,46 +31,62 @@ Alors(
   },
 );
 
-Alors(`le recours du projet éliminé devrait être annulé`, async function (this: PotentielWorld) {
-  await waitForExpect(async () =>
-    vérifierRecours.call(
-      this,
-      this.éliminéWorld.identifiantProjet,
-      Éliminé.Recours.StatutRecours.annulé,
-    ),
-  );
-});
-
-Alors(`le recours du projet éliminé devrait être rejeté`, async function (this: PotentielWorld) {
-  await waitForExpect(async () =>
-    vérifierRecours.call(
-      this,
-      this.éliminéWorld.identifiantProjet,
-      Éliminé.Recours.StatutRecours.rejeté,
-    ),
-  );
-});
-
-Alors(`le recours du projet éliminé devrait être accordé`, async function (this: PotentielWorld) {
-  await waitForExpect(async () =>
-    vérifierRecours.call(
-      this,
-      this.éliminéWorld.identifiantProjet,
-      Éliminé.Recours.StatutRecours.accordé,
-    ),
-  );
-});
-
 Alors(
-  `la demande de recours du projet éliminé devrait être en instruction`,
-  async function (this: PotentielWorld) {
+  /le recours du projet éliminé devrait être (annulé|rejeté|accordé|en instruction|archivé)$/,
+  async function (
+    this: PotentielWorld,
+    state: 'annulé' | 'rejeté' | 'accordé' | 'en instruction' | 'archivé',
+  ) {
     await waitForExpect(async () =>
       vérifierRecours.call(
         this,
         this.éliminéWorld.identifiantProjet,
-        Éliminé.Recours.StatutRecours.enInstruction,
+        match(state)
+          .with('annulé', () => Éliminé.Recours.StatutRecours.annulé)
+          .with('archivé', () => Éliminé.Recours.StatutRecours.archivé)
+          .with('en instruction', () => Éliminé.Recours.StatutRecours.enInstruction)
+          .with('accordé', () => Éliminé.Recours.StatutRecours.accordé)
+          .with('rejeté', () => Éliminé.Recours.StatutRecours.rejeté)
+          .exhaustive(),
       ),
     );
+  },
+);
+
+Alors(
+  /^la dgec a (\d+) recours à instruire$/,
+  async function (this: PotentielWorld, nombre: string) {
+    await waitForExpect(async () => {
+      const résultat = await mediator.send<ConsulterNombreDemandesÀInstruireQuery>({
+        type: 'Projet.Query.ConsulterNombreDemandesÀInstruire',
+        data: { utilisateur: this.utilisateurWorld.dgecFixture.email, autoritéCompétente: 'dgec' },
+      });
+      const recours = résultat.find((item) => item.domain === 'recours');
+      assert.exists(recours);
+      assert.equal(Number(recours.total), Number(nombre));
+      assert.equal(Number(recours.new), Number(nombre));
+    });
+  },
+);
+
+Alors(
+  'la précédente demande de recours devrait rester archivée',
+  async function (this: PotentielWorld) {
+    await waitForExpect(async () => {
+      const résultat = await mediator.send<Éliminé.Recours.ListerDemandeRecoursQuery>({
+        type: 'Éliminé.Recours.Query.ListerDemandeRecours',
+        data: { utilisateur: this.utilisateurWorld.dgecFixture.email },
+      });
+      const résultatsPourProjet = résultat.items
+        .filter((item) => item.identifiantProjet.estÉgaleÀ(this.éliminéWorld.identifiantProjet))
+        .sort((a, b) => a.demandéLe.date.getTime() - b.demandéLe.date.getTime());
+
+      expect(résultatsPourProjet).to.have.length.greaterThan(1);
+      expect(résultatsPourProjet[résultatsPourProjet.length - 2].statut.estArchivé()).to.equal(
+        true,
+        'La dernière demande de recours devrait être archivée',
+      );
+    });
   },
 );
 
@@ -109,6 +130,10 @@ async function vérifierRecours(
     demandeRecours.demande.pièceJustificative,
     this.éliminéWorld.recoursWorld.demanderRecoursFixture.pièceJustificative,
   );
+
+  if (this.éliminéWorld.recoursWorld.estArchivé) {
+    return;
+  }
 
   if (this.éliminéWorld.recoursWorld.accorderRecoursFixture.aÉtéCréé) {
     assert(demandeRecours.demande.accord, `L'accord de recours est absent`);

@@ -80,7 +80,7 @@ export class AbandonWord {
       new TransmettrePreuveRecandidatureAbandonFixture();
   }
 
-  reinitialiserEnDemande() {
+  réinitialiserEnDemande() {
     this.#accorderAbandonFixture = new AccorderAbandonFixture();
     this.#annulerAbandonFixture = new AnnulerAbandonFixture();
     this.#confirmerAbandonFixture = new ConfirmerAbandonFixture();

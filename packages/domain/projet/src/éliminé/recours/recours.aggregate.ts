@@ -12,6 +12,8 @@ import type {
 import type { AccorderOptions } from './accorder/recoursAccordé.options.js';
 import type { RecoursAnnuléEvent } from './annuler/annulerRecours.event.js';
 import type { AnnulerOptions } from './annuler/annulerRecours.options.js';
+import type { RecoursArchivéEvent } from './archiver/recoursArchivé.event.js';
+import type { RecoursDésarchivéEvent } from './archiver/recoursDésarchivé.event.js';
 import type { RecoursDemandéEvent } from './demander/demanderRecours.event.js';
 import type { DemanderOptions } from './demander/demanderRecours.options.js';
 import type { RecoursPasséEnInstructionEvent } from './instruire/passerRecoursEnInstruction.event.js';
@@ -22,6 +24,7 @@ import {
   DateRecoursDansLeFuturError,
   DateRéponseSignéeAntérieureÀDateDemandeRecours,
   RecoursDéjàEnInstructionAvecLeMêmeUtilisateurDgecError,
+  RecoursNonArchivéError,
   ÉliminéInexistantError,
 } from './recours.error.js';
 import type { RecoursEvent } from './recours.event.js';
@@ -193,6 +196,47 @@ export class RecoursAggregate extends AbstractAggregate<RecoursEvent, 'recours',
     await this.publish(event);
   }
 
+  async archiver({
+    dateArchivage,
+    identifiantUtilisateur,
+  }: {
+    dateArchivage: DateTime.ValueType;
+    identifiantUtilisateur: Email.ValueType;
+  }) {
+    this.vérifierQueDemandeRecoursExiste();
+    this.#statut.vérifierQueLeChangementDeStatutEstPossibleEn(StatutRecours.archivé);
+    const event: RecoursArchivéEvent = {
+      type: 'RecoursArchivé-V1',
+      payload: {
+        identifiantProjet: this.éliminé.projet.identifiantProjet.formatter(),
+        archivéLe: dateArchivage.formatter(),
+        archivéPar: identifiantUtilisateur.formatter(),
+      },
+    };
+    await this.publish(event);
+  }
+
+  async désarchiver({
+    dateDésarchivage,
+    identifiantUtilisateur,
+  }: {
+    dateDésarchivage: DateTime.ValueType;
+    identifiantUtilisateur: Email.ValueType;
+  }) {
+    if (!this.#statut.estArchivé()) {
+      throw new RecoursNonArchivéError();
+    }
+    const event: RecoursDésarchivéEvent = {
+      type: 'RecoursDésarchivé-V1',
+      payload: {
+        identifiantProjet: this.éliminé.projet.identifiantProjet.formatter(),
+        désarchivéLe: dateDésarchivage.formatter(),
+        désarchivéPar: identifiantUtilisateur.formatter(),
+      },
+    };
+    await this.publish(event);
+  }
+
   apply(event: RecoursEvent): void {
     match(event)
       .with(
@@ -225,6 +269,8 @@ export class RecoursAggregate extends AbstractAggregate<RecoursEvent, 'recours',
         },
         (event) => this.applyRecoursPasséEnInstructionV1(event),
       )
+      .with({ type: 'RecoursArchivé-V1' }, (event) => this.applyRecoursArchivéV1(event))
+      .with({ type: 'RecoursDésarchivé-V1' }, (event) => this.applyRecoursDésarchivéV1(event))
       .exhaustive();
   }
 
@@ -241,6 +287,7 @@ export class RecoursAggregate extends AbstractAggregate<RecoursEvent, 'recours',
   private applyRecoursDemandéV1({ payload: { demandéLe } }: RecoursDemandéEvent) {
     this.#statut = StatutRecours.demandé;
     this.#dateDemande = DateTime.convertirEnValueType(demandéLe);
+    this.instruction = undefined;
   }
 
   private applyRecoursRejetéV1(_: RecoursRejetéEvent) {
@@ -255,6 +302,14 @@ export class RecoursAggregate extends AbstractAggregate<RecoursEvent, 'recours',
     this.instruction = {
       instruitPar: Email.convertirEnValueType(passéEnInstructionPar),
     };
+  }
+
+  private applyRecoursArchivéV1(_: RecoursArchivéEvent) {
+    this.#statut = StatutRecours.archivé;
+  }
+
+  private applyRecoursDésarchivéV1(_: RecoursDésarchivéEvent) {
+    this.#statut = this.instruction ? StatutRecours.enInstruction : StatutRecours.demandé;
   }
 
   private vérifierQueDemandeRecoursExiste(): DateTime.ValueType {
