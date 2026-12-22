@@ -22,7 +22,6 @@ export const PériodeListPage: FC<PériodeListPageProps> = ({ filters, périodes
   return (
     <ListPageTemplate
       heading="Périodes"
-      actions={[]}
       currentPage={currentPage}
       itemsPerPage={itemsPerPage}
       totalItems={total}

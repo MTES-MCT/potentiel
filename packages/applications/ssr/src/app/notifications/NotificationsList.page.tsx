@@ -29,8 +29,7 @@ export const NotificationsListPage: FC<NotificationsListPageProps> = ({
   return (
     <ListPageTemplate
       heading="Notifications"
-      actions={[]}
-      actionsTest={
+      actions={
         notificationsNonLues.length ? (
           <MarquerPlusieursNotificationsLuesForm notifications={notificationsNonLues} />
         ) : undefined

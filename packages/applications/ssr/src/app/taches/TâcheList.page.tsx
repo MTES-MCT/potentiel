@@ -27,7 +27,6 @@ export const TâcheListPage: FC<TâcheListPageProps> = ({
   return (
     <ListPageTemplate
       heading="Tâches"
-      actions={[]}
       items={tâches.map((tâche) => ({
         ...tâche,
         key: IdentifiantProjet.bind(tâche.identifiantProjet).formatter() + tâche.miseÀJourLe.date,

@@ -18,21 +18,18 @@ export type ÉliminéListPageProps = {
   };
   legend: ListPageTemplateProps<typeof ProjectListItem>['legend'];
   filters: ListPageTemplateProps<typeof ProjectListItem>['filters'];
-  actions: ListPageTemplateProps<typeof ProjectListItem>['actions'];
 };
 
 export const ÉliminéListPage: FC<ÉliminéListPageProps> = ({
   list: { items: éliminés, currentPage, totalItems, itemsPerPage },
   legend,
   filters,
-  actions,
 }) => (
   <ListPageTemplate
     heading="Projets éliminés"
     currentPage={currentPage}
     itemsPerPage={itemsPerPage}
     filters={filters}
-    actions={actions}
     legend={legend}
     totalItems={totalItems}
     ItemComponent={ÉliminéListItem}

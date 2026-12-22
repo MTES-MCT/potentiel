@@ -23,8 +23,6 @@ export type MarquerPlusieursNotificationsLuesFormKeys = ArrayFormKeys<zod.infer<
 
 const action: FormAction<FormState, typeof schema> = async (_, { notifications }) =>
   withUtilisateur(async (utilisateur) => {
-    let success: number = 0;
-
     for (const { domaine, identifiantProjet, date } of notifications) {
       try {
         await mediator.send<Notification.MarquerNotificationLueUseCase>({
@@ -36,8 +34,6 @@ const action: FormAction<FormState, typeof schema> = async (_, { notifications }
             dateValue: new Date(date).toISOString(),
           },
         });
-
-        success++;
       } catch (error) {
         getLogger().error(error as Error, {
           domaine,

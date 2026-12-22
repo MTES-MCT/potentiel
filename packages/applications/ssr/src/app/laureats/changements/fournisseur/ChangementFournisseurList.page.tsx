@@ -31,7 +31,6 @@ export const ChangementFournisseurListPage: FC<ChangementFournisseurListPageProp
 }) => (
   <ListPageTemplate
     heading="Fournisseur"
-    actions={[]}
     items={items.map((item) => ({
       ...item,
       key: IdentifiantProjet.bind(item.identifiantProjet).formatter() + item.enregistréLe.date,

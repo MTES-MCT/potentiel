@@ -18,21 +18,18 @@ export type CandidatureListPageProps = {
   };
   legend: ListPageTemplateProps<typeof ProjectListItem>['legend'];
   filters: ListPageTemplateProps<typeof ProjectListItem>['filters'];
-  actions: ListPageTemplateProps<typeof ProjectListItem>['actions'];
 };
 
 export const CandidatureListPage: FC<CandidatureListPageProps> = ({
   list: { items: candidatures, currentPage, totalItems, itemsPerPage },
   legend,
   filters,
-  actions = [],
 }) => (
   <ListPageTemplate
     heading="Tous les candidats"
     currentPage={currentPage}
     itemsPerPage={itemsPerPage}
     filters={filters}
-    actions={actions}
     legend={legend}
     totalItems={totalItems}
     ItemComponent={CandidatureListItem}

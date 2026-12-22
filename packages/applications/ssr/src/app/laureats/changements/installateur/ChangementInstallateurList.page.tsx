@@ -29,7 +29,6 @@ export const ChangementInstallateurListPage: FC<ChangementInstallateurListPagePr
 }) => (
   <ListPageTemplate
     heading="Installateur"
-    actions={[]}
     items={items.map((item) => ({
       ...item,
       key: IdentifiantProjet.bind(item.identifiantProjet).formatter() + item.enregistréLe.date,

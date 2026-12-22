@@ -26,7 +26,6 @@ export const ListerProjetsAvecGarantiesFinancièresEnAttentePage: FC<
 > = ({ list: { items: garantiesFinancières, currentPage, totalItems, itemsPerPage }, filters }) => (
   <ListPageTemplate
     heading="Projets sans garanties financières"
-    actions={[]}
     items={garantiesFinancières.map((gf) => ({
       ...gf,
       key: IdentifiantProjet.bind(gf.identifiantProjet).formatter(),

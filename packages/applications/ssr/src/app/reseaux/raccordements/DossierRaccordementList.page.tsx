@@ -28,7 +28,6 @@ export const DossierRaccordementListPage: FC<DossierRaccordementListPageProps> =
   return (
     <ListPageTemplate
       heading="Dossiers de raccordement"
-      actions={[]}
       items={items.map((item) => ({
         ...item,
         key: `${IdentifiantProjet.bind(item.identifiantProjet).formatter()}#${item.référenceDossier.référence}`,

@@ -29,7 +29,6 @@ export const ChangementActionnaireListPage: FC<ChangementActionnaireListPageProp
 }) => (
   <ListPageTemplate
     heading="Actionnaire"
-    actions={[]}
     items={items.map((item) => ({
       ...item,
       key: IdentifiantProjet.bind(item.identifiantProjet).formatter() + item.demandéLe.date,

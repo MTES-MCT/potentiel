@@ -33,7 +33,6 @@ export const RéclamerProjetsListPage: FC<RéclamerProjetsListPageProps> = ({
     <ListPageTemplate
       search={{ label: 'Rechercher par nom de projet', params: 'nomProjet' }}
       heading="Projets à réclamer"
-      actions={[]}
       currentPage={currentPage}
       itemsPerPage={itemsPerPage}
       totalItems={total}

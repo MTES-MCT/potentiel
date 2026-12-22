@@ -34,7 +34,6 @@ export const ListDépôtsGarantiesFinancièresPage: FC<ListDépôtsGarantiesFina
         ? 'Garanties financières à valider'
         : `Garanties financières à valider par l'autorité compétente`
     }
-    actions={[]}
     items={garantiesFinancières.map((gf) => ({
       ...gf,
       key: gf.identifiantProjet,
