@@ -1,6 +1,6 @@
 import {
   formatDateForDocument,
-  getLabelAutoritéInstructrice,
+  getInfosAutoritéCompétence,
   type ModèleRéponseSignée,
 } from '@potentiel-applications/document-builder';
 import type { AppelOffre } from '@potentiel-domain/appel-offre';
@@ -51,6 +51,9 @@ const mapToModèleRéponsePayload = ({
 } => {
   const régionDreal = utilisateur.estDreal() ? utilisateur.région.formatter() : undefined;
 
+
+  const {nomAutoriteCompetente, serviceAutoriteCompetente = ''} = getInfosAutoritéCompétence(régionDreal)
+
   return {
     logoDrealInstructrice: régionDreal,
     data: {
@@ -66,7 +69,8 @@ const mapToModèleRéponsePayload = ({
 
       dateNotification: notifiéLe ? formatDateForDocument(notifiéLe.date) : '',
       dreal: régionDreal ?? '',
-      labelAutoriteInstructrice: getLabelAutoritéInstructrice(régionDreal),
+      nomAutoriteCompetente,
+      serviceAutoriteCompetente,
       email: emailContact.formatter(),
       familles: formatBoolean(!!famille),
       nomCandidat,

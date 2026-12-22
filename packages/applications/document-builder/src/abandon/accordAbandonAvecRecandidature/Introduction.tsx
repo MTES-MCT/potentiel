@@ -1,7 +1,7 @@
+import { formatDateForDocument } from '#helpers';
 import { Text, View } from '@react-pdf/renderer';
 import type { FC } from 'react';
 
-import { formatDateForDocument } from '../../_helpers/index.js';
 
 type IntroductionProps = {
   projet: {

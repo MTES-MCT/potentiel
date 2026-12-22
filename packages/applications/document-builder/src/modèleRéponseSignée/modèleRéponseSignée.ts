@@ -4,7 +4,8 @@ export type ModèleRéponse = {
     suiviParEmail: string; // email dgec var env
     dreal: string; // région projet
     refPotentiel: string; // identifiantProjet
-    labelAutoriteInstructrice: string;
+    nomAutoriteCompetente: string; 
+    serviceAutoriteCompetente: string; 
     nomRepresentantLegal: string;
     nomCandidat: string;
     adresseCandidat: string;
