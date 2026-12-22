@@ -70,7 +70,7 @@ export const ListPageTemplate = <TItem,>({
         <div
           id="contenu-liste"
           className={clsx(
-            (actions || filters.length || legend.symbols.length) && 'md:w-3/4',
+            (actions.length || filters.length || legend.symbols.length) && 'md:w-3/4',
             'flex flex-col gap-3 flex-grow',
           )}
         >
