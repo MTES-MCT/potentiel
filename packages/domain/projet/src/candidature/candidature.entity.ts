@@ -48,6 +48,9 @@ export type CandidatureEntity = Entity<
     statut: StatutCandidature.RawType;
     nomProjet: string;
     typeGarantiesFinancières?: TypeGarantiesFinancières.RawType;
+    dateÉchéanceGf?: DateTime.RawType;
+    dateConstitutionGf?: DateTime.RawType;
+    attestationConstitutionGf?: { format: string };
     historiqueAbandon: HistoriqueAbandon.RawType;
     localité: PlainType<Localité.ValueType>;
     coordonnées?: Coordonnées.RawType;
@@ -65,8 +68,6 @@ export type CandidatureEntity = Entity<
     puissanceALaPointe: boolean;
     evaluationCarboneSimplifiée: number;
     actionnariat?: TypeActionnariat.RawType;
-    dateÉchéanceGf?: DateTime.RawType;
-    dateConstitutionGf?: DateTime.RawType;
     territoireProjet?: string;
     fournisseurs: Array<Fournisseur.RawType>;
     coefficientKChoisi?: boolean;
