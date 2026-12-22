@@ -1,7 +1,7 @@
 import { Image, Text, View } from '@react-pdf/renderer';
 import type { FC } from 'react';
 
-import { formatDateForDocument } from '../../_utils/index.js';
+import { formatDateForDocument } from '../../_helpers/index.js';
 
 type HeaderProps = {
   dateCourrier: string;
