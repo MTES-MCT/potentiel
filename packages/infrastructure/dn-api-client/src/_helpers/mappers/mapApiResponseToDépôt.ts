@@ -20,6 +20,7 @@ import {
   getTypologieInstallation,
 } from '../getters/index.js';
 import type { DeepPartial } from '../types.js';
+import { mapApiResponseToGarantiesFinancières } from './mapApiResponseToGarantiesFinancières.js';
 
 const colonnes = {
   nomCandidat: 'Nom du candidat',
@@ -52,7 +53,9 @@ type MapApiResponseToDépôt = {
 
 export const mapApiResponseToDépôt = ({
   champs,
-}: MapApiResponseToDépôt): DeepPartial<Candidature.Dépôt.RawType> => {
+}: MapApiResponseToDépôt): DeepPartial<Candidature.Dépôt.RawType> & {
+  attestationConstitutionGf: { format: string; content: ReadableStream };
+} => {
   const accessor = createDossierAccessor(champs, colonnes);
   const accessorAutorisation = createDossierAccessor(champs, {
     numéro: "Numéro de l'autorisation",
@@ -186,6 +189,7 @@ export const mapApiResponseToDépôt = ({
       nomProjet,
     }),
 
+    attestationConstitutionGf: mapApiResponseToGarantiesFinancières({ champs }),
     // Non disponibles sur Démarche Numérique
     puissanceALaPointe: undefined,
     territoireProjet: undefined,
