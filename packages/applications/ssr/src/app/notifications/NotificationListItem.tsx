@@ -10,7 +10,6 @@ import type { Notification } from '@potentiel-domain/notifications';
 import { IdentifiantProjet } from '@potentiel-domain/projet';
 
 import { FormattedDate } from '@/components/atoms/FormattedDate';
-import { Form } from '@/components/atoms/form/Form';
 import { ListItem } from '@/components/molecules/ListItem';
 import { ProjectListItemHeading } from '@/components/molecules/projet/liste/ProjectListItemHeading';
 import { StatutDemandeBadge } from '@/components/organisms/demande/StatutDemandeBadge';
@@ -19,7 +18,7 @@ import {
   getLinkFromNotificationEventType,
   getTitleFromNotificationEventType,
 } from '../_helpers/getListItemDataFromNotificationEventType';
-import { marquerNotificationLueAction } from './marquerNotificationLue.action';
+import { MarquerNotificationLueForm } from './MarquerNotificationLue.form';
 
 export type NotificationListItemProps = PlainType<
   Notification.ListerNotificationsReadModel['items'][number]
@@ -49,22 +48,13 @@ export const NotificationListItem: FC<NotificationListItemProps> = ({
       actions={
         <div className="flex flex-row items-center gap-4 w-fit">
           {!estLue && (
-            <Form action={marquerNotificationLueAction} omitMandatoryFieldsLegend>
-              <input type="hidden" value={domaine} name="domaine" />
-              <input type="hidden" value={id} name="identifiantProjet" />
-              <input type="hidden" value={date.date} name="date" />
-              <Button
-                size="small"
-                iconId="ri-eye-fill"
-                priority="tertiary no outline"
-                type="submit"
-                nativeButtonProps={{
-                  'aria-label': `Marquer la notification du changement de ${getLabelFromNotificationEventType(eventType)} du projet ${nomProjet} comme lue`,
-                }}
-              >
-                Marquer comme lue
-              </Button>
-            </Form>
+            <MarquerNotificationLueForm
+              domaine={domaine}
+              identifiantProjet={id}
+              date={date}
+              eventType={eventType}
+              nomProjet={nomProjet}
+            />
           )}
           <Button
             size="small"
