@@ -50,10 +50,9 @@ export const NotificationListItem: FC<NotificationListItemProps> = ({
           {!estLue && (
             <MarquerNotificationLueForm
               domaine={domaine}
-              identifiantProjet={id}
+              ariaLabel={`Marquer la notification du changement de ${getLabelFromNotificationEventType(eventType)} du projet ${nomProjet} comme lue`}
+              identifiantProjet={identifiantProjet}
               date={date}
-              eventType={eventType}
-              nomProjet={nomProjet}
             />
           )}
           <Button
