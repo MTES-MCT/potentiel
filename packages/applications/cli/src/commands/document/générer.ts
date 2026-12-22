@@ -79,8 +79,9 @@ function getData(
 ): ModèleRéponseSignée.ModèleRéponseParType {
   const appelOffre = faker.helpers.arrayElement(appelsOffreData);
 
-  const {nomAutoriteCompetente,serviceAutoriteCompetente} = getInfosAutoritéCompétence(dreal as Région.RawType);
-
+  const { nomAutoriteCompetente, serviceAutoriteCompetente } = getInfosAutoritéCompétence(
+    dreal as Région.RawType,
+  );
 
   const common = {
     suiviPar: faker.person.fullName(), // user qui édite le document
@@ -112,8 +113,8 @@ function getData(
       type,
       data: {
         ...common,
-nomAutoriteCompetente,
-serviceAutoriteCompetente,
+        nomAutoriteCompetente,
+        serviceAutoriteCompetente,
         status: 'accordé',
         aprèsConfirmation: true,
         referenceParagrapheAbandon:
@@ -133,7 +134,7 @@ serviceAutoriteCompetente,
       data: {
         ...common,
         nomAutoriteCompetente,
-serviceAutoriteCompetente,
+        serviceAutoriteCompetente,
         status: '',
         prixReference: '',
         evaluationCarbone: '',
@@ -207,7 +208,7 @@ serviceAutoriteCompetente,
       data: {
         ...common,
         nomAutoriteCompetente,
-serviceAutoriteCompetente,
+        serviceAutoriteCompetente,
         nouvelActionnaire: faker.person.fullName(),
         referenceParagrapheActionnaire:
           appelOffre.donnéesCourriersRéponse.texteChangementDActionnariat?.référenceParagraphe ??
@@ -223,7 +224,7 @@ serviceAutoriteCompetente,
       data: {
         ...common,
         nomAutoriteCompetente,
-serviceAutoriteCompetente,
+        serviceAutoriteCompetente,
         puissanceInitiale: faker.number.float({ fractionDigits: 3 }).toString(),
         nouvellePuissance: faker.number.float({ fractionDigits: 3 }).toString(),
         puissanceActuelle: faker.number.float({ fractionDigits: 3 }).toString(),
@@ -241,7 +242,7 @@ serviceAutoriteCompetente,
       data: {
         ...common,
         nomAutoriteCompetente,
-serviceAutoriteCompetente,
+        serviceAutoriteCompetente,
         référenceParagrapheAchèvement:
           appelOffre.donnéesCourriersRéponse.texteDélaiDAchèvement?.référenceParagraphe ??
           '!!!MANQUANT!!!',
@@ -260,7 +261,7 @@ serviceAutoriteCompetente,
       data: {
         ...common,
         nomAutoriteCompetente,
-serviceAutoriteCompetente,
+        serviceAutoriteCompetente,
         dateDemande: faker.date.recent().toLocaleDateString('fr-FR'),
         justificationDemande: '',
         nombreDeMoisDemandé: faker.number.int(),

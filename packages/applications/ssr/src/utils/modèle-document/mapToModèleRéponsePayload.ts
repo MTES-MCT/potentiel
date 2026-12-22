@@ -51,8 +51,8 @@ const mapToModèleRéponsePayload = ({
 } => {
   const régionDreal = utilisateur.estDreal() ? utilisateur.région.formatter() : undefined;
 
-
-  const {nomAutoriteCompetente, serviceAutoriteCompetente = ''} = getInfosAutoritéCompétence(régionDreal)
+  const { nomAutoriteCompetente, serviceAutoriteCompetente } =
+    getInfosAutoritéCompétence(régionDreal);
 
   return {
     logoDrealInstructrice: régionDreal,

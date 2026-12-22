@@ -1,2 +1,2 @@
 export * from './formatDateForDocument.js';
-export * from './getLabelAutoritéInstructrice.js';
+export * from './getInfosAutoritéInstructrice.js';
