@@ -51,7 +51,6 @@ export const DéfinirFiltresForm: FC<DéfinirFiltresFormProps> = ({ userFilters 
               <FiltresTooltip />
             </div>
           ),
-          submitLabel: 'Confirmer',
           action: définirFiltresAction,
           children: (
             <div className="flex flex-col gap-2">

@@ -46,7 +46,7 @@ export const StepNavigation: FC<StepNavigationProps> = ({
         {nextStep.name}
       </Button>
     ) : (
-      <SubmitButton classname="flex ml-auto" disabled={nextStep.disabled}>
+      <SubmitButton className="flex ml-auto" disabled={nextStep.disabled}>
         {nextStep.name}
       </SubmitButton>
     )}

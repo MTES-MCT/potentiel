@@ -161,15 +161,7 @@ export const Form: FC<FormProps> = ({
       )}
       <div className="flex flex-col gap-5">
         {children}
-        {actionButtons && (
-          <div className="flex flex-col md:flex-row gap-4">
-            <FormActionButtons
-              secondaryAction={actionButtons.secondaryAction}
-              submitLabel={actionButtons.submitLabel}
-              submitDisabled={actionButtons.submitDisabled}
-            />
-          </div>
-        )}
+        {actionButtons && <FormActionButtons {...actionButtons} />}
       </div>
       {state.status === 'csv-line-error' && <FormFeedbackCsvLineErrors formState={state} />}
       {(state.status === 'csv-missing-column-error' ||
