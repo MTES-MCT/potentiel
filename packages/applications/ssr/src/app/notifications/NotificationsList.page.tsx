@@ -24,7 +24,6 @@ export const NotificationsListPage: FC<NotificationsListPageProps> = ({
   search,
 }) => {
   const { currentPage, itemsPerPage } = mapToPagination(range);
-
   return (
     <ListPageTemplate
       heading="Notifications"
@@ -34,6 +33,9 @@ export const NotificationsListPage: FC<NotificationsListPageProps> = ({
         key:
           IdentifiantProjet.bind(notification.identifiantProjet).formatter() +
           notification.date.date,
+        itemClassName: notification.estLue
+          ? 'border-b-dsfr-background-alt-grey-default'
+          : undefined,
       }))}
       currentPage={currentPage}
       totalItems={total}

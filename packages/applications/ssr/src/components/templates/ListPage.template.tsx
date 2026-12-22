@@ -19,8 +19,8 @@ export type ListPageTemplateProps<TItem> = {
   currentPage: number;
   totalItems: number;
   itemsPerPage: number;
-  items: Array<TItem & { key: string }>;
-  ItemComponent: FC<Omit<TItem, 'key'>>;
+  items: Array<TItem & { key: string; itemClassName?: string }>;
+  ItemComponent: FC<Omit<TItem, 'key' | 'itemClassName'>>;
   search?: SearchProps;
   legend?: ListLegendProps;
   feature?: string;
