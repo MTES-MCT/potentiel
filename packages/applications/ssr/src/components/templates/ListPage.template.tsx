@@ -1,5 +1,6 @@
 import SkipLinks from '@codegouvfr/react-dsfr/SkipLinks';
 import clsx from 'clsx';
+import type React from 'react';
 import type { FC } from 'react';
 
 import { Heading1 } from '../atoms/headings';
@@ -16,6 +17,7 @@ export type ListPageTemplateProps<TItem> = {
   complement?: React.ReactNode;
   filters: ListFiltersProps['filters'];
   actions: ListPageActionsProps['actions'];
+  actionsTest?: React.ReactNode;
   currentPage: number;
   totalItems: number;
   itemsPerPage: number;
@@ -30,6 +32,7 @@ export const ListPageTemplate = <TItem,>({
   heading,
   complement,
   actions,
+  actionsTest,
   ItemComponent,
   filters,
   items,
@@ -61,6 +64,7 @@ export const ListPageTemplate = <TItem,>({
 
       <div className="flex flex-col md:flex-row gap-5 md:gap-10">
         <div className="flex flex-col gap-3 pb-2 md:w-1/4">
+          {actionsTest && <div>{actionsTest}</div>}
           {actions.length ? <ListPageActions actions={actions} /> : null}
           {filters.length ? <ListFilters filters={filters} /> : null}
           {legend.symbols.length ? <ListLegend symbols={legend.symbols} /> : null}

@@ -47,14 +47,10 @@ export const MarquerPlusieursNotificationsLuesForm: FC<
         </div>
       );
     })}
-    <Button
-      size="small"
-      iconId="ri-eye-fill"
-      priority="tertiary no outline"
-      type="submit"
-      disabled={notifications.length === 0}
-    >
-      Tout marquer comme lu
+    <Button size="small" priority="tertiary no outline" type="submit">
+      {notifications.length === 1
+        ? 'Marquer 1 notification comme lue'
+        : `Marquer ${notifications.length} notifications comme lues`}
     </Button>
   </Form>
 );

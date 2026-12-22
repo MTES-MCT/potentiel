@@ -49,12 +49,10 @@ const action: FormAction<FormState, typeof schema> = async (_, { notifications }
 
     return {
       status: 'success',
-      successMessage:
-        success === 0
-          ? ''
-          : success === 1
-            ? `${success} notification marquée comme lue`
-            : `${success} notifications marquées comme lues`,
+      hideSuccessMessage: true,
+      redirection: {
+        url: '#',
+      },
     };
   });
 
