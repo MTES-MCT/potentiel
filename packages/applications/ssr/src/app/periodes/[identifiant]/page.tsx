@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation';
 
 import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { Période } from '@potentiel-domain/periode';
-import { IdentifiantProjet } from '@potentiel-domain/projet';
 import type { Utilisateur } from '@potentiel-domain/utilisateur';
 import { Option } from '@potentiel-libraries/monads';
 
@@ -113,9 +112,7 @@ const mapToProps: MapToProps = async ({ période, utilisateur, appelOffres }) =>
     peutÊtreImportée: utilisateur.rôle.aLaPermission('période.importer'),
     compteCandidats: compteCandidats,
     typeImport: détailPériode.typeImport,
-    projetsEnErreur: période.projetsEnErreur.map(
-      (p) => IdentifiantProjet.convertirEnValueType(p).numéroCRE,
-    ),
+    projetsEnErreur: période.projetsEnErreur,
     estPartiellementNotifiée: !!compteCandidats.restantsÀNotifierAprèsNotification?.total,
     référenceJoue: détailPériode.cahierDesCharges.référence,
     lienCahierDesCharges: appelOffres.cahiersDesChargesUrl,
