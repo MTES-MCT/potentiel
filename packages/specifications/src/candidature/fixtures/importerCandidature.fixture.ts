@@ -341,6 +341,7 @@ const getAutorisationFixture = (
   const défaultValue: ImporterCandidature['dépôtValue']['autorisation'] = {
     date: DateTime.now().formatter(),
     numéro: '12',
+    type: 'autorisation-d-urbanisme',
   };
 
   let autorisation: ImporterCandidature['dépôtValue']['autorisation'] | undefined;

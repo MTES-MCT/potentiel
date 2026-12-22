@@ -372,7 +372,7 @@ describe('Schéma dépôt', () => {
       const champsSupplémentaires = {
         installateur: 'Installateur.Inc',
         coefficientKChoisi: 'true',
-        autorisation: { numéro: 'URB-01', date: '12/12/2022' },
+        autorisation: { numéro: 'URB-01', date: '12/12/2022', type: 'autorisation-d-urbanisme' },
         puissanceDeSite: '200',
         natureDeLExploitation: {
           typeNatureDeLExploitation: 'autoconsommation-individuelle',
@@ -402,6 +402,7 @@ describe('Schéma dépôt', () => {
         autorisation: {
           numéro: 'URB-01',
           date: new Date(champsSupplémentaires.autorisation.date).toISOString(),
+          type: 'autorisation-d-urbanisme',
         },
         obligationDeSolarisation: true,
         natureDeLExploitation: {
@@ -491,6 +492,7 @@ describe('Schéma dépôt', () => {
         autorisation: {
           numéro: 'NUM1',
           date: undefined,
+          type: 'autorisation-d-urbanisme',
         },
       });
       assert(result.error);

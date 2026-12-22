@@ -19,6 +19,7 @@ import { Form } from '@/components/atoms/form/Form';
 import { InputDate } from '@/components/atoms/form/InputDate';
 import { CommunePicker } from '@/components/molecules/CommunePicker';
 import type { ValidationErrors } from '@/utils/formAction';
+import { getTypeAutorisationLabel } from '../../_helpers';
 import {
   type CorrigerCandidatureFormEntries,
   corrigerCandidatureAction,
@@ -460,6 +461,21 @@ export const CorrigerCandidatureForm: React.FC<CorrigerCandidatureFormProps> = (
       )}
       {champsSupplémentaires.autorisation && (
         <>
+          <Select
+            state={validationErrors['typeDAutorisation'] ? 'error' : 'default'}
+            stateRelatedMessage={validationErrors['typeDAutorisation']}
+            label="Type d'autorisation"
+            nativeSelectProps={{
+              name: 'typeDAutorisation',
+              defaultValue: candidature.typeDAutorisation,
+              required: champsSupplémentaires.autorisation.type === 'requis',
+              'aria-required': true,
+            }}
+            options={Candidature.TypeAutorisation.types.map((type) => ({
+              label: getTypeAutorisationLabel(type),
+              value: type,
+            }))}
+          />
           <Input
             state={validationErrors['numéroDAutorisation'] ? 'error' : 'default'}
             stateRelatedMessage={validationErrors['numéroDAutorisation']}

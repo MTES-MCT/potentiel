@@ -112,6 +112,9 @@ const mapToProps: MapToProps = (candidature, lauréat, cahierDesCharges) => ({
     dateDAutorisation: candidature.dépôt.autorisation?.date
       ? candidature.dépôt.autorisation.date.formatter()
       : undefined,
+    typeDAutorisation: candidature.dépôt.autorisation?.type
+      ? candidature.dépôt.autorisation.type.formatter()
+      : undefined,
     installateur: candidature.dépôt.installateur,
     coordonnées: candidature.dépôt.coordonnées?.formatterDecimal(),
     siret: candidature.dépôt.numéroIdentification

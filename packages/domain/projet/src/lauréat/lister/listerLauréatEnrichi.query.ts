@@ -12,6 +12,7 @@ import {
   type DétailCandidatureEntity,
   type Localité,
   TypeActionnariat,
+  type TypeAutorisation,
   TypeDeNatureDeLExploitation,
   type TypeDeTerrainDImplantation,
   TypologieInstallation,
@@ -70,6 +71,7 @@ export type LauréatEnrichiListItemReadModel = {
 
   prixReference: Dépôt.ValueType['prixReference'];
   numéroAutorisation: string | undefined;
+  typeAutorisation: TypeAutorisation.RawType | undefined;
 
   puissance: PuissanceEntity['puissance'];
   puissanceDeSite: PuissanceEntity['puissanceDeSite'];
@@ -355,7 +357,9 @@ const mapToReadModel: MapToReadModelProps = ({
       coefficientKChoisi,
       technologie: technologieCalculée,
     }),
+
     numéroAutorisation: autorisation?.numéro,
+    typeAutorisation: autorisation?.type,
 
     puissance,
     puissanceDeSite,

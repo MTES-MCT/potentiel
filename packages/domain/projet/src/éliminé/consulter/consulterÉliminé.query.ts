@@ -89,6 +89,7 @@ const mapToReadModel: MapToReadModel = (
     ? {
         date: candidature.dépôt.autorisation.date,
         numéro: candidature.dépôt.autorisation.numéro,
+        type: candidature.dépôt.autorisation.type,
       }
     : undefined,
   actionnariat: candidature.dépôt.actionnariat,

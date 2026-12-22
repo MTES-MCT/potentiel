@@ -118,6 +118,7 @@ const mapToProps: MapToProps = ({
     puissanceDeSite: candidature.dépôt.puissanceDeSite,
     numéroDAutorisation: candidature.dépôt.autorisation?.numéro,
     dateDAutorisation: candidature.dépôt.autorisation?.date.formatter(),
+    typeDAutorisation: candidature.dépôt.autorisation?.type.type,
     installateur: candidature.dépôt.installateur,
     volumeRéservé: candidature.instruction.volumeRéservé,
   },

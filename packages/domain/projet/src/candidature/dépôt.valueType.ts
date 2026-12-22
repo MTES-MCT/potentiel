@@ -12,6 +12,7 @@ import {
   Localité,
   RaccordementDépôt,
   TypeActionnariat,
+  TypeAutorisation,
   type TypeGarantiesFinancières,
   TypeTechnologie,
   TypologieInstallation,
@@ -43,7 +44,9 @@ export type RawType = {
   fournisseurs: Array<Fournisseur.RawType>;
   typologieInstallation: Array<TypologieInstallation.RawType>;
   obligationDeSolarisation: boolean | undefined;
-  autorisation: { numéro: string; date: DateTime.RawType } | undefined;
+  autorisation:
+    | { numéro: string; date: DateTime.RawType; type: TypeAutorisation.RawType }
+    | undefined;
   installateur: string | undefined;
   dispositifDeStockage: Lauréat.Installation.DispositifDeStockage.RawType | undefined;
   natureDeLExploitation:
@@ -80,7 +83,9 @@ export type ValueType = ReadonlyValueType<{
   fournisseurs: Array<Fournisseur.ValueType>;
   typologieInstallation: Array<TypologieInstallation.ValueType>;
   obligationDeSolarisation: boolean | undefined;
-  autorisation: { numéro: string; date: DateTime.ValueType } | undefined;
+  autorisation:
+    | { numéro: string; date: DateTime.ValueType; type: TypeAutorisation.ValueType }
+    | undefined;
   installateur: string | undefined;
   dispositifDeStockage: Lauréat.Installation.DispositifDeStockage.ValueType | undefined;
   natureDeLExploitation:
@@ -126,6 +131,7 @@ export const bind = (plain: PlainType<ValueType>): ValueType => ({
     ? {
         date: DateTime.bind(plain.autorisation.date),
         numéro: plain.autorisation.numéro,
+        type: TypeAutorisation.bind(plain.autorisation.type),
       }
     : undefined,
   typologieInstallation: plain.typologieInstallation.map(TypologieInstallation.bind),
@@ -226,6 +232,7 @@ export const bind = (plain: PlainType<ValueType>): ValueType => ({
         ? {
             date: this.autorisation.date.formatter(),
             numéro: this.autorisation.numéro,
+            type: this.autorisation.type.formatter(),
           }
         : undefined,
       installateur: this.installateur,
@@ -250,7 +257,6 @@ export type DeepPartial<T> = T extends object ? { [P in keyof T]?: DeepPartial<T
 
 export const validerEtConvertirEnValueType = (raw: DeepPartial<RawType>) => {
   const result = dépôtSchema.safeParse(raw);
-
   if (!result.success) {
     throw new AggregateError(
       result.error.issues.map(
@@ -293,13 +299,13 @@ export const validerEtConvertirEnValueType = (raw: DeepPartial<RawType>) => {
       TypologieInstallation.convertirEnValueType,
     ),
     puissanceDeSite: result.data.puissanceDeSite,
-    autorisation:
-      result.data.autorisation?.date && result.data.autorisation.numéro
-        ? mapToPlainObject({
-            date: DateTime.convertirEnValueType(result.data.autorisation.date),
-            numéro: result.data.autorisation.numéro,
-          })
-        : undefined,
+    autorisation: result.data.autorisation
+      ? mapToPlainObject({
+          date: DateTime.convertirEnValueType(result.data.autorisation.date),
+          numéro: result.data.autorisation.numéro,
+          type: TypeAutorisation.convertirEnValueType(result.data.autorisation.type),
+        })
+      : undefined,
     installateur: result.data.installateur,
 
     dispositifDeStockage: bindOptional(
@@ -381,13 +387,13 @@ export const convertirEnValueType = (raw: WithOptionalUndefined<RawType>) =>
       TypologieInstallation.convertirEnValueType,
     ),
     puissanceDeSite: raw.puissanceDeSite,
-    autorisation:
-      raw.autorisation?.date && raw.autorisation.numéro
-        ? mapToPlainObject({
-            date: DateTime.convertirEnValueType(raw.autorisation.date),
-            numéro: raw.autorisation.numéro,
-          })
-        : undefined,
+    autorisation: raw.autorisation
+      ? mapToPlainObject({
+          date: DateTime.convertirEnValueType(raw.autorisation.date),
+          numéro: raw.autorisation.numéro,
+          type: TypeAutorisation.convertirEnValueType(raw.autorisation.type),
+        })
+      : undefined,
     installateur: raw.installateur,
 
     dispositifDeStockage: bindOptional(

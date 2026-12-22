@@ -95,6 +95,7 @@ export * as Localité from './localité.valueType.js';
 export * as RaccordementDépôt from './raccordementDépôt.valueType.js';
 export * as StatutCandidature from './statutCandidature.valueType.js';
 export * as TypeActionnariat from './typeActionnariat.valueType.js';
+export * as TypeAutorisation from './typeAutorisation.valueType.js';
 export * as TypeDeNatureDeLExploitation from './typeDeNatureDeLExploitation.valueType.js';
 export * as TypeFournisseur from './typeFournisseur.valueType.js';
 export * as TypeGarantiesFinancières from './typeGarantiesFinancières.valueType.js';

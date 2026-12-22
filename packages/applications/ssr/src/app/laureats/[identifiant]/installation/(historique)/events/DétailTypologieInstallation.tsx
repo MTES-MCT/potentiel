@@ -11,8 +11,8 @@ export const DétailTypologieInstallation = ({
   <>
     {typologieInstallation.length > 0 ? (
       <ul className="flex flex-col gap-2">
-        {typologieInstallation.map((t) => (
-          <div key={t.typologie}>
+        {typologieInstallation.map((t, i) => (
+          <div key={`${t.typologie}-${i.toString()}`}>
             <div>
               Installation : <span>{getTypologieInstallationLabel(t.typologie)}</span>
             </div>

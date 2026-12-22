@@ -116,6 +116,7 @@ export const candidatureCsvHeadersMapping = {
   tauxPrévisionnelACC: "Taux d'autoconsommation collective (ACC) prévisionnel",
   dateDAutorisation: "Date d'obtention de l'autorisation",
   numéroDAutorisation: "Numéro de l'autorisation",
+  typeDAutorisation: "Type d'autorisation",
   puissanceDeSite: 'Puissance de site',
   numéroIdentification: 'Numéro SIREN ou SIRET*',
   volumeRéservé: 'Volume réservé',
@@ -126,7 +127,7 @@ export type CsvHeaders = ReadonlyArray<
 >;
 export type CandidatureHeaders = ReadonlyArray<keyof typeof candidatureCsvHeadersMapping>;
 
-const { dépôtSchema, numéroDAutorisationSchema } = Candidature.DépôtSchema;
+const { dépôtSchema, numéroDAutorisationSchema, typeAutorisationSchema } = Candidature.DépôtSchema;
 
 const candidatureCsvRowSchema = z
   .object({
@@ -164,6 +165,7 @@ const candidatureCsvRowSchema = z
     [candidatureCsvHeadersMapping.obligationDeSolarisation]: obligationDeSolarisationCsvSchema,
     [candidatureCsvHeadersMapping.dateDAutorisation]: dateDAutorisationCsvSchema,
     [candidatureCsvHeadersMapping.numéroDAutorisation]: numéroDAutorisationSchema,
+    [candidatureCsvHeadersMapping.typeDAutorisation]: typeAutorisationSchema,
     [candidatureCsvHeadersMapping.installateur]: dépôtSchema.shape.installateur,
     [candidatureCsvHeadersMapping.installationAvecDispositifDeStockage]:
       installationAvecDispositifDeStockageCsvSchema,
@@ -295,6 +297,7 @@ export const candidatureCsvSchema = candidatureCsvRowSchema
       gouvernancePartagée,
       numéroDAutorisation,
       dateDAutorisation,
+      typeDAutorisation,
       typologieDeBâtiment,
       typeInstallationsAgrivoltaïques,
       élémentsSousOmbrière,
@@ -334,10 +337,11 @@ export const candidatureCsvSchema = candidatureCsvRowSchema
               ? Candidature.TypeActionnariat.gouvernancePartagée.formatter()
               : undefined,
       autorisation:
-        dateDAutorisation && numéroDAutorisation
+        dateDAutorisation && numéroDAutorisation && typeDAutorisation
           ? {
               date: dateDAutorisation,
               numéro: numéroDAutorisation,
+              type: typeDAutorisation,
             }
           : undefined,
       natureDeLExploitation:
