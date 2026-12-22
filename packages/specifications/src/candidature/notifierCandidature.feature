@@ -32,7 +32,7 @@ Fonctionnalité: Notifier une candidature d'un appel d'offres, suite à la notif
             | PPE2 - Innovation                 | 1       |
             | PPE2 - Autoconsommation métropole | 1       |
             | PPE2 - ZNI                        | 1       |
-
+   
     Scénario: Notifier un candidat lauréat PPE2 - Petit PV Bâtiment
         Etant donné la candidature lauréate "Du boulodrome de Marseille" avec :
             | appel d'offres                           | PPE2 - Petit PV Bâtiment         |
@@ -42,7 +42,6 @@ Fonctionnalité: Notifier une candidature d'un appel d'offres, suite à la notif
             | installation avec dispositif de stockage | oui                              |
             | type de nature de l'exploitation         | vente-avec-injection-en-totalité |
             | type GF                                  | consignation                     |
-        Et des garanties financières déposées avec la candidature
         Quand le DGEC validateur notifie la candidature lauréate
         Alors le projet lauréat devrait être consultable
         Et le producteur du projet lauréat devrait être mis à jour
