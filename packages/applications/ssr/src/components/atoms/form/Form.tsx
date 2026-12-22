@@ -35,7 +35,7 @@ export type FormProps = {
   className?: string;
   confirmSubmit?: {
     title: string;
-    children: ReactNode;
+    children?: ReactNode;
     confirmLabel?: string;
     cancelLabel?: string;
   };

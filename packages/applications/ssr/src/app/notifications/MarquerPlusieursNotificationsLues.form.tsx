@@ -16,7 +16,16 @@ export type MarquerPlusieursNotificationsLuesFormProps = {
 export const MarquerPlusieursNotificationsLuesForm: FC<
   MarquerPlusieursNotificationsLuesFormProps
 > = ({ notifications }) => (
-  <Form action={marquerPlusieursNotificationsLuesAction} omitMandatoryFieldsLegend>
+  <Form
+    action={marquerPlusieursNotificationsLuesAction}
+    omitMandatoryFieldsLegend
+    confirmSubmit={{
+      title:
+        notifications.length === 1
+          ? 'Confirmez que vous marquer cette notification lue'
+          : `Confirmez que vous marquer ces ${notifications.length} notifications comme lues`,
+    }}
+  >
     <div className="flex flex-col gap-0">
       {notifications.map(({ domaine, identifiantProjet, date }, index) => {
         const id = IdentifiantProjet.bind(identifiantProjet).formatter();
