@@ -5,6 +5,7 @@ import { DateTime, Email } from '@potentiel-domain/common';
 import type { Find } from '@potentiel-domain/entity';
 import { Option } from '@potentiel-libraries/monads';
 
+import { DocumentGarantiesFinancières } from '#lauréat/garanties-financières';
 import { type DocumentProjet, IdentifiantProjet } from '#projet';
 import type { CandidatureEntity } from '../candidature.entity.js';
 import {
@@ -33,6 +34,8 @@ export type ConsulterCandidatureReadModel = {
   technologie: TypeTechnologie.ValueType<AppelOffre.Technologie>;
   unitéPuissance: UnitéPuissance.ValueType;
   volumeRéservé?: boolean;
+
+  attestationConstitutionGarantiesFinancières?: DocumentProjet.ValueType;
 };
 
 export type ConsulterCandidatureQuery = Message<
@@ -67,11 +70,11 @@ type MapToReadModel = (
 
 export const mapToReadModel: MapToReadModel = (candidature): ConsulterCandidatureReadModel => {
   const { identifiantProjet, miseÀJourLe, notification, volumeRéservé } = candidature;
+  const dépôt = Dépôt.convertirEnValueType(candidature);
 
   return {
     identifiantProjet: IdentifiantProjet.convertirEnValueType(identifiantProjet),
-
-    dépôt: Dépôt.convertirEnValueType(candidature),
+    dépôt,
     instruction: Instruction.convertirEnValueType(candidature),
 
     miseÀJourLe: DateTime.convertirEnValueType(miseÀJourLe),
@@ -91,5 +94,13 @@ export const mapToReadModel: MapToReadModel = (candidature): ConsulterCandidatur
     technologie: TypeTechnologie.convertirEnValueType(candidature.technologieCalculée),
     unitéPuissance: UnitéPuissance.convertirEnValueType(candidature.unitéPuissance),
     volumeRéservé,
+
+    attestationConstitutionGarantiesFinancières: dépôt.garantiesFinancières?.estConstitué()
+      ? DocumentGarantiesFinancières.attestationActuelle({
+          dateConstitution: dépôt.garantiesFinancières.constitution.date.formatter(),
+          identifiantProjet,
+          attestation: dépôt.garantiesFinancières.constitution.attestation,
+        })
+      : undefined,
   };
 };

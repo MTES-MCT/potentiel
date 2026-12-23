@@ -3,17 +3,24 @@ import { mediator } from 'mediateur';
 import type { AppelOffre } from '@potentiel-domain/appel-offre';
 import { DateTime, Email } from '@potentiel-domain/common';
 import { InvalidOperationError } from '@potentiel-domain/core';
-import { Candidature, IdentifiantProjet } from '@potentiel-domain/projet';
+import { Candidature, type Document, IdentifiantProjet, Lauréat } from '@potentiel-domain/projet';
 
 import { Période } from '../../index.js';
 import type { RécupérerCandidaturesÀImporterPort } from '../../port/index.js';
 import { IdentifiantPériode, type ImportPériodeInitiéEvent } from '../../période.js';
 import { cleanKeys } from './helpers/cleanKeys.js';
 
-export const handleImportPériodeInitié = async (
-  { payload: { initiéLe, initiéPar, instruction, identifiantPériode } }: ImportPériodeInitiéEvent,
-  récupérerCandidaturesÀImporter: RécupérerCandidaturesÀImporterPort,
-) => {
+type HandleImportPériodeInitiéProps = {
+  event: ImportPériodeInitiéEvent;
+  récupérerCandidaturesÀImporter: RécupérerCandidaturesÀImporterPort;
+};
+
+export const handleImportPériodeInitié = async ({
+  event: {
+    payload: { identifiantPériode, initiéLe, initiéPar, instruction },
+  },
+  récupérerCandidaturesÀImporter,
+}: HandleImportPériodeInitiéProps) => {
   const erreurs: Array<{ numéroCRE: string; error: string }> = [];
   const typeImport: AppelOffre.Periode['typeImport'] = 'démarche-numérique';
 
@@ -38,13 +45,30 @@ export const handleImportPériodeInitié = async (
         période,
         famille: dossier.famille?.toString() ?? '',
         numéroCRE: instructionProjet.numéroCRE,
-      }).formatter();
+      });
+
+      const dépôt = Candidature.Dépôt.validerEtConvertirEnValueType(dossier.dépôt);
+
+      if (dépôt.garantiesFinancières?.constitution && dossier.dépôt.attestationConstitutionGf) {
+        await mediator.send<Document.EnregistrerDocumentProjetCommand>({
+          type: 'Document.Command.EnregistrerDocumentProjet',
+          data: {
+            documentProjet:
+              Lauréat.GarantiesFinancières.DocumentGarantiesFinancières.attestationActuelle({
+                identifiantProjet: identifiantProjet.formatter(),
+                dateConstitution: dépôt.garantiesFinancières.constitution.date.formatter(),
+                attestation: dossier.dépôt.attestationConstitutionGf,
+              }),
+            content: dossier.dépôt.attestationConstitutionGf.content,
+          },
+        });
+      }
 
       await mediator.send<Candidature.ImporterCandidatureUseCase>({
         type: 'Candidature.UseCase.ImporterCandidature',
         data: {
-          identifiantProjetValue: identifiantProjet,
-          dépôtValue: Candidature.Dépôt.validerEtConvertirEnValueType(dossier.dépôt).formatter(),
+          identifiantProjetValue: identifiantProjet.formatter(),
+          dépôtValue: dépôt.formatter(),
           détailsValue: {
             ...cleanKeys(dossier.détails),
             typeImport,

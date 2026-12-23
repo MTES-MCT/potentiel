@@ -4,6 +4,7 @@ import { AppelOffre } from '@potentiel-domain/appel-offre';
 import { DateTime } from '@potentiel-domain/common';
 import { AbstractAggregate, type AggregateType } from '@potentiel-domain/core';
 
+import { GarantiesFinancières } from '#lauréat/garanties-financières';
 import { Candidature } from '../index.js';
 import type { ProjetAggregateRoot } from '../projet.aggregateRoot.js';
 import { AucuneModificationApportéeError } from '../projet.error.js';
@@ -333,6 +334,27 @@ export class LauréatAggregate extends AbstractAggregate<
     }
 
     await this.achèvement.calculerDateAchèvementPrévisionnel({ type: 'notification' });
+
+    if (
+      this.projet.candidature.statut.estClassé() &&
+      this.projet.candidature.garantiesFinancières
+    ) {
+      await this.garantiesFinancières.importer({
+        garantiesFinancières: GarantiesFinancières.convertirEnValueType({
+          type: this.projet.candidature.garantiesFinancières.type.type,
+          dateÉchéance: this.projet.candidature.garantiesFinancières.estAvecDateÉchéance()
+            ? this.projet.candidature.garantiesFinancières.dateÉchéance.formatter()
+            : undefined,
+          constitution: this.projet.candidature.garantiesFinancières.constitution
+            ? {
+                attestation: this.projet.candidature.garantiesFinancières.constitution.attestation,
+                date: this.projet.candidature.garantiesFinancières.constitution.date.formatter(),
+              }
+            : undefined,
+        }),
+        importéLe: notifiéLe,
+      });
+    }
   }
 
   async modifierStatut({ modifiéLe, modifiéPar, statut }: ModifierStatutLauréatOptions) {

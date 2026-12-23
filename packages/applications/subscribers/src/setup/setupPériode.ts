@@ -12,7 +12,9 @@ export type SetupPériode = (dependencies: SetupPériodeDependencies) => Subscri
 export const setupPériode: SetupPériode = ({ récupérerCandidaturesÀImporter }) => {
   const période = createSubscriptionSetup('période');
 
-  Période.PériodeSaga.register({ récupérerCandidaturesÀImporter });
+  Période.PériodeSaga.register({
+    récupérerCandidaturesÀImporter,
+  });
 
   PériodeProjector.register();
   période.addSubscription<PériodeProjector.SubscriptionEvent, PériodeProjector.Execute>({

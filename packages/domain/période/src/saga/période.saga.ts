@@ -19,7 +19,10 @@ export const register = ({
   const handler: MessageHandler<Execute> = async (event) =>
     match(event)
       .with({ type: 'ImportPériodeInitié-V1' }, (event) =>
-        handleImportPériodeInitié(event, récupérerCandidaturesÀImporter),
+        handleImportPériodeInitié({
+          event,
+          récupérerCandidaturesÀImporter,
+        }),
       )
       .exhaustive();
 
