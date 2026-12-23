@@ -20,7 +20,7 @@ export const computeNombreTotalProjetAvecDossierRaccordementComplet = async (cyc
       $1, 
       (
         SELECT
-          count(*)
+          count(distinct lau.value->>'identifiantProjet')
         FROM
           domain_views.projection lau
           INNER JOIN domain_views.projection racc on racc.key = format('raccordement|%s', lau.value->>'identifiantProjet')
@@ -31,13 +31,7 @@ export const computeNombreTotalProjetAvecDossierRaccordementComplet = async (cyc
           INNER JOIN domain_views.projection dr ON dr.key like 'dossier-raccordement|%' and dr.value ->> 'identifiantProjet' = lau.value ->> 'identifiantProjet'
         WHERE
           lau.key LIKE 'lauréat|%'
-          AND (
-            dr.value ->> 'conventionDeRaccordementDirecte.dateSignature' IS NOT NULL
-            OR (
-              dr.value ->> 'conventionDeRaccordement.dateSignature' IS NOT NULL
-              AND dr.value ->> 'propositionTechniqueEtFinancière.dateSignature' IS NOT NULL
-            )
-          )
+          AND dr.value->>'estComplet' = 'true'
           AND racc.value->>'désactivé' IS NULL
             ${cycle ? "and ao.value->>'cycleAppelOffre' = $2" : ''}
       )
