@@ -24,8 +24,8 @@ export const mapApiResponseToGarantiesFinancières = ({
     return {
       content: new ReadableStream({
         async start(controller) {
-          const fichier = fetch(attestation.url);
-          const data = await (await fichier).blob();
+          const fichier = await fetch(attestation.url);
+          const data = await fichier.blob();
           const reader = data.stream().getReader();
 
           function push() {
