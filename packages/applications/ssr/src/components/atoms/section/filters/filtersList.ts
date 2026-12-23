@@ -1,32 +1,31 @@
 import { AppelOffre } from '@potentiel-domain/appel-offre';
 
+import type { ListFilterItem } from '@/components/molecules/ListFilters';
 import type { DéfinirFiltresFormKeys } from './définirFiltres.action';
 import { getFilterLabel } from './getFilterLabel';
 
-export type ListFilterItem<T = string> = {
-  inputName: T;
-  label: string;
-  options: Array<{
-    label: string;
-    value: string;
-  }>;
+type GetFiltersListProps = {
+  appelOffres: Array<string>;
 };
 
-export const filtersList: ListFilterItem<DéfinirFiltresFormKeys>[] = [
+export const getFiltersList = ({
+  appelOffres,
+}: GetFiltersListProps): ListFilterItem<DéfinirFiltresFormKeys>[] => [
   {
     label: 'Technologie',
-    inputName: 'technologie',
+    searchParamKey: 'technologie',
     options: AppelOffre.technologies.map((t) => ({
       label: getFilterLabel(t),
       value: t,
     })),
   },
   {
-    label: 'Cycle',
-    inputName: 'cycle',
-    options: AppelOffre.cycles.map((c) => ({
-      label: getFilterLabel(c),
-      value: c,
+    label: "Appel d'offres",
+    searchParamKey: 'appelOffre',
+    options: appelOffres.map((ao) => ({
+      label: getFilterLabel(ao),
+      value: ao,
     })),
+    multiple: { selectAll: true },
   },
 ];

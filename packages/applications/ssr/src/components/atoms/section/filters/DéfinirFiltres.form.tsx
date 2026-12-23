@@ -8,23 +8,25 @@ import { type Dispatch, type FC, type SetStateAction, useState } from 'react';
 import { AppelOffre } from '@potentiel-domain/appel-offre';
 import type { UserFiltersType } from '@potentiel-domain/utilisateur';
 
+import { TruncatedText } from '@/components/molecules/filters/FiltersTagList';
 import { ModalWithForm } from '@/components/molecules/ModalWithForm';
 import { MultipleSelect } from '@/components/molecules/MultipleSelect';
 import { définirFiltresAction } from './définirFiltres.action';
-import { filtersList } from './filtersList';
+import { getFiltersList } from './filtersList';
 import { getFilterLabel } from './getFilterLabel';
 
 export type DéfinirFiltresFormProps = {
   userFilters: UserFiltersType;
+  appelOffres: Array<string>;
 };
 
-export const DéfinirFiltresForm: FC<DéfinirFiltresFormProps> = ({ userFilters }) => {
+export const DéfinirFiltresForm: FC<DéfinirFiltresFormProps> = ({ userFilters, appelOffres }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const [filters, setFilters] = useState<UserFiltersType>(
     userFilters ?? {
       technologie: AppelOffre.technologies.map((t) => t),
-      cycle: AppelOffre.cycles.map((t) => t),
+      appelOffre: appelOffres,
     },
   );
 
@@ -54,22 +56,27 @@ export const DéfinirFiltresForm: FC<DéfinirFiltresFormProps> = ({ userFilters 
           action: définirFiltresAction,
           children: (
             <div className="flex flex-col gap-2">
-              {filtersList.map(({ label, options, inputName }) => (
-                <MultipleSelect
-                  key={`filter-${label}`}
-                  label={label}
-                  options={options}
-                  disabled={false}
-                  selected={filters[inputName]}
-                  onChange={(value) =>
-                    setFilters((f) => ({
-                      ...f,
-                      [inputName]: value,
-                    }))
-                  }
-                  formName={inputName}
-                />
-              ))}
+              {getFiltersList({ appelOffres }).map(
+                ({ label, options, searchParamKey, multiple }) => (
+                  <MultipleSelect
+                    key={`filter-${label}`}
+                    label={label}
+                    options={options}
+                    disabled={false}
+                    selected={filters[searchParamKey]}
+                    search={typeof multiple === 'boolean' ? undefined : multiple?.search}
+                    selectAll={typeof multiple === 'boolean' ? undefined : multiple?.selectAll}
+                    inModal={searchParamKey === 'appelOffre' ? true : undefined}
+                    onChange={(value) =>
+                      setFilters((f) => ({
+                        ...f,
+                        [searchParamKey]: value,
+                      }))
+                    }
+                    formName={searchParamKey}
+                  />
+                ),
+              )}
             </div>
           ),
         }}
@@ -93,7 +100,7 @@ const TagsList = ({
   setModalOpen: Dispatch<SetStateAction<boolean>>;
 }) => {
   return (
-    <ul className="flex flex-row flex-wrap gap-1">
+    <ul className="flex flex-row flex-wrap text-wrap gap-1">
       {Object.entries(userFilters).map(([key, values]) =>
         values.length ? (
           <li key={`tagFilter-${key}`}>
@@ -102,7 +109,11 @@ const TagsList = ({
                 onClick: () => setModalOpen(true),
               }}
             >
-              {key} : {values.map((v) => getFilterLabel(v)).join(', ')}
+              {key} :{' '}
+              <TruncatedText
+                maxLength={40}
+                text={values.map((v) => getFilterLabel(v)).join(', ')}
+              />
             </Tag>
           </li>
         ) : null,
