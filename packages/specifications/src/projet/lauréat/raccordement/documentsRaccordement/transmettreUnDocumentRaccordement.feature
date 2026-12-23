@@ -46,7 +46,7 @@ Fonctionnalité: Transmettre un document
 
   Scénario: Transmettre un document pour un projet abandonné avec PPA
     Etant donné une demande complète de raccordement pour le projet lauréat
-    Et une demande d'abandon accordée avec déclaration de PPA
+    Et une demande d'abandon accordée avec signalement de PPA pour le projet lauréat
     Quand le porteur transmet un document pour le projet lauréat
     Alors le document devrait être consultable dans le dossier de raccordement du projet lauréat
 

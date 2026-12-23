@@ -41,7 +41,7 @@ Fonctionnalité: Supprimer un document
   Scénario: Supprimer un document pour un projet abandonné avec PPA
     Etant donné une demande complète de raccordement pour le projet lauréat
     Et un document proposition technique et financière pour le projet lauréat
-    Et une demande d'abandon accordée avec déclaration de PPA
+    Et une demande d'abandon accordée avec signalement de PPA pour le projet lauréat
     Quand le porteur supprime un document proposition technique et financière pour le projet lauréat
     Alors le document ne devrait plus être consultable dans le dossier de raccordement du projet lauréat
 

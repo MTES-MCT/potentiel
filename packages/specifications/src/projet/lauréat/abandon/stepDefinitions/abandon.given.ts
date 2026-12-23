@@ -109,7 +109,12 @@ EtantDonné(
     await match(statut)
       .with('en cours', () => Promise.resolve())
       .with('archivée', () => archiverDemandeAbandon(this, { rôle: 'dgec' }))
-      .with('accordée', () => accorderAbandon(this, { rôle: 'dgec' }))
+      .with('accordée', () =>
+        accorderAbandon(this, {
+          rôle: 'dgec',
+          accordéLe: faker.date.between({ from: demandéLe, to: '2025-06-30' }).toISOString(),
+        }),
+      )
       .with('rejetée', () => rejeterAbandon(this, { rôle: 'dgec' }))
       .with('annulée', () => annulerDemandeAbandon(this, {}))
       .with('en instruction', () => passerDemandeAbandonEnInstruction(this, { rôle: 'dgec' }))

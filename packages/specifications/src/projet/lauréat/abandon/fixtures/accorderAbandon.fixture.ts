@@ -46,6 +46,12 @@ export class AccorderAbandonFixture
     return this.#PPAAnnulé;
   }
 
+  #accorderMainlevéeGarantiesFinancières?: true;
+
+  get accorderMainlevéeGarantiesFinancières(): true | undefined {
+    return this.#accorderMainlevéeGarantiesFinancières;
+  }
+
   créer(partialFixture?: Partial<AccorderAbandon>): AccorderAbandon {
     const fixture: AccorderAbandon = {
       accordéLe: faker.date.soon().toISOString(),

@@ -38,7 +38,7 @@ Fonctionnalité: Transmettre une demande complète de raccordement
         Alors le projet lauréat devrait avoir 2 dossiers de raccordement
 
     Scénario: Un porteur de projet transmet une demande complète de raccordement pour son projet abandonné avec PPA
-        Etant donné une demande d'abandon accordée avec déclaration de PPA
+        Etant donné une demande d'abandon accordée avec signalement de PPA pour le projet lauréat
         Quand le porteur transmet une demande complète de raccordement pour le projet lauréat
         Alors le dossier est consultable dans la liste des dossiers de raccordement du projet lauréat
         Et la demande complète de raccordement devrait être consultable dans le dossier de raccordement du projet lauréat
