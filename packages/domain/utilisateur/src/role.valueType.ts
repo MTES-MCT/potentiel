@@ -130,6 +130,8 @@ const référencielPermissions = {
       },
       usecase: {
         annuler: 'Lauréat.Abandon.UseCase.AnnulerAbandon',
+        archiver: 'Lauréat.Abandon.UseCase.ArchiverAbandon',
+        désarchiver: 'Lauréat.Abandon.UseCase.DésarchiverAbandon',
         confirmer: 'Lauréat.Abandon.UseCase.ConfirmerAbandon',
         demander: 'Lauréat.Abandon.UseCase.DemanderAbandon',
         transmettrePreuveRecandidature:
@@ -141,6 +143,8 @@ const référencielPermissions = {
       },
       command: {
         annuler: 'Lauréat.Abandon.Command.AnnulerAbandon',
+        archiver: 'Lauréat.Abandon.Command.ArchiverAbandon',
+        désarchiver: 'Lauréat.Abandon.Command.DésarchiverAbandon',
         confirmer: 'Lauréat.Abandon.Command.ConfirmerAbandon',
         demander: 'Lauréat.Abandon.Command.DemanderAbandon',
         transmettrePreuveRecandidature:
@@ -780,6 +784,14 @@ const policies = {
       référencielPermissions.lauréat.abandon.query.consulterDemande,
       référencielPermissions.lauréat.abandon.usecase.annuler,
       référencielPermissions.lauréat.abandon.command.annuler,
+    ],
+    archiver: [
+      référencielPermissions.lauréat.abandon.usecase.archiver,
+      référencielPermissions.lauréat.abandon.command.archiver,
+    ],
+    désarchiver: [
+      référencielPermissions.lauréat.abandon.usecase.désarchiver,
+      référencielPermissions.lauréat.abandon.command.désarchiver,
     ],
     confirmer: [
       référencielPermissions.lauréat.abandon.query.consulterDemande,
@@ -1935,6 +1947,8 @@ const dgecPolicies: ReadonlyArray<Policy> = [
   'abandon.rejeter',
   'abandon.demander-confirmation',
   'abandon.passer-en-instruction',
+  'abandon.archiver',
+  'abandon.désarchiver',
 
   // Recours
   'recours.accorder',
@@ -2088,6 +2102,8 @@ const drealPolicies: ReadonlyArray<Policy> = [
   'abandon.rejeter',
   'abandon.demander-confirmation',
   'abandon.passer-en-instruction',
+  'abandon.archiver',
+  'abandon.désarchiver',
 
   // Recours
   'recours.consulter.liste',

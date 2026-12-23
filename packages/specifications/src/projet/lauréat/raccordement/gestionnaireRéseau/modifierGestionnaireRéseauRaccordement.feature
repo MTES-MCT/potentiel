@@ -75,7 +75,7 @@ Fonctionnalité: Modifier le gestionnaire de réseau d'un raccordement
         Alors une tâche indiquant de "mettre à jour le gestionnaire de réseau" n'est plus consultable dans la liste des tâches du porteur pour le projet
 
     Scénario: Un porteur de projet modifie le gestionnaire de réseau d'un raccordement pour un projet abandonné avec PPA
-        Etant donné une demande d'abandon accordée avec déclaration de PPA
+        Etant donné une demande d'abandon accordée avec signalement de PPA pour le projet lauréat
         Quand le porteur modifie le gestionnaire de réseau du projet avec :
             | raison sociale du gestionnaire réseau | Arc Energies Maurienne |
         Alors le projet devrait avoir un raccordement attribué au gestionnaire de réseau "Arc Energies Maurienne"

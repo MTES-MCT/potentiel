@@ -27,7 +27,7 @@ Fonctionnalité: L'Administration DGEC ou DREAL annule le signalement d'un power
 
     Scénario: Le raccordement d'un projet abandonné n'est plus consultable en cas d'annulation d'un état PPA
         Etant donné une demande complète de raccordement pour le projet lauréat
-        Et une demande d'abandon accordée avec déclaration de PPA
+        Et une demande d'abandon accordée avec signalement de PPA pour le projet lauréat
         Quand un utilisateur "dgec" annule un état PPA pour le projet lauréat
         Alors aucun raccordement ni dossier de raccordement ne devrait être consultable pour le projet
 
@@ -35,7 +35,7 @@ Fonctionnalité: L'Administration DGEC ou DREAL annule le signalement d'un power
         Etant donné le projet lauréat "Du boulodrome de Pantin" avec :
             | appel d'offres | PPE2 - Petit PV Bâtiment |
             | période        | 1                        |
-        Et une demande d'abandon accordée avec déclaration de PPA
+        Et une demande d'abandon accordée avec signalement de PPA pour le projet lauréat
         Quand un utilisateur "dgec" annule un état PPA pour le projet lauréat
         Alors aucune tâche ou tâche planifiée raccordement n'est consultable pour le projet
 
@@ -51,7 +51,7 @@ Fonctionnalité: L'Administration DGEC ou DREAL annule le signalement d'un power
             | appel d'offres | PPE2 - Petit PV Bâtiment |
             | période        | 1                        |
         Et une demande complète de raccordement pour le projet lauréat
-        Et une demande d'abandon accordée avec déclaration de PPA
+        Et une demande d'abandon accordée avec signalement de PPA pour le projet lauréat
         Quand un utilisateur "dgec" annule un état PPA pour le projet lauréat
         Alors aucune tâche ou tâche planifiée raccordement n'est consultable pour le projet
 

@@ -12,6 +12,8 @@ import type {
 import type { AccorderOptions } from './accorder/recoursAccordé.options.js';
 import type { RecoursAnnuléEvent } from './annuler/annulerRecours.event.js';
 import type { AnnulerOptions } from './annuler/annulerRecours.options.js';
+import type { ArchiverOptions } from './archiver/archiverRecours.options.js';
+import type { DésarchiverOptions } from './archiver/désarchiverRecours.options.js';
 import type { RecoursArchivéEvent } from './archiver/recoursArchivé.event.js';
 import type { RecoursDésarchivéEvent } from './archiver/recoursDésarchivé.event.js';
 import type { RecoursDemandéEvent } from './demander/demanderRecours.event.js';
@@ -196,13 +198,7 @@ export class RecoursAggregate extends AbstractAggregate<RecoursEvent, 'recours',
     await this.publish(event);
   }
 
-  async archiver({
-    dateArchivage,
-    identifiantUtilisateur,
-  }: {
-    dateArchivage: DateTime.ValueType;
-    identifiantUtilisateur: Email.ValueType;
-  }) {
+  async archiver({ dateArchivage, identifiantUtilisateur }: ArchiverOptions) {
     this.vérifierQueDemandeRecoursExiste();
     this.#statut.vérifierQueLeChangementDeStatutEstPossibleEn(StatutRecours.archivé);
     const event: RecoursArchivéEvent = {
@@ -216,13 +212,7 @@ export class RecoursAggregate extends AbstractAggregate<RecoursEvent, 'recours',
     await this.publish(event);
   }
 
-  async désarchiver({
-    dateDésarchivage,
-    identifiantUtilisateur,
-  }: {
-    dateDésarchivage: DateTime.ValueType;
-    identifiantUtilisateur: Email.ValueType;
-  }) {
+  async désarchiver({ dateDésarchivage, identifiantUtilisateur }: DésarchiverOptions) {
     if (!this.#statut.estArchivé()) {
       throw new RecoursNonArchivéError();
     }

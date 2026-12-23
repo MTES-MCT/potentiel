@@ -30,9 +30,7 @@ export class DemanderConfirmationAbandonFixture
     return this.#réponseSignée;
   }
 
-  créer(
-    partialData?: Partial<Readonly<DemanderConfirmationAbandon>>,
-  ): Readonly<DemanderConfirmationAbandon> {
+  créer(partialData?: Partial<DemanderConfirmationAbandon>): Readonly<DemanderConfirmationAbandon> {
     const fixture: DemanderConfirmationAbandon = {
       confirmationDemandéeLe: faker.date.soon().toISOString(),
       confirmationDemandéePar: faker.internet.email(),

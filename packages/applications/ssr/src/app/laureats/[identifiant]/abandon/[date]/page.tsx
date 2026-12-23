@@ -45,6 +45,15 @@ export default async function Page(props: PageProps) {
         return notFound();
       }
 
+      // on a besoin de l'abandon actuel uniquement si l'abandon est archivé,
+      // afin de vérifier si c'est la dernière demande
+      const abandonActuel = abandon.statut.estArchivé()
+        ? await mediator.send<Lauréat.Abandon.ConsulterAbandonQuery>({
+            type: 'Lauréat.Abandon.Query.ConsulterAbandon',
+            data: { identifiantProjetValue: identifiantProjet },
+          })
+        : Option.none;
+
       const powerPurchaseAgreement =
         await mediator.send<Lauréat.PowerPurchaseAgreement.ConsulterPowerPurchaseAgreementQuery>({
           type: 'Lauréat.PowerPurchaseAgreement.Query.ConsulterPowerPurchaseAgreement',
@@ -70,6 +79,9 @@ export default async function Page(props: PageProps) {
       const actions = mapToActions({
         utilisateur,
         abandon,
+        estDernièreDemande:
+          Option.isSome(abandonActuel) &&
+          abandonActuel.demandéLe.estÉgaleÀ(abandon.demande.demandéLe),
       });
 
       const projetsÀSélectionner = actions.includes('transmettre-preuve-recandidature')
@@ -123,11 +135,13 @@ type AvailableActions = DétailsAbandonPageProps['actions'];
 type MapToActionsProps = {
   utilisateur: Utilisateur.ValueType;
   abandon: Lauréat.Abandon.ConsulterDemandeAbandonReadModel;
+  estDernièreDemande: boolean;
 };
 
 const mapToActions = ({
   utilisateur,
   abandon: { statut, demande },
+  estDernièreDemande,
 }: MapToActionsProps): AvailableActions => {
   const actions: AvailableActions = [];
   const statutRecandidature = demande.recandidature?.statut;
@@ -137,6 +151,13 @@ const mapToActions = ({
   // AUTORITÉS COMPÉTENTES
   if ((rôle.estDGEC() || rôle.estDreal()) && !demande.autoritéCompétente.estCompétent(rôle))
     return actions;
+
+  if (statut.estEnCours() && rôle.aLaPermission('abandon.archiver')) {
+    actions.push('archiver');
+  }
+  if (statut.estArchivé() && estDernièreDemande && rôle.aLaPermission('abandon.désarchiver')) {
+    actions.push('désarchiver');
+  }
 
   // ACTIONS LIÉES À LA DEMANDE
   if (changementPossible(statut, 'confirmé') && rôle.aLaPermission('abandon.confirmer')) {

@@ -6,6 +6,18 @@ export class AucunAbandonEnCours extends AggregateNotFoundError {
   }
 }
 
+export class AbandonNonArchivéError extends InvalidOperationError {
+  constructor() {
+    super("La demande d'abandon n'est pas archivée");
+  }
+}
+
+export class AbandonArchivéError extends InvalidOperationError {
+  constructor() {
+    super("La demande d'abandon est archivée");
+  }
+}
+
 export class PièceJustificativeObligatoireError extends InvalidOperationError {
   constructor() {
     super('La pièce justificative est obligatoire');

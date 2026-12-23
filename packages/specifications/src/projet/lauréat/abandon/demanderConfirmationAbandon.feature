@@ -51,7 +51,7 @@ Fonctionnalité: Demander une confirmation d'abandon d'un projet lauréat
         Alors la dgec devrait être informé que "La demande d'abandon a déjà été rejetée"
 
     Scénario: Impossible de demander de nouveau de confirmer la demande d'abandon d'un projet lauréat
-        Etant donné une confirmation d'abandon demandée pour le projet lauréat
+        Etant donné une demande d'abandon à confirmer pour le projet lauréat
         Quand la dgec demande une confirmation de la demande d'abandon pour le projet lauréat
         Alors la dgec devrait être informé que "La demande d'abandon est déjà en attente de confirmation"
 

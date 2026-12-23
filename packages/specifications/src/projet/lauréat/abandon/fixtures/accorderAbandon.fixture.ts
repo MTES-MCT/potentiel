@@ -9,6 +9,7 @@ interface AccorderAbandon {
   readonly accordéePar: string;
   readonly PPASignalé?: true;
   readonly PPAAnnulé?: true;
+  readonly accorderMainlevéeGarantiesFinancières?: true;
 }
 
 export class AccorderAbandonFixture
@@ -43,6 +44,12 @@ export class AccorderAbandonFixture
 
   get PPAAnnulé(): true | undefined {
     return this.#PPAAnnulé;
+  }
+
+  #accorderMainlevéeGarantiesFinancières?: true;
+
+  get accorderMainlevéeGarantiesFinancières(): true | undefined {
+    return this.#accorderMainlevéeGarantiesFinancières;
   }
 
   créer(partialFixture?: Partial<AccorderAbandon>): AccorderAbandon {

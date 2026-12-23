@@ -6,8 +6,10 @@ import type { TimelineItemProps } from '@/components/organisms/timeline';
 import {
   mapToAbandonAccordéTimelineItemProps,
   mapToAbandonAnnuléTimelineItemProps,
+  mapToAbandonArchivéTimelineItemProps,
   mapToAbandonConfirméTimelineItemProps,
   mapToAbandonDemandéTimelineItemProps,
+  mapToAbandonDésarchivéTimelineItemProps,
   mapToAbandonRejetéTimelineItemProps,
   mapToConfirmationAbandonDemandéeTimelineItemProps,
   mapToPreuveRecandidatureDemandéeTimelineItemProps,
@@ -75,4 +77,6 @@ export const mapToAbandonTimelineItemProps = (
       },
       mapToAbandonPasséEnInstructionTimelineItemProps,
     )
+    .with({ type: 'AbandonArchivé-V1' }, mapToAbandonArchivéTimelineItemProps)
+    .with({ type: 'AbandonDésarchivé-V1' }, mapToAbandonDésarchivéTimelineItemProps)
     .exhaustive();
