@@ -6,7 +6,6 @@ import type { FC } from 'react';
 import { Heading1 } from '../atoms/headings';
 import { ListFilters, type ListFiltersProps } from '../molecules/ListFilters';
 import { ListLegend, type ListLegendProps } from '../molecules/ListLegend';
-import { ListPageActions, type ListPageActionsProps } from '../molecules/ListPageActions';
 import { Search, type SearchProps } from '../molecules/Search';
 import { List } from '../organisms/List';
 import { ListHeader } from '../organisms/ListHeader';
@@ -14,14 +13,14 @@ import { PageTemplate } from './Page.template';
 
 export type ListPageTemplateProps<TItem> = {
   heading: string;
-  complement?: React.ReactNode;
   filters: ListFiltersProps['filters'];
-  actions?: ListPageActionsProps['actions'];
   currentPage: number;
   totalItems: number;
   itemsPerPage: number;
   items: Array<TItem & { key: string; itemClassName?: string }>;
   ItemComponent: FC<Omit<TItem, 'key' | 'itemClassName'>>;
+  topComplement?: React.ReactNode;
+  actions?: React.ReactNode;
   search?: SearchProps;
   legend?: ListLegendProps;
   feature?: string;
@@ -29,8 +28,8 @@ export type ListPageTemplateProps<TItem> = {
 
 export const ListPageTemplate = <TItem,>({
   heading,
-  complement,
-  actions = [],
+  topComplement,
+  actions,
   ItemComponent,
   filters,
   items,
@@ -53,7 +52,7 @@ export const ListPageTemplate = <TItem,>({
           },
         ]}
       />
-      {complement && <>{complement}</>}
+      {topComplement && <>{topComplement}</>}
       {search && (
         <div className="w-full justify-end md:w-1/3 ml-auto">
           <Search label={search.label} params={search.params} />
@@ -62,7 +61,7 @@ export const ListPageTemplate = <TItem,>({
 
       <div className="flex flex-col md:flex-row gap-5 md:gap-10">
         <div className="flex flex-col gap-3 pb-2 md:w-1/4">
-          {actions.length ? <ListPageActions actions={actions} /> : null}
+          {actions}
           {filters.length ? <ListFilters filters={filters} /> : null}
           {legend.symbols.length ? <ListLegend symbols={legend.symbols} /> : null}
         </div>
@@ -70,7 +69,7 @@ export const ListPageTemplate = <TItem,>({
         <div
           id="contenu-liste"
           className={clsx(
-            (actions.length || filters.length || legend.symbols.length) && 'md:w-3/4',
+            (actions || filters.length || legend.symbols.length) && 'md:w-3/4',
             'flex flex-col gap-3 flex-grow',
           )}
         >

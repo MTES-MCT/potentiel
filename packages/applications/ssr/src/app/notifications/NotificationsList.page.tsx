@@ -30,17 +30,9 @@ export const NotificationsListPage: FC<NotificationsListPageProps> = ({
     <ListPageTemplate
       heading="Notifications"
       actions={
-        notificationsNonLues.length
-          ? [
-              {
-                type: 'form',
-                form: (
-                  <MarquerPlusieursNotificationsLuesForm notifications={notificationsNonLues} />
-                ),
-                key: 'marquer-notifications-lues',
-              },
-            ]
-          : []
+        notificationsNonLues.length > 0 && (
+          <MarquerPlusieursNotificationsLuesForm notifications={notificationsNonLues} />
+        )
       }
       items={notifications.map((notification) => ({
         ...notification,

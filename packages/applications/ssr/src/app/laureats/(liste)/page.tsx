@@ -69,23 +69,17 @@ export default async function Page(props: PageProps) {
         ['statutProjet', 'appelOffre', 'periode', 'famille', 'typeActionnariat', 'PPA'],
       );
 
-      const actions: LauréatListPageProps['actions'] =
+      const lienSynthèsePériode: LauréatListPageProps['lienSynthèsePériode'] =
         utilisateur.rôle.aLaPermission('période.consulterSynthèse') &&
         appelOffre?.length === 1 &&
         periode &&
         lauréats.total > 0
-          ? [
-              {
-                label: `Télécharger la synthèse des lauréats de la période`,
-                href: Routes.Période.exporterSynthèsePériode({
-                  appelOffre: appelOffre[0],
-                  periode,
-                  type: 'laureat',
-                }),
-                type: 'download-document',
-              },
-            ]
-          : [];
+          ? Routes.Période.exporterSynthèsePériode({
+              appelOffre: appelOffre[0],
+              periode,
+              type: 'laureat',
+            })
+          : undefined;
 
       return (
         <LauréatListPage
@@ -98,7 +92,7 @@ export default async function Page(props: PageProps) {
           legend={{
             symbols: projectListLegendSymbols,
           }}
-          actions={actions}
+          lienSynthèsePériode={lienSynthèsePériode}
         />
       );
     }),
