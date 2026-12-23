@@ -17,9 +17,26 @@ Fonctionnalité: Modifier le type d'un document de raccordement par le système
             | document modifié | proposition-technique-et-financière |
             | type de document | convention-de-raccordement          |
         Alors le document devrait être consultable dans le dossier de raccordement du projet lauréat
-        Et le dossier de raccordement du projet lauréat devrait être incomplet
         Et une tâche indiquant de "transmettre une convention de raccordement" n'est plus consultable dans la liste des tâches du porteur pour le projet
         Et une tâche indiquant de "transmettre une proposition technique et financière" est consultable dans la liste des tâches du porteur pour le projet
+
+    Scénario: Le dossier devient complet quand un document devient une convention de raccordement directe
+        Etant donné une demande complète de raccordement pour le projet lauréat
+        Et un document proposition technique et financière pour le projet lauréat
+        Quand le système modifie le type du document avec :
+            | document modifié | proposition-technique-et-financière |
+            | type de document | convention-de-raccordement-directe  |
+        Alors le document devrait être consultable dans le dossier de raccordement du projet lauréat
+        Et le dossier de raccordement du projet lauréat devrait être complet
+
+    Scénario: Le dossier devient incomplet quand une convention de raccordement directe change de type
+        Etant donné une demande complète de raccordement pour le projet lauréat
+        Et un document convention de raccordement directe pour le projet lauréat
+        Quand le système modifie le type du document avec :
+            | document modifié | convention-de-raccordement-directe |
+            | type de document | convention-de-raccordement         |
+        Alors le document devrait être consultable dans le dossier de raccordement du projet lauréat
+        Et le dossier de raccordement du projet lauréat devrait être incomplet
 
     Scénario: Impossible de modifier un document avec un type déjà transmis
         Etant donné une demande complète de raccordement pour le projet lauréat

@@ -1,9 +1,6 @@
 import { DateTime } from '@potentiel-domain/common';
 import { Lauréat } from '@potentiel-domain/projet';
-import {
-  type DeepUndefined,
-  updateOneProjection,
-} from '@potentiel-infrastructure/pg-projection-write';
+import { upsertProjection } from '@potentiel-infrastructure/pg-projection-write';
 
 import { estCompletDossierRaccordement, getDossierRaccordement } from '../_helpers/index.js';
 
@@ -12,15 +9,13 @@ export const typeDocumentRaccordementModifiéV1Projector = async ({
 }: Lauréat.Raccordement.TypeDocumentRaccordementModifiéEventV1) => {
   const dossier = await getDossierRaccordement(identifiantProjet, référenceDossierRaccordement);
 
-  const ancienChamp = Lauréat.Raccordement.TypeDocumentsRaccordement.mapToFieldName(ancienType);
-  const nouveauChamp = Lauréat.Raccordement.TypeDocumentsRaccordement.mapToFieldName(nouveauType);
-
-  const document = dossier[ancienChamp];
+  const document =
+    dossier[Lauréat.Raccordement.TypeDocumentsRaccordement.mapToFieldName(ancienType)];
 
   const dossierMisÀJour = {
     ...dossier,
-    [nouveauChamp]: document,
-    [ancienChamp]: undefined,
+    [Lauréat.Raccordement.TypeDocumentsRaccordement.mapToFieldName(nouveauType)]: document,
+    [Lauréat.Raccordement.TypeDocumentsRaccordement.mapToFieldName(ancienType)]: undefined,
   };
 
   const estComplet = estCompletDossierRaccordement({
@@ -33,20 +28,14 @@ export const typeDocumentRaccordementModifiéV1Projector = async ({
     conventionDeRaccordementDirecte: dossierMisÀJour.conventionDeRaccordementDirecte,
   });
 
-  await updateOneProjection<Lauréat.Raccordement.DossierRaccordementEntity>(
+  await upsertProjection<Lauréat.Raccordement.DossierRaccordementEntity>(
     `dossier-raccordement|${identifiantProjet}#${référenceDossierRaccordement}`,
     {
-      [nouveauChamp]: {
-        dateSignature: document?.dateSignature,
-        document: { format: document?.document.format },
-      },
-      // les projections sont stockées à plat : chaque champ du document doit être vidé explicitement
-      [ancienChamp]: {
-        dateSignature: undefined,
-        document: { format: undefined },
-      } satisfies DeepUndefined<Lauréat.Raccordement.DossierRaccordementEntity[typeof ancienChamp]>,
-      miseÀJourLe: DateTime.convertirEnValueType(modifiéLe).formatter(),
+      ...dossier,
+      [Lauréat.Raccordement.TypeDocumentsRaccordement.mapToFieldName(nouveauType)]: document,
+      [Lauréat.Raccordement.TypeDocumentsRaccordement.mapToFieldName(ancienType)]: undefined,
       estComplet,
+      miseÀJourLe: DateTime.convertirEnValueType(modifiéLe).formatter(),
     },
   );
 };
