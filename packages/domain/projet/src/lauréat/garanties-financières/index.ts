@@ -33,10 +33,6 @@ export * as TypeTâchePlanifiéeGarantiesFinancières from './typeTâchePlanifi�
 
 export * from './_helpers/appelOffreSoumisAuxGarantiesFinancières.js';
 
-// Ports
-
-export type * from './port/index.js';
-
 // Saga
 
 export * as GarantiesFinancièresSaga from './saga/garantiesFinancières.saga.js';

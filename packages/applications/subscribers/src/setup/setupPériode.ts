@@ -1,25 +1,19 @@
 import { PériodeNotificationEmail } from '@potentiel-applications/notifications-email';
 import { PériodeProjector } from '@potentiel-applications/projectors';
 import { Période } from '@potentiel-domain/periode';
-import type { Lauréat } from '@potentiel-domain/projet';
 
 import { createSubscriptionSetup, type SubscriberSetup } from './createSubscriptionSetup.js';
 
 export type SetupPériodeDependencies = {
   récupérerCandidaturesÀImporter: Période.RécupérerCandidaturesÀImporterPort;
-  récupererConstitutionGarantiesFinancières: Lauréat.GarantiesFinancières.RécupererConstitutionGarantiesFinancièresPort;
 };
 export type SetupPériode = (dependencies: SetupPériodeDependencies) => SubscriberSetup;
 
-export const setupPériode: SetupPériode = ({
-  récupérerCandidaturesÀImporter,
-  récupererConstitutionGarantiesFinancières,
-}) => {
+export const setupPériode: SetupPériode = ({ récupérerCandidaturesÀImporter }) => {
   const période = createSubscriptionSetup('période');
 
   Période.PériodeSaga.register({
     récupérerCandidaturesÀImporter,
-    récupererConstitutionGarantiesFinancières,
   });
 
   PériodeProjector.register();

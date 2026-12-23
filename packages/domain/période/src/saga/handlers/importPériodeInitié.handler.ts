@@ -13,14 +13,12 @@ import { cleanKeys } from './helpers/cleanKeys.js';
 type HandleImportPériodeInitiéProps = {
   event: ImportPériodeInitiéEvent;
   récupérerCandidaturesÀImporter: RécupérerCandidaturesÀImporterPort;
-  récupererConstitutionGarantiesFinancières: Lauréat.GarantiesFinancières.RécupererConstitutionGarantiesFinancièresPort;
 };
 
 export const handleImportPériodeInitié = async ({
   event: {
     payload: { identifiantPériode, initiéLe, initiéPar, instruction },
   },
-  récupererConstitutionGarantiesFinancières,
   récupérerCandidaturesÀImporter,
 }: HandleImportPériodeInitiéProps) => {
   const erreurs: Array<{ numéroCRE: string; error: string }> = [];
@@ -49,19 +47,9 @@ export const handleImportPériodeInitié = async ({
         numéroCRE: instructionProjet.numéroCRE,
       });
 
-      const constitutionGarantiesFinancières = await récupererConstitutionGarantiesFinancières({
-        identifiantProjet,
-        fichiers: dossier.fichiers.garantiesFinancières,
-      });
+      const dépôt = Candidature.Dépôt.validerEtConvertirEnValueType(dossier.dépôt);
 
-      const dépôt = Candidature.Dépôt.validerEtConvertirEnValueType({
-        ...dossier.dépôt,
-        ...(constitutionGarantiesFinancières?.attestation && {
-          attestationConstitutionGf: constitutionGarantiesFinancières.attestation,
-        }),
-      });
-
-      if (dépôt.garantiesFinancières?.constitution && constitutionGarantiesFinancières) {
+      if (dépôt.garantiesFinancières?.constitution && dossier.dépôt.attestationConstitutionGf) {
         await mediator.send<Document.EnregistrerDocumentProjetCommand>({
           type: 'Document.Command.EnregistrerDocumentProjet',
           data: {
@@ -69,9 +57,9 @@ export const handleImportPériodeInitié = async ({
               Lauréat.GarantiesFinancières.DocumentGarantiesFinancières.attestationActuelle({
                 identifiantProjet: identifiantProjet.formatter(),
                 dateConstitution: dépôt.garantiesFinancières.constitution.date.formatter(),
-                attestation: constitutionGarantiesFinancières.attestation,
+                attestation: dossier.dépôt.attestationConstitutionGf,
               }),
-            content: constitutionGarantiesFinancières.attestation.content,
+            content: dossier.dépôt.attestationConstitutionGf.content,
           },
         });
       }
