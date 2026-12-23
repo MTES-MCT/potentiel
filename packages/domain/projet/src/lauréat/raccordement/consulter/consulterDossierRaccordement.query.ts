@@ -87,6 +87,7 @@ export const mapToReadModel = ({
   identifiantProjet,
   référence,
   miseÀJourLe,
+  estComplet,
 }: DossierRaccordementEntity): ConsulterDossierRaccordementReadModel => {
   return {
     identifiantProjet: IdentifiantProjet.convertirEnValueType(identifiantProjet),
@@ -160,9 +161,6 @@ export const mapToReadModel = ({
       ? DateTime.convertirEnValueType(miseEnService.dateMiseEnService)
       : undefined,
     miseÀJourLe: DateTime.convertirEnValueType(miseÀJourLe),
-    estComplet: !!(
-      conventionDeRaccordementDirecte ||
-      (conventionDeRaccordement && propositionTechniqueEtFinancière)
-    ),
+    estComplet,
   };
 };

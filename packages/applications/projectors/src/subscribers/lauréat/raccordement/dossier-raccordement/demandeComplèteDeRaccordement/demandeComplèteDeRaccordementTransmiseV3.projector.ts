@@ -35,6 +35,7 @@ export const demandeComplèteDeRaccordementTransmiseV3Projector = async ({
         transmisePar,
       },
       miseÀJourLe: DateTime.convertirEnValueType(created_at).formatter(),
+      estComplet: false,
     },
   );
 

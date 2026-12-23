@@ -64,10 +64,13 @@ export class TransmettreDemandeComplèteRaccordementFixture
       accuséRéception: Lauréat.Raccordement.DocumentRaccordement.accuséRéception({
         identifiantProjet: this.identifiantProjet,
         référenceDossierRaccordement: référenceDossier ?? this.référenceDossier,
-        dateQualification: this.#dateQualification,
+        // même date par défaut que dans consulterDossierRaccordement.query.ts pour les DCR sans date
+        dateQualification: this.#dateQualification || '2020-02-17T00:00:00.000Z',
         accuséRéception: this.accuséRéception,
       }),
-      dateQualification: DateTime.convertirEnValueType(this.dateQualification),
+      dateQualification: this.dateQualification
+        ? DateTime.convertirEnValueType(this.dateQualification)
+        : undefined,
     };
   }
 }

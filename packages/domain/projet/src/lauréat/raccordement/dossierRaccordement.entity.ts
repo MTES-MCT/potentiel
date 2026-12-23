@@ -28,6 +28,12 @@ export type DossierRaccordement = {
     transmisePar?: Email.RawType;
   };
   miseÀJourLe: DateTime.RawType;
+  /**
+   * On considère qu'un dossier de raccordement est complet si il dispose :
+   * - d'une DCR complète (avec fichier et date de qualification)
+   * - d'une PTF et convention de raccordement OU convention de raccordement directe
+   */
+  estComplet: boolean;
 };
 
 export type DossierRaccordementEntity = Entity<'dossier-raccordement', DossierRaccordement>;
