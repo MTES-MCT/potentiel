@@ -1,10 +1,10 @@
 import { DateTime } from '@potentiel-domain/common';
 import type { Lauréat } from '@potentiel-domain/projet';
 import type { Event } from '@potentiel-infrastructure/pg-event-sourcing';
-import { upsertProjection } from '@potentiel-infrastructure/pg-projection-write';
+import { updateOneProjection } from '@potentiel-infrastructure/pg-projection-write';
 
 import { getDossierRaccordement } from '../_helpers/getDossierRaccordement.js';
-import { vérifierComplétudeDossierRaccordement } from '../_helpers/vérifierComplétudeDossierRaccordement.js';
+import { estCompletDossierRaccordement } from '../_helpers/vérifierComplétudeDossierRaccordement.js';
 
 export const propositionTechniqueEtFinancièreTransmiseV1Projector = async ({
   payload: { identifiantProjet, référenceDossierRaccordement, dateSignature },
@@ -12,20 +12,24 @@ export const propositionTechniqueEtFinancièreTransmiseV1Projector = async ({
 }: Lauréat.Raccordement.PropositionTechniqueEtFinancièreTransmiseEventV1 & Event) => {
   const dossier = await getDossierRaccordement(identifiantProjet, référenceDossierRaccordement);
 
-  const dossierMisÀJour = {
-    ...dossier,
-    propositionTechniqueEtFinancière: {
-      dateSignature,
-      document: { format: '' },
-    },
-    miseÀJourLe: DateTime.convertirEnValueType(created_at).formatter(),
+  const propositionTechniqueEtFinancière = {
+    dateSignature,
+    document: { format: '' },
   };
 
-  await upsertProjection<Lauréat.Raccordement.DossierRaccordementEntity>(
+  const estComplet = estCompletDossierRaccordement({
+    demandeComplèteRaccordement: dossier.demandeComplèteRaccordement,
+    propositionTechniqueEtFinancière,
+    conventionDeRaccordement: dossier.conventionDeRaccordement,
+    conventionDeRaccordementDirecte: dossier.conventionDeRaccordementDirecte,
+  });
+
+  await updateOneProjection<Lauréat.Raccordement.DossierRaccordementEntity>(
     `dossier-raccordement|${identifiantProjet}#${référenceDossierRaccordement}`,
     {
-      ...dossierMisÀJour,
-      estComplet: vérifierComplétudeDossierRaccordement(dossierMisÀJour),
+      propositionTechniqueEtFinancière,
+      miseÀJourLe: DateTime.convertirEnValueType(created_at).formatter(),
+      estComplet,
     },
   );
 };

@@ -138,7 +138,7 @@ Alors(
 
 Alors(
   /le dossier de raccordement du projet lauréat devrait être (complet|incomplet)$/,
-  async function (this: PotentielWorld, complétude: 'complet' | 'incomplet') {
+  async function (this: PotentielWorld, statut: 'complet' | 'incomplet') {
     const { identifiantProjet } = this.lauréatWorld;
     const { référenceDossier } = this.lauréatWorld.raccordementWorld;
 
@@ -155,7 +155,7 @@ Alors(
       assert(Option.isSome(dossierRaccordement), 'Le dossier de raccordement devrait exister');
       vérifierDossierRaccordement.call(this, dossierRaccordement);
 
-      expect(dossierRaccordement.estComplet).to.equal(complétude === 'complet');
+      expect(dossierRaccordement.estComplet).to.equal(statut === 'complet');
     });
   },
 );

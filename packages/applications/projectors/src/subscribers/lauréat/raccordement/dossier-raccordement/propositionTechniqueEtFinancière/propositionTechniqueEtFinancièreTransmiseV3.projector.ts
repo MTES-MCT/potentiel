@@ -1,9 +1,9 @@
 import { DateTime } from '@potentiel-domain/common';
 import type { Lauréat } from '@potentiel-domain/projet';
-import { upsertProjection } from '@potentiel-infrastructure/pg-projection-write';
+import { updateOneProjection } from '@potentiel-infrastructure/pg-projection-write';
 
 import { getDossierRaccordement } from '../_helpers/getDossierRaccordement.js';
-import { vérifierComplétudeDossierRaccordement } from '../_helpers/vérifierComplétudeDossierRaccordement.js';
+import { estCompletDossierRaccordement } from '../_helpers/vérifierComplétudeDossierRaccordement.js';
 
 export const propositionTechniqueEtFinancièreTransmiseV3Projector = async ({
   payload: {
@@ -16,20 +16,24 @@ export const propositionTechniqueEtFinancièreTransmiseV3Projector = async ({
 }: Lauréat.Raccordement.PropositionTechniqueEtFinancièreTransmiseEvent) => {
   const dossier = await getDossierRaccordement(identifiantProjet, référenceDossierRaccordement);
 
-  const dossierMisÀJour = {
-    ...dossier,
-    propositionTechniqueEtFinancière: {
-      dateSignature,
-      document: { format },
-    },
-    miseÀJourLe: DateTime.convertirEnValueType(transmiseLe).formatter(),
+  const propositionTechniqueEtFinancière = {
+    dateSignature,
+    document: { format },
   };
 
-  await upsertProjection<Lauréat.Raccordement.DossierRaccordementEntity>(
+  const estComplet = estCompletDossierRaccordement({
+    demandeComplèteRaccordement: dossier.demandeComplèteRaccordement,
+    propositionTechniqueEtFinancière,
+    conventionDeRaccordement: dossier.conventionDeRaccordement,
+    conventionDeRaccordementDirecte: dossier.conventionDeRaccordementDirecte,
+  });
+
+  await updateOneProjection<Lauréat.Raccordement.DossierRaccordementEntity>(
     `dossier-raccordement|${identifiantProjet}#${référenceDossierRaccordement}`,
     {
-      ...dossierMisÀJour,
-      estComplet: vérifierComplétudeDossierRaccordement(dossierMisÀJour),
+      propositionTechniqueEtFinancière,
+      miseÀJourLe: DateTime.convertirEnValueType(transmiseLe).formatter(),
+      estComplet,
     },
   );
 };

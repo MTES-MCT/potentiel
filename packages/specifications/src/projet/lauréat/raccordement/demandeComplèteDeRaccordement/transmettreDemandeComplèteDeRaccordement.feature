@@ -28,8 +28,8 @@ Fonctionnalité: Transmettre une demande complète de raccordement
 
     Scénario: Le système transmet une demande complète de raccordement sans accusé de réception pour un projet lauréat
         Quand le système transmet une demande complète de raccordement sans accusé de réception pour le projet lauréat
-        Alors le dossier est consultable dans la liste des dossiers de raccordement du projet lauréat
-        Et le dossier de raccordement du projet lauréat devrait être incomplet
+        Alors le dossier de raccordement du projet lauréat devrait être incomplet
+        Et le dossier est consultable dans la liste des dossiers de raccordement du projet lauréat
         Et la demande complète de raccordement devrait être consultable dans le dossier de raccordement du projet lauréat
         Et le projet devrait avoir un raccordement attribué au gestionnaire de réseau "Enedis"
         Et une tâche indiquant de "renseigner l'accusé de réception de la demande complète de raccordement" est consultable dans la liste des tâches du porteur pour le projet

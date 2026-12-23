@@ -1,10 +1,10 @@
 import { DateTime } from '@potentiel-domain/common';
 import type { Lauréat } from '@potentiel-domain/projet';
 import type { Event } from '@potentiel-infrastructure/pg-event-sourcing';
-import { upsertProjection } from '@potentiel-infrastructure/pg-projection-write';
+import { updateOneProjection } from '@potentiel-infrastructure/pg-projection-write';
 
 import { getDossierRaccordement } from '../_helpers/getDossierRaccordement.js';
-import { vérifierComplétudeDossierRaccordement } from '../_helpers/vérifierComplétudeDossierRaccordement.js';
+import { estCompletDossierRaccordement } from '../_helpers/vérifierComplétudeDossierRaccordement.js';
 
 export const demandeComplèteRaccordementModifiéeV3Projector = async ({
   payload: { identifiantProjet, référenceDossierRaccordement, dateQualification, accuséRéception },
@@ -12,23 +12,27 @@ export const demandeComplèteRaccordementModifiéeV3Projector = async ({
 }: Lauréat.Raccordement.DemandeComplèteRaccordementModifiéeEventV3 & Event) => {
   const dossier = await getDossierRaccordement(identifiantProjet, référenceDossierRaccordement);
 
-  const dossierMisÀJour = {
-    ...dossier,
-    demandeComplèteRaccordement: {
-      ...dossier.demandeComplèteRaccordement,
-      dateQualification,
-      ...(accuséRéception && {
-        accuséRéception,
-      }),
-    },
-    miseÀJourLe: DateTime.convertirEnValueType(created_at).formatter(),
+  const nouvelleDemandeComplèteRaccordement = {
+    dateQualification,
+    ...(accuséRéception && { accuséRéception }),
   };
 
-  await upsertProjection<Lauréat.Raccordement.DossierRaccordementEntity>(
+  const estComplet = estCompletDossierRaccordement({
+    demandeComplèteRaccordement: {
+      ...dossier.demandeComplèteRaccordement,
+      ...nouvelleDemandeComplèteRaccordement,
+    },
+    propositionTechniqueEtFinancière: dossier.propositionTechniqueEtFinancière,
+    conventionDeRaccordement: dossier.conventionDeRaccordement,
+    conventionDeRaccordementDirecte: dossier.conventionDeRaccordementDirecte,
+  });
+
+  await updateOneProjection<Lauréat.Raccordement.DossierRaccordementEntity>(
     `dossier-raccordement|${identifiantProjet}#${référenceDossierRaccordement}`,
     {
-      ...dossierMisÀJour,
-      estComplet: vérifierComplétudeDossierRaccordement(dossierMisÀJour),
+      demandeComplèteRaccordement: nouvelleDemandeComplèteRaccordement,
+      miseÀJourLe: DateTime.convertirEnValueType(created_at).formatter(),
+      estComplet,
     },
   );
 };

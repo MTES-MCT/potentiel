@@ -1,9 +1,9 @@
 import { DateTime } from '@potentiel-domain/common';
 import { Lauréat } from '@potentiel-domain/projet';
-import { upsertProjection } from '@potentiel-infrastructure/pg-projection-write';
+import { updateOneProjection } from '@potentiel-infrastructure/pg-projection-write';
 
 import { getDossierRaccordement } from '../_helpers/getDossierRaccordement.js';
-import { vérifierComplétudeDossierRaccordement } from '../_helpers/vérifierComplétudeDossierRaccordement.js';
+import { estCompletDossierRaccordement } from '../_helpers/vérifierComplétudeDossierRaccordement.js';
 
 export const documentRaccordementTransmisV1Projector = async ({
   payload: {
@@ -17,20 +17,28 @@ export const documentRaccordementTransmisV1Projector = async ({
 }: Lauréat.Raccordement.DocumentRaccordementTransmisEventV1) => {
   const dossier = await getDossierRaccordement(identifiantProjet, référenceDossierRaccordement);
 
-  const dossierMisÀJour = {
-    ...dossier,
+  const documentTransmis = {
     [Lauréat.Raccordement.TypeDocumentsRaccordement.mapToFieldName(type)]: {
       dateSignature,
       document,
     },
-    miseÀJourLe: DateTime.convertirEnValueType(transmisLe).formatter(),
   };
 
-  await upsertProjection<Lauréat.Raccordement.DossierRaccordementEntity>(
+  const dossierMisÀJour = { ...dossier, ...documentTransmis };
+
+  const estComplet = estCompletDossierRaccordement({
+    demandeComplèteRaccordement: dossierMisÀJour.demandeComplèteRaccordement,
+    propositionTechniqueEtFinancière: dossierMisÀJour.propositionTechniqueEtFinancière,
+    conventionDeRaccordement: dossierMisÀJour.conventionDeRaccordement,
+    conventionDeRaccordementDirecte: dossierMisÀJour.conventionDeRaccordementDirecte,
+  });
+
+  await updateOneProjection<Lauréat.Raccordement.DossierRaccordementEntity>(
     `dossier-raccordement|${identifiantProjet}#${référenceDossierRaccordement}`,
     {
-      ...dossierMisÀJour,
-      estComplet: vérifierComplétudeDossierRaccordement(dossierMisÀJour),
+      ...documentTransmis,
+      miseÀJourLe: DateTime.convertirEnValueType(transmisLe).formatter(),
+      estComplet,
     },
   );
 };

@@ -1,26 +1,39 @@
 import { DateTime } from '@potentiel-domain/common';
 import { Lauréat } from '@potentiel-domain/projet';
-import { upsertProjection } from '@potentiel-infrastructure/pg-projection-write';
+import {
+  type DeepUndefined,
+  updateOneProjection,
+} from '@potentiel-infrastructure/pg-projection-write';
 
 import { getDossierRaccordement } from '../_helpers/getDossierRaccordement.js';
-import { vérifierComplétudeDossierRaccordement } from '../_helpers/vérifierComplétudeDossierRaccordement.js';
+import { estCompletDossierRaccordement } from '../_helpers/vérifierComplétudeDossierRaccordement.js';
 
 export const documentRaccordementSuppriméV1Projector = async ({
   payload: { identifiantProjet, référenceDossierRaccordement, suppriméLe, type },
 }: Lauréat.Raccordement.DocumentRaccordementSuppriméEventV1) => {
   const dossier = await getDossierRaccordement(identifiantProjet, référenceDossierRaccordement);
 
-  const dossierMisÀJour = {
-    ...dossier,
-    [Lauréat.Raccordement.TypeDocumentsRaccordement.mapToFieldName(type)]: undefined,
-    miseÀJourLe: DateTime.convertirEnValueType(suppriméLe).formatter(),
-  };
+  const champ = Lauréat.Raccordement.TypeDocumentsRaccordement.mapToFieldName(type);
 
-  await upsertProjection<Lauréat.Raccordement.DossierRaccordementEntity>(
+  const dossierMisÀJour = { ...dossier, [champ]: undefined };
+
+  const estComplet = estCompletDossierRaccordement({
+    demandeComplèteRaccordement: dossierMisÀJour.demandeComplèteRaccordement,
+    propositionTechniqueEtFinancière: dossierMisÀJour.propositionTechniqueEtFinancière,
+    conventionDeRaccordement: dossierMisÀJour.conventionDeRaccordement,
+    conventionDeRaccordementDirecte: dossierMisÀJour.conventionDeRaccordementDirecte,
+  });
+
+  await updateOneProjection<Lauréat.Raccordement.DossierRaccordementEntity>(
     `dossier-raccordement|${identifiantProjet}#${référenceDossierRaccordement}`,
     {
-      ...dossierMisÀJour,
-      estComplet: vérifierComplétudeDossierRaccordement(dossierMisÀJour),
+      // les projections sont stockées à plat : chaque champ du document doit être vidé explicitement
+      [champ]: {
+        dateSignature: undefined,
+        document: { format: undefined },
+      } satisfies DeepUndefined<Lauréat.Raccordement.DossierRaccordementEntity[typeof champ]>,
+      miseÀJourLe: DateTime.convertirEnValueType(suppriméLe).formatter(),
+      estComplet,
     },
   );
 };
