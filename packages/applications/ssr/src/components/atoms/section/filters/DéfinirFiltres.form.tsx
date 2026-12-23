@@ -67,6 +67,7 @@ export const DéfinirFiltresForm: FC<DéfinirFiltresFormProps> = ({ userFilters,
                     selected={filters[searchParamKey]}
                     search={typeof multiple === 'boolean' ? undefined : multiple?.search}
                     selectAll={typeof multiple === 'boolean' ? undefined : multiple?.selectAll}
+                    inModal={searchParamKey === 'appelOffre' ? true : undefined}
                     onChange={(value) =>
                       setFilters((f) => ({
                         ...f,

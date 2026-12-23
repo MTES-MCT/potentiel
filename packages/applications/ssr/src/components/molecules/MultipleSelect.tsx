@@ -25,6 +25,7 @@ export const MultipleSelect: React.FC<MultipleSelectProps> = ({
   selected,
   search,
   selectAll,
+  inModal,
   onChange,
   disabled,
   formName,
@@ -117,6 +118,7 @@ export const MultipleSelect: React.FC<MultipleSelectProps> = ({
           onChange={onChange}
           search={search}
           selectAll={selectAll}
+          inModal={inModal}
         />
       )}
     </fieldset>
@@ -130,6 +132,9 @@ type MultipleSelectPopoverProps = {
   onChange: (selected: Array<string>) => void;
   search?: true;
   selectAll?: true;
+  // affiche la liste dans le flux du contenu plutôt qu'en superposition,
+  // et limite sa hauteur à la taille de l'écran
+  inModal?: true;
 };
 
 const MultipleSelectPopover: React.FC<MultipleSelectPopoverProps> = ({
@@ -139,6 +144,7 @@ const MultipleSelectPopover: React.FC<MultipleSelectPopoverProps> = ({
   onChange,
   search,
   selectAll,
+  inModal,
 }) => {
   const [filterText, setFilterText] = useState<string>('');
   const visibleOptions = filterText
@@ -171,7 +177,10 @@ const MultipleSelectPopover: React.FC<MultipleSelectPopoverProps> = ({
   return (
     <div
       id={id}
-      className="flex flex-col align-center gap-4 fr-mt-1 p-4 shadow-lg rounded-b-sm absolute bg-theme-white z-10 w-full"
+      className={clsx(
+        'flex flex-col align-center gap-4 fr-mt-1 p-4 shadow-lg rounded-b-sm bg-theme-white w-full',
+        !inModal && 'absolute z-10',
+      )}
       role="presentation"
     >
       {search && (
@@ -187,7 +196,13 @@ const MultipleSelectPopover: React.FC<MultipleSelectPopoverProps> = ({
           />
         </div>
       )}
-      <ul className="flex flex-col gap-2 m-0 max-h-[430px] overflow-y-auto" tabIndex={-1}>
+      <ul
+        className={clsx(
+          'flex flex-col gap-2 m-0 overflow-y-auto',
+          inModal ? 'max-h-[min(430px,35vh)]' : 'max-h-[430px]',
+        )}
+        tabIndex={-1}
+      >
         {selectAll && (
           <li
             key="select-all"
