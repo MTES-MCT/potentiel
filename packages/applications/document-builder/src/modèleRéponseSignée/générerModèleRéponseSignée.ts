@@ -62,16 +62,25 @@ export const générerModèleRéponseAdapter: GénérerModèleRéponsePort = asy
   logoDrealInstructrice,
   data,
 }) => {
+  const loadZip = (filePath: string) => {
+    const content = fs.readFileSync(filePath, 'binary');
+    return new PizZip(content);
+  };
+
   const templateFilePath = getModèleRéponseFilePath(type);
+  const skeletonFilePath = path.resolve(assets.docxFolderPath, 'skeleton.docx');
 
-  const content = fs.readFileSync(templateFilePath, 'binary');
-  const zip = new PizZip(content);
-  const doc = new Docxtemplater(zip, {
-    paragraphLoop: true,
-    linebreaks: true,
-  });
+  const skeletonZip = loadZip(skeletonFilePath);
+  const zip = loadZip(templateFilePath);
 
-  doc.render(data);
+  // replace headers and footers with the skeleton content
+  for (const file of ['header1', 'header2', 'header3', 'footer1', 'footer2', 'footer3']) {
+    const skeletonFile = skeletonZip.file(`word/${file}.xml`);
+
+    if (skeletonFile) {
+      zip.file(`word/${file}.xml`, skeletonFile.asText());
+    }
+  }
 
   if (logoDrealInstructrice) {
     const logoFilePath = path.resolve(assets.imagesFolderPath, `${logoDrealInstructrice}.png`);
@@ -85,6 +94,9 @@ export const générerModèleRéponseAdapter: GénérerModèleRéponsePort = asy
       );
     }
   }
+
+  const doc = new Docxtemplater(zip, { paragraphLoop: true, linebreaks: true });
+  doc.render(data);
 
   const buf = doc.getZip().generate({
     type: 'nodebuffer',
