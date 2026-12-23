@@ -1,11 +1,10 @@
 'use client';
 
-import Button from '@codegouvfr/react-dsfr/Button';
 import type { FC } from 'react';
 
 import { IdentifiantProjet } from '@potentiel-domain/projet';
 
-import { Form } from '@/components/atoms/form/Form';
+import { ConfirmationAction } from '@/components/organisms/ConfirmationAction';
 import type { MarquerNotificationLueFormItem } from './MarquerNotificationLue.form';
 import { marquerPlusieursNotificationsLuesAction } from './marquerPlusieursNotificationsLues.action';
 
@@ -22,41 +21,33 @@ export const MarquerPlusieursNotificationsLuesForm: FC<
       : `Marquer ${notifications.length} notifications comme lues`;
 
   return (
-    <Form
-      action={marquerPlusieursNotificationsLuesAction}
-      omitMandatoryFieldsLegend
-      confirmSubmit={{
+    <ConfirmationAction
+      confirmation={{
         title:
           notifications.length === 1
-            ? 'Confirmez que vous marquer cette notification lue'
-            : `Confirmez que vous marquer ces ${notifications.length} notifications comme lues`,
+            ? 'Confirmez que vous marquez cette notification lue'
+            : `Confirmez que vous marquez ces ${notifications.length} notifications comme lues`,
+        description: '',
       }}
-    >
-      <div className="flex flex-col gap-0">
-        {notifications.map(({ domaine, identifiantProjet, date }, index) => {
-          const id = IdentifiantProjet.bind(identifiantProjet).formatter();
-
-          return (
-            <div
-              key={`${domaine}-${IdentifiantProjet.bind(identifiantProjet).formatter()}-${date.date}`}
-            >
-              <input type="hidden" value={domaine} name={`notifications.${index}.domaine`} />
-              <input type="hidden" value={id} name={`notifications.${index}.identifiantProjet`} />
-              <input type="hidden" value={date.date} name={`notifications.${index}.date`} />
-            </div>
-          );
-        })}
-        <Button
-          size="small"
-          priority="tertiary no outline"
-          type="submit"
-          nativeButtonProps={{
-            'aria-label': label,
-          }}
-        >
-          {label}
-        </Button>
-      </div>
-    </Form>
+      label={label}
+      action={marquerPlusieursNotificationsLuesAction}
+      formValues={Object.fromEntries(
+        notifications.flatMap(({ domaine, identifiantProjet, date }, index) => [
+          [`notifications.${index}.domaine`, domaine],
+          [
+            `notifications.${index}.identifiantProjet`,
+            IdentifiantProjet.bind(identifiantProjet).formatter(),
+          ],
+          [`notifications.${index}.date`, date.date],
+        ]),
+      )}
+      buttonProps={{
+        size: 'small',
+        nativeButtonProps: {
+          'aria-label': label,
+        },
+        priority: 'tertiary no outline',
+      }}
+    />
   );
 };
