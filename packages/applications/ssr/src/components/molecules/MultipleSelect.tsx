@@ -132,8 +132,6 @@ type MultipleSelectPopoverProps = {
   onChange: (selected: Array<string>) => void;
   search?: true;
   selectAll?: true;
-  // affiche la liste dans le flux du contenu plutôt qu'en superposition,
-  // et limite sa hauteur à la taille de l'écran
   inModal?: true;
 };
 
@@ -196,13 +194,7 @@ const MultipleSelectPopover: React.FC<MultipleSelectPopoverProps> = ({
           />
         </div>
       )}
-      <ul
-        className={clsx(
-          'flex flex-col gap-2 m-0 overflow-y-auto',
-          inModal ? 'max-h-[min(430px,35vh)]' : 'max-h-[430px]',
-        )}
-        tabIndex={-1}
-      >
+      <ul className="flex flex-col gap-2 m-0 overflow-y-auto max-h-[430px]" tabIndex={-1}>
         {selectAll && (
           <li
             key="select-all"
