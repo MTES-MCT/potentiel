@@ -109,20 +109,19 @@ EtantDonné(
     await match(statut)
       .with('en cours', () => Promise.resolve())
       .with('archivée', () => archiverDemandeAbandon(this, { rôle: 'dgec' }))
-      .with('accordée', () =>
-        accorderAbandon(this, {
+      .with('accordée', async () => {
+        await accorderAbandon(this, {
           rôle: 'dgec',
           accordéLe: faker.date.between({ from: demandéLe, to: '2025-06-30' }).toISOString(),
-        }),
-      )
+        });
+        await demanderPreuveRecandidature(this, { identifiantProjet });
+      })
       .with('rejetée', () => rejeterAbandon(this, { rôle: 'dgec' }))
       .with('annulée', () => annulerDemandeAbandon(this, {}))
       .with('en instruction', () => passerDemandeAbandonEnInstruction(this, { rôle: 'dgec' }))
       .with('à confirmer', () => demanderConfirmationAbandon(this, { rôle: 'dgec' }))
       .with('confirmée', () => Promise.resolve())
       .exhaustive();
-
-    await demanderPreuveRecandidature(this, { identifiantProjet });
 
     if (preuveTransmise) {
       await importerCandidature.call(this, { statut: 'classé' });
