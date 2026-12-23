@@ -191,7 +191,7 @@ const getEmailsUtilisateursÀContacter = async (
   // biome-ignore lint/suspicious/noExplicitAny: pour ne pas définir un type complexe
   filtresUtilisateurs: Record<string, any>,
   role?: string,
-): Promise<UtilisateurListPageProps['emailsUtilisateursÀContacter']> => {
+) => {
   if (!role || role === Role.porteur.nom) {
     return undefined;
   }

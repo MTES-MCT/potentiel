@@ -35,11 +35,11 @@ export const LauréatListPage: FC<LauréatListPageProps> = ({
     filters={filters}
     actions={
       lienSynthèsePériode && (
-          <DownloadDocument
-            format="pdf"
-            label="Télécharger la synthèse des lauréats de la période"
-            url={lienSynthèsePériode}
-          />
+        <DownloadDocument
+          format="pdf"
+          label="Télécharger la synthèse des lauréats de la période"
+          url={lienSynthèsePériode}
+        />
       )
     }
     legend={legend}

@@ -18,7 +18,7 @@ export type UtilisateurListPageProps = {
     itemsPerPage: number;
   };
   filters: ListPageTemplateProps<typeof UtilisateurListItem>['filters'];
-  emailsUtilisateursÀContacter?: ReadonlyArray<string>;
+  emailsUtilisateursÀContacter?: Array<string>;
 };
 
 export const UtilisateurListPage: FC<UtilisateurListPageProps> = ({

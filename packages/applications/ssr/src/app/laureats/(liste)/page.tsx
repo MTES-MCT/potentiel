@@ -13,7 +13,7 @@ import { projectListLegendSymbols } from '@/components/molecules/projet/liste/Pr
 import { PageWithErrorHandling } from '@/utils/PageWithErrorHandling';
 import { mapToPagination, mapToRangeOptions } from '@/utils/pagination';
 import { withUtilisateur } from '@/utils/withUtilisateur';
-import { LauréatListPage, type LauréatListPageProps } from './LauréatList.page';
+import { LauréatListPage } from './LauréatList.page';
 
 type PageProps = {
   searchParams?: Promise<Record<SearchParams, string>>;
@@ -69,7 +69,7 @@ export default async function Page(props: PageProps) {
         ['statutProjet', 'appelOffre', 'periode', 'famille', 'typeActionnariat', 'PPA'],
       );
 
-      const lienSynthèsePériode: LauréatListPageProps['lienSynthèsePériode'] =
+      const lienSynthèsePériode =
         utilisateur.rôle.aLaPermission('période.consulterSynthèse') &&
         appelOffre?.length === 1 &&
         periode &&
