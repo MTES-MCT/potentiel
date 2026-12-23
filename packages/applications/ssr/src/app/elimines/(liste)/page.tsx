@@ -75,7 +75,6 @@ export default async function Page(props: PageProps) {
           legend={{
             symbols: projectListLegendSymbols,
           }}
-          actions={[]}
         />
       );
     }),

@@ -25,7 +25,6 @@ export const ListeDemandeMainlevéePage: FC<ListeDemandeMainlevéeProps> = ({
 }) => (
   <ListPageTemplate
     heading="Demandes de mainlevée"
-    actions={[]}
     items={mainslevées.map((mainlevée) => ({
       ...mainlevée,
       key: `${mainlevée.identifiantProjet}#${mainlevée.demandéLe}`,

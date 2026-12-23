@@ -26,7 +26,6 @@ export const RecoursListPage: FC<RecoursListPageProps> = ({
   return (
     <ListPageTemplate
       heading="Recours"
-      actions={[]}
       items={items.map((item) => ({
         ...item,
         key: `${IdentifiantProjet.bind(item.identifiantProjet).formatter()}-${item.demandéLe}`,

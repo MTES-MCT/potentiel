@@ -2,7 +2,6 @@ import { mediator } from 'mediateur';
 import type { Metadata } from 'next';
 import { z } from 'zod';
 
-import { Routes } from '@potentiel-applications/routes';
 import { mapToPlainObject } from '@potentiel-domain/core';
 import type { GestionnaireRéseau } from '@potentiel-domain/reseau';
 import {
@@ -172,45 +171,37 @@ export default async function Page(props: PageProps) {
             })
           : { items: [] };
 
-      const pageActions = await getPageActions(filtresUtilisateurs, role);
+      const emailsUtilisateursÀContacter = await getEmailsUtilisateursÀContacter(
+        filtresUtilisateurs,
+        role,
+      );
 
       return (
         <UtilisateurListPage
           filters={filters}
           list={mapToListProps(utilisateurs, gestionnairesRéseau.items, utilisateur)}
-          actions={pageActions}
+          emailsUtilisateursÀContacter={emailsUtilisateursÀContacter}
         />
       );
     }),
   );
 }
 
-const getPageActions = async (
+const getEmailsUtilisateursÀContacter = async (
   // biome-ignore lint/suspicious/noExplicitAny: pour ne pas définir un type complexe
   filtresUtilisateurs: Record<string, any>,
   role?: string,
-): Promise<UtilisateurListPageProps['actions']> => {
-  const actions: Array<UtilisateurListPageProps['actions'][number]> = [
-    {
-      label: 'Inviter un utilisateur',
-      href: Routes.Utilisateur.inviter,
-    },
-  ];
-
-  if (role && role !== Role.porteur.nom) {
-    const { items: utilisateursÀContacter } = await mediator.send<ListerUtilisateursQuery>({
-      type: 'Utilisateur.Query.ListerUtilisateurs',
-      data: { ...filtresUtilisateurs, actif: true },
-    });
-
-    actions.push({
-      label: `Contacter ${utilisateursÀContacter.length} ${utilisateursÀContacter.length > 1 ? 'utilisateurs' : 'utilisateur'}`,
-      href: `mailto:${utilisateursÀContacter.map((item) => item.identifiantUtilisateur.email).join(',')}`,
-      iconId: 'fr-icon-mail-line',
-    });
+) => {
+  if (!role || role === Role.porteur.nom) {
+    return undefined;
   }
 
-  return actions;
+  const { items: utilisateursÀContacter } = await mediator.send<ListerUtilisateursQuery>({
+    type: 'Utilisateur.Query.ListerUtilisateurs',
+    data: { ...filtresUtilisateurs, actif: true },
+  });
+
+  return utilisateursÀContacter.map((item) => item.identifiantUtilisateur.email);
 };
 
 const mapToListProps = (

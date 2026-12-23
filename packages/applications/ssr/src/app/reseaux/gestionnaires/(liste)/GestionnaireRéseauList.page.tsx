@@ -5,6 +5,7 @@ import type { PlainType } from '@potentiel-domain/core';
 import type { Lauréat } from '@potentiel-domain/projet';
 import type { GestionnaireRéseau } from '@potentiel-domain/reseau';
 
+import { Link } from '@/components/atoms/LinkNoPrefetch';
 import { ListPageTemplate } from '@/components/templates/ListPage.template';
 import { mapToPagination } from '@/utils/pagination';
 import { GestionnaireRéseauListItem } from './GestionnaireRéseauListItem';
@@ -29,12 +30,11 @@ export const GestionnaireRéseauListPage: FC<GestionnaireRéseauListPageProps> =
   return (
     <ListPageTemplate
       heading="Gestionnaires réseaux"
-      actions={[
-        {
-          label: 'Ajouter un gestionnaire',
-          href: Routes.Gestionnaire.ajouter,
-        },
-      ]}
+      actions={
+        <Link href={Routes.Gestionnaire.ajouter} className="w-fit fr-link fr-link--icon-right mb-6">
+          Ajouter un gestionnaire
+        </Link>
+      }
       items={gestionnaireRéseaux.map((gestionnaireRéseaux) => ({
         ...gestionnaireRéseaux,
         key: gestionnaireRéseaux.identifiantGestionnaireRéseau.codeEIC,

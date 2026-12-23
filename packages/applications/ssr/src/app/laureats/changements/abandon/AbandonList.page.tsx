@@ -22,7 +22,6 @@ export const AbandonListPage: FC<AbandonListPageProps> = ({
 }) => (
   <ListPageTemplate
     heading="Abandon"
-    actions={[]}
     items={abandons.map((abandon) => ({
       ...abandon,
       key: `${abandon.identifiantProjet}-${abandon.dateDemande}`,

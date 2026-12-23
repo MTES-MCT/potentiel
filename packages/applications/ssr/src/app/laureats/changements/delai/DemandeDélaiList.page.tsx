@@ -28,7 +28,6 @@ export const DemandeDélaiListPage: FC<DemandeDélaiListPageProps> = ({
 }) => (
   <ListPageTemplate
     heading="Délai"
-    actions={[]}
     items={items.map((item) => ({
       ...item,
       key: IdentifiantProjet.bind(item.identifiantProjet).formatter() + item.demandéLe.date,

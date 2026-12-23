@@ -10,6 +10,7 @@ import {
 } from '@/components/templates/ListPage.template';
 import { mapToPagination } from '@/utils/pagination';
 import type { SearchProps } from '../../components/molecules/Search';
+import { MarquerPlusieursNotificationsLuesForm } from './MarquerPlusieursNotificationsLues.form';
 import { NotificationListItem } from './NotificationListItem';
 
 export type NotificationsListPageProps = {
@@ -24,17 +25,22 @@ export const NotificationsListPage: FC<NotificationsListPageProps> = ({
   search,
 }) => {
   const { currentPage, itemsPerPage } = mapToPagination(range);
+  const notificationsNonLues = notifications.filter(({ estLue }) => !estLue);
   return (
     <ListPageTemplate
       heading="Notifications"
-      actions={[]}
+      actions={
+        notificationsNonLues.length > 0 && (
+          <MarquerPlusieursNotificationsLuesForm notifications={notificationsNonLues} />
+        )
+      }
       items={notifications.map((notification) => ({
         ...notification,
         key:
           IdentifiantProjet.bind(notification.identifiantProjet).formatter() +
           notification.date.date,
         itemClassName: notification.estLue
-          ? 'border-b-dsfr-background-contrast-grey-default'
+          ? '!border-b-dsfr-background-contrast-grey-default'
           : undefined,
       }))}
       currentPage={currentPage}

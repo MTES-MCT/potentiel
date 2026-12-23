@@ -101,7 +101,7 @@ export const ModifierProducteurForm: FC<ModifierProducteurFormProps> = ({
                 </span>
               </span>
             }
-          ></Notice>
+          />
         ),
       }}
     >

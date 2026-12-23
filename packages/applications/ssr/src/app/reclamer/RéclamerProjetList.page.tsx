@@ -17,7 +17,7 @@ export type RéclamerProjetsListPageProps = {
   projets: ReadonlyArray<RéclamerProjetsListItemProps>;
   range: RangeOptions;
   total: number;
-  complement: React.ReactNode;
+  topComplement: React.ReactNode;
 };
 
 export const RéclamerProjetsListPage: FC<RéclamerProjetsListPageProps> = ({
@@ -25,7 +25,7 @@ export const RéclamerProjetsListPage: FC<RéclamerProjetsListPageProps> = ({
   projets,
   range,
   total,
-  complement,
+  topComplement,
 }) => {
   const { currentPage, itemsPerPage } = mapToPagination(range);
 
@@ -33,7 +33,6 @@ export const RéclamerProjetsListPage: FC<RéclamerProjetsListPageProps> = ({
     <ListPageTemplate
       search={{ label: 'Rechercher par nom de projet', params: 'nomProjet' }}
       heading="Projets à réclamer"
-      actions={[]}
       currentPage={currentPage}
       itemsPerPage={itemsPerPage}
       totalItems={total}
@@ -43,7 +42,7 @@ export const RéclamerProjetsListPage: FC<RéclamerProjetsListPageProps> = ({
         ...projet,
         key: `${projet.identifiantProjet}`,
       }))}
-      complement={complement}
+      topComplement={topComplement}
     />
   );
 };

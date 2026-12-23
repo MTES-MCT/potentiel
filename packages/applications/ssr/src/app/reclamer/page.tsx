@@ -78,7 +78,7 @@ export default async function Page(props: PageProps) {
           )}
           range={projetsÀRéclamer.range}
           total={projetsÀRéclamer.total}
-          complement={
+          topComplement={
             <Notice
               title="Vous ne retrouvez pas votre projet ?"
               description={

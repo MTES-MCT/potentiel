@@ -29,7 +29,6 @@ export const ChangementReprésentantLégalListPage: FC<ChangementReprésentantL�
 }) => (
   <ListPageTemplate
     heading="Représentant légal"
-    actions={[]}
     items={items.map((item) => ({
       ...item,
       key: IdentifiantProjet.bind(item.identifiantProjet).formatter(),

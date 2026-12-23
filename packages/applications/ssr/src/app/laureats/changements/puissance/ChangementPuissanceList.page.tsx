@@ -29,7 +29,6 @@ export const ChangementPuissanceListPage: FC<ChangementPuissanceListPageProps> =
 }) => (
   <ListPageTemplate
     heading="Puissance"
-    actions={[]}
     items={items.map((item) => ({
       ...item,
       key: IdentifiantProjet.bind(item.identifiantProjet).formatter() + item.demandéLe.date,
