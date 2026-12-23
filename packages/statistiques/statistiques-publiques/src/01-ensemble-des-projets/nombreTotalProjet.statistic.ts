@@ -16,6 +16,7 @@ export const computeNombreTotalProjet = async () => {
         from
           domain_views.projection 
         where key like 'candidature|%'
+        and value->>'estNotifiée' = 'true'
       )
     )
     `,
