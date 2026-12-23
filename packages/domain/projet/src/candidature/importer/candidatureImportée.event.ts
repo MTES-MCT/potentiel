@@ -19,6 +19,9 @@ type CandidatureImportéeEventPayload = {
   identifiantProjet: IdentifiantProjet.RawType;
   statut: StatutCandidature.RawType;
   typeGarantiesFinancières?: TypeGarantiesFinancières.RawType;
+  attestationConstitutionGf?: { format: string };
+  dateÉchéanceGf?: DateTime.RawType;
+  dateConstitutionGf?: DateTime.RawType;
   historiqueAbandon: HistoriqueAbandon.RawType;
   nomProjet: string;
   sociétéMère: string;
@@ -47,8 +50,6 @@ type CandidatureImportéeEventPayload = {
   evaluationCarboneSimplifiée: number;
   technologie: TypeTechnologie.RawType;
   actionnariat?: TypeActionnariat.RawType;
-  dateÉchéanceGf?: DateTime.RawType;
-  dateConstitutionGf?: DateTime.RawType;
   territoireProjet?: string;
   fournisseurs: Array<Fournisseur.RawType>;
   coefficientKChoisi?: boolean;
