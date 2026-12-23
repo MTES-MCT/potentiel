@@ -34,15 +34,8 @@ export const computePourcentageProjetAvecDossierRaccordementComplet = async (cyc
               INNER JOIN domain_views.projection racc on racc.key = format('raccordement|%s', dr.value->>'identifiantProjet')
               WHERE
                   dr.key LIKE 'dossier-raccordement|%'
-                  AND dr.value->>'demandeComplèteRaccordement.transmiseLe' IS NOT NULL
+                  AND dr.value->>'estComplet' = 'true'
                   AND dr.value->>'miseEnService.transmiseLe' IS NOT null
-                  AND (
-                      dr.value->>'conventionDeRaccordementDirecte.dateSignature' IS NOT NULL
-                    OR (
-                      dr.value->>'conventionDeRaccordement.dateSignature' IS NOT NULL
-                      AND dr.value->>'propositionTechniqueEtFinancière.dateSignature' IS NOT NULL
-                    )
-                  )
                   AND racc.value->>'désactivé' IS NULL
                   ${cycle ? "and ao.value->>'cycleAppelOffre' = $2" : ''}
             )::decimal / (
