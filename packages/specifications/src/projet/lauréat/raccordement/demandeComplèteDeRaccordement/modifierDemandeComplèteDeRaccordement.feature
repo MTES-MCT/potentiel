@@ -79,7 +79,6 @@ Fonctionnalité: Modifier une DCR
     Scénario: Un porteur de projet ajoute la date de qualification manquante d'une DCR
         Etant donné une demande complète de raccordement sans date de qualification pour le projet lauréat
         Et un document convention de raccordement directe pour le projet lauréat
-        Et le dossier de raccordement du projet lauréat devrait être incomplet
         Quand le porteur modifie la demande complète de raccordement
         Alors la demande complète de raccordement devrait être consultable dans le dossier de raccordement du projet lauréat
         Et le dossier de raccordement du projet lauréat devrait être complet

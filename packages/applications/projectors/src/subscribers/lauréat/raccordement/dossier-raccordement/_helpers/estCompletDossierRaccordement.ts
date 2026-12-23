@@ -6,9 +6,9 @@ type estCompletDossierRaccordementProps = {
     dateQualification?: DateTime.RawType;
     accuséRéception?: { format: string };
   };
-  propositionTechniqueEtFinancière: Lauréat.Raccordement.DossierRaccordementEntity['propositionTechniqueEtFinancière'];
-  conventionDeRaccordement: Lauréat.Raccordement.DossierRaccordementEntity['conventionDeRaccordement'];
-  conventionDeRaccordementDirecte: Lauréat.Raccordement.DossierRaccordementEntity['conventionDeRaccordementDirecte'];
+  propositionTechniqueEtFinancière?: Lauréat.Raccordement.DocumentRaccordementSubEntity;
+  conventionDeRaccordement?: Lauréat.Raccordement.DocumentRaccordementSubEntity;
+  conventionDeRaccordementDirecte?: Lauréat.Raccordement.DocumentRaccordementSubEntity;
 };
 
 export const estCompletDossierRaccordement = ({

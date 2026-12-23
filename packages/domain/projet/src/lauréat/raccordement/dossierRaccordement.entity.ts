@@ -30,8 +30,8 @@ export type DossierRaccordement = {
   miseÀJourLe: DateTime.RawType;
   /**
    * On considère qu'un dossier de raccordement est complet si il dispose :
-   * - d'une DCR complète (avec fichier)
-   * - d'une PTF + convention de raccordement OU convention de raccordement direct
+   * - d'une DCR complète (avec fichier et date de qualification)
+   * - d'une PTF et convention de raccordement OU convention de raccordement directe
    */
   estComplet: boolean;
 };
