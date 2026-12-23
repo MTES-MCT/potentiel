@@ -68,12 +68,19 @@ export class RaccordementWorld {
       nouvelleRéférenceDossier,
     );
 
+    const demandeComplèteRaccordement = this.demandeComplèteDeRaccordement.mapToExpected(
+      nouvelleRéférenceDossier,
+    );
+
+    const accuséRéception =
+      demandeComplèteRaccordement && 'accuséRéception' in demandeComplèteRaccordement
+        ? demandeComplèteRaccordement.accuséRéception
+        : undefined;
+
     const dossier = {
       identifiantProjet: this.lauréatWorld.identifiantProjet,
       identifiantGestionnaireRéseau,
-      demandeComplèteRaccordement: this.demandeComplèteDeRaccordement.mapToExpected(
-        nouvelleRéférenceDossier,
-      ),
+      demandeComplèteRaccordement,
       référence: Lauréat.Raccordement.RéférenceDossierRaccordement.convertirEnValueType(
         this.référenceDossier,
       ),
@@ -84,8 +91,9 @@ export class RaccordementWorld {
       conventionDeRaccordement,
       conventionDeRaccordementDirecte,
       estComplet: !!(
-        conventionDeRaccordementDirecte ||
-        (propositionTechniqueEtFinancière && conventionDeRaccordement)
+        accuséRéception &&
+        (conventionDeRaccordementDirecte ||
+          (propositionTechniqueEtFinancière && conventionDeRaccordement))
       ),
     };
 

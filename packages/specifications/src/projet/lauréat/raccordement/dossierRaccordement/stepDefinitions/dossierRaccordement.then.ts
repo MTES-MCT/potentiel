@@ -1,5 +1,5 @@
 import { Then as Alors } from '@cucumber/cucumber';
-import { expect } from 'chai';
+import { assert, expect } from 'chai';
 import { mediator } from 'mediateur';
 
 import { mapToPlainObject } from '@potentiel-domain/core';
@@ -132,6 +132,30 @@ Alors(
       );
 
       expect(dossierCible).to.be.undefined;
+    });
+  },
+);
+
+Alors(
+  /le dossier de raccordement du projet lauréat devrait être (complet|incomplet)$/,
+  async function (this: PotentielWorld, complétude: 'complet' | 'incomplet') {
+    const { identifiantProjet } = this.lauréatWorld;
+    const { référenceDossier } = this.lauréatWorld.raccordementWorld;
+
+    await waitForExpect(async () => {
+      const dossierRaccordement =
+        await mediator.send<Lauréat.Raccordement.ConsulterDossierRaccordementQuery>({
+          type: 'Lauréat.Raccordement.Query.ConsulterDossierRaccordement',
+          data: {
+            identifiantProjetValue: identifiantProjet.formatter(),
+            référenceDossierRaccordementValue: référenceDossier,
+          },
+        });
+
+      assert(Option.isSome(dossierRaccordement), 'Le dossier de raccordement devrait exister');
+      vérifierDossierRaccordement.call(this, dossierRaccordement);
+
+      expect(dossierRaccordement.estComplet).to.equal(complétude === 'complet');
     });
   },
 );

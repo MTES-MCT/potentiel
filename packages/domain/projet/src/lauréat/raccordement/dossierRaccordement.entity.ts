@@ -28,6 +28,7 @@ export type DossierRaccordement = {
     transmisePar?: Email.RawType;
   };
   miseÀJourLe: DateTime.RawType;
+  estComplet: boolean;
 };
 
 export type DossierRaccordementEntity = Entity<'dossier-raccordement', DossierRaccordement>;

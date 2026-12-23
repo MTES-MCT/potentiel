@@ -1,6 +1,9 @@
 import { DateTime } from '@potentiel-domain/common';
 import { Lauréat } from '@potentiel-domain/projet';
-import { updateOneProjection } from '@potentiel-infrastructure/pg-projection-write';
+import { upsertProjection } from '@potentiel-infrastructure/pg-projection-write';
+
+import { getDossierRaccordement } from '../_helpers/getDossierRaccordement.js';
+import { vérifierComplétudeDossierRaccordement } from '../_helpers/vérifierComplétudeDossierRaccordement.js';
 
 export const documentRaccordementTransmisV1Projector = async ({
   payload: {
@@ -12,18 +15,22 @@ export const documentRaccordementTransmisV1Projector = async ({
     type,
   },
 }: Lauréat.Raccordement.DocumentRaccordementTransmisEventV1) => {
-  const payload = {
+  const dossier = await getDossierRaccordement(identifiantProjet, référenceDossierRaccordement);
+
+  const dossierMisÀJour = {
+    ...dossier,
     [Lauréat.Raccordement.TypeDocumentsRaccordement.mapToFieldName(type)]: {
       dateSignature,
       document,
     },
+    miseÀJourLe: DateTime.convertirEnValueType(transmisLe).formatter(),
   };
 
-  await updateOneProjection<Lauréat.Raccordement.DossierRaccordementEntity>(
+  await upsertProjection<Lauréat.Raccordement.DossierRaccordementEntity>(
     `dossier-raccordement|${identifiantProjet}#${référenceDossierRaccordement}`,
     {
-      ...payload,
-      miseÀJourLe: DateTime.convertirEnValueType(transmisLe).formatter(),
+      ...dossierMisÀJour,
+      estComplet: vérifierComplétudeDossierRaccordement(dossierMisÀJour),
     },
   );
 };

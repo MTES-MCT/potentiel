@@ -26,6 +26,7 @@ export const demandeComplèteDeRaccordementTransmiseV1Projector = async ({
         dateQualification,
       },
       miseÀJourLe: DateTime.convertirEnValueType(created_at).formatter(),
+      estComplet: false,
     },
   );
 

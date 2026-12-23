@@ -12,6 +12,7 @@ Fonctionnalité: Transmettre une demande complète de raccordement
     Scénario: Un porteur de projet transmet une demande complète de raccordement pour son projet
         Quand le porteur transmet une demande complète de raccordement pour le projet lauréat
         Alors le dossier est consultable dans la liste des dossiers de raccordement du projet lauréat
+        Et le dossier de raccordement du projet lauréat devrait être incomplet
         Et la demande complète de raccordement devrait être consultable dans le dossier de raccordement du projet lauréat
         Et le projet devrait avoir un raccordement attribué au gestionnaire de réseau "Enedis"
         Et une tâche indiquant de "transmettre un document de raccordement (ptf,cr ou crd)" est consultable dans la liste des tâches du porteur pour le projet
@@ -28,6 +29,7 @@ Fonctionnalité: Transmettre une demande complète de raccordement
     Scénario: Le système transmet une demande complète de raccordement sans accusé de réception pour un projet lauréat
         Quand le système transmet une demande complète de raccordement sans accusé de réception pour le projet lauréat
         Alors le dossier est consultable dans la liste des dossiers de raccordement du projet lauréat
+        Et le dossier de raccordement du projet lauréat devrait être incomplet
         Et la demande complète de raccordement devrait être consultable dans le dossier de raccordement du projet lauréat
         Et le projet devrait avoir un raccordement attribué au gestionnaire de réseau "Enedis"
         Et une tâche indiquant de "renseigner l'accusé de réception de la demande complète de raccordement" est consultable dans la liste des tâches du porteur pour le projet
