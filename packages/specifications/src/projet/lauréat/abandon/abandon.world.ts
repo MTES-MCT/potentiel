@@ -2,6 +2,8 @@ import { DateTime, Email } from '@potentiel-domain/common';
 import { appelsOffreData } from '@potentiel-domain/inmemory-referential';
 import { IdentifiantProjet, Lauréat } from '@potentiel-domain/projet';
 
+import { ArchiverDemandeFixture } from '../../fixtures/archiverDemande.fixture.js';
+import { DésarchiverDemandeFixture } from '../../fixtures/désarchiverDemande.fixture.js';
 import { AccorderAbandonFixture } from './fixtures/accorderAbandon.fixture.js';
 import { AnnulerAbandonFixture } from './fixtures/annulerAbandon.fixture.js';
 import { ConfirmerAbandonFixture } from './fixtures/confirmerAbandon.fixture.js';
@@ -9,10 +11,13 @@ import { DemanderAbandonFixture } from './fixtures/demanderAbandon.fixture.js';
 import { DemanderConfirmationAbandonFixture } from './fixtures/demanderConfirmationAbandon.fixture.js';
 import { DemanderPreuveRecandidatureAbandonFixture } from './fixtures/demanderPreuveRecandidature.fixture.js';
 import { PasserAbandonEnInstructionFixture } from './fixtures/passerAbandonEnInstruction.fixture.js';
-import { RejetAbandonFixture } from './fixtures/rejeterAbandonFixture.js';
+import { RejeterAbandonFixture } from './fixtures/rejeterAbandonFixture.js';
 import { TransmettrePreuveRecandidatureAbandonFixture } from './fixtures/transmettrePreuveRecandidatureAbandon.fixture.js';
 
-export class AbandonWord {
+export class AbandonWorld {
+  readonly archiverDemandeFixture = new ArchiverDemandeFixture();
+  readonly désarchiverDemandeFixture = new DésarchiverDemandeFixture();
+
   #accorderAbandonFixture: AccorderAbandonFixture;
 
   get accorderAbandonFixture() {
@@ -49,7 +54,7 @@ export class AbandonWord {
     return this.#demanderPreuveCandidatureAbandonFixture;
   }
 
-  #rejeterAbandonFixture: RejetAbandonFixture;
+  #rejeterAbandonFixture: RejeterAbandonFixture;
 
   get rejeterAbandonFixture() {
     return this.#rejeterAbandonFixture;
@@ -74,7 +79,7 @@ export class AbandonWord {
     this.#demanderAbandonFixture = new DemanderAbandonFixture();
     this.#demanderConfirmationAbandonFixture = new DemanderConfirmationAbandonFixture();
     this.#demanderPreuveCandidatureAbandonFixture = new DemanderPreuveRecandidatureAbandonFixture();
-    this.#rejeterAbandonFixture = new RejetAbandonFixture();
+    this.#rejeterAbandonFixture = new RejeterAbandonFixture();
     this.#passerEnInstructionAbandonFixture = new PasserAbandonEnInstructionFixture();
     this.#transmettrePreuveRecandidatureAbandonFixture =
       new TransmettrePreuveRecandidatureAbandonFixture();
@@ -86,7 +91,7 @@ export class AbandonWord {
     this.#confirmerAbandonFixture = new ConfirmerAbandonFixture();
     this.#demanderConfirmationAbandonFixture = new DemanderConfirmationAbandonFixture();
     this.#demanderPreuveCandidatureAbandonFixture = new DemanderPreuveRecandidatureAbandonFixture();
-    this.#rejeterAbandonFixture = new RejetAbandonFixture();
+    this.#rejeterAbandonFixture = new RejeterAbandonFixture();
     this.#passerEnInstructionAbandonFixture = new PasserAbandonEnInstructionFixture();
     this.#transmettrePreuveRecandidatureAbandonFixture =
       new TransmettrePreuveRecandidatureAbandonFixture();

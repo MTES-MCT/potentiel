@@ -9,6 +9,7 @@ interface AccorderAbandon {
   readonly accordéePar: string;
   readonly PPASignalé?: true;
   readonly PPAAnnulé?: true;
+  readonly accorderMainlevéeGarantiesFinancières?: true;
 }
 
 export class AccorderAbandonFixture

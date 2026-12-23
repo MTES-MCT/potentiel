@@ -10,6 +10,7 @@ interface DemanderAbandon {
   readonly recandidature: boolean;
   readonly pièceJustificative?: PièceJustificative;
   readonly estPPA: boolean;
+  readonly identifiantProjet: string;
 }
 
 export class DemanderAbandonFixture
@@ -58,7 +59,7 @@ export class DemanderAbandonFixture
   }
 
   créer(
-    partialFixture: Partial<Readonly<DemanderAbandon>> & { identifiantProjet: string },
+    partialFixture: Partial<DemanderAbandon> & { identifiantProjet: string },
   ): Readonly<DemanderAbandon> {
     const fixture = {
       demandéLe: faker.date.recent().toISOString(),

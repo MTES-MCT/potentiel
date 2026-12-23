@@ -3,13 +3,16 @@ import { faker } from '@faker-js/faker';
 import type { PièceJustificative } from '#helpers';
 import { AbstractFixture } from '../../../../fixture.js';
 
-interface RejetAbandon {
+interface RejeterAbandon {
   readonly réponseSignée: PièceJustificative;
   readonly rejetéeLe: string;
   readonly rejetéePar: string;
 }
 
-export class RejetAbandonFixture extends AbstractFixture<RejetAbandon> implements RejetAbandon {
+export class RejeterAbandonFixture
+  extends AbstractFixture<RejeterAbandon>
+  implements RejeterAbandon
+{
   #réponseSignée!: PièceJustificative;
   get réponseSignée(): PièceJustificative {
     return this.#réponseSignée;
@@ -27,8 +30,8 @@ export class RejetAbandonFixture extends AbstractFixture<RejetAbandon> implement
     return this.#rejetéePar;
   }
 
-  créer(partialData?: Partial<Readonly<RejetAbandon>> | undefined): Readonly<RejetAbandon> {
-    const fixture: RejetAbandon = {
+  créer(partialData?: Partial<RejeterAbandon>): RejeterAbandon {
+    const fixture: RejeterAbandon = {
       rejetéeLe: faker.date.soon().toISOString(),
       rejetéePar: faker.internet.email(),
       réponseSignée: faker.potentiel.document(),

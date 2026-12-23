@@ -4,9 +4,7 @@ import {
   type ReadonlyValueType,
 } from '@potentiel-domain/core';
 
-import {
-  AucunAbandonEnCours,
-} from './abandon.error.js';
+import { AbandonArchivéError, AucunAbandonEnCours } from './abandon.error.js';
 
 export const statuts = [
   'accordé',
@@ -103,6 +101,9 @@ export const bind = <Type extends RawType = RawType>({
         return;
       }
       if (this.estArchivé() && !nouveauStatut.estDemandé()) {
+        if (nouveauStatut.estConfirmé()) {
+          throw new AbandonArchivéError();
+        }
         throw new AbandonDéjàArchivéError();
       }
       if (nouveauStatut.estAccordé()) {
@@ -301,7 +302,6 @@ class AbandonConfirméInstructionError extends InvalidOperationError {
     );
   }
 }
-
 
 class AbandonDéjàArchivéError extends InvalidOperationError {
   constructor() {

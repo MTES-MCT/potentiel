@@ -12,6 +12,11 @@ export class AbandonNonArchivéError extends InvalidOperationError {
   }
 }
 
+export class AbandonArchivéError extends InvalidOperationError {
+  constructor() {
+    super("La demande d'abandon est archivée");
+  }
+}
 
 export class PièceJustificativeObligatoireError extends InvalidOperationError {
   constructor() {

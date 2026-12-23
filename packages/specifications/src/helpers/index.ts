@@ -10,5 +10,6 @@ export * from './getRôle.js';
 export * from './mapToExemple.js';
 export type * from './PièceJustificative.js';
 export * from './sleep.js';
+export type * from './stepHelper.js';
 export * from './waitForExpect.js';
 export * from './waitForSagasNotificationsAndProjectionsToFinish.js';
