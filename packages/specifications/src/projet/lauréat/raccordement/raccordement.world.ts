@@ -91,6 +91,7 @@ export class RaccordementWorld {
       conventionDeRaccordement,
       conventionDeRaccordementDirecte,
       estComplet: !!(
+        demandeComplèteRaccordement?.dateQualification &&
         accuséRéception &&
         (conventionDeRaccordementDirecte ||
           (propositionTechniqueEtFinancière && conventionDeRaccordement))

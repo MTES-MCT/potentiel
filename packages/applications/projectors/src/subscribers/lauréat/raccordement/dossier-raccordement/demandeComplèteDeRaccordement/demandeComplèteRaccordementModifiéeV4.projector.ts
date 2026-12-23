@@ -2,8 +2,7 @@ import { DateTime } from '@potentiel-domain/common';
 import type { Lauréat } from '@potentiel-domain/projet';
 import { updateOneProjection } from '@potentiel-infrastructure/pg-projection-write';
 
-import { getDossierRaccordement } from '../_helpers/getDossierRaccordement.js';
-import { estCompletDossierRaccordement } from '../_helpers/vérifierComplétudeDossierRaccordement.js';
+import { estCompletDossierRaccordement, getDossierRaccordement } from '../_helpers/index.js';
 
 export const demandeComplèteRaccordementModifiéeV4Projector = async ({
   payload: {

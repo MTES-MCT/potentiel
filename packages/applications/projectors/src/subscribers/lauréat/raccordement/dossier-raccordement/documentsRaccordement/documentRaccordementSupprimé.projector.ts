@@ -5,8 +5,7 @@ import {
   updateOneProjection,
 } from '@potentiel-infrastructure/pg-projection-write';
 
-import { getDossierRaccordement } from '../_helpers/getDossierRaccordement.js';
-import { estCompletDossierRaccordement } from '../_helpers/vérifierComplétudeDossierRaccordement.js';
+import { estCompletDossierRaccordement, getDossierRaccordement } from '../_helpers/index.js';
 
 export const documentRaccordementSuppriméV1Projector = async ({
   payload: { identifiantProjet, référenceDossierRaccordement, suppriméLe, type },
@@ -18,7 +17,10 @@ export const documentRaccordementSuppriméV1Projector = async ({
   const dossierMisÀJour = { ...dossier, [champ]: undefined };
 
   const estComplet = estCompletDossierRaccordement({
-    demandeComplèteRaccordement: dossierMisÀJour.demandeComplèteRaccordement,
+    demandeComplèteRaccordement: {
+      accuséRéception: dossierMisÀJour.demandeComplèteRaccordement?.accuséRéception,
+      dateQualification: dossierMisÀJour.demandeComplèteRaccordement?.dateQualification,
+    },
     propositionTechniqueEtFinancière: dossierMisÀJour.propositionTechniqueEtFinancière,
     conventionDeRaccordement: dossierMisÀJour.conventionDeRaccordement,
     conventionDeRaccordementDirecte: dossierMisÀJour.conventionDeRaccordementDirecte,

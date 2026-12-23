@@ -2,8 +2,7 @@ import { DateTime } from '@potentiel-domain/common';
 import type { Lauréat } from '@potentiel-domain/projet';
 import { updateOneProjection } from '@potentiel-infrastructure/pg-projection-write';
 
-import { getDossierRaccordement } from '../_helpers/getDossierRaccordement.js';
-import { estCompletDossierRaccordement } from '../_helpers/vérifierComplétudeDossierRaccordement.js';
+import { estCompletDossierRaccordement, getDossierRaccordement } from '../_helpers/index.js';
 
 export const propositionTechniqueEtFinancièreTransmiseV3Projector = async ({
   payload: {
@@ -22,7 +21,10 @@ export const propositionTechniqueEtFinancièreTransmiseV3Projector = async ({
   };
 
   const estComplet = estCompletDossierRaccordement({
-    demandeComplèteRaccordement: dossier.demandeComplèteRaccordement,
+    demandeComplèteRaccordement: {
+      dateQualification: dossier.demandeComplèteRaccordement?.dateQualification,
+      accuséRéception: dossier.demandeComplèteRaccordement?.accuséRéception,
+    },
     propositionTechniqueEtFinancière,
     conventionDeRaccordement: dossier.conventionDeRaccordement,
     conventionDeRaccordementDirecte: dossier.conventionDeRaccordementDirecte,

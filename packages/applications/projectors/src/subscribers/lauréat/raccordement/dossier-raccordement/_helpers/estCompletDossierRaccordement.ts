@@ -1,7 +1,11 @@
+import type { DateTime } from '@potentiel-domain/common';
 import type { Lauréat } from '@potentiel-domain/projet';
 
-type VérifierComplétudeDossierRaccordementProps = {
-  demandeComplèteRaccordement: Lauréat.Raccordement.DossierRaccordementEntity['demandeComplèteRaccordement'];
+type estCompletDossierRaccordementProps = {
+  demandeComplèteRaccordement: {
+    dateQualification?: DateTime.RawType;
+    accuséRéception?: { format: string };
+  };
   propositionTechniqueEtFinancière: Lauréat.Raccordement.DossierRaccordementEntity['propositionTechniqueEtFinancière'];
   conventionDeRaccordement: Lauréat.Raccordement.DossierRaccordementEntity['conventionDeRaccordement'];
   conventionDeRaccordementDirecte: Lauréat.Raccordement.DossierRaccordementEntity['conventionDeRaccordementDirecte'];
@@ -12,8 +16,9 @@ export const estCompletDossierRaccordement = ({
   propositionTechniqueEtFinancière,
   conventionDeRaccordement,
   conventionDeRaccordementDirecte,
-}: VérifierComplétudeDossierRaccordementProps) =>
+}: estCompletDossierRaccordementProps) =>
   !!(
+    demandeComplèteRaccordement.dateQualification &&
     demandeComplèteRaccordement?.accuséRéception &&
     (conventionDeRaccordementDirecte ||
       (conventionDeRaccordement && propositionTechniqueEtFinancière))
