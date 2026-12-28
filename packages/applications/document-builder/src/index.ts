@@ -1,4 +1,4 @@
-export { formatDateForDocument } from './_utils/index.js';
+export { formatDateForDocument, getInfosAutoritéCompétence } from './_helpers/index.js';
 export * as RéponseSignéeAccordAbandonAvecRecandidature from './abandon/accordAbandonAvecRecandidature/index.js';
 export { AttestationSaga, buildCertificate } from './candidature/attestation/index.js';
 export * as ModèleRéponseSignée from './modèleRéponseSignée/index.js';

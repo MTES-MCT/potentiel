@@ -6,8 +6,12 @@ import type { Faker } from '@faker-js/faker';
 import { Command, Flags } from '@oclif/core';
 import { match } from 'ts-pattern';
 
-import { ModèleRéponseSignée } from '@potentiel-applications/document-builder';
+import {
+  getInfosAutoritéCompétence,
+  ModèleRéponseSignée,
+} from '@potentiel-applications/document-builder';
 import { appelsOffreData } from '@potentiel-domain/inmemory-referential';
+import type { Région } from '@potentiel-domain/utilisateur';
 
 const types = [
   'abandon',
@@ -74,6 +78,11 @@ function getData(
   faker: Faker,
 ): ModèleRéponseSignée.ModèleRéponseParType {
   const appelOffre = faker.helpers.arrayElement(appelsOffreData);
+
+  const { nomAutoriteCompetente, serviceAutoriteCompetente } = getInfosAutoritéCompétence(
+    dreal as Région.RawType,
+  );
+
   const common = {
     suiviPar: faker.person.fullName(), // user qui édite le document
     suiviParEmail: faker.internet.email(),
@@ -104,6 +113,8 @@ function getData(
       type,
       data: {
         ...common,
+        nomAutoriteCompetente,
+        serviceAutoriteCompetente,
         status: 'accordé',
         aprèsConfirmation: true,
         referenceParagrapheAbandon:
@@ -122,6 +133,8 @@ function getData(
       type,
       data: {
         ...common,
+        nomAutoriteCompetente,
+        serviceAutoriteCompetente,
         status: '',
         prixReference: '',
         evaluationCarbone: '',
@@ -194,6 +207,8 @@ function getData(
       type,
       data: {
         ...common,
+        nomAutoriteCompetente,
+        serviceAutoriteCompetente,
         nouvelActionnaire: faker.person.fullName(),
         referenceParagrapheActionnaire:
           appelOffre.donnéesCourriersRéponse.texteChangementDActionnariat?.référenceParagraphe ??
@@ -208,6 +223,8 @@ function getData(
       type,
       data: {
         ...common,
+        nomAutoriteCompetente,
+        serviceAutoriteCompetente,
         puissanceInitiale: faker.number.float({ fractionDigits: 3 }).toString(),
         nouvellePuissance: faker.number.float({ fractionDigits: 3 }).toString(),
         puissanceActuelle: faker.number.float({ fractionDigits: 3 }).toString(),
@@ -224,6 +241,8 @@ function getData(
       type,
       data: {
         ...common,
+        nomAutoriteCompetente,
+        serviceAutoriteCompetente,
         référenceParagrapheAchèvement:
           appelOffre.donnéesCourriersRéponse.texteDélaiDAchèvement?.référenceParagraphe ??
           '!!!MANQUANT!!!',
@@ -241,6 +260,8 @@ function getData(
       type,
       data: {
         ...common,
+        nomAutoriteCompetente,
+        serviceAutoriteCompetente,
         dateDemande: faker.date.recent().toLocaleDateString('fr-FR'),
         justificationDemande: '',
         nombreDeMoisDemandé: faker.number.int(),

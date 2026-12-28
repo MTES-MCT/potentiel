@@ -10,6 +10,9 @@
     "storybook": "storybook dev -p 6006",
     "clean": "rm -rf dist tsconfig.tsbuildinfo"
   },
+  "imports": {
+    "#helpers": "./dist/_helpers/index.js"
+  },
   "dependencies": {
     "@potentiel-domain/appel-offre": "*",
     "@potentiel-domain/common": "*",
