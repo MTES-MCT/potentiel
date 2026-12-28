@@ -49,7 +49,7 @@ Fonctionnalité: Passer la demande d'abandon d'un projet lauréat en instruction
         Alors l'utilisateur devrait être informé que "La demande d'abandon a déjà été rejetée"
 
     Scénario: Impossible de passer en instruction une demande d'abandon déjà en attente de confirmation
-        Etant donné une confirmation d'abandon demandée pour le projet lauréat
+        Etant donné une demande d'abandon à confirmer pour le projet lauréat
         Quand la dgec passe la demande d'abandon du projet lauréat en instruction
         Alors l'utilisateur devrait être informé que "La demande d'abandon ne peut être passée "en instruction" car une confirmation a déjà été demandée"
 

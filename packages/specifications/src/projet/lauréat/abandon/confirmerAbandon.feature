@@ -11,7 +11,7 @@ Fonctionnalité: Confirmer la demande d'abandon d'un projet lauréat
             | appel d'offres | <Appel d'offre> |
             | période        | <Période>       |
         Et la dreal "Dreal du sud" associée à la région du projet
-        Et une confirmation d'abandon demandée pour le projet lauréat
+        Et une demande d'abandon à confirmer pour le projet lauréat
         Quand le porteur confirme sa demande d'abandon pour le projet lauréat
         Alors la demande d'abandon du projet lauréat devrait être confirmée
         Et un email a été envoyé au porteur avec :
@@ -32,6 +32,12 @@ Fonctionnalité: Confirmer la demande d'abandon d'un projet lauréat
         Etant donné une demande d'abandon en cours pour le projet lauréat
         Quand le porteur confirme sa demande d'abandon pour le projet lauréat
         Alors le porteur devrait être informé que "Il n'y a aucune confirmation de demande d'abandon en attente"
+
+    Scénario: Impossible de confirmer une demande d'abandon archivée
+        Etant donné une demande d'abandon à confirmer pour le projet lauréat
+        Et la dgec archive la demande d'abandon
+        Quand le porteur confirme sa demande d'abandon pour le projet lauréat
+        Alors le porteur devrait être informé que "La demande d'abandon est archivée"
 
     Scénario: Impossible de confirmer la demande d'abandon d'un projet lauréat si la demande d'abandon a déjà été accordée
         Etant donné une demande d'abandon accordée pour le projet lauréat

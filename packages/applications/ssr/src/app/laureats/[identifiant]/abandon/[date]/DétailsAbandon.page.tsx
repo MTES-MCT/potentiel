@@ -25,7 +25,9 @@ import { AlerteAnnulationPPA } from './AlerteAnnulationPPA';
 import { AccorderAbandonAvecRecandidatureForm } from './accorder/AccorderAbandonAvecRecandidature.form';
 import { AccorderAbandonSansRecandidatureForm } from './accorder/AccorderAbandonSansRecandidature.form';
 import { annulerAbandonAction } from './annuler/annulerAbandon.action';
+import { archiverAbandonAction } from './archiver/archiverAbandon.action';
 import { confirmerAbandonAction } from './confirmer/confirmerAbandon.action';
+import { désarchiverAbandonAction } from './désarchiver/désarchiverAbandon.action';
 import { InfoBoxMainlevéeSiAbandonAccordé } from './InfoBoxMainlevéeSiAbandonAccordé';
 import { passerAbandonEnInstructionAction } from './passerEnInstruction/passerAbandonEnInstruction.action';
 import { RejeterAbandonForm } from './rejeter/RejeterAbandon.form';
@@ -34,6 +36,8 @@ type AvailableActions = Array<
   | 'demander-confirmation'
   | 'confirmer'
   | 'annuler'
+  | 'archiver'
+  | 'désarchiver'
   | 'accorder-avec-recandidature'
   | 'accorder-sans-recandidature'
   | 'rejeter'
@@ -251,6 +255,42 @@ const mapToActionComponents = ({
             ),
           }}
           formValues={{ identifiantProjet }}
+        />
+      )}
+      {actions.includes('archiver') && (
+        <ConfirmationAction
+          action={archiverAbandonAction}
+          label="Archiver"
+          buttonProps={{ priority: 'secondary' }}
+          confirmation={{
+            title: 'Archiver la demande',
+            description: (
+              <div className="flex flex-col gap-2">
+                <Notice
+                  description={
+                    <>
+                      L'archivage rend cette demande inactive. Aucune notification ne sera envoyée.
+                    </>
+                  }
+                  title=""
+                />
+                <span>Êtes-vous sûr de vouloir archiver cette demande ?</span>
+              </div>
+            ),
+          }}
+          formValues={{ identifiantProjet, demandéLe: dateDemande }}
+        />
+      )}
+      {actions.includes('désarchiver') && (
+        <ConfirmationAction
+          action={désarchiverAbandonAction}
+          label="Désarchiver"
+          buttonProps={{ priority: 'secondary' }}
+          confirmation={{
+            title: 'Désarchiver la demande',
+            description: 'Êtes-vous sûr de vouloir désarchiver cette demande ?',
+          }}
+          formValues={{ identifiantProjet, demandéLe: dateDemande }}
         />
       )}
     </ActionsList>

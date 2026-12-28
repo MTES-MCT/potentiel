@@ -19,7 +19,6 @@ Fonctionnalité: Désarchiver une demande de recours
         Alors le recours du projet éliminé devrait être en instruction
         Et aucun email n'a été envoyé au porteur
 
-
     Scénario: Seule la dernière demande est désarchivée
         Etant donné une demande de recours archivée pour le projet éliminé
         Et une nouvelle demande de recours archivée pour le projet éliminé

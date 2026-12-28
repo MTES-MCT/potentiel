@@ -10,7 +10,7 @@ import {
 
 import { type FieldToExempleMapper, mapDateTime, mapToExemple } from '#helpers';
 import type { PotentielWorld } from '../../potentiel.world.js';
-import { AbandonWord } from './abandon/abandon.world.js';
+import { AbandonWorld } from './abandon/abandon.world.js';
 import { AchèvementWorld } from './achèvement/achèvement.world.js';
 import { ActionnaireWorld } from './actionnaire/actionnaire.world.js';
 import { DélaiWorld } from './délai/délai.world.js';
@@ -71,7 +71,7 @@ export class LauréatWorld {
     return this.#identifiantProjet;
   }
 
-  #abandonWorld!: AbandonWord;
+  #abandonWorld!: AbandonWorld;
 
   get abandonWorld() {
     return this.#abandonWorld;
@@ -172,7 +172,7 @@ export class LauréatWorld {
   }
 
   constructor(public readonly potentielWorld: PotentielWorld) {
-    this.#abandonWorld = new AbandonWord();
+    this.#abandonWorld = new AbandonWorld();
     this.#raccordementWorld = new RaccordementWorld(this);
     this.#représentantLégalWorld = new ReprésentantLégalWorld(this);
     this.#actionnaireWorld = new ActionnaireWorld();

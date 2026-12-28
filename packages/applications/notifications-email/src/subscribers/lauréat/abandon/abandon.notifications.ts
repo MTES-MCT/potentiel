@@ -30,6 +30,8 @@ export const register = () => {
       .with({ type: 'AbandonPasséEnInstruction-V1' }, handleAbandonPasséEnInstruction)
       .with({ type: 'PreuveRecandidatureDemandée-V1' }, handlePreuveRecandidatureDemandée)
       .with({ type: 'PreuveRecandidatureTransmise-V1' }, () => Promise.resolve())
+      .with({ type: 'AbandonArchivé-V1' }, () => Promise.resolve())
+      .with({ type: 'AbandonDésarchivé-V1' }, () => Promise.resolve())
       .exhaustive();
   };
 

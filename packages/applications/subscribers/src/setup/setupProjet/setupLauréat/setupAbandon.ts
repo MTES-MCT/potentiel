@@ -15,6 +15,8 @@ export const setupAbandon = () => {
       'AbandonDemandé-V2',
       'AbandonAccordé-V1',
       'AbandonAnnulé-V1',
+      'AbandonArchivé-V1',
+      'AbandonDésarchivé-V1',
       'AbandonConfirmé-V1',
       'AbandonPasséEnInstruction-V1',
       'AbandonRejeté-V1',

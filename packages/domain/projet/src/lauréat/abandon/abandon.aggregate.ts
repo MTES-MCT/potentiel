@@ -12,6 +12,7 @@ import type { TâcheAggregate } from '../tâche/tâche.aggregate.js';
 import { dateLégaleMaxTransimissionPreuveRecandidature } from './abandon.constant.js';
 import {
   AbandonDéjàEnInstructionAvecLeMêmeUtilisateurDgecError,
+  AbandonNonArchivéError,
   AbandonPasDansUnContexteDeRecandidatureError,
   AucunAbandonEnCours,
   DateLégaleTransmissionPreuveRecandidatureDépasséeError,
@@ -28,6 +29,7 @@ import type { AbandonAccordéEvent } from './demande/accorder/accorderAbandon.ev
 import type { AccorderOptions } from './demande/accorder/accorderAbandon.option.js';
 import type { AbandonAnnuléEvent } from './demande/annuler/annulerAbandon.event.js';
 import type { AnnulerOptions } from './demande/annuler/annulerAbandon.option.js';
+import type { ArchiverOptions } from './demande/archiver/archiverAbandon.option.js';
 import type { ConfirmerOptions } from './demande/confirmer/confirmerAbandon.option.js';
 import type {
   AbandonDemandéEvent,
@@ -35,6 +37,7 @@ import type {
 } from './demande/demander/demanderAbandon.event.js';
 import type { DemanderOptions } from './demande/demander/demanderAbandon.option.js';
 import type { DemanderConfirmationOptions } from './demande/demanderConfirmation/demanderConfirmation.option.js';
+import type { DésarchiverOptions } from './demande/désarchiver/désarchiverAbandon.option.js';
 import type { AbandonPasséEnInstructionEvent } from './demande/instruire/instruireAbandon.event.js';
 import type { InstruireOptions } from './demande/instruire/instruireAbandon.option.js';
 import type { AbandonRejetéEvent } from './demande/rejeter/rejeterAbandon.event.js';
@@ -54,6 +57,7 @@ export class AbandonAggregate extends AbstractAggregate<AbandonEvent, 'abandon',
   #statut: StatutAbandon.ValueType = StatutAbandon.inconnu;
   #demande?: {
     recandidature: boolean;
+    confirmation?: { confirmée: boolean };
     preuveRecandidature?: IdentifiantProjet.ValueType;
 
     instruction?: {
@@ -408,6 +412,45 @@ export class AbandonAggregate extends AbstractAggregate<AbandonEvent, 'abandon',
     }
   }
 
+  async archiver({ dateArchivage, identifiantUtilisateur, rôleUtilisateur }: ArchiverOptions) {
+    this.statut.vérifierQueLeChangementDeStatutEstPossibleEn(StatutAbandon.archivé);
+    this.autoritéCompétente.peutInstruire(rôleUtilisateur);
+    const statutPrécédent = this.statut;
+    await this.publish({
+      type: 'AbandonArchivé-V1',
+      payload: {
+        identifiantProjet: this.lauréat.projet.identifiantProjet.formatter(),
+        archivéLe: dateArchivage.formatter(),
+        archivéPar: identifiantUtilisateur.formatter(),
+      },
+    });
+    if (statutPrécédent.estConfirmationDemandée()) {
+      await this.#tâcheConfirmerAbandon.achever();
+    }
+  }
+
+  async désarchiver({
+    dateDésarchivage,
+    identifiantUtilisateur,
+    rôleUtilisateur,
+  }: DésarchiverOptions) {
+    this.autoritéCompétente.peutInstruire(rôleUtilisateur);
+    if (!this.statut.estArchivé()) {
+      throw new AbandonNonArchivéError();
+    }
+    await this.publish({
+      type: 'AbandonDésarchivé-V1',
+      payload: {
+        identifiantProjet: this.lauréat.projet.identifiantProjet.formatter(),
+        désarchivéLe: dateDésarchivage.formatter(),
+        désarchivéPar: identifiantUtilisateur.formatter(),
+      },
+    });
+    if (this.statut.estConfirmationDemandée()) {
+      await this.#tâcheConfirmerAbandon.ajouter();
+    }
+  }
+
   async rejeter({
     identifiantUtilisateur,
     dateRejet,
@@ -499,6 +542,8 @@ export class AbandonAggregate extends AbstractAggregate<AbandonEvent, 'abandon',
         this.applyConfirmationAbandonDemandéeV1.bind(this),
       )
       .with({ type: 'AbandonConfirmé-V1' }, this.applyAbandonConfirméEventV1.bind(this))
+      .with({ type: 'AbandonArchivé-V1' }, this.applyAbandonArchivéV1.bind(this))
+      .with({ type: 'AbandonDésarchivé-V1' }, this.applyAbandonDésarchivéV1.bind(this))
       .exhaustive();
   }
 
@@ -550,9 +595,29 @@ export class AbandonAggregate extends AbstractAggregate<AbandonEvent, 'abandon',
 
   private applyConfirmationAbandonDemandéeV1(_: ConfirmationAbandonDemandéeEvent) {
     this.#statut = StatutAbandon.confirmationDemandée;
+    if (this.#demande) {
+      this.#demande.confirmation = { confirmée: false };
+    }
   }
 
   private applyAbandonConfirméEventV1(_: AbandonConfirméEvent) {
     this.#statut = StatutAbandon.confirmé;
+    if (this.#demande?.confirmation) {
+      this.#demande.confirmation.confirmée = true;
+    }
+  }
+
+  private applyAbandonArchivéV1(_: Lauréat.Abandon.AbandonArchivéEvent) {
+    this.#statut = StatutAbandon.archivé;
+  }
+
+  private applyAbandonDésarchivéV1(_: Lauréat.Abandon.AbandonDésarchivéEvent) {
+    this.#statut = this.#demande?.confirmation
+      ? this.#demande.confirmation.confirmée
+        ? StatutAbandon.confirmé
+        : StatutAbandon.confirmationDemandée
+      : this.#demande?.instruction
+        ? StatutAbandon.enInstruction
+        : StatutAbandon.demandé;
   }
 }

@@ -1,7 +1,9 @@
 export { mapToAbandonAccordéTimelineItemProps } from './mapToAbandonAccordéTimelineItemProps';
 export { mapToAbandonAnnuléTimelineItemProps } from './mapToAbandonAnnuléTimelineItemProps';
+export { mapToAbandonArchivéTimelineItemProps } from './mapToAbandonArchivéTimelineItemProps';
 export { mapToAbandonConfirméTimelineItemProps } from './mapToAbandonConfirméTimelineItemProps';
 export { mapToAbandonDemandéTimelineItemProps } from './mapToAbandonDemandéTimelineItemProps';
+export { mapToAbandonDésarchivéTimelineItemProps } from './mapToAbandonDésarchivéTimelineItemProps';
 export { mapToAbandonRejetéTimelineItemProps } from './mapToAbandonRejetéTimelineItemProps';
 export { mapToConfirmationAbandonDemandéeTimelineItemProps } from './mapToConfirmationAbandonDemandéeTimelineItemProps';
 export { mapToPreuveRecandidatureDemandéeTimelineItemProps } from './mapToPreuveRecandidatureDemandéeTimelineItemProps';

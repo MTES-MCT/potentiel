@@ -31,7 +31,7 @@ Fonctionnalité: Modifier une date de mise en service pour un dossier de raccord
         Et une date de mise en service pour le dossier de raccordement du projet lauréat avec :
             | La référence du dossier de raccordement | OUE-RP-2022-000031 |
             | La date de mise en service              | 2025-01-01         |
-        Et une demande d'abandon accordée avec déclaration de PPA
+        Et une demande d'abandon accordée avec signalement de PPA pour le projet lauréat
         Quand la dgec modifie la date de mise en service pour le dossier de raccordement du projet lauréat avec :
             | La référence du dossier de raccordement | OUE-RP-2022-000031 |
             | La date de mise en service              | 2024-10-10         |

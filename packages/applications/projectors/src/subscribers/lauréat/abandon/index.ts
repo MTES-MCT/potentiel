@@ -6,8 +6,10 @@ import type { RebuildTriggered } from '@potentiel-infrastructure/pg-event-sourci
 
 import { abandonAccordéProjector } from './abandonAccordé.projector.js';
 import { abandonAnnuléProjector } from './abandonAnnulé.projector.js';
+import { abandonArchivéProjector } from './abandonArchivé.projector.js';
 import { abandonConfirméProjector } from './abandonConfirmé.projector.js';
 import { abandonDemandéProjector } from './abandonDemandé.projector.js';
+import { abandonDésarchivéProjector } from './abandonDésarchivé.projector.js';
 import { abandonPasséEnInstructionProjector } from './abandonPasséEnInstruction.projector.js';
 import { abandonRebuildTriggered } from './abandonRebuildTriggered.projector.js';
 import { abandonRejetéProjector } from './abandonRejeté.projector.js';
@@ -28,6 +30,8 @@ export const register = () => {
       .with({ type: 'AbandonAccordé-V1' }, abandonAccordéProjector)
       .with({ type: 'AbandonRejeté-V1' }, abandonRejetéProjector)
       .with({ type: 'AbandonAnnulé-V1' }, abandonAnnuléProjector)
+      .with({ type: 'AbandonArchivé-V1' }, abandonArchivéProjector)
+      .with({ type: 'AbandonDésarchivé-V1' }, abandonDésarchivéProjector)
       .with({ type: 'AbandonConfirmé-V1' }, abandonConfirméProjector)
       .with({ type: 'AbandonPasséEnInstruction-V1' }, abandonPasséEnInstructionProjector)
       .with({ type: 'ConfirmationAbandonDemandée-V1' }, confirmationAbandonDemandéeProjector)

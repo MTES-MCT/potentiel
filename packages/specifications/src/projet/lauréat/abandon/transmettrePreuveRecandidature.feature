@@ -54,7 +54,7 @@ Fonctionnalité: Transmettre une preuve de recandidature
         Alors le porteur devrait être informé que "Il est impossible de transmettre une preuve de recandidature pour un abandon non accordé"
 
     Scénario: Impossible de transmettre une preuve de recandidature pour une demande d'abandon à confirmer
-        Etant donné une confirmation d'abandon demandée avec recandidature pour le projet lauréat
+        Etant donné une demande d'abandon à confirmer avec recandidature pour le projet lauréat
         Et le projet lauréat "Boulodrome Sainte Livrade"
         Quand le porteur transmet le projet lauréat "Boulodrome Sainte Livrade" comme preuve de recandidature suite à l'abandon du projet
         Alors le porteur devrait être informé que "Il est impossible de transmettre une preuve de recandidature pour un abandon non accordé"
