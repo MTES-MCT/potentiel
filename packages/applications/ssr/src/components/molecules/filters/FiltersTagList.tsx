@@ -108,13 +108,12 @@ const DeleteEveryFilterButton = ({ onDelete }: { onDelete: () => void }) => (
   </Tag>
 );
 
-type Props = { text: string };
-const TEXT_MAX_LENGTH = 60;
+type Props = { text: string; maxLength?: number };
 
-export const TruncatedText = ({ text }: Props) => {
-  if (text.length <= TEXT_MAX_LENGTH) {
+export const TruncatedText = ({ text, maxLength = 60 }: Props) => {
+  if (text.length <= maxLength) {
     return text;
   }
 
-  return `${text.substring(0, TEXT_MAX_LENGTH)}...`;
+  return `${text.substring(0, maxLength)}...`;
 };

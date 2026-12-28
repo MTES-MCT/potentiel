@@ -13,7 +13,7 @@ import { withUtilisateur } from '@/utils/withUtilisateur';
 
 const schema = zod.object({
   technologie: transformToEnumArray(zod.enum(AppelOffre.technologies)),
-  cycle: transformToEnumArray(zod.enum(AppelOffre.cycles)),
+  appelOffre: zod.array(zod.string()),
 });
 
 export type DéfinirFiltresFormKeys = keyof zod.infer<typeof schema>;

@@ -10,7 +10,7 @@ import { DéfinirFiltresForm } from './filters/DéfinirFiltres.form';
 type SectionProps = ComponentProps<'section'> & {
   title: string;
   children: React.ReactNode;
-  filters?: { userFilters: UserFiltersType };
+  filters?: { userFilters: UserFiltersType; appelOffres: Array<string> };
   picto?: React.ReactNode;
   icon?: React.ReactNode;
 };
@@ -28,7 +28,9 @@ export const Section = ({ title, children, picto, className = '', filters }: Sec
         {picto && <span>{picto}</span>}
         {title}
       </Heading3>
-      {filters && <DéfinirFiltresForm userFilters={filters.userFilters} />}
+      {filters && (
+        <DéfinirFiltresForm userFilters={filters.userFilters} appelOffres={filters.appelOffres} />
+      )}
     </div>
     {children}
   </section>
